@@ -16,24 +16,29 @@
 \newcommand{\PP}{\mathbb P}
 \newcommand{\divi}{\operatorname{div}}
 \newcommand{\ord}{\operatorname{ord}}
-\title{Elliptic interval products:\\reflected excess, signed root labels, and quotient normalization}
+\title{Elliptic interval products:\\exact localization, cofactors, and quotient normalization}
 \author{\texttt{mrfrost001@protonmail.com}\and ChatGPT}
 \date{}
 \begin{document}
 \maketitle
 \begin{abstract}
-We record three explicit constructions for elliptic interval products.
+We record explicit constructions for elliptic interval products.
 A centered rectangular schedule represents an interval predicate while
 retaining reflected excess as repeated roots; its width is minimal within
-the specified rectangular family. At simple roots, deforming the generator
+the specified rectangular family. A separate squarefree interval cover
+admits exact resultant evaluation and unique-collision localization by a
+linear gcd or subresultant. At simple roots, deforming the generator
 recovers a signed root label from a ratio of first derivatives, with a
 necessary distinction between a local half-point and an integer scalar
-representative. Finally, a translated symmetric interval quotient has an
+representative. Multiplication of the division-polynomial difference
+identity gives an explicit cofactor formula in elliptic factorials and an
+endpoint simplification. Finally, a translated symmetric interval quotient has an
 explicit reduced divisor and admits a canonical normalization in the
 degree-three etale algebra of nonzero two-torsion. The constructions are
 applications of elliptic addition, product/remainder trees, and Miller
-functions. We distinguish predicates, simple-root labels, and normalized
-rational functions, and include the preparation and representation costs.
+functions. We distinguish predicates, simple-root labels, known-index
+cofactor identities, and normalized rational functions, and include the
+preparation and representation costs.
 \end{abstract}
 
 \section{Scope and standard tools}
@@ -44,7 +49,8 @@ $1-z^{q-1}$. It does not specify the derivative of a geometric family.
 
 The product-evaluation framework of Bernstein, De Feo, Leroux, and
 Smith~\cite{BFLS} evaluates structured elliptic products using index
-systems and polynomial arithmetic. Their framework also permits
+systems, biquadratic relations, resultants, and polynomial arithmetic.
+Their framework also permits
 coefficient-algebra extensions and derivatives. Otsuki, Onuki, and
 Takagi~\cite{OOT} use redundant index systems and correct an excess
 product. Here the reflected excess is deliberately retained when only
@@ -52,6 +58,11 @@ the zero set is wanted. Miller's divisor arithmetic~\cite{Miller} is the
 underlying method for the normalized quotient in Section~\ref{sec:quotient}.
 These standard methods are attributed throughout; none of the constructions
 below asserts an improvement in the general discrete-logarithm exponent.
+The resultant representation is part of this prior framework; the
+localization statements below spell out the additional unique-collision
+hypotheses and the output semantics. The cofactor formula is a direct
+consequence of a classical division-polynomial identity, not a claim of
+historical priority for elliptic divisibility sequences.
 
 \section{A centered rectangle with reflected excess}\label{sec:rectangle}
 Let
@@ -192,6 +203,200 @@ field-operation statements, not bit counts. They are compatible with
 the standard square-root product framework; width minimality is not
 a general arithmetic-time lower bound.
 
+\section{Squarefree interval products and exact localization}\label{sec:localization}
+Let $E/k:y^2=x^3+B$, with $B\ne0$ and $\operatorname{char}k>3$,
+and let $G\in E(k)$ have exact odd order $N$.
+Fix integers $1\leq\ell\leq h<N/2$, put $L=h-\ell+1$, and define
+the \emph{monic} polynomial
+\[
+ A_{\ell,h}(T)=\prod_{r=\ell}^h(T-x([r]G)).
+\]
+Its roots are distinct because equality of two abscissas identifies
+the corresponding nonzero group points up to sign, and neither equality
+modulo $N$ can identify different indices in this range.
+This polynomial is separate from the repeated-root product of
+Section~\ref{sec:rectangle}.
+
+\subsection{An exact rectangle and its tail}
+For $L\geq2$, choose positive integers $a,b$ with $2ab\leq L$ and put
+$t=L-2ab$. Define, with the same modular half-index convention as before,
+\[
+ U_i=[\ell+(2i+1)b-1/2]G\quad(0\leq i<a),\qquad
+ V_j=[j+1/2]G\quad(0\leq j<b).
+\]
+The difference labels in row $i$ are
+$\ell+2ib,\ldots,\ell+(2i+1)b-1$, in reverse column order;
+the sum labels are $\ell+(2i+1)b,\ldots,\ell+2(i+1)b-1$.
+Thus all $2ab$ cell roots occur exactly once and cover
+$[\ell,\ell+2ab-1]$. The remaining $t$ indices form a direct tail.
+All source points are finite, their abscissas
+$c_i=x(U_i)$ and $d_j=x(V_j)$ are distinct within each list, and
+$c_i\ne d_j$: an equality would identify a source index with the
+positive or negative of another one, whereas their relevant sums and
+differences are nonzero integers of absolute value less than $N$.
+In particular, no cell has an origin root.
+
+Put $\mathcal F_T(Z,D)=\Phi(T,1;Z,D)$, with $\Phi$ from
+\eqref{eq:Phi}. Explicitly,
+\begin{equation}\label{eq:scalar-kernel}
+ \mathcal F_T(Z,D)=(T-D)^2Z^2
+ -\{2TD(T+D)+4B\}Z+T^2D^2-4B(T+D).
+\end{equation}
+Define
+\begin{align*}
+ q_A(Z)&=\prod_i(Z-c_i),\qquad q_B(Z)=\prod_j(Z-d_j),\\
+ P_T(Z)&=\prod_j\mathcal F_T(Z,d_j),\\
+ H_{\rm tail}(T)&=\prod_{r=\ell+2ab}^{h}(T-x([r]G)).
+\end{align*}
+An empty tail product is one. We use the resultant convention
+\[
+ \operatorname{Res}(f,g)=\operatorname{lc}(f)^{\deg g}
+ \prod_{f(\alpha)=0}g(\alpha),
+\]
+with roots counted with multiplicity.
+Equivalently, this is the usual Sylvester determinant.
+
+\begin{proposition}[Exact value and normalizer]\label{prop:resultant}
+The following identity holds in the polynomial ring $k[T]$:
+\begin{equation}\label{eq:resultant-interval}
+ \operatorname{Res}_Z(q_A,P_T)H_{\rm tail}(T)
+ =\Delta A_{\ell,h}(T),\qquad
+ \Delta=\operatorname{Res}(q_A,q_B)^2
+       =\prod_{i,j}(c_i-d_j)^2\ne0.
+\end{equation}
+It remains valid at every specialization $T=X\in k$, including zeros
+of the product and specializations that lower $\deg_Z P_T$.
+\end{proposition}
+\begin{proof}
+Monicity of $q_A$ gives
+$\operatorname{Res}_Z(q_A,P_T)=\prod_i P_T(c_i)$.
+Apply \eqref{eq:factor} to each factor
+$\mathcal F_T(c_i,d_j)$ and use the exact coverage just proved.
+The same resultant formula applied to $q_B$ gives the expression for
+$\Delta$. All its factors are nonzero. These are polynomial identities
+in $T$, so specialization requires no division by a query-dependent value.
+\end{proof}
+
+For a zero test, $\Delta$ need not be produced. For a monic value, its
+production and inversion are preparation costs. Over $\F_q$, the value
+$1-(\operatorname{Res}(q_A,P_X)H_{\rm tail}(X))^{q-1}$ is the exact
+abscissa-support indicator for every $X\in\F_q$. It identifies both
+$[r]G$ and $-[r]G$ when applied to a point's abscissa; it is not by itself
+a signed interval indicator. For $L=1$, use the single linear factor.
+
+\subsection{The unique common root}
+The following statement also applies to any public rectangle whose $c_i$
+are distinct and whose finite cell roots are all distinct, provided
+$c_i-d_j\ne0$. It is not restricted to the particular interval schedule.
+
+\begin{proposition}[Gcd localization]\label{prop:gcd-locator}
+If $X$ belongs to the rectangular root support, exactly one cell
+$(i_*,j_*)$ vanishes and
+\[
+ \gcd(q_A,P_X)=Z-c_{i_*},
+\]
+where the gcd is monic. Outside that support the gcd is one.
+\end{proposition}
+\begin{proof}
+Since $q_A$ is a product of distinct linear factors, its common factors
+with $P_X$ are precisely the $Z-c_i$ for which
+$P_X(c_i)=\prod_j\mathcal F_X(c_i,d_j)=0$.
+The cell factorization and the distinct-support assumption give exactly
+one such row on a hit and none on a miss. Multiplicity of a root of
+$P_X$ does not change this argument because $q_A$ is squarefree.
+\end{proof}
+
+Here is a self-contained linear-subresultant version of the locator.
+Let $f,g\in k[Z]$ have actual degrees $m,d\geq2$, and put $D=m+d-2$.
+Order the $D$ polynomials
+\[
+ L_1,\ldots,L_D=(f,Zf,\ldots,Z^{d-2}f,
+                       g,Zg,\ldots,Z^{m-2}g).
+\]
+Let $H$ be the $(D-1)\times D$ matrix whose rows are their coefficients
+of $Z^2,\ldots,Z^D$, in that order. If $H_{\widehat j}$ denotes deletion
+of column $j$, set
+\begin{equation}\label{eq:linear-subresultant}
+ S_1(f,g)=\sum_{j=1}^{D}(-1)^{j-1}\det(H_{\widehat j})L_j.
+\end{equation}
+This is the first subresultant with a fixed overall sign convention;
+expansion of a determinant with last row $(L_1,\ldots,L_D)$ is the
+equivalent customary definition~\cite{BrownTraub}.
+
+\begin{lemma}[Linear subresultant under a unique collision]\label{lem:sres}
+If $\gcd(f,g)=Z-c$, then
+$S_1(f,g)=\lambda(Z-c)$ for some $\lambda\in k^\times$.
+Thus if $S_1=s_1Z+s_0$, one has $s_1\ne0$ and $c=-s_0/s_1$.
+\end{lemma}
+\begin{proof}
+Write $f=(Z-c)f_0$ and $g=(Z-c)g_0$ with $f_0,g_0$ coprime.
+The map $(u,v)\mapsto uf+vg$, for $\deg u\leq d-2$ and
+$\deg v\leq m-2$, is injective: a relation would force $g_0\mid u$
+and $f_0\mid v$, contradicting these degree bounds unless $u=v=0$.
+Its $D$-dimensional image is therefore the entire space of multiples
+of $Z-c$ of degree at most $D$. Projecting this space to coefficients
+of degree at least two has a one-dimensional kernel, spanned by $Z-c$.
+Consequently $H$ has rank $D-1$. Its signed maximal minors give a
+nonzero kernel vector, and \eqref{eq:linear-subresultant} is a nonzero
+linear polynomial in the image. It must be a scalar multiple of $Z-c$.
+\end{proof}
+
+Apply the lemma to $(q_A,P_X)$ only on a rectangular hit. If either
+polynomial has degree one, its root is available directly and is checked
+in the other polynomial. Degrees are determined after specialization:
+at $X=d_j$ the factor in \eqref{eq:scalar-kernel} becomes linear, with
+nonzero coefficient $-4(d_j^3+B)$ because $V_j$ is not two-torsion.
+One must not divide by a nominal quadratic leading coefficient at this
+input. Multiple collisions require a higher-degree gcd; a linear
+subresultant is not then a valid unique-row decoder.
+
+\subsection{Association, orientation, and complete costs}
+Given $c_{i_*}$, a scan of the public $c_i$ identifies its row. A scan
+of the $b$ values $\mathcal F_X(c_{i_*},d_j)$ identifies its unique
+column. Of the two public points $W_\pm=U_{i_*}\pm V_{j_*}$, exactly
+one has abscissa $X$. Its positive integer label $r\in[\ell,h]$ is
+given by the schedule above. For a curve point $Q$ with $x(Q)=X$,
+comparison of $y(Q)$ with $y(W_\pm)$ distinguishes $Q=[r]G$ from
+$Q=-[r]G$, because these points are not two-torsion. The same comparison
+handles a tail hit; $O$ is a separate miss. A final computation of
+$[\pm r]G$ can verify the returned label. The input is the point and
+public schedule, never its unknown scalar. An $x$-only implementation
+can return the positive support representative, but cannot distinguish
+these two orientations.
+
+Write $\mathsf M(s)$ for polynomial multiplication cost, measured in
+base-field operations. Choose
+$b=\lfloor\sqrt{L/2}\rfloor$, $a=\lfloor L/(2b)\rfloor$ when $L\geq2$;
+then $a,b,t=O(\sqrt L)$ and $t<2b$. Preparing the source progressions
+and tail costs $O(a+b+t+\log N)$ group operations. Preparing $q_A$
+uses a product tree; $q_B$ and its resultant are additionally required
+if the monic normalizer is requested. A query must construct all
+coefficients of $P_X$, compute its resultant or gcd/subresultant with
+$q_A$, evaluate the tail, and associate and verify any returned label.
+With the standard fast polynomial algorithms underlying~\cite{BFLS},
+the polynomial preparation and each polynomial query stage cost
+$O(\mathsf M(a+b)\log(a+b))$ field operations. The determinant definition
+in \eqref{eq:linear-subresultant} proves the identity; forming all of
+its minors separately is not the fast implementation. Public association
+by scans costs $O(a+b+t)$ equality tests and field operations, plus
+ordinate comparisons and optional $O(\log N)$ group verification.
+Arithmetic zero tests over $\F_q$ cost $O(\log q)$ field operations
+each, and inversions are charged separately rather than treated as
+free multiplications.
+
+For $q_{\rm qry}$ queries on the same interval, the total is
+$C_{\rm prep}+q_{\rm qry}C_{\rm query}$, with all these terms included.
+Stored source lists and dense polynomial operands already occupy
+$O(a+b+t)$ field words; retaining full product trees increases this
+to $O((a+b)\log(a+b)+t)$. A recursive replacement for an association
+scan needs its own proved coordinate-to-index maps and charged calls;
+removing a phase table does not remove the source lists or polynomial
+operands. Extension-algebra arithmetic must be converted to base-field
+work. The resulting square-root scale is the familiar structured-product
+scale, and the classical interval-search comparison is $O(\sqrt L)$
+group operations on the same promise. No percentage speedup or practical
+native-scale advantage follows from an unmeasured multiplication proxy.
+
 \section{Signed labels from a genuine generator deformation}\label{sec:labels}
 Let $E/\F_p:y^2=f(x)$ be a smooth short Weierstrass curve,
 $p>3$, and let $G$ have odd order $N$. Fix $1\leq h<N/2$.
@@ -265,6 +470,100 @@ expression. Its zero predicate is valid, but the simple-root label
 theorem cannot be applied to it. A higher-order construction requires
 its own proof.
 \end{remark}
+
+\section{Cofactors from elliptic factorials}\label{sec:cofactors}
+Let $E/k:y^2=x^3+Ax+B$ be smooth, with $\operatorname{char}k>3$,
+and let $G\in E(k)$ have exact odd order $n$. For this section put
+\[
+ A_h(T)=\prod_{r=1}^h(T-x([r]G)),\qquad 1\leq h<n/2.
+\]
+This is the squarefree monic interval product, not the reflected-excess
+product. Let $\psi_j$ denote the usual normalized division polynomials,
+with $\psi_0=0$, $\psi_1=1$, $\psi_2=2y$, and
+\begin{equation}\label{eq:psi-negative}
+ \psi_{-j}=-\psi_j\qquad(j>0).
+\end{equation}
+Write $\psi_j=\psi_j(G)$ when evaluating at $G$, and define the
+\emph{elliptic factorials} simply as the products
+\[
+ \mathcal F_0=1,\qquad \mathcal F_j=\prod_{r=1}^{j}\psi_r(G)
+ \quad(1\leq j<n).
+\]
+All these factors are units in $k$: $[r]G\ne O$ for $1\leq r<n$,
+and the division-polynomial multiplication formula identifies the zeros
+of $\psi_r$ with the nonidentity points killed by $r$.
+
+We use the standard difference identity~\cite[Section~4.1]{StangeFormulary}
+\begin{equation}\label{eq:division-difference}
+ x([s]G)-x([r]G)
+ =-\frac{\psi_{s-r}\psi_{s+r}}{\psi_s^2\psi_r^2}.
+\end{equation}
+For completeness, its sign follows by substituting
+$x([j]G)=x(G)-\psi_{j-1}\psi_{j+1}/\psi_j^2$ in the
+division-polynomial addition relation
+\[
+ \psi_{s+r}\psi_{s-r}
+ =\psi_{s+1}\psi_{s-1}\psi_r^2
+  -\psi_{r+1}\psi_{r-1}\psi_s^2.
+\]
+Both relations use the normalization \eqref{eq:psi-negative}.
+
+\begin{theorem}[A known-index cofactor formula]\label{thm:factorial-cofactor}
+For integers $1\leq s\leq h<n/2$,
+\begin{equation}\label{eq:factorial-cofactor}
+ A_h'(x([s]G))
+ =(-1)^{s+1}
+ \frac{\mathcal F_{h+s}\mathcal F_{h-s}}
+ {\mathcal F_h^2\psi_{2s}(G)\psi_s(G)^{2h-3}}.
+\end{equation}
+The expression is defined and nonzero. In particular,
+\begin{equation}\label{eq:endpoint-cofactor}
+ A_h'(x(G))=\frac{\psi_{h+1}(G)}{\psi_2(G)\psi_h(G)}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Distinctness of the roots gives
+$A_h'(x([s]G))=\prod_{1\leq r\leq h,\ r\ne s}
+(x([s]G)-x([r]G))$. Multiply \eqref{eq:division-difference}
+over this set. The two numerator products are
+\begin{align*}
+ \prod_{r\ne s}\psi_{s+r}
+ &=\frac{\mathcal F_{h+s}}{\mathcal F_s\psi_{2s}},\\
+ \prod_{r\ne s}\psi_{s-r}
+ &=(-1)^{h-s}\mathcal F_{s-1}\mathcal F_{h-s}.
+\end{align*}
+The second sign uses precisely the $h-s$ negative indices $s-r$.
+The $h-1$ minus signs in \eqref{eq:division-difference} combine
+with it to give $(-1)^{2h-s-1}=(-1)^{s+1}$.
+The denominator before cancellation is
+$\psi_s^{2(h-1)}\mathcal F_h^2/\psi_s^2$.
+Finally, $\mathcal F_s=\mathcal F_{s-1}\psi_s$ gives
+\eqref{eq:factorial-cofactor}. All positive indices that occur are
+at most $h+s\leq2h<n$, so no division polynomial being inverted
+vanishes. At $h=s=1$, the exponent $2h-3=-1$ is interpreted in
+$k^\times$; since $\psi_1=1$, both sides equal one.
+For $s=1$, cancellation of
+$\mathcal F_{h+1}\mathcal F_{h-1}/\mathcal F_h^2
+=\psi_{h+1}/\psi_h$ proves \eqref{eq:endpoint-cofactor}.
+\end{proof}
+
+The theorem supplies explicit interpolation weights at a \emph{known}
+index $s$ and an independent consistency check for interval-product
+evaluators. Inserting an unknown scalar of a query into its right side
+would violate that contract. The factorial notation also supplies no
+small producer for $\mathcal F_j$: explicitly tabulating the division
+values and their prefix products requires linear output/storage, or
+streamed production work when storage is avoided. The endpoint is
+different. The standard doubling recurrences for division-polynomial
+values evaluate a bounded block around $h$ in $O(\log(h+1))$ field
+operations, after preparing and paying for $(2y(G))^{-1}$; the final
+ratio has an additional nonzero-denominator inversion. Indeed, a recurrence
+for $\psi_{2m}$ or $\psi_{2m+1}$ uses only indices from $m-2$ through
+$m+2$, so the dependency block has bounded width at every halving
+level~\cite[Section~1.5]{StangeFormulary}. This endpoint
+bound is not a bound for a general interior factorial ratio. It neither
+reads an unknown index nor proves an arithmetic-circuit lower bound
+for other representations.
 
 \section{A reduced divisor for translated quotients}\label{sec:quotient}
 In this section let $k$ be any field of characteristic different from two,
@@ -420,6 +719,29 @@ For the maximal interval $h=(N-1)/2$, one has $d=e=0$, $v=N$ and
 This special case has an $O(\log N)$ Miller construction. The cost for
 general translated intervals retains its $d$ term.
 
+\section{Reproducibility and implementation scope}\label{sec:validation}
+The accompanying \texttt{paper08\_checks.py} is an independent,
+self-contained small-field checker. Its recorded run passed 4,484
+assertions over $\F_{13},\F_{43},\F_{97}$, using four curve fixtures,
+one with $A\ne0$. In particular, it compared 916 cofactor values with
+derivatives of explicitly constructed interval polynomials and checked
+61 endpoint reductions. Sylvester determinants, direct elliptic group
+addition, Euclidean gcds, and the signed-minor definition of $S_1$ were
+compared on 599 base-field queries across 11 intervals; the checks
+included 23 degree drops and 118 linear localization packets, counting
+degree-one shortcuts. Point-only localization was checked in both
+orientations and on misses. Repeated-root and multiple-collision controls
+confirm the exclusions in the statements. These counts are independent
+of the earlier implementation records and are not native-scale tests.
+
+The checker uses elementary polynomial arithmetic. The fast polynomial
+bounds in Section~\ref{sec:localization} are algorithmic bounds, not its
+measured running-time model. A performance claim still requires a
+portable implementation of the chosen fast product and subresultant
+backend, reuse of prepared public polynomials in the measured query path,
+and matched comparisons with interval search including preparation,
+verification, and peak memory. No such performance claim is made here.
+
 \section*{AI assistance}
 ChatGPT assisted with mathematical organization, drafting, and checking
 the arguments. It is an AI system; the displayed credit records that
@@ -428,8 +750,19 @@ assistance and does not assign human publication responsibilities to it.
 \begin{thebibliography}{9}
 \bibitem{BFLS}
 D.~J.~Bernstein, L.~De~Feo, A.~Leroux, and B.~Smith,
-\emph{Faster computation of isogenies of large prime degree}, 2020.
-\href{https://arxiv.org/abs/2003.10118}{arXiv:2003.10118}.
+\emph{Faster computation of isogenies of large prime degree},
+The Open Book Series \textbf{4} (2020), 39--55.
+\href{https://doi.org/10.2140/obs.2020.4.39}{doi:10.2140/obs.2020.4.39}.
+\bibitem{BrownTraub}
+W.~S.~Brown and J.~F.~Traub,
+\emph{On Euclid's algorithm and the theory of subresultants},
+Journal of the ACM \textbf{18}(4) (1971), 505--514.
+\href{https://doi.org/10.1145/321662.321665}{doi:10.1145/321662.321665}.
+\bibitem{StangeFormulary}
+K.~E.~Stange,
+\emph{Formulary for elliptic divisibility sequences and elliptic nets},
+author's notes, Sections~1.4--1.5, 3.1, and 4.1.
+\url{https://math.colorado.edu/~kstange/papers/edsformulary.pdf}.
 \bibitem{OOT}
 S.~Otsuki, H.~Onuki, and T.~Takagi,
 \emph{Improvement of the square-root V\'elu's formulas for isogeny-based

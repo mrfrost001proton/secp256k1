@@ -1,0 +1,671 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\can}{\operatorname{can}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\title{Public geometric candidate sets:\\contracts and recorded evidence from two reader prototypes}
+\author{\texttt{mrfrost001@protonmail.com}\and ChatGPT}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A geometric observable computed from a public elliptic-curve point can
+define a local phase, a candidate set for a canonical scalar residue, or
+an exact residue reader. These are different output contracts. This
+technical note makes the distinction explicit and examines recorded
+results from two auxiliary-geometry prototypes. An elementary reduction
+shows that an exact canonical residue oracle modulo an integer coprime
+to the group order solves the discrete-logarithm problem by successive
+division. The present prototypes do not satisfy that premise. We prove
+the local torsion-orbit covariance and explain its canonical-wrap
+obstruction, reconstruct the interpretation of a fitted 56-view report,
+and identify evaluation-label selection in a separate union diagnostic.
+Coverage, set width, conditional accuracy, and total cost are specified
+separately. A positive rewarded-reduction score can occur under an
+independent random-set baseline. All empirical figures are inherited
+records, supported by a bounded audit of supplied data and code; no
+native geometric benchmark or unknown-scalar recovery is rerun here.
+The resulting contribution is a precise validation methodology and
+evidence account, with complete-pipeline reproduction still pending.
+\end{abstract}
+
+\section{Scope and evidential status}\label{sec:scope}
+
+The object of this note is the evaluation of public geometric
+\emph{candidate-set} readers. The two source collections will be called
+M7 and FINAL. M7 contains a coordinate-driven implementation using
+order-seven torsion orbits in a genus-two Jacobian. FINAL contains
+related feature, alignment, and selector experiments. Their records
+support statements about particular computations and sampled outputs;
+they do not establish a generally sound reader of canonical residues.
+
+We distinguish three kinds of statement. The propositions below are
+proved elementary facts, independent of either implementation.
+Descriptions of the public interface and of label-dependent selection
+follow from inspection of supplied source code. Numerical results are
+reported from frozen artifacts, whose summaries and relevant extracts
+are supplied with this note~\cite{M7Evidence,FinalEvidence}. The
+supplement permits a small audit of those extracts. It does not recreate
+the original field construction, geometric feature production, or
+training and evaluation runs. No new native reader experiment is
+reported.
+
+The intended use is to make subsequent experiments interpretable and
+reproducible. A useful arithmetic implementation, a restricted-family
+result, or a careful negative experiment has a scientific purpose
+without solving the general discrete-logarithm problem. Conversely,
+few candidates and successful auxiliary arithmetic do not establish
+an efficient full recovery algorithm. Classical comparisons must use
+matching domains, success probabilities, and resources; square-root
+methods and their constant-factor improvements provide a relevant
+reference~\cite{BSGS}. We claim neither originality for the elementary
+group-action facts below nor a cryptanalytic improvement from the
+recorded prototypes.
+
+\section{Canonical residues and public inputs}\label{sec:contract}
+
+Let $G$ have order $n\geq2$ in a group written additively, and write
+$\langle G\rangle$ for its cyclic subgroup. Define the canonical scalar
+function by
+\[
+ K:\langle G\rangle\longrightarrow\{0,\ldots,n-1\},
+ \qquad Q=[K(Q)]G.
+\]
+The function is mathematically well defined; this notation does not
+provide an algorithm for evaluating it. For $m\geq2$, the target residue
+is $R_m(Q)=K(Q)\bmod m$, represented in $\{0,\ldots,m-1\}$.
+
+A public candidate-set procedure has an interface
+\[
+ (Q,c;\theta)\longmapsto C_\theta(Q,c)
+       \subseteq\{0,\ldots,m-1\},
+\]
+where $c$ is declared public context and $\theta$ is frozen preparation:
+field and geometric conventions, public anchor tables, and any fitted
+policy. Known-scalar examples may legitimately be used to build
+$\theta$. Their production, policy search, and storage are preparation
+costs. The unknown query scalar is not a permitted query input.
+
+\emph{Soundness} means $R_m(Q)\in C_\theta(Q,c)$ for every input in an
+explicit domain. A statistical coverage claim instead refers to a
+specified distribution on that domain and to a frozen procedure.
+An exact residue reader returns the singleton $\{R_m(Q)\}$ throughout
+its domain. A locally normalized orbit index has none of these scalar
+interpretations unless a further relation is proved. Table
+\ref{tab:contracts} separates the contracts used below.
+
+\begin{table}[tb]
+\centering\small
+\begin{tabular}{p{.24\linewidth}p{.32\linewidth}p{.32\linewidth}}
+\hline
+Output & What it specifies & Additional obligation \\
+\hline
+Local orbit index & Position relative to a torsion action and chosen encoding
+& Relation to the original canonical scalar \\
+Candidate set & Proposed residues, possibly including false exclusions
+& Soundness proof or distributional validation \\
+Exact residue & The canonical value $K(Q)\bmod m$
+& Correctness on all queries used in a reduction \\
+Recovered scalar & $k\in[0,n)$ with $[k]G=Q$
+& Total recovery cost and final verification \\
+\hline
+\end{tabular}
+\caption{Output contracts. A narrower set alone does not move a procedure
+to a stronger row.}\label{tab:contracts}
+\end{table}
+
+\subsection{What an exact small-residue oracle would imply}
+
+\begin{proposition}[Successive canonical division]\label{prop:oracle}
+Assume $\gcd(m,n)=1$. Suppose an oracle returns $R_m(P)$ exactly for
+every nonidentity point reached by the following procedure. Given
+$Q=[k]G$, $0\leq k<n$, it recovers $k$ using at most
+$\lceil\log_m n\rceil$ oracle calls and public group operations.
+\end{proposition}
+
+\begin{proof}
+Put $Q_0=Q$ and let $a=m^{-1}\bmod n$. At each nonidentity $Q_i$, obtain
+$r_i=R_m(Q_i)$ and compute
+\begin{equation}\label{eq:divide}
+ Q_{i+1}=[a](Q_i-[r_i]G).
+\end{equation}
+If $k_i=K(Q_i)$, Euclidean division gives
+$k_i=r_i+m\lfloor k_i/m\rfloor$. Since $am\equiv1\pmod n$,
+equation~\eqref{eq:divide} equals
+$[\lfloor k_i/m\rfloor]G$. The quotient lies in $[0,n)$, so it is
+the canonical scalar of $Q_{i+1}$. Inductively,
+$k_i=\lfloor k/m^i\rfloor$. When the publicly testable identity
+$Q_L=O$ is reached,
+\[
+ k=\sum_{i=0}^{L-1}r_i m^i,
+ \qquad L\leq\lceil\log_m n\rceil.
+\]
+For $Q=O$, return zero without an oracle call.
+\end{proof}
+
+For the specified secp256k1 order~\cite{SEC2}, $7^{91}<n<7^{92}$ and
+$\gcd(7,n)=1$. Thus at most 92 exact modulo-seven queries suffice under
+this hypothesis. This is a reduction, not an implementation of its
+oracle. It charges all oracle preparation and query costs, the scalar
+multiplications in~\eqref{eq:divide}, and verification of the final
+scalar. In particular, average accuracy on original samples does not
+give correctness on the successive quotient queries. The current M7
+prototype returns fitted candidate sets and does not satisfy the
+proposition's premise. No recovery claim below uses this reduction as
+if those sets were exact digits.
+
+\section{Local phases and the canonical-wrap term}\label{sec:phase}
+
+Let $H$ be an abelian group, $T\in H$ have exact order $m$, and let
+$\kappa$ be an injective encoding of the relevant group elements in a
+totally ordered set. Define
+\[
+ i_T(D)=\operatorname*{arg\,min}_{0\leq i<m}\kappa(D+iT).
+\]
+Exact order and injectivity make this index unique.
+
+\begin{proposition}[Local orbit covariance]\label{prop:local}
+For every integer $a$,
+\[
+ i_T(D+aT)\equiv i_T(D)-a\pmod m.
+\]
+\end{proposition}
+
+\begin{proof}
+Translation of the starting point permutes the same $m$ elements:
+$(D+aT)+iT=D+(a+i)T$. The least encoded element is unchanged and its
+index is shifted by $-a$.
+\end{proof}
+
+This exact statement concerns translation by $T$ inside $H$. To apply
+it to a lift $D(Q)$ of an elliptic-curve point, one would need a proved
+relation between $D(Q+[t]G)$ and the appropriate torsion translate,
+together with a canonical normalization. Neither feature matching nor
+a successful affine fit supplies that relation. Changing the torsion
+generator, field basis, sheet convention, or ordered encoding can
+change the phase. A digest of an encoded minimum is an auxiliary
+identifier; a truncated digest is not an injectivity certificate.
+
+There is also a separate issue in the original scalar group. For every
+integer $t$, put
+\[
+ c_t(Q)=\left\lfloor\frac{K(Q)+t}{n}\right\rfloor.
+\]
+Then the exact identity is
+\begin{equation}\label{eq:wrap}
+ R_m(Q+[t]G)\equiv R_m(Q)+t-c_t(Q)n\pmod m.
+\end{equation}
+The floor includes negative wraps. For secp256k1, $n\equiv3\pmod7$,
+so this last correction does not vanish modulo seven. Merely computing
+$Q+[t]G$ publicly does not also compute $c_t(Q)$ from the unknown
+canonical scalar.
+
+\begin{lemma}[A global unit-shift law is incompatible with the orders]
+If $m\nmid n$, no function $f:\langle G\rangle\to\Z/m\Z$ satisfies
+$f(Q+G)=f(Q)+1$ for every $Q$.
+\end{lemma}
+\begin{proof}
+Applying the proposed equality $n$ times yields $f(Q)=f(Q)+n$ in
+$\Z/m\Z$, which would require $m\mid n$.
+\end{proof}
+
+This lemma excludes that particular uncorrected global covariance.
+It does not exclude a canonical residue function, which obeys
+\eqref{eq:wrap}, nor arbitrary coordinate algorithms. A proof based on
+subtracting $t\bmod m$ must therefore supply the correction or certify
+a restricted domain without wrap. The M7 matching rule described next
+contains no explicit wrap correction. That is a specification gap for
+a global proof, rather than a newly executed counterexample to its
+recorded outputs.
+
+\section{The M7 public computation}\label{sec:m7}
+
+The fixed base curve is $E/\F_p:y^2=x^3+7$. The supplied M7 geometry
+uses $b=567$ and the genus-two curve
+\[
+ C_b:\quad Y^2=X^6+(7+b)X^3+7b
+                  =(X^3+7)(X^3+b)
+\]
+over $\F_{p^6}$. On its supported affine inputs it forms divisor
+representatives from
+\[
+ (x_Q,\;\pm y_Q\sqrt{x_Q^3+b}).
+\]
+Two independent order-seven torsion points $X_0,Y_0$ specify eight
+directions $T=X_0+aY_0$ for $a=0,\ldots,6$, and $T=Y_0$.
+The function \texttt{canonical\_orbit} enumerates $D+iT$, chooses the
+least full coordinate key, and returns its index and a 64-bit digest.
+Proposition~\ref{prop:local} explains this operation under the stated
+encoding hypotheses. It does not identify the index with $R_7(Q)$.
+
+The backend accepts affine point coordinates and public context
+$(j,u)$, with frozen geometry, anchors, and policy. In
+\texttt{build\_window\_samples}, the fields \texttt{base\_k} and
+\texttt{k\_mod\_M} are explicitly set to \texttt{None}, and
+\texttt{has\_truth} is false. Query features are built from the 37
+public translates $Q+[t]G$, $-18\leq t\leq18$. The supplied code
+therefore implements a genuine public-coordinate computation; it is
+not necessary to provide the unknown scalar to this feature path.
+This interface fact is distinct from the correctness of its predictions.
+
+The extractor produces 691 feature tables from orbit indices of lifted
+points, differences, and expressions called cocycles in the code. The
+public anchors are $[a]G$, $1\leq a\leq62$, with their known labels.
+For a feature $f$, the candidate construction has the form
+\begin{equation}\label{eq:anchor}
+ C_f(Q)=\bigcup_{t=-18}^{18}
+ \{(a-t)\bmod7:f([a]G)=f(Q+[t]G),\ 1\leq a\leq62\}.
+\end{equation}
+Here $f$ denotes the whole chosen feature, including its fixed geometric
+conventions. Selected feature domains are united or intersected by a
+route-specific policy. The frozen policy has exactly the fourteen
+routes $j\in\{1,2\}$, $u\in\{0,\ldots,6\}$; a missing route raises
+an error. A softmax derived from $+1/-1$ set-membership scores is also
+emitted. It is a score transformation, without a supplied confidence
+calibration~\cite{M7Evidence}.
+
+The implementation's exceptional behavior belongs in the public
+contract. The outer interface rejects $O$, and the shifted-window path
+reads affine coordinates without first treating an identity translate.
+The lift maps the branch case $x_Q^3+b=0$ to the zero divisor and raises
+on a nonsquare lift. These cases require explicit specifications before
+claiming a total reader. There is also a relevant semantic difference:
+runtime feature intersection skips empty per-feature domains, whereas
+the combination-search code intersects empty sets normally. The two
+rules must not be assumed equal on untested inputs. Fixing such a
+release requires a new frozen version; the historical artifacts should
+remain intact.
+
+\section{What the frozen M7 score measures}\label{sec:fit}
+
+The 56 evaluation views were generated from four deterministic base
+scalars $k_b$, with
+\[
+ Q_{b,j,u}=[\can_n(49^j k_b+u)]G,
+ \quad b=1,\ldots,4,\quad j\in\{1,2\},\quad0\leq u\leq6.
+\]
+Thus $56=4\cdot2\cdot7$. There are four base-scalar clusters and
+four examples per route. The 56 views are not 56 independent draws of
+a base scalar. The supplied generator writes public jobs and separate
+truth records.
+
+The policy-search code reads \texttt{truth\_r\_m7}, ranks features by
+false exclusions and width, tests unions and intersections, and selects
+zero-false-exclusion options for the routes. The frozen policy records
+\texttt{audit\_checked}=4 for each of its fourteen rules. Moreover,
+the final truth file and the preceding search run's truth file are
+byte-identical: each has 56 rows and the SHA-256 digest
+\begin{center}\small\ttfamily
+96463b12c8b5c64f1c47b2b4852cebbb\\
+a83d8266c7c89ba398c96b8b955fdfd1
+\end{center}
+The full digest is the concatenation of the displayed lines.
+The digest and byte comparison were obtained
+by inspection of the supplied frozen files. The public extract records
+that provenance; it does not reproduce the original bytes after
+redaction~\cite{M7Evidence}.
+
+\begin{table}[tb]
+\centering
+\begin{tabular}{lrrrrrr}
+\hline
+Set width & 1 & 2 & 3 & 4 & 5 & 6 \\
+Number of views & 3 & 9 & 10 & 15 & 11 & 8 \\
+\hline
+\end{tabular}
+\caption{Recorded widths of the final M7 fit. The 56 widths sum to 214,
+giving mean $214/56=3.821428\ldots$. There are three singletons,
+no full seven-element sets, and zero false exclusions on these fitted
+views.}\label{tab:m7}
+\end{table}
+
+Table~\ref{tab:m7} is a resubstitution result: the final score uses the
+same labeled examples that informed policy selection. It demonstrates
+that the fitted policy covers those examples at the displayed widths.
+It is not an independent estimate of generalization. The preceding
+policy had 31 false exclusions on the same 56 views, including wrong
+nonempty outputs; a singleton is consequently not a correctness
+certificate by itself~\cite{M7Evidence}.
+
+Training-label use and query-time secret access are separate questions.
+The evidence establishes supervised policy construction and reuse of
+its fitting targets; it does not establish runtime reading of the
+unknown scalar. Learned public prediction rules are legitimate objects
+of study. Their assessment requires examples excluded from every stage
+of fitting and selection. Selection on finite evaluation data is itself
+a recognized source of optimistic performance estimates~\cite{Selection}.
+For this construction, related views of a base point must remain in
+the same split.
+
+\section{Metrics and the FINAL evidence}\label{sec:metrics}
+
+\subsection{Coverage, width, and conditional behavior}
+
+For $N$ attempted queries, let an outcome be a returned set $C_i$ or an
+explicit failure symbol $\bot$. Write $v_i=\ind\{C_i\ne\bot\}$ and
+$h_i=\ind\{C_i\ne\bot,\ r_i\in C_i\}$. Report at least
+\[
+ \widehat v=\frac1N\sum_i v_i,
+ \qquad\widehat\gamma=\frac1N\sum_i h_i,
+ \qquad\overline w=\frac{\sum_{i:v_i=1}|C_i|}{\sum_i v_i},
+\]
+with mean width undefined if no set is returned. The full width
+histogram, the number of empty sets, and the number and reasons for
+failures accompany these values. Empty sets have width zero and exclude
+the truth. An implementation failure must not be silently removed from
+the coverage denominator or counted as a successful narrow output.
+
+Conditional accuracy is meaningful only together with its selection
+frequency. For instance, define
+\[
+ I_s=\{i:v_i=1,\ 1\leq |C_i|\leq s\},
+ \qquad\widehat\gamma_s=\frac{\sum_{i\in I_s}h_i}{|I_s|}.
+\]
+Report both $\widehat\gamma_s$ and $|I_s|/N$; for $s=1$ this is
+singleton correctness and singleton frequency. Route, branch, and
+sampling-regime summaries should preserve the same denominators and
+base-point clusters. A coverage claim also states the sampling law
+and an uncertainty procedure appropriate to its independent units.
+Neither the M7 fitting views nor related public transforms justify an
+independent-row confidence calculation.
+
+\subsection{A rewarded reduction is not an operation rate}
+
+Two scores occur in the supplied FINAL code and reports:
+\begin{align}
+ A&=\frac1N\sum_{i:h_i=1}\log_2\frac{m}{|C_i|},
+       \label{eq:reward}\\
+ B&=\widehat\gamma\log_2\frac{m}{\overline w}.
+       \label{eq:aggregate}
+\end{align}
+They are not identical, even without failures; logarithms and averaging
+cannot be interchanged, and $A$ weights widths on successful rows.
+A conditional average $A/\widehat\gamma$, when defined, is another
+quantity and must retain the coverage beside it. The code named
+\texttt{row\_bits} implements the summands in~\eqref{eq:reward}; a
+separate \texttt{bits} function implements~\eqref{eq:aggregate}.
+The historical name ``bits/op'' has no measured arithmetic-operation
+denominator in these definitions~\cite{FinalEvidence}. We therefore
+call them rewarded-reduction scores, keeping the exact formula visible.
+For example, the 49-row record separately prints a headline score of
+$2.202$ and ``mean row bits'' of $2.193$; these values should not be
+silently equated. Rounded aggregate widths are insufficient to
+reconstruct the mean of the individual row rewards.
+
+\begin{proposition}[An independent random-set baseline]\label{prop:null}
+Let $1\leq s<m$. Choose $C$ uniformly among all $s$-element subsets of
+$\{0,\ldots,m-1\}$, independently of the target residue $R$. Then
+\[
+ \Prob(R\in C)=\frac{s}{m},\qquad
+ \E\!\left[\ind\{R\in C\}\log_2\frac m{|C|}\right]
+       =\frac{s}{m}\log_2\frac ms>0.
+\]
+\end{proposition}
+\begin{proof}
+Every fixed residue belongs to exactly
+$\binom{m-1}{s-1}$ of the $\binom ms$ possible subsets. Its inclusion
+probability is $s/m$, regardless of the distribution of $R$. The
+logarithmic factor is constant because $|C|=s$.
+\end{proof}
+
+For $m=19$, $s=3$, the expected score is approximately $0.42047$.
+In this constructed baseline, $C$ and $R$ are independent, so their
+mutual information is exactly zero. This statement follows from the
+specified independence; it is not an information estimate for either
+prototype. The example proves that positivity of~\eqref{eq:reward}
+alone cannot certify information about a particular unknown residue.
+Matched-width random and label-frequency baselines are needed, and a
+full recovery procedure must account for false exclusions and retries.
+
+\subsection{Recorded inclusion and a label-selected union}
+
+\begin{table}[tb]
+\centering\small
+\begin{tabular}{lrrr}
+\hline
+Recorded modulo-19 set & True residue included & Mean width & Reported score \\
+\hline
+49-row collection & $30/49$ & $1.571$ & $2.202$ \\
+64-row baseline & $34/64$ & $3.156$ & $1.376$ \\
+132-row collection & $60/132$ & $3.712$ & $1.071$ \\
+\hline
+\end{tabular}
+\caption{Selected inherited FINAL summaries. Scores retain their
+reported numerical values, without interpreting them as information
+bits or arithmetic throughput. Widths are rounded in the source.
+These are different reported configurations and collections, not a
+single pooled sample or a new common-policy comparison.}\label{tab:final}
+\end{table}
+
+Table~\ref{tab:final} includes 19, 30, and 72 false exclusions,
+respectively. The records establish finite candidate-set observations
+with substantial misses. Their complete generation and model-selection
+history cannot be reconstructed from the supplied collection alone.
+The note preserves their reported status and does not infer either a
+uniform-scalar leakage rate or that every reported individual result
+is invalid~\cite{FinalEvidence}.
+
+A more specific issue is directly visible in
+\texttt{greedy\_exact\_union}. The function first retains recipe
+specifications having zero evaluation misses and conflicts. It then
+constructs a dictionary named \texttt{good} by keeping a row's
+prediction only when it equals that row's evaluation label. The script
+described as fresh-holdout evaluation invokes this function on its
+fresh evaluation records. Its resulting union is thus a label-selected
+diagnostic of available correct predictions. It is not the validation
+score of a frozen public procedure that chooses among them without
+the evaluation labels. Measurements for each fixed specification can
+still be informative; selecting a best recipe or union after seeing
+those labels requires a further independent evaluation.
+
+The same collection supplies a useful arithmetic control: it records
+512 auxiliary factor-DLP calls and agreement in 256 of 256 direct-table
+comparisons. The single held-out query nevertheless receives all 209
+residues modulo 209. Its $1/1$ inclusion and zero narrowing are fully
+compatible with correct auxiliary arithmetic~\cite{FinalEvidence}.
+Solving an auxiliary geometric residue problem and linking that
+residue to $K(Q)$ are distinct obligations.
+
+\section{Total cost and the limits of timing records}\label{sec:cost}
+
+Let $q$ denote the actual number of target queries sharing a fixed
+preparation. A complete ledger has the form
+\[
+ C_{\rm total}=C_{\rm prep}+C_{\rm fit}
+       +\sum_{i=1}^{q}
+       (C_{{\rm views},i}+C_{{\rm lift},i}+C_{{\rm features},i}
+        +C_{{\rm extract},i}+C_{{\rm verify},i}),
+\]
+with any full-scalar recovery and failure-recovery work added explicitly.
+Preparation includes field construction, irreducibility checks, curve
+or Jacobian setup, torsion production, public anchors, and tables.
+Fitting includes sample production and policy search. Representations,
+conversion, serialization, and storage are not free. Report peak
+working memory separately from persistent output size. Replacing an
+auxiliary table by an auxiliary DLP algorithm does not remove other
+table, alignment, or feature-production loops.
+
+Arithmetic units must be declared. Multiplication and inversion counts
+over the base field can be reported separately, or replaced by a
+specified bit-cost model. An operation over an extension of degree $d$
+does not count as one base-field operation; the representation and
+degree-dependent conversion are part of the analysis. A group-level
+count without those expansions remains a group-level count.
+
+The M7 records contain eight equal-size worker shards, seven jobs each.
+Their recorded per-job elapsed times range from $155.675$ to $167.024$
+seconds, with mean of the shard averages $160.15825$ seconds. Setup is
+$7.334$--$7.658$ seconds per worker. These are concurrent-run elapsed
+records, not isolated single-core measurements. Public-anchor
+construction separately records about $220.993$ seconds. Its stored
+JSON occupies $4{,}312{,}941$ bytes, and the 56 candidate transcripts
+occupy $61{,}593{,}527$ bytes in total. Neither size is a peak-memory
+measurement~\cite{M7Costs}.
+
+Source-level loop accounting gives $30{,}192$ query and $4{,}816$ ruler
+calls to \texttt{canonical\_orbit} per job, totaling $35{,}008$.
+Each order-seven enumeration executes six additions, giving $210{,}048$
+Jacobian additions inside that loop alone. These counts include a
+duplicate shift executed twice even though its output shares one
+dictionary key. They omit all other group operations, comparisons,
+field arithmetic, conversions, and hashes. Cached point divisors do
+not eliminate the ruler-orbit calls in this implementation.
+
+The records do not provide a complete base-field cost, controlled
+peak-memory measurement, full policy-search cost, or successful
+end-to-end recovery benchmark. No speedup follows from the displayed
+widths or timings. An interval promise requires comparison at its own
+square-root scale; a full-group claim requires the full-group baseline
+and matching success probability~\cite{BSGS}.
+
+\section{A worthwhile next experiment}\label{sec:experiment}
+
+A useful continuation is a preregistered experiment on the existing
+candidate-set contract, with a bounded resource budget. Its falsifiable
+question is whether the frozen public rule obtains reproducible
+coverage and width behavior on genuinely new base-point clusters,
+after accounting for selection and exceptions. A successful answer
+would remain a distributional result unless accompanied by a global
+proof. The following specification makes the experiment decisive.
+
+\paragraph{Freeze the procedure and population.}
+Publish the exact public-input schema, supported routes, field modulus
+and basis, torsion generators, square-root and divisor conventions,
+feature list, anchor construction, and policy hash before evaluation.
+Declare how empty feature domains and failures are treated. Specify
+whether base scalars are sampled uniformly from $[0,n)$ or from a
+restricted family. Keep boundary and exception tests as separately
+identified strata. A source of uniformly sampled public points does
+not make a chosen small window representative of the full scalar
+distribution.
+
+\paragraph{Separate production, prediction, and evaluation.}
+A dataset generator may know the scalars. It must deliver only public
+coordinates and authorized context to the predictor, while a separate
+evaluator retains labels. Partition by base scalar before generating
+related views. Every trained route, threshold, feature subset, and
+fallback is frozen without using evaluation labels. A later change
+creates a new procedure and needs a new evaluation set. Also confirm
+that any precomputed neighboring-row lookup can be replaced by
+constructing the required public translate from $Q$.
+
+\paragraph{Report outcomes and appropriate controls.}
+Retain all scheduled queries, their statuses, output sets, and
+per-stage costs. Report the metrics of Section~\ref{sec:metrics},
+conditional performance, and uncertainty at the independent-cluster
+level. Compare full-set, matched-width random-set, and training-only
+frequency baselines. Match the policy-selection budget when comparing
+families of rules. A predicted probability requires separate calibration
+evidence; a transformed membership score is insufficient. Arithmetic
+controls should check lift and auxiliary calculations independently of
+scalar-label prediction.
+
+\paragraph{Set an explicit decision and stopping rule.}
+Choose the number of independent clusters, resource ceiling, and
+required coverage or baseline advantage in advance. Stop at that
+budget; a failed universal coverage claim is refuted by one valid false
+exclusion. A statistical claim instead uses its prespecified decision
+rule and reports the failure rate, including failed queries. Additional
+policy search after observing the outcome is development, not more
+evidence for the original frozen procedure. Before any attack claim,
+implement and measure the complete recovery procedure at its stated
+success probability, including the cost of all discarded branches or
+retries.
+
+This is a proposal for an informative experiment, not an experiment
+executed in this note.
+
+\section{Reproduction boundary and conclusions}\label{sec:reproduction}
+
+The supplement contains normalized evidence extracts and a
+standard-library auditor. From the supplement directory, the command
+\begin{center}
+\texttt{python3 audit\_recorded\_evidence.py --evidence-dir evidence}
+\end{center}
+checks row and route counts, recomputes the final M7 width and inclusion
+statistics, verifies consistency of the recorded provenance fields,
+summarizes inherited costs, and evaluates the elementary random-set
+baseline. Its arithmetic checks also verify $n\bmod7$ and the
+base-seven query bound. It does not authenticate the original archive
+from redacted data, execute the geometry, or reconstruct missing
+dependencies. The original digest comparison is a reported static
+observation, explicitly separate from this extract audit.
+
+Complete pipeline reproduction remains pending. The supplied material
+contains a hardcoded external constructor location, interface
+differences, and dependencies on generators, resource trees, and proof
+notes whose complete reconstruction is outside this extract audit.
+A future release must resolve those dependencies and
+rebuild at least one frozen example in a clean, pinned environment.
+Material absent from one source collection may exist elsewhere; its
+absence there does not establish that a reported result is false.
+The reproduction boundary limits the claims independently verifiable
+from this package.
+
+The supported conclusion is specific. M7 contains a public geometric
+feature computation and a fitted small-sample candidate policy. FINAL
+contains finite candidate-set results, useful controls, and an
+evaluation-label-selected union diagnostic. Their evidence motivates
+better validation and cost accounting. It does not demonstrate an
+exact canonical residue oracle, a reliable general scalar filter, or
+a useful full-domain attack. The proofs and audit contracts in this
+note are self-contained at their stated level; independent empirical
+reconstruction of the native pipeline is a separate, unfinished task.
+
+\begin{thebibliography}{9}
+
+\bibitem{SEC2}
+Certicom Research,
+\emph{Standards for Efficient Cryptography 2 (SEC 2): Recommended
+Elliptic Curve Domain Parameters}, version 2.0 (2010), Section 2.4.1.
+\url{https://www.secg.org/sec2-v2.pdf}.
+
+\bibitem{BSGS}
+S.~D.~Galbraith, P.~Wang, and F.~Zhang,
+\emph{Computing elliptic curve discrete logarithms with improved
+baby-step giant-step algorithm}.
+Advances in Mathematics of Communications \textbf{11}(3), 453--469 (2017).
+\href{https://doi.org/10.3934/amc.2017038}{doi:10.3934/amc.2017038}.
+
+\bibitem{Selection}
+G.~C.~Cawley and N.~L.~C.~Talbot,
+\emph{On Over-fitting in Model Selection and Subsequent Selection Bias
+in Performance Evaluation}.
+Journal of Machine Learning Research \textbf{11}(70), 2079--2107 (2010).
+\url{https://www.jmlr.org/papers/v11/cawley10a.html}.
+
+\bibitem{M7Evidence}
+M7 evidence extract supplied with this note:
+\path{evidence/m7_recorded.json} and the M7 portions of
+\path{evidence/source_extracts.txt}. Derived from supplied frozen
+records and source inspection; not an independent geometric rerun.
+
+\bibitem{FinalEvidence}
+FINAL evidence extract supplied with this note:
+\path{evidence/final_recorded.json} and the FINAL portions of
+\path{evidence/source_extracts.txt}. Recorded summaries and code
+excerpts, with the reproduction boundary in Section~\ref{sec:reproduction}.
+
+\bibitem{M7Costs}
+M7 recorded cost extract supplied with this note:
+\path{evidence/m7_costs_recorded.json}. Concurrent-run timing records,
+stored-output sizes, and static loop counts; not a complete resource
+benchmark.
+
+\end{thebibliography}
+\end{document}

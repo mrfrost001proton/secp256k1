@@ -17,7 +17,7 @@
 \newcommand{\Tr}{\operatorname{Tr}}
 \newcommand{\remn}{\operatorname{rem}}
 \newcommand{\rk}{\operatorname{rank}}
-\title{Local marks in elliptic products:\\first traces, double collisions, and moving quotient algebras}
+\title{Local marks in elliptic products:\\first traces, collision tests, and conormal sheet selectors}
 \author{\texttt{mrfrost001@protonmail.com}\and ChatGPT}
 \date{}
 \begin{document}
@@ -30,11 +30,16 @@ normal coefficient retains an incomplete abscissa trace. For marked
 root families, we construct a coherent second coefficient and a
 five-dimensional algebra that detects moving roots at collisions of
 multiplicity at most two. An oriented elliptic graph yields its genuine
-geometric second coefficient by polynomial arithmetic. Finally, a
-connection term in a moving quotient algebra gives the correct
-componentwise derivative and explains why a pointwise finite-field
-projector cannot simply be differentiated. All source construction,
-root-multiplicity, and unit hypotheses are explicit.
+geometric second coefficient by polynomial arithmetic. A connection term
+in a moving quotient algebra gives the correct componentwise derivative.
+For the same common-translation geometry, we then express the sum-sheet
+idempotent and the monic marked jet directly in terms of two derivatives
+of the parent Kummer product. A forward lift of a supplied geometric
+arithmetic program computes these derivatives with at most seven scalar
+operations per original gate and three scalar channels per live register.
+The construction applies on a reduced support with explicit unit
+hypotheses; source production, point preparation, and normalization remain
+part of its cost.
 \end{abstract}
 
 \section{Notation and the coefficient contracts}
@@ -57,7 +62,10 @@ point. Only two is inverted at this order.
 
 By a supplied product or quotient circuit we mean its actual arithmetic
 representation, together with the unit conditions needed for every
-division. A coefficient identity does not by itself supply a faster
+division. When derivatives are requested, that representation must compute
+the specified geometric function on the relevant infinitesimal
+neighborhood. Equality only at finite-field points is insufficient.
+A coefficient identity does not by itself supply a faster
 representation of a long product. The use of coefficient algebras for
 elliptic product evaluation is already part of the framework
 of Bernstein, De Feo, Leroux, and Smith~\cite{BFLS}. The formulas below
@@ -367,7 +375,7 @@ polynomial-degree costs. Given $U,V$, schoolbook polynomial operations
 compute the extra data in $O(m^2)$ field operations, and Horner
 evaluation uses $O(m)$.
 
-\section{Two genuine normal directions for a simple interval product}
+\section{Two genuine normal directions for a simple interval product}\label{sec:interval}
 Let $E/\F_p:y^2=x^3+B$, $p>3$, and let $G$ have odd order $n$.
 For $1\leq H<n/2$ define
 \[
@@ -523,6 +531,9 @@ output support avoiding two-torsion and the origin, $B_*^{p-1}$ and
 $\Tr(e)-B_*^{p-1}$ are therefore the two exact sheet indicators.
 Constructing the modulus, its derivative, its inverse $q'^{-1}$,
 the product, and the projector is part of the cost.
+Section~\ref{sec:parent} gives an explicit parent-product version of
+this common-translation selector. It uses the same fixed and moving
+branches, with a different representation of the resulting observable.
 
 \begin{remark}[A finite-field projector is not a transported idempotent]
 An actual transported idempotent satisfies
@@ -546,16 +557,344 @@ A one-dimensional nullspace at a collision and a rank-one change of
 query are different assertions. This calculation concerns this
 represented multiplication operator, not arbitrary compressed algorithms.
 
+\section{Conormal sheet selection from a parent product}\label{sec:parent}
+We now express the common-translation selector directly through the parent
+product and its two first derivatives. This also evaluates a specified
+marked jet without first constructing the two sheet polynomials.
+
+\subsection{Geometric data and regularity}
+Let $E/k:y^2=f(x)=x^3+ax+b$ be smooth, with
+$\operatorname{char}k>3$. Let $U_1,\ldots,U_u$ and
+$V_1,\ldots,V_v$ be public finite points of $E(k)$, with $u,v\geq1$.
+Write
+\begin{gather*}
+ P_{ij}^- = U_i-V_j,\qquad P_{ij}^+=U_i+V_j,\qquad
+ r_{ij}^\pm=x(P_{ij}^\pm),\\
+ U_-(T)=\prod_{i,j}(T-r_{ij}^-),\qquad
+ U_+(T)=\prod_{i,j}(T-r_{ij}^+),\\
+ C=\prod_{i,j}\bigl(x(U_i)-x(V_j)\bigr)^2,\qquad
+ S=U_-U_+,\qquad R=CS.
+\end{gather*}
+Assume throughout this section that $C\ne0$, that all $P_{ij}^\pm$
+are finite and not two-torsion, and that the $2uv$ abscissas
+$r_{ij}^\pm$ are pairwise distinct. Thus each sheet is squarefree, the
+sheets are disjoint, and $f$ is nonzero on their common support.
+These are hypotheses on the geometric input, not consequences of a
+small circuit representation.
+
+The short Weierstrass addition formulas give the Kummer factor
+\begin{align}
+ \Phi_f(T;X,Y)={}&(X-Y)^2T^2
+ -2\bigl((X+Y)(XY+a)+2b\bigr)T\notag\\
+ &+(XY-a)^2-4b(X+Y),\label{eq:generalKummer}
+\end{align}
+and therefore
+\[
+ R(T)=\prod_{i,j}\Phi_f(T;x(U_i),x(V_j)).
+\]
+Indeed, the two addition slopes give the sum and product of
+$x(U_i+V_j)$ and $x(U_i-V_j)$ that determine the normalized quadratic
+in \eqref{eq:generalKummer}. This proves the factor identity wherever
+$x(U_i)-x(V_j)$ is a unit, which is the present domain.
+For $a=0$, this is \eqref{eq:Phi9}. The product may be represented by
+a structured evaluation algorithm; its definition does not prescribe
+expansion into $uv$ cells.
+
+Let $\tau(\epsilon)$ be the first-order formal point at $O$ whose tangent
+is $D$, and translate both families by it. Keep all progression steps,
+when used to generate the families, fixed. Then
+\begin{align}
+ (U_i+\tau)-(V_j+\tau)&=P_{ij}^-,\notag\\
+ (U_i+\tau)+(V_j+\tau)&=P_{ij}^++[2]\tau,\label{eq:sheetmotion}\\
+ \dot r_{ij}^-&=0,\qquad \dot r_{ij}^+=4y(P_{ij}^+).\notag
+\end{align}
+The factor $4$ combines $Dx=2y$ with the differential $2$ of $[2]$.
+In particular the moving roots have nonzero velocity. With $T$ fixed,
+put $R_\epsilon=\left.\partial_\epsilon R(T,\epsilon)\right|_0$,
+and put $R_T=\partial_T R(T,0)$.
+
+The reduced support algebra is
+$\mathcal S=k[T]/(S)$. Its sum-sheet idempotent $e_+$ is characterized by
+\[
+ e_+=0\pmod{U_-},\qquad e_+=1\pmod{U_+}.
+\]
+Define the monic marked jet and its raw version by
+\[
+ J_{01}=U_-U_+',\qquad H_+=C J_{01}.
+\]
+Here $J_{01}$ is the coefficient of $\delta$ in
+$U_-(T)U_+(T+\delta)$ modulo $\delta^2$. Its geometric production
+below uses the generally nonconstant root velocities
+\eqref{eq:sheetmotion}.
+
+\begin{theorem}[Parent-product conormal identity]\label{thm:parent}
+Under the preceding hypotheses, $f$, $R_T$, and $C$ are units in
+$\mathcal S$, and the following equalities hold in that algebra:
+\begin{align}
+ R_\epsilon^2&=16f R_T^2e_+=16f R_T H_+,\label{eq:parentidentity}\\
+ e_+&=\frac{R_\epsilon^2}{16f R_T^2},\qquad
+ H_+=\frac{R_\epsilon^2}{16f R_T},\qquad
+ J_{01}=\frac{R_\epsilon^2}{16f R_T C}.\label{eq:parentquotients}
+\end{align}
+Consequently the quotients give the corresponding scalar values at every
+support root. Their values depend only on its abscissa.
+\end{theorem}
+\begin{proof}
+The deformed factorization is
+\[
+ R(T,\epsilon)=C(\epsilon)U_-(T)U_+(T,\epsilon).
+\]
+Its derivative is
+\[
+ R_\epsilon=\dot C\,U_-U_+ +C U_-\dot U_+.
+\]
+At a difference root $\alpha=r_{ij}^-$, the factor $U_-(\alpha)$
+makes this derivative zero. At a sum root $\alpha=r_{ij}^+$, all
+terms in $\dot U_+(\alpha)$ vanish except the term differentiating
+the incident factor. Hence
+\[
+ R_\epsilon(\alpha)=-4y(P_{ij}^+)C U_-(\alpha)U_+'(\alpha)
+                    =-4y(P_{ij}^+)R_T(\alpha).
+\]
+The $\dot C$ term vanishes on both sheets. Squaring and using
+$y(P_{ij}^+)^2=f(\alpha)$ proves
+$R_\epsilon^2=16fR_T^2e_+$ at all support roots. Also
+$H_+(\alpha)=0$ on the difference sheet and
+$H_+(\alpha)=R_T(\alpha)$ on the sum sheet. Thus
+$H_+=R_Te_+$ in $\mathcal S$, proving the second expression in
+\eqref{eq:parentidentity}.
+
+Because $S$ is squarefree, equality at every geometric root is equality
+in $\mathcal S$. Moreover $R_T=CS'$ in this algebra; $S'$ is a unit
+by squarefreeness. The assumptions give $C\in k^\times$ and
+$f(\alpha)\ne0$ at every root, so all divisions in
+\eqref{eq:parentquotients} are valid. This proves the claimed algebra
+equalities, including the monic normalization. Replacing a query point
+by its negative leaves $\alpha$, $f(\alpha)$, and all final formulas
+unchanged.
+\end{proof}
+
+\subsection{Scalar output, projective output, and the circuit contract}
+For a finite query $t$, evaluate $(R,R_T,R_\epsilon)(t)$ using a valid
+source program. Only the query abscissa is needed; no scalar index or
+source-cell label of the query is an input. If $R(t)\ne0$, return a miss.
+At a support root set
+$N=R_\epsilon(t)^2$ and return, as needed,
+\begin{align}
+ [e_+:1]&=[N:16f(t)R_T(t)^2],\notag\\
+ [H_+:1]&=[N:16f(t)R_T(t)],\qquad
+ [J_{01}:1]=[N:16f(t)R_T(t)C].\label{eq:parentpairs}
+\end{align}
+Each pair has nonzero second coordinate. The sum sheet is characterized
+by $R_\epsilon(t)\ne0$ and the difference sheet by
+$R_\epsilon(t)=0$. Thus a scalar zero test suffices to decide the sheet;
+normalizing any one pair requires one scalar inverse and a bounded number
+of multiplications. If all three normalized values are wanted, invert
+the product of their nonzero denominators and recover their three
+inverses with a bounded number of multiplications.
+Over $k=\F_q$, the total scalar indicators on finite queries are
+\[
+ \chi_+(t)=\bigl(1-R(t)^{q-1}\bigr)R_\epsilon(t)^{q-1},\qquad
+ \chi_-(t)=\bigl(1-R(t)^{q-1}\bigr)
+                         \bigl(1-R_\epsilon(t)^{q-1}\bigr).
+\]
+The powers cost $O(\log q)$ multiplications by repeated squaring.
+These formulas require a source evaluator valid at the query, including
+misses; they are evaluated after scalar extraction from the jet algebra.
+The point at infinity lies outside the specified finite support.
+
+The input program must compute the actual geometric parent $R$ on the
+specified first-order neighborhood. An exact polynomial identity or a
+rational identity in a source chart localized at units suffices. A direct
+certificate of equality on that first-order neighborhood also suffices,
+as in the torsion specialization of Section~\ref{sec:interval}.
+This condition applies equally to a product, resultant, or
+multipoint-evaluation implementation: all must represent the same
+geometric function and its prescribed deformation. In particular, a
+replacement obtained only by reducing finite-field values is insufficient.
+For example, $T^q-T$ vanishes at every element of $\F_q$, but its formal
+derivative is $-1$. Adding it to a parent program preserves all scalar
+values and changes $R_T$.
+
+Every inverse gate must have nonzero scalar residue at the query. If an
+intermediate denominator vanishes, an alternative regular chart or a
+separately proved local-germ algorithm is needed, with its cost included.
+A projective final output does not make an invalid intermediate division
+well-defined. If a parent evaluator uses chart choices, the chosen scalar
+chart must remain valid on the prescribed first-order neighborhood.
+
+\begin{proposition}[Two-direction forward lift]\label{prop:forward}
+Let a supplied geometric straight-line program satisfying this contract
+use $A$ additions, subtractions, or negations, $M$ multiplications
+(including multiplication by constants), and $I$ unit inversions.
+Let its supplied evaluation schedule have at most $L$ live scalar
+registers. Once tangent seeds are available, a single forward execution
+produces $R,R_T,R_\epsilon$ with bounds
+\[
+ A_{\rm lift}\leq3A+2M+2I,\qquad
+ M_{\rm lift}\leq5M+3I,\qquad I_{\rm lift}=I.
+\]
+Thus its all-operation cost is at most $7(A+M+I)$, and its register
+storage is at most $3L+O(1)$ field elements. The projective outputs
+\eqref{eq:parentpairs} cost $O(1)$ additional field operations, once
+$C$ is available when required.
+\end{proposition}
+\begin{proof}
+Replace each scalar register by an element of
+\[
+ \mathcal D=k[\eta,\epsilon]/(\eta,\epsilon)^2,
+ \qquad a+\eta a_T+\epsilon a_\epsilon.
+\]
+The gate rules, with triples denoted by bold letters, are
+\begin{align*}
+ \boldsymbol a+\boldsymbol b
+   &=(a+b,a_T+b_T,a_\epsilon+b_\epsilon),\\
+ \boldsymbol a\boldsymbol b
+   &=(ab,a_Tb+ab_T,a_\epsilon b+ab_\epsilon),\\
+ \boldsymbol a^{-1}
+   &=(z,-a_Tz^2,-a_\epsilon z^2),\qquad z=a^{-1}.
+\end{align*}
+Subtraction and negation act coordinatewise. A general product uses five
+multiplications and two additions. For an inverse, compute $z$ and $z^2$
+once; this uses one inverse and three multiplications, together with at
+most two negations, counted as subtractions. A multiplication by a known
+scalar can instead use three multiplications. These counts give the
+displayed bounds, with at most seven primitive scalar operations per
+original gate. Induction through the program proves that each triple
+contains the value and its two prescribed derivatives. Replacing each
+live scalar by its triple preserves the original liveness schedule;
+the gate temporaries use only $O(1)$ extra registers.
+\end{proof}
+
+The input $T$ is seeded as $(t,1,0)$. A source point $(x,y)$ moved by
+common translation has coordinate seeds
+\[
+ x\longmapsto(x,0,2y),\qquad
+ y\longmapsto(y,0,3x^2+a).
+\]
+They satisfy $y^2=f(x)$ in $\mathcal D$. If the families are generated
+from two origins and fixed progression steps, seeding the origins is
+constant work; the geometrically valid point-generation program carries
+the tangent data to the remaining points. For independently supplied
+arrays of $u+v$ source points, tangent preparation has an additional
+$O(u+v)$ field-operation cost unless already prepared. The scalar source
+computation must be charged in either representation.
+
+If the original program exposes only $R$, the monic output additionally
+requires a producer for $C$. Such a producer may be part of the parent
+state or may use the explicit product defining $C$, but its construction,
+evaluation, and storage must be included. Efficient leading-coefficient
+extraction from an arbitrary parent program is not an assumption of
+Proposition~\ref{prop:forward}. Neither $e_+$ nor $H_+$ needs a
+separately supplied $C$ value.
+
+\subsection{Relation to moving quotients and to established methods}
+The direct parent formula and the moving-row construction of
+Section~\ref{sec:rows} encode the same root motion. To see the precise
+relation, suppose a selected row has local factor
+$P_i(T,\epsilon)$ and the full parent has the local form
+$R=hP_i$, where $h(t,0)\ne0$ and $P_i(t,0)=0$ is simple. Put
+$d=\partial_TP_i(t,0)$ and
+$b=\left.\partial_\epsilon P_i(t,\epsilon)\right|_0$,
+with the row itself transported. Theorem~\ref{thm:connection} computes
+these as $D_*$ and $B_*$. Differentiating $R=hP_i$ at the root gives
+\[
+ R_T(t)=h(t,0)d,\qquad R_\epsilon(t)=h(t,0)b,
+ \qquad
+ \frac{R_\epsilon(t)^2}{16f(t)R_T(t)^2}
+       =\frac{b^2}{16f(t)d^2}.
+\]
+The unit cancels. Thus the parent formula gives the same sheet indicator
+without first constructing the row projector or $q'^{-1}$. If a supplied
+parent implementation itself uses a moving quotient algebra, its
+derivatives must still include the connection correction. Substituting a
+fixed-modulus derivative for that correction would not compute the
+geometric $R_\epsilon$ required here.
+
+The gate transformation is forward automatic differentiation in two fixed
+directions. Constant-factor differentiation of arithmetic programs is
+classical: Baur and Strassen~\cite{BaurStrassen} treat both nonscalar
+complexity and a refined model counting additions and scalar operations.
+Proposition~\ref{prop:forward} gives local forward-gate counts and a
+liveness bound for these two directions; its constant seven is not an
+optimality claim or an improvement on their general differentiation
+bounds. Kummer products and square-root evaluation over suitable
+coefficient rings are already part of the structured elliptic-product
+framework of Bernstein, De Feo, Leroux, and Smith~\cite{BFLS}.
+Here the geometric conclusion is the explicit residual identity
+\eqref{eq:parentidentity}, including its monic normalization.
+
+The transform can be generated in one pass through the supplied gate
+list, or interpreted using that list. This linear program-conversion
+work is separate from field arithmetic. For $N$ queries, the total has
+the form
+\begin{multline*}
+ \text{source and program preparation}+\text{tangent preparation}\\
+ +N\bigl(\text{lifted parent evaluation}
+          +\text{output extraction}\bigr),
+\end{multline*}
+with any separate $C$ producer, chart handling, zero tests, and
+normalization included in the appropriate term. Polynomial or extension
+ring operations in the parent must be expanded or charged in base-field
+units before applying the scalar-gate bound. In particular the transform
+preserves the scale of the parent evaluation; it does not construct a
+small parent program from a large product definition. A runtime advantage
+over evaluating separately represented children depends on the supplied
+algorithms and their complete costs.
+
+The sheet partition is determined by \eqref{eq:sheetmotion}. It need
+not equal a prescribed arbitrary mask or two contiguous interval blocks.
+Furthermore, Theorem~\ref{thm:parent} evaluates the residue class of
+$J_{01}$ on the reduced support. It does not reconstruct its dense
+polynomial or its first nonzero local coefficient on the difference
+sheet, where its value is zero. Repeated roots, two-torsion, and infinity
+require different local data; they are outside this theorem. These
+restrictions leave an exact geometric component for root classification
+and marked-product evaluation, without implying an inexpensive
+discrete-logarithm algorithm.
+
+\subsection{Finite verification}
+The accompanying checker \texttt{paper09\_checks.py} independently
+compares the lifted Kummer product with polynomials constructed by direct
+elliptic addition and multiplication of root factors. The fixtures are
+fixed small rectangles, with the following coverage:
+\begin{center}
+\begin{tabular}{c c c r r}
+$p$ & $(a,b)$ & generating point & rectangles & support roots\\
+\hline
+$13$ & $(1,1)$ & $(1,4)$ & $5$ & $12$\\
+$43$ & $(0,7)$ & $(2,12)$ & $6$ & $20$\\
+$97$ & $(0,7)$ & $(1,28)$ & $7$ & $32$
+\end{tabular}
+\end{center}
+For every rectangle, the checker compares all three parent channels at
+every field element, giving $1002$ query cases. At the $64$ support roots
+it checks the projective and normalized outputs against the independently
+constructed $U_-U_+'$, as well as orientation invariance. Polynomial
+reduction verifies \eqref{eq:parentidentity} in the support algebra,
+using a separately interpolated sheet idempotent. Tangent equations,
+inverse-unit rejection, and the distinction between finite-field values
+and formal derivatives are also checked. All $5805$ assertions pass.
+These finite checks support implementation reproducibility; the theorem
+is proved above, and the checks make no claim about the cost of a large
+structured parent evaluator.
+
 \section*{AI assistance}
 ChatGPT assisted with mathematical organization, drafting, and checking
 the arguments. It is an AI system; the displayed credit records that
 assistance and does not assign human publication responsibilities to it.
 
 \begin{thebibliography}{9}
+\bibitem{BaurStrassen}
+W.~Baur and V.~Strassen,
+\emph{The complexity of partial derivatives},
+Theoretical Computer Science \textbf{22} (1983), no.~3, 317--330.
+\href{https://doi.org/10.1016/0304-3975(83)90110-X}{doi:10.1016/0304-3975(83)90110-X}.
 \bibitem{BFLS}
 D.~J.~Bernstein, L.~De~Feo, A.~Leroux, and B.~Smith,
-\emph{Faster computation of isogenies of large prime degree}, 2020.
-\href{https://arxiv.org/abs/2003.10118}{arXiv:2003.10118}.
+\emph{Faster computation of isogenies of large prime degree},
+The Open Book Series \textbf{4} (2020), no.~1, 39--55.
+\href{https://doi.org/10.2140/obs.2020.4.39}{doi:10.2140/obs.2020.4.39}.
 \bibitem{Mumford}
 D.~Mumford, \emph{Tata Lectures on Theta II: Jacobian Theta Functions
 and Differential Equations}, Progress in Mathematics 43,
