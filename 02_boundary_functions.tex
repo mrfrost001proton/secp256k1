@@ -1,0 +1,1152 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={},pdfauthor={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\divisor}{div}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\pdeg}{pdeg}
+\DeclareMathOperator{\Pol}{Pol}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\Pone}{\mathbb P^1}
+\newcommand{\OO}{O}
+\newcommand{\kk}{\overline{\mathbb F}_p}
+\newcommand{\dd}{\mathrm d}
+\title{Reconstruction and Pole Recovery for Elliptic Boundary Functions}
+\author{\texttt{mrfrost001@protonmail.com}\and ChatGPT}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let an elliptic curve over a prime field have a cyclic rational group of
+odd prime order, and let a polynomial in its abscissa mark a symmetric
+interval of that group.  Its translation quotient has only four divisor
+points, although the marked interval can be long.  We give three precise
+reconstruction statements for this situation.  Two consecutive quotient
+functions generate the elliptic function field, and a Riemann--Roch
+argument gives an inverse of bounded bidegree.  A different inverse uses
+two traces in an explicitly defined extension of degree four.  Under a
+stated characteristic hypothesis, every zero of its particular denominator
+over a finite value of the base parameter has order at most $27$; true
+local coefficients through that order therefore evaluate the inverse.
+Finally, the Riccati quotient $D^2A/A$ satisfies a polar-degree bound, and
+six consecutive queries to its reduced pole support recover the original
+marked interval after explicit endpoint corrections.  A complementary
+Cartier formula identifies the constant translation trace of $1/A$ and
+illustrates why neither nonvanishing nor low-degree truncation can be
+assumed.  The results concern rational functions, local expansions, and
+specified information sources.  They do not provide a short construction
+of the marked traces or the reduced pole detector, or a general circuit
+lower bound.
+\end{abstract}
+
+\section{Introduction}
+
+A translation quotient can have a much smaller divisor support than the
+function from which it is formed.  This occurs particularly clearly when
+the zeros of a function are consecutive points in a finite cyclic
+subgroup of an elliptic curve: all interior terms cancel in the quotient.
+The small boundary divisor then raises two distinct questions.  What
+information determines the original rational function?  What additional
+local information makes a displayed inverse valid at its exceptional
+points?
+
+We address these questions for an explicit family on $y^2=x^3+7$.
+The field-generation result in Section~\ref{sec:field} is algebraic: it
+does not assert pointwise injectivity at every exceptional fibre.
+Sections~\ref{sec:traces} and~\ref{sec:local} give a specific two-trace
+inverse and a uniform bound on the local precision needed to remove its
+denominator.  The bound $27$ applies to that denominator only.
+Section~\ref{sec:riccati} studies the information retained by the reduced
+poles of $D^2A/A$, including an exact repair formula for cancelled marked
+poles.  Section~\ref{sec:cartier} gives an independent inverse-trace
+calculation valid for a larger class of elliptic curves.
+
+The background is classical.  We use divisor theory, Riemann--Roch,
+Riemann--Hurwitz, and the quotient of an elliptic curve by a finite
+translation subgroup; see \cite[Chapters II--V]{silverman}.
+Miller's construction represents functions with prescribed principal
+divisors by addition-chain programs, and explicitly treats zeros and
+poles by retaining a leading unit and a valuation
+\cite[Section 2 and p.~5]{miller}.  Our local calculation adds a precision
+bound for one specified inverse.  The Cartier argument uses the familiar
+fact that subtracting a Cartier transform from a differential with
+rational simple residues leaves a holomorphic differential; a closely
+related calculation appears in \cite[Lemma 8.1]{katz}.  The Riccati
+identity itself is obtained by differentiating a logarithmic derivative.
+
+\section{The boundary divisor and its function field}
+\label{sec:field}
+
+\subsection{Standing hypotheses and notation}
+
+Throughout Sections~\ref{sec:field}--\ref{sec:riccati}, let
+\begin{equation}
+ E/\Fp:\quad y^2=f(x)=x^3+7,
+ \qquad E(\Fp)=\Gamma=\langle G\rangle,
+ \label{eq:curve}
+\end{equation}
+where $E$ is smooth, $n=\#\Gamma$ is an odd prime, and
+\begin{equation}
+ n<p,\qquad r=p-n\geq6,\qquad r\text{ is even},\qquad
+ n>2r+3.
+ \label{eq:domain}
+\end{equation}
+In particular $p>3$, $r+1<p$, and $r+1<n$.  Put
+\begin{equation}
+ d=r/2,\qquad u=(n-r+1)/2,\qquad
+ I=\{[u]G,[u+1]G,\ldots,[u+r-1]G\}.
+ \label{eq:interval}
+\end{equation}
+For a function $F$, write $(\tau F)(P)=F(P+G)$, and define
+\begin{equation}
+ A(P)=\prod_{j=u}^{(n-1)/2}\bigl(x(P)-x([j]G)\bigr),
+ \qquad B=\frac{\tau A}{A}.
+ \label{eq:AB}
+\end{equation}
+Thus $A$ is a monic polynomial of degree $d$ in $x$.
+No two of its displayed roots coincide: the corresponding indices lie
+strictly between $0$ and $n/2$, and equal abscissas would identify the
+points up to sign.  Since $\Gamma$ has odd order, none of its nonzero
+points has ordinate zero.
+
+We use $K_0=\Fp(E)$ and, when taking geometric valuations, $K=\kk(E)$.
+For a nonzero rational function $F$ its polar degree is
+\[
+ \pdeg(F)=\sum_{P\in E(\kk)}\max(0,-\ord_PF).
+\]
+We set $\pdeg(0)=0$.  For nonconstant $F$, this is the degree of the map
+$F:E\longrightarrow\Pone$ and the degree of $K/\kk(F)$, including its
+inseparable degree.  Write $\Pol(F)$ for its set of geometric poles.
+The invariant differential and its dual derivation are
+\begin{equation}
+ \omega=\frac{\dd x}{2y},\qquad
+ \dd F=(DF)\omega,
+ \qquad Dx=2y,\quad Dy=3x^2.
+ \label{eq:derivation}
+\end{equation}
+The differential $\omega$ is everywhere regular and nonzero, and $D$
+commutes with $\tau$.
+
+\begin{lemma}[Divisors]
+\label{lem:divisors}
+The two functions in \eqref{eq:AB} have divisors
+\begin{align}
+ \divisor(A)&=\sum_{Q\in I}[Q]-r[O],\label{eq:divA}\\
+ \divisor(B)&=[(u-1)G]+r[O]-[(u+r-1)G]-r[-G].
+ \label{eq:divB}
+\end{align}
+The four points in \eqref{eq:divB} are distinct.  Consequently
+$\pdeg(A)=r$ and $\pdeg(B)=r+1$.
+\end{lemma}
+
+\begin{proof}
+Each factor $x-x(jG)$ has divisor $[jG]+[-jG]-2[O]$.
+The negatives of the indices $u,\ldots,(n-1)/2$ are precisely
+$(n+1)/2,\ldots,u+r-1$ modulo $n$.  This gives
+\eqref{eq:divA}.  Translation moves the interval one step to the left
+and moves the pole at $O$ to $-G$.  Subtraction cancels the common
+interior and gives \eqref{eq:divB}.  The inequalities in
+\eqref{eq:domain} keep both endpoints away from $O,-G$ and from each
+other.
+\end{proof}
+
+\begin{proposition}[Rigidity in a bounded Riemann--Roch space]
+\label{prop:rigidity}
+If $0\ne F\in L(r[O])$ and $\tau F=BF$, then $F=cA$ for a
+nonzero scalar $c$ in the field of definition of $F$.
+\end{proposition}
+
+\begin{proof}
+The quotient $F/A$ is invariant under translation by $G$.  It is regular
+at $O$, and its possible poles are among the $r$ simple zeros of $A$,
+with order at most one at each.  A nonempty translation-invariant pole
+divisor contains an entire orbit of $n$ distinct points.  Its degree
+would therefore be at least $n>r$.  The quotient has no poles, so is
+constant on the projective curve.
+\end{proof}
+
+\subsection{Generation and a dense algebraic inverse}
+
+\begin{theorem}[Two consecutive boundary functions]
+\label{thm:field}
+Let $B_1=\tau B$.  Then
+\begin{equation}
+ [K:\kk(B)]=r+1,
+ \qquad \kk(A,B)=K=\kk(B,B_1).
+ \label{eq:field}
+\end{equation}
+The two field-generation equalities also hold over $\Fp$.
+There are polynomials $N_0,D_0\in\Fp[Z,W]$, each of degree at most $r$
+in each variable, such that
+\begin{equation}
+ A=\frac{N_0(B,B_1)}{D_0(B,B_1)},
+ \qquad D_0(B,B_1)\ne0
+ \quad\text{in }K_0.
+ \label{eq:RRinverse}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The first degree follows from \eqref{eq:divB}.  The degree of
+$K/\kk(A,B)$ divides both $r$ and $r+1$, so equals one.
+
+We next show that $B$ is indecomposable.  Suppose the map $B$ factors
+as $E\xrightarrow{U} C\xrightarrow{R}\Pone$ through a smooth
+projective curve.  Since $\deg B=r+1<p$, both maps are separable.
+Riemann--Hurwitz implies that $C$ has genus at most one.  If $C$ has
+genus one, $U$ is unramified.  A pole of $R$ lying below the unique
+simple pole of $B$ then has $\deg U$ distinct simple poles above it;
+hence $\deg U=1$.
+
+If $C$ has genus zero, work over $\kk$ and identify it with $\Pone$.
+The function $R$ has at most two poles, since $B$ has exactly two.
+If $R$ has one pole, its order is $\deg R$, which divides both pole
+orders $r$ and $1$ of $B$; thus $\deg R=1$.  If $R$ has two poles,
+each inverse image under $U$ is supported on one point.  The inverse
+image yielding the simple pole of $B$ forces $\deg U=1$.
+Every decomposition is therefore trivial.
+
+If $B_1\in\kk(B)$, equality of the degrees of $B$ and $B_1$ gives
+$B_1=M(B)$ for a fractional linear transformation $M$.  Iterating
+translation gives $M^n=1$.  Over $\kk$, $M$ has a fixed point; the
+corresponding nonempty fibre of $B$ is invariant under translation by
+$G$.  That fibre has degree $r+1<n$, whereas every translation orbit
+has $n$ points.  This is impossible.  Indecomposability now forces
+$\kk(B,B_1)=K$.  Degrees of these function-field extensions are unchanged
+by extending the constant field, which gives the assertions over $\Fp$.
+
+Let $D_B,D_{B_1}$ be the polar divisors of $B,B_1$.  On the vector
+space consisting of two copies of the bidegree-$(r,r)$ polynomials,
+consider
+\[
+ (N,D)\longmapsto N(B,B_1)-A D(B,B_1).
+\]
+The domain has dimension $2(r+1)^2$.  The image lies in
+$L(rD_B+rD_{B_1}+r[O])$, whose dimension is
+$2r(r+1)+r$ by Riemann--Roch on a genus-one curve.  The kernel
+therefore has dimension at least $r+2$.
+There is no nonzero polynomial relation of bidegree at most $(r,r)$
+between $B$ and $B_1$: its degree in $B_1$ would be smaller than
+$[K_0:\Fp(B)]=r+1$.  Consequently any nonzero kernel pair has
+$D(B,B_1)\ne0$, and gives \eqref{eq:RRinverse}.
+\end{proof}
+
+The last proof describes a finite-dimensional linear-algebra construction.
+It does not bound the size of a compressed representation of its answer.
+At a common zero of the displayed numerator and denominator,
+\eqref{eq:RRinverse} is an identity of rational functions and must be
+evaluated locally.  The multiplicity bound proved below concerns a
+different, explicitly specified denominator.
+
+\section{An explicit degree-four tower and two traces}
+\label{sec:traces}
+
+\subsection{The centered coordinate and the degree-two base map}
+
+There is a unique $S\in\Gamma$ satisfying $2S=G$.  Put
+\begin{equation}
+ Z=P+S,\qquad X=x(Z),\quad Y=y(Z),\qquad
+ T=[r]S=[d]G,
+ \qquad s=x(S),\quad t=x(T).
+ \label{eq:centered}
+\end{equation}
+These symbols regard $X,Y$ as functions of the original variable $P$.
+The involution $\rho:P\mapsto-P-G$ is $Z\mapsto-Z$ in centered
+coordinates.  Since $A(-P)=A(P)$, it satisfies
+\begin{equation}
+ \rho^*A=\tau A=AB,\qquad \rho^*B=B^{-1}.
+ \label{eq:reflection}
+\end{equation}
+Its fixed field in $K_0$ is $L=\Fp(X)$.
+
+The points $S,T$ are nonzero, neither has ordinate zero, and $s\ne t$.
+Indeed $s=t$ would give $[r]S=\pm S$, contradicting $n>r+1$.
+Define the nonzero constants
+\begin{equation}
+ \alpha=2r\,y(S),\qquad \beta=-2y(T)
+ \label{eq:alpha-beta}
+\end{equation}
+and the rational function
+\begin{equation}
+ h=\frac{\alpha}{X-s}+\frac{\beta}{X-t}
+   =\frac{JX-C}{(X-s)(X-t)},
+ \quad J=\alpha+\beta,\quad C=\alpha t+\beta s.
+ \label{eq:h}
+\end{equation}
+
+\begin{lemma}[The base map and its involution]
+\label{lem:h}
+The rational map $X\mapsto h$ has degree two and is separable.  With
+$F=\Fp(h)$, one has $[L:F]=2$ and $[K_0:F]=4$.  The nontrivial
+automorphism of $L/F$ is
+\begin{equation}
+ \iota(X)=\frac{CX-E_0}{JX-C},
+ \qquad E_0=\alpha t^2+\beta s^2.
+ \label{eq:iota}
+\end{equation}
+It exchanges $s$ and $t$.  Moreover there is a scalar $c\in\Fp$ such that
+\begin{equation}
+ \frac{DB}{B}=c+h.
+ \label{eq:dlogB}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Both poles $s,t$ of \eqref{eq:h} are genuine and simple because
+$\alpha\beta(s-t)\ne0$.  Thus its degree is two, also when $J=0$.
+Characteristic is odd, so the map is separable.
+The equation of $X$ over $F$ is
+\begin{equation}
+ hX^2-\bigl(h(s+t)+J\bigr)X+hst+C=0.
+ \label{eq:quadraticX}
+\end{equation}
+Its second root is \eqref{eq:iota}.  The determinant of the
+fractional linear transformation is
+$JE_0-C^2=\alpha\beta(t-s)^2\ne0$, and substitution gives
+$\iota(s)=t$ and $\iota(t)=s$.  Since $[K_0:L]=2$, the tower
+has degree four.
+
+In centered coordinates the divisor of $B$ is
+\[
+ r[S]+[-T]-r[-S]-[T].
+\]
+The differential $\dd B/B$ has residues $r,-r,-1,1$ at
+$S,-S,T,-T$, respectively, and no other poles.  The differential
+$h\omega$ has exactly the same residues and simple principal parts:
+the residue of $\alpha\omega/(X-s)$ at $S$ is
+$\alpha/(2y(S))=r$, and similarly at the other three points.
+Their difference is holomorphic, hence a scalar multiple of $\omega$.
+All quantities are defined over $\Fp$, proving \eqref{eq:dlogB}.
+\end{proof}
+
+This proof establishes the required degree-two nondegeneracy from the
+standing hypotheses, rather than assuming it without specifying the map.
+The scalar $c$ is not needed to define $h$ or $\iota$.
+
+For completeness, the boundary quotient also admits a divisor-based
+construction independent of expanding the polynomial $A$.  Let
+$f_{r,S}$ be any function with divisor
+$r[S]-[T]-(r-1)[O]$ in the variable $Z$, and put
+$\Phi(Z)=(X-t)f_{r,S}(Z)$.  The divisor criterion for elliptic curves
+ensures existence of $f_{r,S}$, and
+\begin{equation}
+ B(P)=\frac{\Phi(Z)}{\Phi(-Z)}.
+ \label{eq:MillerB}
+\end{equation}
+Indeed the divisors agree.  At $Z=O$, the quotient on the right has
+value $-1$ because $\Phi$ has the odd pole order $r+1$.
+The quotient on the left has the same value: $A$ has simple zeros at
+$S,-S$, and its two derivatives there have opposite signs.
+This fixes the otherwise possible scalar factor.
+The standard addition-chain construction of $f_{r,S}$ uses
+$O(\log r)$ group and field operations, with inversions and local
+evaluation work counted separately \cite{miller}.  Such a construction
+of $B$ does not by itself construct the traces in the next theorem.
+
+\subsection{The trace inverse}
+
+Set
+\begin{equation}
+ \begin{gathered}
+ w=B+B^{-1}\in L,\qquad w'=\iota(w),\qquad
+ s_1=w+w',\quad s_2=ww'+2,\\
+ t_j=\Tr_{K_0/F}(AB^j)\qquad(j\in\mathbb Z).
+ \end{gathered}
+ \label{eq:trace-notation}
+\end{equation}
+Here $s_1,s_2,t_j\in F$.  The notation $w'$ denotes conjugation in
+$L/F$, not differentiation.
+
+\begin{theorem}[Two-trace reconstruction]
+\label{thm:two-trace}
+One has $K_0=F(B)$, and the minimal polynomial of $B$ over $F$ is
+\begin{equation}
+ Z^4-s_1Z^3+s_2Z^2-s_1Z+1.
+ \label{eq:reciprocal}
+\end{equation}
+The traces satisfy $t_j=t_{1-j}$ and, in particular,
+\begin{equation}
+ t_1=t_0,\qquad
+ t_3=(s_1-1)t_2+(s_1-s_2)t_0.
+ \label{eq:trace-relations}
+\end{equation}
+There are polynomials $T_0,T_2\in\Fp[H]$ of exact degrees $r,2r$
+such that $t_0=T_0(h)$ and $t_2=T_2(h)$.  The exact inverse is
+\begin{equation}
+ A=\frac{t_2+(1-w')t_0}{(1+B)(w-w')}
+  =\frac{t_2+(1-s_1+w)t_0}{(1+B)(2w-s_1)},
+ \label{eq:trace-inverse}
+\end{equation}
+and its denominator is a nonzero rational function.
+\end{theorem}
+
+\begin{proof}
+The degree $[K_0:F(B)]$ divides both $[K_0:F]=4$ and
+$[K_0:\Fp(B)]=r+1$.  Since $r+1$ is odd, that degree is one.
+The factorization
+\[
+ (Z^2-wZ+1)(Z^2-w'Z+1)
+\]
+therefore gives the degree-four minimal polynomial, proving
+\eqref{eq:reciprocal}.  In particular $w\ne w'$: otherwise
+$w\in F$ would make $B$ have degree at most two over $F$.
+
+Trace is unchanged by the $F$-automorphism $\rho$.  Applying
+\eqref{eq:reflection} to $AB^j$ gives $AB^{1-j}$, proving the trace
+symmetry.  Multiplication of \eqref{eq:reciprocal} by $AB^{-1}$,
+followed by trace and that symmetry, gives \eqref{eq:trace-relations}.
+
+The function $U=A(1+B)$ belongs to $L$ by \eqref{eq:reflection}.
+Writing $U'=\iota(U)$ and taking trace in the tower gives
+\begin{align}
+ t_0&=U+U',\label{eq:trace-linear1}\\
+ t_2&=(w-1)U+(w'-1)U'.\label{eq:trace-linear2}
+\end{align}
+For the second equality, the relative trace of $AB^2$ in $K_0/L$ is
+$A(B^2+B^{-1})=(w-1)A(1+B)$.  Solving
+\eqref{eq:trace-linear1}--\eqref{eq:trace-linear2} gives
+\eqref{eq:trace-inverse}.  The factor $1+B$ is also nonzero because
+$B$ is nonconstant.
+
+The only poles of $A$ and $AB^2$ lie over $h=\infty$.
+Consequently their traces are regular on the affine $h$-line and are
+polynomials in $h$.  The fibre over infinity consists of
+$Z=S,-S,T,-T$, with a simple pole of $h$ at each, so it is unramified.
+For $A$, exactly one of these branches, namely $P=O$, has a pole,
+of order $r$.  For $AB^2$, the branch $P=-G$ has a pole of order
+$2r$, the branch $P=(u+r-1)G$ has a pole of order one, and the other
+two branches are regular.  The highest orders cannot cancel in the
+trace.  This proves the exact degrees.
+\end{proof}
+
+The two polynomials $T_0,T_2$ are not asserted to be algebraically
+independent.  They are functions of one variable.  The relevant
+information is the two linear equations
+\eqref{eq:trace-linear1}--\eqref{eq:trace-linear2}, whose determinant
+is $w'-w$.
+
+\section{Uniform local division for the trace inverse}
+\label{sec:local}
+
+Put
+\begin{equation}
+ \Delta=(1+B)(w-w'),\qquad
+ N=t_2+(1-w')t_0.
+ \label{eq:NDelta}
+\end{equation}
+Theorem~\ref{thm:two-trace} says $N=A\Delta$.
+
+\begin{lemma}[A logarithmic multiplicity estimate]
+\label{lem:dlog}
+Let $C$ be a smooth projective curve of genus $g$ over an algebraically
+closed field of characteristic $p>0$.  Suppose a nonconstant function
+$R$ has degree smaller than $p$, and the support of its divisor has at
+most $s$ points.  Then, at a point where $R=1$,
+\begin{equation}
+ \ord(R-1)\leq 2g-1+s.
+ \label{eq:dlog-bound}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If $\dd R=0$, then $R$ is a $p$th power in the function field and its
+degree is divisible by $p$, a contradiction.  Thus $\dd R/R$ is a
+nonzero differential.  Its poles are simple and lie in the support
+of $\divisor(R)$; some can disappear when a valuation is divisible
+by $p$.  Its zero divisor therefore has degree at most $2g-2+s$.
+If $m=\ord(R-1)$, local differentiation gives
+$\ord(\dd R/R)\geq m-1$.  This inequality remains true when $p$
+divides $m$.  The claimed bound follows.
+\end{proof}
+
+\begin{theorem}[Precision at most $27$]
+\label{thm:27}
+Assume, in addition to \eqref{eq:domain}, that
+\begin{equation}
+ p>4(r+1).
+ \label{eq:char-bound}
+\end{equation}
+At every geometric point $P$ for which $h(P)$ is finite, $A,N,\Delta$
+are regular and
+\begin{equation}
+ \Delta(P)=0\quad\Longrightarrow\quad
+ \ord_P\Delta\leq27.
+ \label{eq:27}
+\end{equation}
+Choose a local parameter $z$ at such a point and write
+\[
+ N=\sum_{i\geq0}N_i z^i,\qquad
+ \Delta=\sum_{i\geq0}\Delta_i z^i.
+\]
+If $e$ is the first index with $\Delta_e\ne0$, then $0\leq e\leq27$
+and
+\begin{equation}
+ A(P)=\frac{N_e}{\Delta_e}.
+ \label{eq:local-value}
+\end{equation}
+This includes the case $A(P)=0$.
+\end{theorem}
+
+\begin{proof}
+Work over $\kk$.  Inside an algebraic closure of $\kk(X)$, form the
+compositum
+\[
+ M=\kk(X)\bigl(\sqrt{f(X)},\sqrt{f(\iota(X))}\bigr),
+\]
+and let $C$ be its smooth projective curve.  This field has degree two
+or four over $\kk(X)$.  The two quadratic covers have four branch
+points each, counting the point at infinity on the $X$-line, so their
+union has at most eight points.  If the compositum has degree four,
+its group is a subgroup of the product of two groups of order two;
+at a branch point the tame inertia has order two.  Riemann--Hurwitz
+then gives $2g(C)-2\leq-8+2\cdot8=8$, hence $g(C)\leq5$.
+If its degree is two, it is the original genus-one function field,
+and the same bound holds.
+
+Let $\widetilde B_1$ be the pullback of $B$ to $C$, and let
+$\widetilde B_2$ be its
+$\iota$-conjugate using the second square root.  Thus
+$\widetilde B_1+\widetilde B_1^{-1}=w$ and
+$\widetilde B_2+\widetilde B_2^{-1}=w'$ on $C$.
+Since $\iota$ exchanges $s,t$, both divisor supports lie above
+$X=s,t$, a set of at most eight points of $C$.  The functions
+\[
+ R_1=\widetilde B_1/\widetilde B_2,\qquad
+ R_2=\widetilde B_1\widetilde B_2
+\]
+have degree at most $4(r+1)<p$: each $\widetilde B_i$ is pulled back along a
+map of degree at most two.  If $R_j$ is nonconstant,
+Lemma~\ref{lem:dlog} bounds a zero of $R_j-1$ by
+$2\cdot5-1+8=17$.  If $R_j$ is constant and different from one,
+it has no such zero.  The constant value one is impossible because
+it would give $w=w'$.
+
+On $E$, the differential $\dd B/B$ has four simple poles.  Applying
+Lemma~\ref{lem:dlog} with genus one and $s=4$ shows
+\begin{equation}
+ \ord_P(B-\varepsilon)\leq5
+ \quad\text{whenever }B(P)=\varepsilon,\quad \varepsilon=1,-1.
+ \label{eq:five}
+\end{equation}
+The hypothesis $\deg B=r+1<p$ is sufficient for this particular
+application.
+
+At finite $h$ the functions $\widetilde B_1,\widetilde B_2$ are units, and
+\begin{equation}
+ w-w'=\frac{(\widetilde B_1-\widetilde B_2)
+ (\widetilde B_1\widetilde B_2-1)}
+ {\widetilde B_1\widetilde B_2}.
+ \label{eq:factor-w}
+\end{equation}
+Fix a point of $C$ above $P$, and let $e_0\leq2$ be the ramification
+index for $C\longrightarrow E$.  If both numerator factors in
+\eqref{eq:factor-w} vanish, their values give
+$\widetilde B_1=\widetilde B_2=\varepsilon\in\{1,-1\}$.  Put
+\[
+ m=\ord_P(B-\varepsilon),\qquad
+ m_j=\ord_C(R_j-1).
+\]
+Then $m\leq5$ and $m_1,m_2\leq17$.  Since
+$R_1R_2=\widetilde B_1^2$,
+\[
+ \min(m_1,m_2)\leq\ord_C(\widetilde B_1^2-1)=e_0m.
+\]
+Consequently
+\[
+ \ord_P(w-w')=\frac{m_1+m_2}{e_0}
+ \leq\frac{17}{e_0}+m\leq22.
+\]
+If at most one numerator factor vanishes, the corresponding bound
+is $17$.  The factor $1+B$ adds an order of at most five by
+\eqref{eq:five}; when it vanishes together with $w-w'$, both factors
+in \eqref{eq:factor-w} vanish and the preceding joint estimate
+applies.  This proves \eqref{eq:27}.
+
+All poles of $A$ and $B^{\pm1}$ lie above $h=\infty$.
+The same is true of $w'$ because $\iota$ exchanges $s,t$.
+The traces are polynomials in $h$, so $A,N,\Delta$ are regular at
+the point in question.  Finally the coefficient of $z^e$ in
+$N=A\Delta$ is $A(P)\Delta_e$, proving \eqref{eq:local-value}.
+\end{proof}
+
+The number $27$ is a sufficient bound from this argument; no optimality
+is asserted.  In particular, it is not a multiplicity bound for an
+arbitrary denominator $D_0(B,B_1)$ in \eqref{eq:RRinverse}.
+
+\subsection{Rational charts and the marked indicator}
+
+Define the marked indicator by
+\begin{equation}
+ Y_A(P)=\begin{cases}
+ 1,&P\in I,\\
+ 0,&P\notin I.
+ \end{cases}
+ \label{eq:indicator}
+\end{equation}
+For finite points this equals the zero indicator of $A$; by definition
+$Y_A(O)=0$, although $A$ has a pole at $O$.
+The rational points requiring public chart corrections are
+\[
+\begin{array}{c|ccccc}
+ P&O&-G&(u-1)G&(u+r-1)G&-S\\ \hline
+ Y_A(P)&0&0&0&1&1.
+\end{array}
+\]
+The first four form the fibre $h=\infty$.  The last has centered
+coordinate $Z=O$.  For every other rational point, $X$ is finite and
+$Y\ne0$, because $\Gamma$ has no nonzero rational point of order two.
+Thus $z=X-X(P+S)$ is a local parameter.  The genuine curve lift is the
+unique series $Y(z)$ satisfying
+\[
+ Y(z)^2=f(X(P+S)+z),\qquad Y(0)=Y(P+S).
+\]
+Its coefficients are obtained successively using the nonzero constant
+$2Y(0)$.  Evaluation in $\Fp[z]/(z^{28})$ then provides the
+coefficients in Theorem~\ref{thm:27}, provided the input functions are
+available in their true local charts.
+
+These are Hasse coefficients, meaning coefficients of the local power
+series; they are not defined by repeatedly differentiating a table of
+finite values.  Two functions can agree at all finite rational points
+and have different germs: addition of $x^p-x$ preserves those values,
+whereas $D(x^p-x)=-2y$.
+Moreover, an internal division by zero in a chosen rational program
+must be handled in that program's own local representation.  Theorem
+\ref{thm:27} removes the final denominator $\Delta$ and does not
+automatically regularize every intermediate denominator of an arbitrary
+program for its inputs.
+
+\section{Riccati reconstruction and reduced pole support}
+\label{sec:riccati}
+
+Return to the original coordinate $P$, and put
+\begin{equation}
+ V=\frac{DA}{A},\qquad b=\tau V-V=\frac{DB}{B},\qquad
+ R=DV+V^2=\frac{D^2A}{A}.
+ \label{eq:VbR}
+\end{equation}
+The derivation has no zeros, so $V$ has exactly $r+1$ simple poles:
+the $r$ marked points and $O$.  The residues of $V\omega$ there are
+$1$ and $-r$, respectively.  Likewise $b\omega=\dd B/B$ has
+four simple poles and nonzero residues $r,-r,1,-1$.
+In particular $b\ne0$ and $\pdeg(b)=4$.  We retain the notation
+$d_b=\pdeg(b)\leq4$ in the counting arguments to display their origin.
+
+\begin{theorem}[Riccati reconstruction and coefficient degrees]
+\label{thm:riccati}
+The functions in \eqref{eq:VbR} satisfy
+\begin{equation}
+ \tau R-R=2bV+Db+b^2,
+ \qquad
+ V=\frac{\tau R-R-Db-b^2}{2b}.
+ \label{eq:riccati}
+\end{equation}
+The reduced rational function $R$ has at least
+\begin{equation}
+ \#\Pol(R)\geq\left\lceil\frac{r-7}{2}\right\rceil
+ \label{eq:pole-count}
+\end{equation}
+distinct geometric poles.  If rational functions $a_1,a_0\in K$
+satisfy
+\begin{equation}
+ D^2A+a_1DA+a_0A=0,
+ \label{eq:ODE}
+\end{equation}
+and $d_i=\pdeg(a_i)$, then
+\begin{equation}
+ 3d_1+2d_0\geq r-7.
+ \label{eq:ODE-bound}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Apply $D$ to $\tau V=V+b$ and square that identity.  Translation
+commutes with $D$, giving \eqref{eq:riccati}.
+At a pole of $V$ where $b$ is a regular unit, the right side of the
+first identity has a pole: $Db$ and $b^2$ are regular and $2bV$ has
+a simple pole.  Hence $R$ or $\tau R$ has a pole there.
+At most $2d_b$ poles of $V$ can lie among the zeros or poles of $b$.
+It follows that
+\[
+ r+1-2d_b\leq\#\bigl(\Pol(R)\cup\Pol(\tau R)\bigr)
+ \leq2\#\Pol(R),
+\]
+which proves \eqref{eq:pole-count}.
+
+From \eqref{eq:ODE} one has $R=-a_1V-a_0$.  Substitute this into
+\eqref{eq:riccati} to obtain
+\begin{align}
+ K_1V&=F_1,\label{eq:KV}\\
+ K_1&=\tau a_1-a_1+2b,\notag\\
+ F_1&=-(\tau a_1)b-(\tau a_0-a_0)-Db-b^2.\notag
+\end{align}
+Suppose first that $K_1\ne0$.  The poles of $F_1$ lie in the union
+of the pole sets of $\tau a_1,\tau a_0,a_0,b$.  That union has
+at most $d_1+2d_0+d_b$ points.  The zeros of $K_1$ have total degree
+at most $2d_1+d_b$.  Every pole of $V=F_1/K_1$ belongs to one of
+these two sets, whence
+\[
+ r+1\leq3d_1+2d_0+2d_b.
+\]
+
+If $K_1=0$, the function $H=a_1+2V$ is invariant under translation
+by $G$.  If $H$ is regular at every point of $\Gamma$, $a_1=H-2V$
+retains all $r+1$ poles of $V$.  Otherwise invariance forces $H$ to
+have a pole at every point of $\Gamma$.  At the $n-r-1$ points of
+$\Gamma$ where $V$ is regular, $a_1$ must then have a pole.
+Since $n>2r+3$, one has $n-r-1>r+1$.  In either case
+$d_1\geq r+1$, which is more than sufficient for
+\eqref{eq:ODE-bound}.  Combining the two cases and $d_b\leq4$
+proves the result.
+\end{proof}
+
+The bound concerns polar degrees of the coefficients of a particular
+linear differential equation.  Rational functions of large degree can
+have short arithmetic programs.  Thus \eqref{eq:ODE-bound} is not a
+lower bound for arbitrary circuits computing $A$ or $R$.
+
+\subsection{Recovering cancelled marked poles}
+
+\begin{definition}
+Let $\zeta(P)=1$ when $P\ne O$ is a pole of the reduced rational
+function $R$, and let $\zeta(P)=0$ otherwise.
+For a finite set $J$ of points, $\delta_J$ denotes its indicator.
+\end{definition}
+
+\begin{theorem}[Six queries and explicit endpoint corrections]
+\label{thm:six}
+Define
+\begin{align*}
+ L_-&=\{(u-5)G,\ldots,(u-1)G\},\\
+ T_+&=\{(u+r-5)G,\ldots,(u+r-1)G\},\\
+ W(P)&=1-\prod_{j=0}^{5}\bigl(1-\zeta(P+jG)\bigr).
+\end{align*}
+Then, for every geometric point $P$,
+\begin{equation}
+ Y_A(P)=\delta_{T_+}(P)
+  +\bigl(1-\delta_{T_+}(P)-\delta_{L_-}(P)\bigr)W(P).
+ \label{eq:six-mask}
+\end{equation}
+The formula uses integer indicators in $\{0,1\}$.
+\end{theorem}
+
+\begin{proof}
+The only poles of $R$ away from $O$ occur at zeros of $A$.
+Suppose six consecutive marked points were all regular for $R$.
+At the first five, both $R$ and $\tau R$ would be regular and $V$
+would have a simple pole.  These five points avoid all four poles
+of $b$: among the marked points only the final endpoint
+$(u+r-1)G$ is a pole of $b$, and it cannot be among the first five
+points of such a window.  Equation~\eqref{eq:riccati} therefore
+forces $b$ to vanish at each of the five points.  A nonzero function
+of polar degree at most four cannot have five distinct zeros.
+Every six-point window wholly inside $I$ consequently contains a
+pole counted by $\zeta$.
+
+If $P\in I\setminus T_+$, its window is wholly inside $I$, so
+$W(P)=1$.  The last five marked points, which can have windows
+leaving $I$, are supplied by $\delta_{T_+}$.  The only exterior
+starting points whose windows can meet $I$ are the five points
+of $L_-$; the formula removes them.  Every other exterior window
+misses $I$, so has $W(P)=0$.  The two correction sets are disjoint
+because $r\geq6$ and $n-r\geq6$, both implied by
+\eqref{eq:domain}.  If $P\notin\Gamma$, its entire translation
+orbit misses $I$ and both correction sets, and both sides are zero.
+The definition of $\zeta$ excludes the origin throughout.
+\end{proof}
+
+The support required here is unambiguous.  Ordinary polynomial
+derivatives in the uncentered coordinate give
+\begin{equation}
+ R(x)=\frac{4(x^3+7)A''(x)+6x^2A'(x)}{A(x)}.
+ \label{eq:R-poly}
+\end{equation}
+Since $A$ is squarefree, its reduced denominator, normalized to be
+monic, is
+\begin{equation}
+ Q_R(x)=\frac{A(x)}{\gcd\bigl(A(x),
+       4(x^3+7)A''(x)+6x^2A'(x)\bigr)}.
+ \label{eq:reduced}
+\end{equation}
+Thus $\zeta$ on finite points is the zero test for $Q_R$.
+An uncancelled denominator in a chosen expression for $R$ is not the
+required detector.  Theorem~\ref{thm:six} tolerates pole cancellation;
+it does not construct $Q_R$ cheaply from the short divisor of $B$.
+Neither six nor the constants in \eqref{eq:ODE-bound} are asserted
+to be optimal.
+
+\section{A constant inverse trace and Cartier extraction}
+\label{sec:cartier}
+
+This section has its own, more general hypotheses.  Let
+\begin{equation}
+ E/\Fp:\quad y^2=f(x)=x^3+a_4x+a_6
+ \label{eq:generalcurve}
+\end{equation}
+be smooth with $p>3$, and assume $\Gamma=E(\Fp)$ has odd order
+$1<n<p$.  It need not have prime order.  Suppose $A(x)$ is monic
+and separable of degree
+\begin{equation}
+ a=(p-n)/2>0,
+ \label{eq:general-a}
+\end{equation}
+and every root of $A$ is the abscissa of a nonzero point of $\Gamma$.
+Write $\omega=\dd x/(2y)$, and define the translation trace
+\[
+ \Tr_\Gamma(F)(P)=\sum_{T\in\Gamma}F(P+T)
+\]
+as a rational function before specializing its value at any point.
+Let $\mathcal C$ be the Cartier operator on rational differentials.
+We use its local rule
+\begin{equation}
+ \mathcal C\left(\sum_i c_i z^i\,\dd z\right)
+  =\sum_j c_{pj+p-1}^{1/p}z^j\,\dd z.
+ \label{eq:Cartier-rule}
+\end{equation}
+It preserves regularity, takes a simple residue to its $p$th root,
+commutes with pullback by automorphisms, and satisfies
+$\mathcal C(g^p\eta)=g\mathcal C(\eta)$.
+
+\begin{theorem}[Inverse-trace coefficient]
+\label{thm:Cartier}
+The rational function $C_A=\Tr_\Gamma(1/A)$ is a constant in $\Fp$,
+possibly zero, and
+\begin{align}
+ \mathcal C(\omega/A)&=\omega/A-C_A\omega,
+ \label{eq:Cartier-form}\\
+ \sum_{j\geq0}[x^{pj+p-1}]
+    \bigl(f^{(p-1)/2}A^{p-1}\bigr)x^j
+     &=1-C_AA(x),\label{eq:Cartier-poly}\\
+ C_A&=-[x^{p(a+1)-1}]f^{(p-1)/2}A^{p-1}.
+ \label{eq:Cartier-coeff}
+\end{align}
+If $A_{\mathrm{rev}}(z)=z^aA(1/z)$, then also
+\begin{equation}
+ C_A=-[z^{(n-1)/2}]
+ \frac{1}{A_{\mathrm{rev}}(z)
+     \sqrt{1+a_4z^2+a_6z^3}},
+ \label{eq:reverse}
+\end{equation}
+where the square root is the formal series with constant term one.
+\end{theorem}
+
+\begin{proof}
+The trace is invariant under $\Gamma$, and all its possible poles
+are simple and supported on $\Gamma$.  The quotient isogeny
+$E\longrightarrow E/\Gamma$ is separable and unramified, and the
+trace descends to a function with at most one simple pole on the
+elliptic quotient.  Riemann--Roch gives
+$\dim L([O_{E/\Gamma}])=1$, so this function is constant.
+It is defined over $\Fp$.
+
+The differential $\eta=\omega/A$ has simple poles at the points
+above the roots of $A$.  At such a point $T$, its residue is
+$1/(2y(T)A'(x(T)))\in\Fp$.  These expressions are defined because
+$\Gamma$ has odd order and $A$ is separable.  Cartier preserves the
+residues and regularity, so
+\[
+ \mathcal C(\eta)-\eta=\kappa\omega
+ \quad\text{for some }\kappa\in\Fp.
+\]
+This holomorphic-correction step is the same general mechanism used
+in \cite[Lemma 8.1]{katz}.
+
+Write $\mathcal C(\omega)=h_E\omega$.  The coefficient rule gives
+$h_E=[x^{p-1}]f^{(p-1)/2}$.  To see directly that $h_E=1-n$ in
+$\Fp$, count points and use Euler's criterion:
+\[
+ n\equiv1+\sum_{x\in\Fp}f(x)^{(p-1)/2}\equiv1-h_E\pmod p.
+\]
+In the second congruence, the polynomial has degree
+$3(p-1)/2<2(p-1)$, and the only positive exponent divisible by
+$p-1$ that contributes to the sum is $p-1$.
+Cartier commutes with rational translations.  Taking translation
+traces of the holomorphic-correction identity therefore gives
+$h_EC_A=C_A+n\kappa$.  Since $n\ne0$ in $\Fp$, it follows that
+$\kappa=-C_A$, proving \eqref{eq:Cartier-form}.
+
+In characteristic $p$ one has
+\[
+ \frac{\omega}{A}=
+ \left(\frac{1}{2yA}\right)^p
+ f^{(p-1)/2}A^{p-1}\,\dd x.
+\]
+Apply \eqref{eq:Cartier-rule} and multiply the result by $A/\omega$.
+All coefficients belong to $\Fp$, so taking their $p$th roots has
+no effect.  This yields \eqref{eq:Cartier-poly}; its coefficient of
+$x^a$, using the monicity of $A$, gives \eqref{eq:Cartier-coeff}.
+
+The exponent selected in \eqref{eq:Cartier-coeff} lies
+$m=(n-1)/2<p$ below the top exponent of
+$f^{(p-1)/2}A^{p-1}$.  Put $g(z)=1+a_4z^2+a_6z^3$.
+Modulo $z^{m+1}$ one has
+\[
+ A_{\mathrm{rev}}(z)^{p-1}
+  =\frac{A_{\mathrm{rev}}(z^p)}{A_{\mathrm{rev}}(z)}
+  \equiv\frac{1}{A_{\mathrm{rev}}(z)},
+ \qquad
+ g(z)^{(p-1)/2}\equiv\frac{1}{\sqrt{g(z)}}.
+\]
+For the second congruence, if $q(z)^2=g(z)$ and $q(0)=1$, then
+$g^{(p-1)/2}=q(z)^p/q(z)=q(z^p)/q(z)$.
+Reversing coefficients now proves \eqref{eq:reverse}.
+\end{proof}
+
+\subsection{Interpolation of the inverse kernel}
+
+Define the monic polynomial
+\begin{equation}
+ H_\Gamma(x)=\prod_{\{T,-T\}\subset\Gamma\setminus\{O\}}
+                 (x-x(T)).
+ \label{eq:H}
+\end{equation}
+It is squarefree of degree $(n-1)/2$.  Let $c_\Gamma$ be the unique
+polynomial of degree smaller than $(n-1)/2$ whose value at each root
+$b$ of $H_\Gamma$ is
+\begin{equation}
+ c_\Gamma(b)=
+ -\frac{H_\Gamma''(b)}{H_\Gamma'(b)}
+ -\frac{f'(b)}{2f(b)}.
+ \label{eq:kernel}
+\end{equation}
+The denominators do not vanish: the roots are simple and no nonzero
+point of the odd-order group has ordinate zero.
+
+\begin{proposition}[Kernel and remainder formula]
+\label{prop:kernel}
+For every root $b$ of $H_\Gamma$,
+\begin{equation}
+ \Tr_\Gamma\frac{1}{x-b}=c_\Gamma(b).
+ \label{eq:kernel-trace}
+\end{equation}
+For the polynomial $A$ in Theorem~\ref{thm:Cartier},
+\begin{equation}
+ C_A=[x^{a-1}]\bigl(c_\Gamma\bmod A\bigr).
+ \label{eq:remainder}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The first trace is constant by the same quotient argument used in
+Theorem~\ref{thm:Cartier}.  Evaluate its regularized value at $P=O$.
+Choose a local parameter $z$ there with
+$\omega=(1+O(z^2))\,\dd z$, which is possible because $p>2$.
+If $T=(b,v)$, the invariant derivation gives
+\[
+ x(P+T)=b+2vz+f'(b)z^2+O(z^3),
+ \qquad
+ x(P-T)=b-2vz+f'(b)z^2+O(z^3).
+\]
+The constant term of the sum of the two singular summands is
+$-f'(b)/(2f(b))$.  The summand indexed by $O$ has value zero.
+All other summands occur in pairs of equal values, with total
+\[
+ 2\sum_{\substack{c\colon H_\Gamma(c)=0\\c\ne b}}
+        \frac{1}{c-b}
+ =-\frac{H_\Gamma''(b)}{H_\Gamma'(b)}.
+\]
+This proves \eqref{eq:kernel-trace}.
+
+Partial fractions give
+$1/A(x)=\sum_{A(b)=0}(A'(b)(x-b))^{-1}$, hence
+\[
+ C_A=\sum_{A(b)=0}\frac{c_\Gamma(b)}{A'(b)}.
+\]
+Lagrange interpolation modulo $A$ identifies this sum with the
+coefficient of $x^{a-1}$ in its degree-less-than-$a$ remainder,
+proving \eqref{eq:remainder}.
+\end{proof}
+
+\subsection{Two explicit limitations}
+
+\begin{example}[Higher terms can affect the selected coefficient]
+\label{ex:truncation}
+On $E/\mathbb F_{43}:y^2=x^3+7$, take $G=(2,12)$.
+The group has order $31$, so $r=12$, $u=10$, and the boundary
+polynomial is
+\[
+ A=x^6+11x^5+29x^4+25x^3+15x^2+14x+5.
+\]
+The kernel interpolation polynomial and its remainder are
+\begin{align*}
+ c_\Gamma&=13x^2+7x^5+23x^8+16x^{11}+35x^{14},\\
+ c_\Gamma\bmod A&=39x^5+x^4+11x^3+39x^2+9x+24.
+\end{align*}
+Thus $C_A=39$.  Truncating $c_\Gamma$ at degree five before taking
+the remainder would instead give coefficient $7$.
+These identities can be checked from the six roots
+$42,40,37,13,34,38$ of $A$, formula \eqref{eq:kernel}, and polynomial
+division in $\mathbb F_{43}[x]$.  The order $31$ can be verified by
+the group law and the Hasse interval.  This example addresses
+truncation, not the additional hypothesis \eqref{eq:char-bound}.
+\end{example}
+
+\begin{example}[The inverse trace can vanish]
+\label{ex:zero}
+On $E/\mathbb F_{433}:y^2=x^3+7$, take $G=(353,142)$.
+The group has order $397$, so $r=36$, $u=181$, and $a=18$.
+For its boundary polynomial the coefficient vector, in ascending
+order, is
+\begin{multline*}
+ (112,319,307,422,362,207,42,222,53,333,\\
+ 167,248,318,338,85,143,135,216,1).
+\end{multline*}
+It satisfies
+\[
+ [z^{198}]\frac{1}{A_{\mathrm{rev}}(z)\sqrt{1+7z^3}}=0,
+ \qquad C_A=0.
+\]
+This is an exact finite-field coefficient check.  For example, form
+$U=A_{\mathrm{rev}}^{-1}$ recursively from
+$U_0=1$ and
+$U_m=-\sum_{i=1}^{\min(m,18)}(A_{\mathrm{rev}})_iU_{m-i}$,
+and multiply through degree $198$ by
+$(1+7z^3)^{216}$; Theorem~\ref{thm:Cartier} gives the same truncated
+series as the inverse square root.  Alternatively
+\eqref{eq:remainder} gives the same zero.  The roots of $A$, in the
+order obtained from the marked multiples of $G$, are
+\[
+ 401,186,386,209,105,178,195,406,432,37,180,336,73,15,205,161,303,306.
+\]
+The group law verifies $[397]G=O$, and the Hasse interval then fixes
+the group order.  In particular, nonvanishing of $C_A$ does not
+follow from the standing boundary hypotheses, even when
+\eqref{eq:char-bound} also holds.
+\end{example}
+
+For the original cyclic boundary construction, telescoping also gives
+the rational identity
+\begin{equation}
+ \sum_{i=0}^{n-1}
+  \left(\prod_{j=0}^{i-1}B(P+jG)\right)^{-1}=A(P)C_A.
+ \label{eq:telescoping}
+\end{equation}
+The empty product equals one.  Each summand is
+$A(P)/A(P+iG)$ as a rational function.  Poles must be cancelled
+before specializing on $\Gamma$.
+Even when $C_A\ne0$, the identity still requires evaluation of the
+sum or an equivalent contraction.  Formula~\eqref{eq:reverse}
+identifies a coefficient exactly while retaining both
+$A_{\mathrm{rev}}$ and the extraction index $(n-1)/2$.
+
+\section{What the reconstruction formulas require}
+\label{sec:cost}
+
+The results distinguish an identity, a source of the quantities entering
+it, and the cost of applying that identity.  The following consequences
+state the source contracts explicitly.
+
+For Theorem~\ref{thm:27}, suppose that programs for the true marked
+traces $T_0(h),T_2(h)$, and the necessary auxiliary functions $B,w'$,
+are supplied with their local evaluation procedures.  Let
+$P_{\mathrm{tr}}$ be the preparation cost of the trace source and
+$Q_{\mathrm{tr}}$ the cost of obtaining its two true jets through
+order $27$ at one query.  A marked-indicator query then has cost
+\begin{equation}
+ P_{\mathrm{tr}}+Q_{\mathrm{tr}}+C_{\mathrm{aux,tr}},
+ \label{eq:trace-cost}
+\end{equation}
+where the last term includes construction and evaluation of the public
+auxiliary functions, local curve lifts, translations, exceptional-point
+tests, and the final local division.  Shared preparation is counted once
+for multiple queries.  The exact polynomial degrees $r,2r$ do not
+provide a short source for these traces.
+
+There is a bounded scalar cost for each operation on the truncated
+local ring.  A schoolbook product in $\Fp[z]/(z^{28})$ uses $406$
+field multiplications and $378$ additions.  The coefficient recursion
+for a unit inverse uses one scalar inverse, $405$ multiplications, and
+$378$ additions or subtractions, counting a sign change as subtraction
+from zero.
+These counts follow by summing the coefficient convolutions; they do not
+include constructing the input jets or resolving internal singularities
+of their programs.
+
+For Theorem~\ref{thm:six}, if a genuine reduced-pole detector costs
+$P_\zeta$ to prepare and $Q_\zeta$ per query, the displayed support
+recovery has total cost
+\begin{equation}
+ P_\zeta+6Q_\zeta+C_{\mathrm{aux,pole}}.
+ \label{eq:pole-cost}
+\end{equation}
+The auxiliary term includes constructing and storing the ten public
+correction points, their equality tests, the consecutive translations,
+and the final indicator arithmetic.  None of these endpoint corrections
+is treated as a free oracle, and the theorem supplies no inexpensive
+construction of the detector itself.  For $q$ indicator queries, the
+source contributions are respectively $P_{\mathrm{tr}}+qQ_{\mathrm{tr}}$
+and $P_\zeta+6qQ_\zeta$, in addition to their auxiliary costs.
+
+There is also an elementary conversion from the boundary indicator to
+a shorter oriented interval.  For $1\leq M<r$ and $2r-M<n$, define
+$f_M([j]G)=1$ for $1\leq j\leq M$ and zero otherwise, using
+$0\leq j<n$.  Then
+\begin{equation}
+ f_M(Q)=Y_A\bigl(Q+(u-1)G\bigr)
+        Y_A\bigl(Q+(u+r-M-1)G\bigr).
+ \label{eq:two-window}
+\end{equation}
+Indeed the first factor selects indices $1,\ldots,r$, and the second
+selects $M-r+1,\ldots,M$ modulo $n$.  The condition $2r-M<n$
+excludes a second overlap around the cycle.  Using
+\eqref{eq:six-mask}, this gives twelve detector queries with shared
+preparation and additional public operations; using
+Theorem~\ref{thm:27}, it gives two trace-jet queries with the analogous
+shared preparation.
+
+These conditional applications do not invert $Q=[j]G$ from coordinates
+at an established small total cost.  In particular, function-field
+generation, a bounded final precision, a polar-degree inequality, and a
+fixed number of detector queries do not replace the construction costs
+of the quantities being queried.
+
+\section*{Contribution and review disclosure}
+
+The author identified by \texttt{mrfrost001@protonmail.com} supplied the
+mathematical material and the publication scope.  ChatGPT, an artificial
+intelligence system, assisted with reconstruction of the arguments,
+explicit arithmetic checks, reference checking, and preparation of the
+exposition.  This disclosure does not represent completion of an
+independent human review.  The mathematics, references, and authorship
+requirements require human review before any external submission.
+
+\begin{thebibliography}{9}
+
+\bibitem{silverman}
+J.~H. Silverman,
+\emph{The Arithmetic of Elliptic Curves}, second edition,
+Graduate Texts in Mathematics 106, Springer, 2009.
+\href{https://doi.org/10.1007/978-0-387-09494-6}{doi:10.1007/978-0-387-09494-6}.
+
+\bibitem{miller}
+V.~S. Miller,
+\emph{Short Programs for Functions on Curves}, manuscript, 1986.
+\url{https://crypto.stanford.edu/miller/miller.pdf}.
+
+\bibitem{katz}
+N.~M. Katz,
+Equidistribution Questions for Universal Extensions,
+\emph{Experimental Mathematics} \textbf{23} (2014), 452--464.
+\href{https://doi.org/10.1080/10586458.2014.947052}{doi:10.1080/10586458.2014.947052}.
+
+\end{thebibliography}
+\end{document}

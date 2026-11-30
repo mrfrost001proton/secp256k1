@@ -1,0 +1,837 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\divisor}{div}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\pole}{\divisor_{\infty}}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\FF}{\mathbf F}
+\newcommand{\KK}{\mathsf K}
+\newcommand{\vect}[1]{\boldsymbol{#1}}
+\title{Common Pole Divisors for Cauchy Minors\\ on an Elliptic Curve}
+\author{\texttt{mrfrost001@protonmail.com}\and ChatGPT}
+\date{}
+\hypersetup{pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the rational Cauchy transition associated with two lists of
+points on an elliptic curve, projected through its complete linear system
+$|4O|$. Independent three-torsion translates make the projection and
+all within-list denominators nonzero at every point of a prescribed
+cyclic subgroup. For lists of length $r$, we determine the exact divisor
+of every minor, including all multiplicities when pair sums coincide.
+A minor of size $k$ has pole degree $k(4r-k-3)/2$. All minors belong to
+one Riemann--Roch space with an explicit pole divisor of degree
+$3r(r-1)/2$, and the full determinant attains that divisor.
+Consequently every nonzero constant linear combination of minors,
+including $\det(A+B\KK)$ for constant matrices $A,B$, has at most
+$3r(r-1)/2$ distinct subgroup zeros. The rational interpolation and
+composition identities are classical; the calculation here tracks their
+divisors in the specified elliptic projection. For complete subgroup
+lists, the transition becomes a reflection permutation at every subgroup
+query. An elementary cycle decomposition then recovers a determinant
+jet from a supplied complete norm jet by a formal square root. The
+cost of producing that norm jet remains an explicit input cost.
+\end{abstract}
+
+\section{Introduction}
+
+The zeros of a sum of rational functions need not lie in the union of
+the zeros of its summands. A support calculation for individual matrix
+minors therefore does not, by itself, bound the zeros of their linear
+combinations. A common pole divisor provides the appropriate replacement:
+if all summands lie in the same Riemann--Roch space, so does every
+constant linear combination.
+
+This note carries out that calculation for a particular elliptic
+projection of the rational Cauchy transition. The two lists have length
+$r$, and the query varies on the elliptic curve. We prove an exact
+minor divisor formula and exhibit a common effective divisor
+$\mathcal P_r$ of degree $3r(r-1)/2$. The divisor is supported outside
+the subgroup where queries are evaluated. Its degree bounds the zeros
+of arbitrary constant minor combinations even when their summands
+cancel.
+
+The underlying rational matrix is classical. Prokofev and Zabrodin
+give its entry formula, composition law, and Vandermonde factorization
+in \cite[equations (2.8), (2.9), (2.20), and (2.21)]{PZ}. Their article
+places these formulas within the theory of elliptic Cauchy matrices.
+Here the matrix entries themselves use the rational Cauchy kernel;
+the elliptic curve supplies the moving nodes. We reproduce the
+interpolation proof and the minor formula to make their validity at
+cross-list coincidences explicit. We do not claim these matrix identities
+or the elementary involution factorization in the final section as new.
+
+The geometric construction uses supplied independent points of
+three-torsion. Their cosets ensure that every denominator needed for a
+subgroup query is nonzero. The theorem is stated over a field containing
+these points; no uniform assertion about the degree of that field
+extension is required. The arguments also retain the scales of all
+projective rows, so the normalized transition can be related to the
+original incidence determinants without discarding scalar factors.
+
+\section{The quartic embedding and a total projection}\label{sec:projection}
+
+\subsection{Hypotheses and notation}
+
+Let $k$ be a field of characteristic $p>3$, and let
+\begin{equation}\label{eq:curve}
+ E/k:\quad y^2=x^3+a_2x^2+a_4x+a_6
+\end{equation}
+be a smooth elliptic curve with origin $O$. Let
+$\Gamma=\langle G\rangle\subset E(k)$ have odd prime order $n\geq5$.
+Suppose that $k$ contains independent points $T,S\in E[3]$, so that
+\[
+ E[3](k)=\langle T,S\rangle\simeq(\mathbf Z/3\mathbf Z)^2.
+\]
+Their independence is part of the supplied data. Because $3\nmid n$,
+$E[3](k)\cap\Gamma=\{O\}$. Thus the subgroup
+$\Gamma+E[3](k)$ is the direct sum of these two groups. We call the
+three-torsion component of a point in this direct sum its \emph{tag}.
+Different tags give disjoint cosets of $\Gamma$.
+For a curve and subgroup over a smaller field, the present hypotheses
+can be met by passing to a field containing $E[3]$; its construction
+and representation are not assigned zero cost.
+
+Fix a point $C\in\Gamma$ and two ordered, internally distinct lists
+\[
+ A_1,\ldots,A_r\in\Gamma,\qquad B_1,\ldots,B_r\in\Gamma,
+ \qquad 2\leq r\leq n.
+\]
+The two lists may overlap. The query is a supplied point $Q\in\Gamma$.
+All divisor identities below hold as identities of rational functions
+on the whole curve, with geometric points counted with multiplicity.
+Only the total-evaluation assertions restrict the query to $\Gamma$.
+
+The functions $1,x,y,x^2$ form a basis of $L(4[O])$: their pole orders
+at $O$ are $0,2,3,4$, and Riemann--Roch gives dimension four.
+The associated embedding is
+\begin{equation}\label{eq:embedding}
+ \phi(P)=(1:x(P):y(P):x(P)^2),\qquad
+ \phi(O)=(0:0:0:1).
+\end{equation}
+We use the genus-one divisor criterion: a divisor of degree zero is
+principal exactly when its group sum is $O$. These facts, including the
+genus-one Riemann--Roch theorem and the group interpretation of divisor
+classes, are standard \cite[Chapter II]{Milne}.
+
+\begin{lemma}[Hyperplanes in $|4O|$]\label{lem:quartic}
+The map \eqref{eq:embedding} is an embedding. Four distinct points
+$P_1,\ldots,P_4$ have linearly dependent projective rows if and only if
+$P_1+\cdots+P_4=O$. For three distinct fixed points $u,v,c_0$, the
+nonzero hyperplane section through them has zero divisor
+\begin{equation}\label{eq:hyperplane}
+ [u]+[v]+[c_0]+[-u-v-c_0].
+\end{equation}
+This formula includes a repeated point with its intersection
+multiplicity.
+\end{lemma}
+
+\begin{proof}
+Riemann--Roch gives dimensions $4,3,2$ for the spaces obtained from
+$4[O]$ by subtracting zero, one, and two prescribed points, with
+multiplicity. These dimensions prove that the complete system is
+base-point free and separates points and tangent directions; hence it
+defines an embedding. For four distinct points, the evaluation matrix
+has a nontrivial kernel precisely when
+$L(4[O]-\sum_i[P_i])\neq0$. The divisor has degree zero, so this
+condition is its principality, equivalent to $\sum_iP_i=O$.
+For three distinct points, the space of sections vanishing at them
+has dimension one. A nonzero section has degree four, leaving a
+single residual point. The group sum determines that point as
+$-u-v-c_0$, proving \eqref{eq:hyperplane}.
+\end{proof}
+
+\subsection{Projection nodes and their nonzero denominators}
+
+Define the points
+\begin{equation}\label{eq:points}
+ a_i=A_i+T,\quad b_j=B_j-T,\quad c_0=C+S,\quad q_Q=-Q-S,
+ \quad w_0=T+S,\quad g_0=T+S+G.
+\end{equation}
+Choose arbitrary nonzero projective representatives
+$\vect a_i,\vect b_j,\vect c,\vect q,\vect w,\vect g$ of their images
+under $\phi$. At a subgroup query all these points are finite: every
+one has nonzero tag. In particular the construction also covers $Q=O$.
+
+Let $J=J(\vect c,\vect q)$ be the alternating matrix characterized by
+\[
+ \vect u^{\mathsf t}J\vect v
+   =\det(\vect u,\vect v,\vect c,\vect q).
+\]
+Since $c_0$ and $q_Q$ have different tags, their rows are independent.
+Thus $J$ has rank two and kernel
+$\operatorname{Span}(\vect c,\vect q)$. Put
+\begin{align}
+ \kappa&=\vect g^{\mathsf t}J\vect w,&
+ d_i&=\vect a_i^{\mathsf t}J\vect w,&
+ e_j&=\vect b_j^{\mathsf t}J\vect w,\label{eq:denominators}\\
+ \alpha_i&=\frac{\vect a_i^{\mathsf t}J\vect g}{d_i},&
+ \beta_j&=\frac{\vect b_j^{\mathsf t}J\vect g}{e_j},&
+ F_{ij}&=\det(\vect a_i,\vect b_j,\vect c,\vect q).
+ \label{eq:nodes}
+\end{align}
+
+\begin{proposition}[Totality and incidence]\label{prop:total}
+For every $Q\in\Gamma$, $\kappa,d_i,e_j$ are nonzero.
+The $\alpha_i$ are internally distinct, and so are the $\beta_j$.
+The exact identity
+\begin{equation}\label{eq:local}
+ F_{ij}=\kappa^{-1}d_i e_j(\alpha_i-\beta_j)
+\end{equation}
+holds with the chosen row representatives. Moreover,
+\begin{equation}\label{eq:incidence}
+ \alpha_i(Q)=\beta_j(Q)
+ \quad\Longleftrightarrow\quad Q=A_i+B_j+C.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+In each of the following determinants the four points are distinct;
+the only pair with the same tag is $g_0,w_0$, which are distinct
+because $G\neq O$. The tag of the sum is as follows:
+\[
+\begin{array}{c|c}
+\text{determinant}&\text{tag of the sum}\\ \hline
+\det(\vect g,\vect w,\vect c,\vect q)&2T+2S\\
+\det(\vect a_i,\vect w,\vect c,\vect q)&2T+S\\
+\det(\vect b_j,\vect w,\vect c,\vect q)&S\\
+\det(\vect a_i,\vect a_{i'},\vect c,\vect q),\ i\neq i'&2T\\
+\det(\vect b_j,\vect b_{j'},\vect c,\vect q),\ j\neq j'&-2T
+\end{array}
+\]
+Independence of $T,S$ makes every listed tag nonzero. The group sum
+cannot therefore be $O$, so Lemma~\ref{lem:quartic} proves that all
+five types of determinants are nonzero.
+
+For an alternating form of rank two with $\kappa\neq0$,
+\[
+ J=\frac{(J\vect g)(J\vect w)^{\mathsf t}
+            -(J\vect w)(J\vect g)^{\mathsf t}}{\kappa}.
+\]
+This follows by choosing a basis of its two-dimensional quotient;
+both sides have the same values on $\vect g,\vect w$ and vanish
+on the kernel. Multiplying by $\vect a_i^{\mathsf t}$ and
+$\vect b_j$ proves \eqref{eq:local}. The same identity applied to
+two rows in one list, together with the last two nonvanishing
+determinants, proves internal distinctness.
+
+Finally the points $a_i,b_j,c_0,q_Q$ have the four distinct tags
+$T,-T,S,-S$. Their sum is $A_i+B_j+C-Q$. The hyperplane
+criterion and \eqref{eq:local} give \eqref{eq:incidence}.
+\end{proof}
+
+\begin{remark}[Row scales]\label{rem:scales}
+If the six types of rows are rescaled, respectively, by nonzero scalars
+\[
+ \lambda_i,\quad\mu_j,\quad\lambda_c,\quad
+ \lambda_q,\quad\lambda_w,\quad\lambda_g,
+\]
+then both node lists are multiplied by the common scalar
+$\lambda_g/\lambda_w$. The quantities $d_i,e_j,\kappa$ have
+their full determinant scales. For example,
+$d_i$ is multiplied by $\lambda_i\lambda_w\lambda_c\lambda_q$,
+and $\kappa$ by $\lambda_g\lambda_w\lambda_c\lambda_q$.
+The right side of \eqref{eq:local} is therefore multiplied by
+$\lambda_i\mu_j\lambda_c\lambda_q$, exactly the scale of $F_{ij}$.
+In particular, for subsets $I,L$,
+\begin{equation}\label{eq:rawproduct}
+ \prod_{i\in I,j\in L}F_{ij}
+  =\kappa^{-|I||L|}
+   \left(\prod_{i\in I}d_i\right)^{|L|}
+   \left(\prod_{j\in L}e_j\right)^{|I|}
+   \prod_{i\in I,j\in L}(\alpha_i-\beta_j).
+\end{equation}
+All prefactors are nonzero at subgroup queries. None can be
+discarded when an exact value, rather than only its zero set, is needed.
+\end{remark}
+
+The construction thus supplies one chart valid at every point of
+$\Gamma$. Elliptic addition constructs $q_Q=-Q-S$ from the supplied
+point $Q$, including $Q=O$; a scalar label of $Q$ is not an input.
+Outside $\Gamma$, the nodes are understood as rational functions and
+may have poles.
+
+\section{The rational Cauchy transition and its minors}\label{sec:matrix}
+
+In this section, let $\alpha=(\alpha_1,\ldots,\alpha_r)$ and
+$\beta=(\beta_1,\ldots,\beta_r)$ be any internally distinct lists
+over a field. Cross-list coincidences are allowed. Define
+\[
+ A(Z)=\prod_i(Z-\alpha_i),\qquad B(Z)=\prod_j(Z-\beta_j),\qquad
+ V(\alpha)=\prod_{i<i'}(\alpha_{i'}-\alpha_i).
+\]
+The total rational Cauchy transition is
+\begin{equation}\label{eq:K}
+ \KK(\alpha,\beta)_{ij}
+   =\frac{\prod_{\ell\neq j}(\alpha_i-\beta_\ell)}
+          {A'(\alpha_i)}.
+\end{equation}
+Only within-list differences are inverted. For the projected lists
+of Section~\ref{sec:projection}, Proposition~\ref{prop:total} makes
+this a defined value at every subgroup query, including every
+incidence coincidence.
+
+\begin{proposition}[Classical interpolation identities]\label{prop:composition}
+For any third internally distinct list $\gamma$ of the same length,
+\begin{align}
+ \KK(\alpha,\beta)\KK(\beta,\gamma)&=\KK(\alpha,\gamma),\\
+ \KK(\alpha,\beta)^{-1}&=\KK(\beta,\alpha),\\
+ \det\KK(\alpha,\beta)&=\frac{V(\beta)}{V(\alpha)}.
+ \label{eq:detK}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Let $\mathsf V(\alpha)_{ij}=\alpha_i^{j-1}$ and
+$\mathsf W(\alpha)=\diag(A'(\alpha_i)^{-1})\mathsf V(\alpha)$.
+The $j$th Lagrange polynomial for the $\beta$ list is
+$\prod_{\ell\neq j}(Z-\beta_\ell)/B'(\beta_j)$.
+Evaluation at $\alpha_i$, followed by multiplication by $B'(\beta_j)$
+and division by $A'(\alpha_i)$, proves
+\begin{equation}\label{eq:factorW}
+ \KK(\alpha,\beta)=\mathsf W(\alpha)\mathsf W(\beta)^{-1}.
+\end{equation}
+This argument uses no inverse of a cross-list difference.
+Composition and inversion follow. Finally,
+\[
+ \prod_i A'(\alpha_i)=(-1)^{r(r-1)/2}V(\alpha)^2,
+\]
+so taking determinants in \eqref{eq:factorW} gives \eqref{eq:detK}.
+\end{proof}
+
+For subsets $I,J\subset\{1,\ldots,r\}$ of equal size $k$, use
+their inherited order and write
+$M_{I,J}=\det\KK(\alpha,\beta)_{I,J}$, with $M_{\varnothing,\varnothing}=1$.
+
+\begin{theorem}[Total minor formula]\label{thm:minor}
+For $0\leq k\leq r$,
+\begin{equation}\label{eq:minor}
+ M_{I,J}
+ =\varepsilon_{I,J}
+     \prod_{i\in I,j\notin J}(\alpha_i-\beta_j),\qquad
+ \varepsilon_{I,J}
+ =(-1)^{k(k-1)/2}
+    \frac{V(\alpha_I)V(\beta_J)}{\prod_{i\in I}A'(\alpha_i)}.
+\end{equation}
+For the elliptic projected lists, $\varepsilon_{I,J}$ is nonzero
+at every subgroup query. Consequently the subgroup zero set is
+exactly
+\begin{equation}\label{eq:minorzeros}
+ \{A_i+B_j+C:i\in I,\ j\notin J\}.
+\end{equation}
+The identity preserves all incidence multiplicities.
+\end{theorem}
+
+\begin{proof}
+First take independent indeterminates with no cross-list equality.
+Put
+\[
+ D_i=\frac{B(\alpha_i)}{A'(\alpha_i)},\qquad
+ \KK_{ij}=\frac{D_i}{\alpha_i-\beta_j}.
+\]
+The Cauchy determinant gives
+\begin{equation}\label{eq:cauchydet}
+ \det\left(\frac1{\alpha_i-\beta_j}\right)_{i\in I,j\in J}
+ =(-1)^{k(k-1)/2}
+   \frac{V(\alpha_I)V(\beta_J)}
+        {\prod_{i\in I,j\in J}(\alpha_i-\beta_j)}.
+\end{equation}
+For completeness, after multiplying its left side by the complete
+cross product, the result is a polynomial alternating in each list,
+of degree $k(k-1)$. It is therefore a constant times the two
+Vandermondes. Setting the last row variable equal to the last column
+variable in this polynomial gives the recursion
+$c_k=(-1)^{k-1}c_{k-1}$ for that constant, with $c_1=1$.
+This proves \eqref{eq:cauchydet}, including its sign.
+
+Multiplication by $\prod_{i\in I}D_i$ cancels the selected cross
+factors and proves \eqref{eq:minor}. After clearing the denominators
+$\prod_{i\in I}A'(\alpha_i)$, it is a polynomial identity with integer
+coefficients. It therefore remains valid over every field and at
+every cross-list coincidence. Internal distinctness makes its remaining
+denominators nonzero. For the elliptic lists,
+\eqref{eq:incidence} identifies its subgroup zeros. Each cross
+incidence is simple: in \eqref{eq:hyperplane}, the four points for
+$a_i,b_j,c_0$ have distinct tags, and the fourth is the corresponding
+query point. Repeated equal pair sums therefore add their zero
+multiplicities, rather than cancel them.
+\end{proof}
+
+Combining \eqref{eq:rawproduct} and \eqref{eq:minor} gives the exact
+raw incidence product
+\begin{equation}\label{eq:rawminor}
+ \prod_{i\in I,j\notin J}F_{ij}
+ =\kappa^{-k(r-k)}
+   \left(\prod_{i\in I}d_i\right)^{r-k}
+   \left(\prod_{j\notin J}e_j\right)^k
+   \varepsilon_{I,J}^{-1}M_{I,J}.
+\end{equation}
+Every prefactor is a unit at a subgroup query. Under the row
+rescalings of Remark~\ref{rem:scales}, all differences in
+\eqref{eq:K} receive the same factor; it occurs $r-1$ times in both
+numerator and denominator. Thus $\KK$ and its minors are independent
+of those rescalings, while \eqref{eq:rawminor} retains the original
+incidence-row scales exactly.
+
+\begin{remark}
+The full determinant \eqref{eq:detK} is nonzero at every subgroup
+query, even when $\prod_{i,j}(\alpha_i-\beta_j)$ vanishes.
+Indeed, $\prod_i B(\alpha_i)=\prod_i A'(\alpha_i)\prod_iD_i$.
+The row factors $D_i$ contain the cross-incidence product.
+The normalized composition identity does not evaluate that product
+by evaluating the full determinant alone.
+\end{remark}
+
+\section{The exact divisor of every minor}\label{sec:divisors}
+
+Return to the elliptic hypotheses of Section~\ref{sec:projection}.
+Define the following points, treating repeated occurrences as repeated
+divisor terms:
+\begin{align}
+ Z_{ij}&=A_i+B_j+C,&
+ U_j&=B_j+C+S,\label{eq:families1}\\
+ W_i&=A_i+C-T+S,&
+ P_{ii'}&=A_i+A_{i'}+C-T\quad(i<i'),\label{eq:families2}\\
+ R_{jj'}&=B_j+B_{j'}+C+T\quad(j<j').&&
+ \label{eq:families3}
+\end{align}
+Their tags are respectively $0,S,-T+S,-T,T$. These five tags are
+distinct. In particular, every point in the last four families lies
+outside $\Gamma$.
+
+\begin{lemma}[Divisors of node differences]\label{lem:differences}
+There is one divisor $\mathcal C$ of degree one, independent of
+the selected indices, such that
+\begin{align}
+ \divisor(\alpha_i-\alpha_{i'})
+    &=\mathcal C+[P_{ii'}]-[W_i]-[W_{i'}],\label{eq:AA}\\
+ \divisor(\beta_j-\beta_{j'})
+    &=\mathcal C+[R_{jj'}]-[U_j]-[U_{j'}],\label{eq:BB}\\
+ \divisor(\alpha_i-\beta_j)
+    &=\mathcal C+[Z_{ij}]-[W_i]-[U_j].\label{eq:AB}
+\end{align}
+Here the first two identities use distinct indices, with the point
+notation extended symmetrically if their order is reversed.
+Explicitly,
+\begin{equation}\label{eq:commonframe}
+ \mathcal C=[-g_0-S]+[g_0+w_0+c_0-S]-[-w_0-S].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First use the moving point $q$ itself as variable. For fixed
+distinct points $u,v,c_0$, the canonical determinant
+$s_{u,v,c_0}(q)=\det(\phi(u),\phi(v),\phi(c_0),\phi(q))$
+has rational divisor
+\[
+ [u]+[v]+[c_0]+[-u-v-c_0]-4[O].
+\]
+This is \eqref{eq:hyperplane}, expressed as a rational function
+using the section basis $1,x,y,x^2$. It remains valid when the
+fourth point is $O$ or coincides with another zero.
+
+For the projection node associated with a point $u$, write
+$\alpha_u=s_{u,g_0,c_0}/s_{u,w_0,c_0}$.
+The rank-two identity gives
+\[
+ \alpha_u-\alpha_v
+ =\frac{s_{g_0,w_0,c_0}\,s_{u,v,c_0}}
+        {s_{u,w_0,c_0}\,s_{v,w_0,c_0}}.
+\]
+Taking divisors and canceling common terms gives
+\begin{align*}
+ \divisor_q(\alpha_u-\alpha_v)
+   ={}&[g_0]+[-g_0-w_0-c_0]+[-u-v-c_0]\\
+      &-[w_0]-[-u-w_0-c_0]-[-v-w_0-c_0].
+\end{align*}
+All determinants here are nonzero rational functions; the fixed
+triples have distinct points. Substitution $q=-Q-S$ transports
+a divisor point $q_*$ to $Q_*=-q_*-S$. The three common terms
+give \eqref{eq:commonframe}. For $u=a_i$, the remaining single-list
+term becomes $W_i$; for $u=b_j$, it becomes $U_j$.
+The pair term becomes $P_{ii'}$, $R_{jj'}$, or $Z_{ij}$, according
+to the two types of points. This proves all three identities.
+\end{proof}
+
+\begin{theorem}[Exact minor divisor and common pole divisor]\label{thm:divisor}
+For $I,J\subset\{1,\ldots,r\}$ with $|I|=|J|=k$,
+\begin{align}
+ \divisor M_{I,J}={}&
+  \sum_{i\in I,j\notin J}[Z_{ij}]
+  +\sum_{\substack{j<j'\\j,j'\in J}}[R_{jj'}]
+  +k\sum_{i=1}^r[W_i]-\sum_{i\in I}[W_i]\notag\\
+ &-\sum_{\substack{i<i'\\\{i,i'\}\cap I\neq\varnothing}}[P_{ii'}]
+  -k\sum_{j=1}^r[U_j]+\sum_{j\in J}[U_j].
+ \label{eq:exactdivisor}
+\end{align}
+The empty minor has divisor zero. Every minor is a nonzero rational
+function and has pole degree
+\begin{equation}\label{eq:poledegree}
+ \deg\pole M_{I,J}=\frac{k(4r-k-3)}2.
+\end{equation}
+Define
+\begin{equation}\label{eq:Pr}
+ \mathcal P_r=
+   \sum_{i<i'}[P_{ii'}]+(r-1)\sum_{j=1}^r[U_j].
+\end{equation}
+Then
+\begin{equation}\label{eq:series}
+ M_{I,J}\in L(\mathcal P_r),\qquad
+ \deg\mathcal P_r=\frac{3r(r-1)}2,
+\end{equation}
+and the full determinant has pole divisor exactly $\mathcal P_r$.
+\end{theorem}
+
+\begin{proof}
+Every factor in the minor formula \eqref{eq:minor} is a nonzero
+rational function. This follows for within-list differences from
+Proposition~\ref{prop:total}, and for cross differences from the
+nonzero hyperplane section in Lemma~\ref{lem:differences}.
+Thus no minor vanishes identically.
+
+Apply Lemma~\ref{lem:differences} to \eqref{eq:minor}.
+The coefficient of the common divisor $\mathcal C$ is
+\[
+ \frac{k(k-1)}2+\frac{k(k-1)}2-k(r-1)+k(r-k)=0.
+\]
+For an $A$--$A$ pair, the denominator
+$\prod_{i\in I}A'(\alpha_i)$ counts the pair twice if both
+endpoints are in $I$, once if exactly one is in $I$, and not
+at all otherwise. The factor $V(\alpha_I)$ restores one copy
+in the first case. Its net coefficient is therefore $-1$ precisely
+when the pair meets $I$. A $B$--$B$ pair has coefficient $+1$
+precisely when both endpoints are in $J$. The cross terms are
+exactly the rectangle $I\times J^c$.
+
+For the single-list terms, a point $W_i$ with $i\in I$ receives
+$r-1$ positive contributions from the negative $A$--$A$ pairs
+and $r-k$ negative contributions from the cross rectangle.
+Its coefficient is $k-1$. If $i\notin I$, exactly $k$ selected
+pairs meet $i$, giving coefficient $k$. A point $U_j$ has
+coefficient $-(k-1)$ if $j\in J$, from the $B$--$B$ pairs,
+and coefficient $-k$ otherwise, from the cross rectangle.
+This proves \eqref{eq:exactdivisor}, including all multiplicities.
+
+For $k\geq1$, its positive terms have tags $0,T,-T+S$, and
+its negative terms have tags $-T,S$. These sets of tags are
+disjoint, so there is no positive/negative cancellation.
+There are
+\[
+ \binom r2-\binom{r-k}2=\frac{k(2r-k-1)}2
+\]
+$A$--$A$ pairs meeting $I$. The negative $U$ multiplicities total
+$kr-k$. Their sum is \eqref{eq:poledegree}.
+Repeated pair sums do not alter this count, since their divisor
+multiplicities add.
+
+Each indexed $A$--$A$ pair appears negatively at most once,
+and each indexed $U_j$ has pole multiplicity at most $r-1$.
+For the latter assertion, if $k=r$ its multiplicity is $r-1$,
+whereas if $k<r$ it is at most $k\leq r-1$.
+This proves $\pole M_{I,J}\leq\mathcal P_r$.
+When $k=r$, every pair occurs and every $U_j$ has multiplicity
+$r-1$, so equality holds. The case $k=0$ is the constant one.
+\end{proof}
+
+The exact divisor makes explicit why the degree is independent of
+the choice of the projection helper $g_0$ within the stated frame:
+all terms of its common divisor \eqref{eq:commonframe} cancel.
+The divisor retains the dependence on the other fixed geometric
+data and on the indexed lists.
+
+\section{Linear combinations, determinant readouts, and representation size}
+\label{sec:combinations}
+
+\begin{corollary}[All constant minor combinations]\label{cor:combinations}
+Let
+\[
+ F(Q)=\sum_{\substack{I,J\\|I|=|J|}}c_{I,J}M_{I,J}(Q),
+ \qquad c_{I,J}\in k.
+\]
+If $F$ is not the zero rational function, it has at most
+$3r(r-1)/2$ distinct geometric zeros, and hence at most that
+many distinct zeros in $\Gamma$.
+The assertion applies to $\det(A+B\KK(Q))$ for arbitrary
+constant $r\times r$ matrices $A,B$, and to every coefficient
+of the characteristic polynomial of $\KK$, unless the specified
+function is identically zero.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:divisor} places every minor in the vector space
+$L(\mathcal P_r)$. Their constant combinations belong to that same
+space. A nonzero rational function on a smooth projective curve has
+zero and pole divisors of equal degree, giving the bound.
+The pole support is disjoint from $\Gamma$, so all subgroup values
+are defined.
+
+For the determinant assertion, write
+\[
+ A+B\KK=[\,A\ \ B\,]\begin{pmatrix}I_r\\\KK\end{pmatrix}.
+\]
+Cauchy--Binet expands its determinant as a constant linear
+combination of minors of the stacked matrix. Expanding along the
+selected identity rows reduces each such minor, up to a sign, to
+a square minor of $\KK$. Characteristic coefficients are sums
+of principal minors, or follow by taking $A=zI_r$, $B=-I_r$
+and comparing powers of $z$.
+\end{proof}
+
+No assertion about zeros of individual summands is needed. For
+example, if a nonconstant minor $M$ is nonzero at a point $Q_*$,
+the function $M-M(Q_*)$ vanishes there although neither summand
+does. The common pole divisor accounts for such additional zeros.
+
+\begin{corollary}[Coefficients with a bounded pole divisor]
+\label{cor:polynomial}
+Let $\mathcal E$ be an effective divisor disjoint from $\Gamma$.
+If every coefficient $c_{I,J}$ lies in $L(\mathcal E)$, then
+$F\in L(\mathcal P_r+\mathcal E)$.
+More generally, a polynomial of total degree at most $e$ in
+the minors, with coefficients in $L(\mathcal E)$, belongs to
+$L(e\mathcal P_r+\mathcal E)$. Unless it is identically zero,
+its number of distinct subgroup zeros is at most
+\[
+ \frac{3er(r-1)}2+\deg\mathcal E.
+\]
+\end{corollary}
+
+\begin{proof}
+The pole divisor of a product is at most the sum of the pole
+divisors of its factors. Each monomial therefore has poles
+bounded by $e\mathcal P_r+\mathcal E$. The sum has the same
+bound, and the equality of total zero and pole degrees finishes
+the proof.
+\end{proof}
+
+\begin{proposition}[A bound for a materialized node representation]
+\label{prop:size}
+Suppose a source from Corollary~\ref{cor:combinations} vanishes
+at $M$ distinct subgroup points and is nonzero at at least one
+other subgroup point. Then
+\begin{equation}\label{eq:sizebound}
+ \frac{3r(r-1)}2\geq M,\qquad
+ r\geq\left\lceil\frac{1+\sqrt{1+8M/3}}2\right\rceil.
+\end{equation}
+The same statement holds if its values are multiplied by an
+everywhere finite and nonzero factor on $\Gamma$.
+An implementation required to materialize both lists of $r$ node
+coordinates incurs $\Omega(r)$ scalar-coordinate writes.
+\end{proposition}
+
+\begin{proof}
+The specified nonzero value certifies that the rational source is
+not identically zero. Corollary~\ref{cor:combinations} proves the
+first inequality, and solving it proves the second.
+Multiplication by a nonzero finite factor preserves the subgroup
+zero set. Materializing $2r$ scalar coordinates requires at least
+that many coordinate writes in the stated representation.
+\end{proof}
+
+The write bound assumes that the node lists are materialized.
+It is not a lower bound for arbitrary compressed descriptions or
+arithmetic circuits. A single minor has the sharper support count
+$k(r-k)\leq r^2/4$ from \eqref{eq:minorzeros}; the larger common
+pole budget is what permits arbitrary constant sums of minors.
+Unrestricted query-dependent coefficients and unbounded-degree
+nonlinear functions of the minors do not satisfy the hypotheses
+of Corollary~\ref{cor:polynomial}.
+
+\section{Complete lists and reflection determinants}\label{sec:reflection}
+
+\subsection{The total transition becomes a permutation}
+
+Use the complete lists indexed by $\Gamma$:
+$A_R=R$ and $B_U=U$. For a subgroup query $Q$, define
+\[
+ R_Q=Q-C,\qquad
+ \rho_Q(R)=R_Q-R,\qquad
+ R_0=[2^{-1}\bmod n]R_Q.
+\]
+The point $R_0$ is obtained by a public scalar multiplication of
+the supplied point $R_Q$. It does not require a scalar label of $Q$.
+
+\begin{proposition}[Complete reflection permutation]\label{prop:permutation}
+At every $Q\in\Gamma$, including $O$,
+\begin{equation}\label{eq:permutation}
+ \KK_Q(R,U)=
+ \begin{cases}
+ 1,&U=\rho_Q(R),\\
+ 0,&U\neq\rho_Q(R).
+ \end{cases}
+\end{equation}
+This permutation has the unique fixed point $R_0$ and
+$(n-1)/2$ unordered two-cycles.
+\end{proposition}
+
+\begin{proof}
+By \eqref{eq:incidence}, $\alpha_R(Q)=\beta_U(Q)$ exactly
+when $R+U+C=Q$. This gives a bijective matching of the two
+internally distinct lists. Their monic node polynomials are
+therefore equal. In \eqref{eq:K}, an unmatched column leaves
+the matched zero factor in the numerator, giving zero.
+In the matched column the numerator is $B'(\beta_U)$, equal
+to $A'(\alpha_R)$; it is nonzero, giving one.
+The relation $\rho_Q^2=1$ is immediate. Its fixed-point
+equation is $2R=R_Q$, with the unique solution $R_0$ because
+$n$ is odd.
+\end{proof}
+
+Equation \eqref{eq:permutation} is an identity at subgroup
+queries. It does not identify the matrix-valued rational function
+on the whole elliptic curve with a fixed permutation matrix.
+
+\subsection{An elementary determinant-to-norm identity}
+
+Let $d\in k(E)$ be a supplied rational function regular at
+every point of $\Gamma$, allowing zero values. Put
+\begin{align}
+ D&=\diag(d(R))_{R\in\Gamma},&
+ d_0&=d(R_0),\\
+ g_Q(P)&=d(P)d(R_Q-P),&
+ \mathcal N_Q(z)&=\prod_{P\in\Gamma}(1-zg_Q(P)),\label{eq:norm}\\
+ \mathcal D_Q(t)&=\det(I+tD\KK_Q).&&
+\end{align}
+These definitions specify finite polynomials; they do not assert
+that their full point lists or coefficient lists have been
+constructed. Reflection is an automorphism, so if the pole
+degree of $d$ is at most $d_*$, that of $g_Q$ is at most
+$2d_*$. This degree bound alone does not supply a low-cost
+producer for $\mathcal N_Q$.
+
+\begin{theorem}[Reflection determinant from a complete norm]
+\label{thm:norm}
+In the formal power-series ring $k[[t]]$,
+\begin{equation}\label{eq:detnorm}
+ \mathcal D_Q(t)
+  =(1+td_0)
+    \sqrt{\frac{\mathcal N_Q(t^2)}{1-t^2d_0^2}},
+\end{equation}
+where the square root is the unique series with constant term one.
+That square root is a polynomial in $t$ of degree at most $n-1$.
+The identity holds for every $Q\in\Gamma$, including $Q=O$,
+$Q=C$, and $d_0=0$.
+
+For a requested order $\ell\geq0$, put $v=\lfloor\ell/2\rfloor$.
+Given the actual coefficient vector of
+$\mathcal N_Q(z)\bmod z^{v+1}$ and the value $d_0$, one can compute
+$\mathcal D_Q(t)\bmod t^{\ell+1}$ with $O(\ell^2)$ additional
+operations in $k$. Only the fixed nonzero scalar $2$ is divided
+by in the square-root step.
+\end{theorem}
+
+\begin{proof}
+Order the indices into the fixed point and the two-cycles of
+$\rho_Q$. A simultaneous permutation of rows and columns does
+not change the determinant. The fixed point contributes $1+td_0$.
+For a two-cycle $\{P,\rho_Q(P)\}$, the block determinant is
+\[
+ \det\begin{pmatrix}
+ 1&td(P)\\ td(\rho_Q(P))&1
+ \end{pmatrix}
+ =1-t^2d(P)d(\rho_Q(P)).
+\]
+Define a polynomial with one factor for each unordered two-cycle:
+\[
+ B_Q(z)=
+ \prod_{\substack{\{P,\rho_Q(P)\}\\P\neq R_0}}
+       (1-zg_Q(P)).
+\]
+Since $g_Q$ is constant on each two-cycle,
+\begin{equation}\label{eq:pairfactor}
+ \mathcal D_Q(t)=(1+td_0)B_Q(t^2),\qquad
+ \mathcal N_Q(z)=(1-zd_0^2)B_Q(z)^2.
+\end{equation}
+These polynomial identities imply \eqref{eq:detnorm}. The
+constant term of $B_Q$ is one, and its degree is at most
+$(n-1)/2$. In odd characteristic a formal square root with
+constant term one is unique, as is also proved by the coefficient
+recurrence below. No nonzero assumption on $d(P)$ was used.
+
+For the coefficient construction, divide the supplied norm jet
+by $1-zd_0^2$, which has constant term one, obtaining
+$s(z)=1+\sum_{j=1}^v s_jz^j$. This division can be performed by
+$s_j=N_j+d_0^2s_{j-1}$, where $N_j=[z^j]\mathcal N_Q$.
+Set
+\begin{equation}\label{eq:sqrt}
+ b_0=1,\qquad
+ b_j=\frac{s_j-\sum_{i=1}^{j-1}b_i b_{j-i}}2
+ \quad(1\leq j\leq v).
+\end{equation}
+Comparing coefficients proves successively that
+$(\sum_{j=0}^v b_jz^j)^2=s(z)\bmod z^{v+1}$, and proves
+uniqueness. Thus
+$[t^{2j}]\mathcal D_Q=b_j$ and
+$[t^{2j+1}]\mathcal D_Q=d_0b_j$ whenever those coefficients
+are requested. The convolutions in \eqref{eq:sqrt} use
+$O(v^2)$ operations. The recurrence uses no factorial and no
+inverse of $n$, and remains valid when the requested order
+reaches or exceeds the characteristic.
+\end{proof}
+
+\subsection{The supplied-input cost}
+
+The last theorem is a reduction from an actual complete norm jet.
+Its computational input includes a representation of the mark $d$,
+its coefficients, a way to evaluate it at $R_0$, and evidence that
+it is regular on $\Gamma$. Any displayed rational denominator used
+for evaluation must either be nonzero at the requested points or
+come with a separately constructed local evaluation there.
+The same requirement applies to the reflected source $g_Q$.
+
+If these preparations cost $C_{\rm source}$, construction of the
+actual norm jet costs $C_{\rm norm}(Q,v)$, evaluation of $d_0$
+costs $C_{\rm eval}$, and construction of $R_0$ costs $C_{\rm point}$,
+the total bound furnished by the reduction is
+\[
+ C_{\rm source}+C_{\rm norm}(Q,v)
+   +C_{\rm eval}+C_{\rm point}+O(\ell^2).
+\]
+Here $C_{\rm point}$ can use an ordinary $O(\log n)$ sequence
+of elliptic group operations. Those operations and the arithmetic
+representation of $k$ retain their own costs. A query-dependent
+mark can also be used after fixing $Q$, provided its coefficients
+and all the same evaluation data are supplied and charged.
+No general polylogarithmic producer for the norm jet is assumed.
+
+The reflection identity shows why the number of rows in a
+descriptive matrix does not, by itself, bound the cost of evaluating
+its determinant. Conversely, the supplied norm jet is substantive
+input; the square-root recurrence does not construct that input.
+
+\section*{Contribution disclosure}
+
+ChatGPT is an AI system that assisted with the organization,
+algebraic checking, and English drafting of this manuscript.
+
+\begin{thebibliography}{9}
+
+\bibitem{PZ}
+V. Prokofev and A. Zabrodin,
+\emph{Elliptic Cauchy matrices}, arXiv:2305.02837.
+\url{https://arxiv.org/abs/2305.02837}.
+
+\bibitem{Milne}
+J. S. Milne,
+\emph{Elliptic Curves}, second edition, World Scientific, 2021.
+\url{https://www.jmilne.org/math/Books/EC2.pdf}.
+
+\end{thebibliography}
+\end{document}

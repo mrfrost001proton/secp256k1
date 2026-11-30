@@ -1,0 +1,442 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\divi}{\operatorname{div}}
+\newcommand{\ord}{\operatorname{ord}}
+\title{Elliptic interval products:\\reflected excess, signed root labels, and quotient normalization}
+\author{\texttt{mrfrost001@protonmail.com}\and ChatGPT}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We record three explicit constructions for elliptic interval products.
+A centered rectangular schedule represents an interval predicate while
+retaining reflected excess as repeated roots; its width is minimal within
+the specified rectangular family. At simple roots, deforming the generator
+recovers a signed root label from a ratio of first derivatives, with a
+necessary distinction between a local half-point and an integer scalar
+representative. Finally, a translated symmetric interval quotient has an
+explicit reduced divisor and admits a canonical normalization in the
+degree-three etale algebra of nonzero two-torsion. The constructions are
+applications of elliptic addition, product/remainder trees, and Miller
+functions. We distinguish predicates, simple-root labels, and normalized
+rational functions, and include the preparation and representation costs.
+\end{abstract}
+
+\section{Scope and standard tools}
+Let $E/k$ be a smooth elliptic curve. When short Weierstrass coordinates
+are used, the characteristic is greater than three. A finite-field
+zero test is a function of values: for $z\in\F_q$ it is
+$1-z^{q-1}$. It does not specify the derivative of a geometric family.
+
+The product-evaluation framework of Bernstein, De Feo, Leroux, and
+Smith~\cite{BFLS} evaluates structured elliptic products using index
+systems and polynomial arithmetic. Their framework also permits
+coefficient-algebra extensions and derivatives. Otsuki, Onuki, and
+Takagi~\cite{OOT} use redundant index systems and correct an excess
+product. Here the reflected excess is deliberately retained when only
+the zero set is wanted. Miller's divisor arithmetic~\cite{Miller} is the
+underlying method for the normalized quotient in Section~\ref{sec:quotient}.
+These standard methods are attributed throughout; none of the constructions
+below asserts an improvement in the general discrete-logarithm exponent.
+
+\section{A centered rectangle with reflected excess}\label{sec:rectangle}
+Let
+\[
+ E/\F_q:\ y^2=x^3+B,\qquad B\ne0,\qquad\operatorname{char}\F_q>3,
+\]
+and let $G\in E(\F_q)$ have odd order $N$. Fix
+$2\leq M\leq(N-1)/2$. The desired set is
+\[
+ I_M=\{[j]G:1\leq j\leq M\}.
+\]
+All half-integer indices below mean multiplication by the inverse of two
+in $\mathbb Z/N\mathbb Z$. Define
+\[
+ C=[(M+1)/2]G,\quad m=\lfloor M/2\rfloor,\quad
+ w=\lceil\sqrt{2m}\rceil,\quad u=\lfloor w/2\rfloor,\quad v=w-u,
+ \quad e=2uv-m.
+\]
+Thus $u,v\geq1$ and $0\leq e\leq m$. For the last inequality, if
+$w=2$ it is immediate; for $w\geq3$, minimality of $w$ gives
+$m>\lfloor(w-1)^2/2\rfloor$ and hence
+$e\leq w-1\leq m$.
+Set
+\[
+ L=\begin{cases}1-e,&M=2m+1,\\[1mm]1/2-e,&M=2m,\end{cases}
+ \]
+ \[
+ U_i=[L+(2i+1)v-1/2]G\ (0\leq i<u),
+ \quad V_j=[j+1/2]G\ (0\leq j<v).
+\]
+The $V_j$ are finite and nonzero. Their integer numerators satisfy
+$1\leq2j+1< N$, so none represents $O$.
+
+\begin{lemma}[Index coverage]\label{lem:coverage}
+Counting each occurrence separately, the indices of all $U_i-V_j$ and
+$U_i+V_j$ form precisely the interval
+\[
+ [L,L+2uv-1]
+ =\begin{cases}[1-e,m],&M=2m+1,\\[1mm]
+ [1/2-e,m-1/2],&M=2m.
+ \end{cases}
+\]
+After identifying an index with its negative, these are exactly the
+nonzero classes of $I_M-C$, with the possible origin added when $M$ is
+odd. Any excess occurrence repeats a desired class.
+\end{lemma}
+\begin{proof}
+For a fixed $i$, the difference indices run through
+$[L+2iv,L+(2i+1)v-1]$ and the sum indices through the immediately
+following block $[L+(2i+1)v,L+2(i+1)v-1]$. Successive rows give
+disjoint consecutive blocks.
+
+If $M=2m+1$, the centered target is $[-m,m]G$; the union of
+$[1-e,m]$ with its negative contains every nonzero target index and
+no index outside it. The origin can be added separately. If $M=2m$,
+the target indices are
+$\{\pm1/2,\pm3/2,\ldots,\pm(m-1/2)\}$, and the union of
+$[1/2-e,m-1/2]$ with its negative is exactly this set, since $e\leq m$.
+There is no modular identification beyond sign: the difference of two
+indices in the displayed centered ranges has absolute value less than
+$N$ after interpreting the common half-integral offset.
+\end{proof}
+
+\subsection{A homogeneous factor valid at exceptional cells}
+For finite abscissas $a,b$ put
+\begin{align}
+ \Phi(Z,W;a,b)={}&(a-b)^2Z^2
+ -2\{ab(a+b)+2B\}ZW\notag\\
+ &+\{a^2b^2-4B(a+b)\}W^2.\label{eq:Phi}
+\end{align}
+If $U,V$ are finite with distinct abscissas, the addition formulas give
+\begin{equation}\label{eq:factor}
+ \Phi(Z,W;x(U),x(V))=(x(U)-x(V))^2
+ \bigl(Z-x(U+V)W\bigr)\bigl(Z-x(U-V)W\bigr).
+\end{equation}
+For example, this follows by substituting the two chord slopes into
+the sum and product of $x(U+V)$ and $x(U-V)$; the resulting coefficients
+are those in \eqref{eq:Phi}.
+If $U=\pm V\ne O$, odd order gives $y(U)\ne0$, and the same
+homogeneous polynomial specializes to
+\begin{equation}\label{eq:diagonal}
+ \Phi(Z,W;a,a)=-4y(U)^2W\bigl(Z-x([2]U)W\bigr).
+\end{equation}
+The factor $W$ is the root at infinity. If $U=O$, define the cell by
+\begin{equation}\label{eq:infinite}
+ \Phi_O(Z,W;b)=(Z-bW)^2.
+\end{equation}
+This is also the coefficient of $a^2$ in \eqref{eq:Phi}, which is the
+homogeneous continuation in the first source coordinate. Each of these
+cell polynomials is nonzero and has the two intended projective roots,
+with multiplicity. No division by $a-b$ is used at a diagonal cell.
+
+Let $R(Z,W)$ be the product of all cell factors, using
+\eqref{eq:infinite} when needed, and multiply it by one additional
+factor $W$ if $M$ is odd. Given $P\in\Gamma=\langle G\rangle$,
+compute $P-C$ by the group law and choose its Kummer coordinates
+$[Z:W]=[x(P-C):1]$ or $[1:0]$ at the origin.
+
+\begin{theorem}[Total interval predicate and restricted width]\label{thm:rectangle}
+For every $P\in\Gamma$,
+\[
+ 1-R(Z,W)^{q-1}=\mathbf1_{I_M}(P).
+\]
+This value is independent of the chosen nonzero representative of
+$[Z:W]$. The width $u+v=w$ is least among rectangular constructions
+in which $u$ and $v$ source points supply at most $2uv$ Kummer root
+occurrences covering the $m$ required nonzero centered classes.
+\end{theorem}
+\begin{proof}
+The factor identities show that the zero set of $R$ is exactly the
+Kummer image of $I_M-C$, by Lemma~\ref{lem:coverage}. The centered
+target is stable under negation, so its inverse image under the
+Kummer map is exactly the target itself. A nonzero homogeneous
+coordinate rescaling multiplies $R$ by a nonzero scalar and hence
+preserves its zero test. Fermat's identity proves the predicate.
+
+Any rectangle in the specified family needs $2uv\geq m$. Since
+$2uv\leq(u+v)^2/2$, its width is at least $\lceil\sqrt{2m}\rceil$.
+The balanced construction realizes that width and covers the required
+classes, proving the restricted minimum.
+\end{proof}
+
+For evaluation, form the degree-at-most-$2v$ polynomial
+\[
+ H(A)=\prod_{j=0}^{v-1}\Phi(Z,W;A,x(V_j))
+\]
+by a product tree and evaluate it at the finite $x(U_i)$ by monic
+remainder trees. The contribution of an infinite $U_i$ is the coefficient
+of the \emph{declared} degree $2v$, including when specialization lowers
+the actual degree. Repeated evaluation abscissas do not invalidate a
+monic remainder tree. With a polynomial multiplication cost
+$\mathsf M(t)$, this gives
+$O(\mathsf M(u+v)\log(u+v))$ field operations for the polynomial work,
+plus $O(u+v)$ products and an $O(\log q)$ zero test. Preparing the
+public progressions costs $O(u+v+\log N)$ group operations, and a
+retained tree uses $O((u+v)\log(u+v))$ field words. These are
+field-operation statements, not bit counts. They are compatible with
+the standard square-root product framework; width minimality is not
+a general arithmetic-time lower bound.
+
+\section{Signed labels from a genuine generator deformation}\label{sec:labels}
+Let $E/\F_p:y^2=f(x)$ be a smooth short Weierstrass curve,
+$p>3$, and let $G$ have odd order $N$. Fix $1\leq h<N/2$.
+The invariant vector field is
+\[
+ Dx=2y,\qquad Dy=f'(x).
+\]
+Over $\F_p[\epsilon]/(\epsilon^2)$ let $G_\epsilon$ be the
+first-order deformation of $G$ with tangent $D_G$. It need not be
+$N$-torsion over this coefficient algebra. Let $\Lambda(\epsilon)$
+be a unit and define
+\[
+ R(T,\epsilon)=\Lambda(\epsilon)
+       \prod_{r=1}^h\bigl(T-x([r]G_\epsilon)\bigr).
+\]
+
+\begin{theorem}[Simple-root label]\label{thm:label}
+If $Q=[s]G$ with $0<|s|\leq h$, then
+\begin{equation}\label{eq:label}
+ -\frac{R_\epsilon(x(Q),0)}{2y(Q)R_T(x(Q),0)}=s
+ \quad\text{in }\F_p.
+\end{equation}
+The denominator is nonzero. If also $2h<p$, the residue on the right
+has a unique representative in the prescribed signed interval
+$[-h,h]$.
+\end{theorem}
+\begin{proof}
+The roots $x([r]G)$, $1\leq r\leq h$, are distinct: equality of
+abscissas would give $r=r'$ or $r=-r'$ modulo $N$, and the latter
+is impossible in this range. The differential of multiplication by
+an integer $r$ sends $D_G$ to $rD_{[r]G}$. Thus the velocity of the
+root corresponding to $|s|$ is
+\[
+ 2|s|y([|s|]G)=2s y(Q).
+\]
+At $T=x(Q)$, differentiating the product leaves exactly one nonzero
+cofactor and gives $R_\epsilon=-2s y(Q)R_T$.
+The unit factor's derivative contributes a multiple of $R(T,0)$ and
+vanishes at the root. Also $R_T\ne0$, and $y(Q)\ne0$ because a
+nonidentity point of odd order is not two-torsion. This proves
+\eqref{eq:label}. The final assertion follows since two integers in
+$[-h,h]$ differ in absolute value by less than $p$.
+\end{proof}
+
+\subsection{Why the half-point lift matters}
+The group point $H=[(N+1)/2]G$ satisfies $[2]H=G$. The deformation
+$H_\epsilon$ satisfying $[2]H_\epsilon=G_\epsilon$ has tangent
+$D_H/2$, because multiplication by two is etale. Applying the fixed
+integer $(N+1)/2$ to $G_\epsilon$ instead gives tangent
+$(N+1)D_H/2$. The two differ by $ND_H/2$, which is generally nonzero
+in characteristic $p$. Scalar representatives that coincide on the
+finite subgroup therefore need not define the same infinitesimal
+construction. When $p\mid N$ this particular first-order discrepancy
+vanishes; the local condition $[2]H_\epsilon=G_\epsilon$ remains the
+appropriate definition.
+
+An evaluator used in Theorem~\ref{thm:label} must be a rational identity
+on the formal neighborhood, with every inverted denominator a unit.
+A finite-field value table, or a polynomial zero test obtained using
+$z^{p-1}$, does not certify this lift. The ring-extension feature of
+the product algorithm in~\cite{BFLS} supplies the standard framework
+when its unit hypotheses hold; the preparation of the source points,
+their tangent weights, and all polynomial operations is still charged.
+
+\begin{remark}[Repeated roots are a different contract]
+For $M=2$ in Section~\ref{sec:rectangle}, one has $u=v=1$, $e=1$,
+$U_0=O$, and $V_0=[1/2]G$. The product is
+$(Z-x(V_0)W)^2$. At its finite root both first derivatives of a
+coherent deformation vanish, and \eqref{eq:label} is a $0/0$
+expression. Its zero predicate is valid, but the simple-root label
+theorem cannot be applied to it. A higher-order construction requires
+its own proof.
+\end{remark}
+
+\section{A reduced divisor for translated quotients}\label{sec:quotient}
+In this section let $k$ be any field of characteristic different from two,
+and let
+\[
+ E/k:\ y^2=F(x)
+\]
+where $F$ is a monic separable cubic. Let $S\in E(k)$ have exact odd
+order $N\geq3$, and fix $1\leq h\leq(N-1)/2$. Define
+\[
+ f_h(P)=\prod_{j=1}^h(x(P)-x([j]S)),\qquad
+ J_r(P)=\frac{f_h(P+[r]S)}{f_h(P)}.
+\]
+The quotient is a rational function, with its regular projective values
+obtained after cancellation. Reduce $r$ modulo $N$ first; $J_0=1$.
+For $1\leq r<N$, put, in $\mathbb Z/N\mathbb Z$,
+\begin{gather*}
+ I=\{-h,\ldots,h\},\quad m=2h+1,\quad
+ \chi=\mathbf1_{r\in I},\quad d=\min(r,N-r,m,N-m),\\
+ v=2h+\chi,\qquad e=d-1+\chi,\\
+ Z=((I-r)\setminus I)\setminus\{-r\},\qquad
+ W=(I\setminus(I-r))\setminus\{0\}.
+\end{gather*}
+
+\begin{proposition}\label{prop:quotientdiv}
+The sets $Z,W$ have $e$ elements, are disjoint, and avoid $0,-r$.
+The reduced divisor is
+\begin{equation}\label{eq:quotientdiv}
+ \divi(J_r)=v[O]+\sum_{a\in Z}[[a]S]
+           -v[[-r]S]-\sum_{b\in W}[[b]S].
+\end{equation}
+Its polar degree is $v+e=2h+d-1+2\chi$.
+\end{proposition}
+\begin{proof}
+The functions $x-x([j]S)$ have divisors
+$[[j]S]+[[-j]S]-2[O]$, with distinct nonzero points. Consequently
+\[
+ \divi(f_h)=\sum_{a\in I}[[a]S]-m[O].
+\]
+Translate this formula by $[r]S$ and subtract it. The size of the
+intersection of a circular interval of length $m$ with its $r$-translate
+is $\max(0,m-r)+\max(0,m-(N-r))$. Thus each set difference has
+$d$ elements. The element $-r$ belongs to the first difference exactly
+when $\chi=0$, and $0$ belongs to the second in the same case.
+Removing them gives $e=d-1+\chi$ elements. The remaining coefficients
+at $O$ and $[-r]S$ are $m-1+\chi=v$ and $-v$. All the displayed
+positive and negative supports are disjoint, which proves the reduced
+formula and degree.
+\end{proof}
+
+\section{Normalization in the two-torsion algebra}
+Let
+\[
+ A_2=k[\alpha]/(F(\alpha)),\qquad T=(\alpha,0)\in E(A_2).
+\]
+This is a finite etale algebra of dimension three. It may be a product
+of fields. Let $C=-[r/2]S$, where division by two is in the odd-order
+group, and put $R=C+T$.
+
+\begin{theorem}[A scalar normalizer without selecting a root]\label{thm:normalizer}
+If $g\in k(E)^\times$ has divisor \eqref{eq:quotientdiv}, then
+$g(R)=\kappa\cdot1\in A_2$ for a scalar $\kappa\in k^\times$, and
+\[
+ J_r=g/\kappa.
+\]
+The scalar is obtained as the constant coefficient of the representative
+of $g(R)$ of degree less than three. No division by three or extraction
+of a cubic root is needed.
+\end{theorem}
+\begin{proof}
+Each geometric component of $T$ is a nonzero two-torsion point. Since
+$\langle S\rangle$ has odd order, $R$ lies outside this subgroup in
+every component. Therefore $f_h$ and $g$ are units at $R$.
+The identities $2C=-[r]S$ and $T=-T$ give
+$R+[r]S=-R$. As $f_h$ is even, $J_r(R)=1$.
+The function $g/J_r$ has zero divisor and hence is a constant
+$\kappa\in k^\times$ on the smooth projective geometrically integral
+curve. Evaluating at $R$ gives exactly $\kappa\cdot1$ in the entire
+etale algebra. The coefficient prescription follows after this scalar
+identity has been established.
+\end{proof}
+
+The point $R$ can be constructed in $A_2$ explicitly. If $C=(u,w)$,
+then
+\begin{equation}\label{eq:torsionadd}
+ R=\left(\alpha+\frac{F'(\alpha)}{u-\alpha},
+       -\frac{wF'(\alpha)}{(u-\alpha)^2}\right).
+\end{equation}
+Here $u-\alpha$ and $F'(\alpha)$ are units: separability proves the
+second assertion, and $F(u)=w^2\ne0$ proves the first. Formula
+\eqref{eq:torsionadd} follows from the chord formula and the exact
+cubic Taylor expansion of $F$ at $\alpha$; it uses no division by
+three and remains valid in characteristic three. If $C=O$, use $R=T$.
+The trace divided by three would be invalid in characteristic three;
+the scalar-coordinate rule in Theorem~\ref{thm:normalizer} avoids it.
+
+\section{Miller construction, total values, and cost}
+For points $A,B$ on a Weierstrass curve, a line divided by the vertical
+line at $A+B$ gives a Miller factor $g_{A,B}$ with
+\[
+ \divi(g_{A,B})=[A]+[B]-[A+B]-[O].
+\]
+Tangency uses the tangent line, $B=-A$ uses the vertical line at $A$,
+and an origin input contributes one. For an effective divisor
+$D=\sum n_P[P]$, repeated use of these factors constructs a function
+$F_D$ with
+\[
+ \divi(F_D)=D-[s_D]-(\deg D-1)[O],\qquad s_D=\sum[n_P]P.
+\]
+This formula follows inductively by adding divisors and their point
+sums. A repeated point of multiplicity $v$ can be incorporated by
+binary doubling and addition with $O(\log(v+1))$ factors, rather than
+listing all copies. Origin copies introduce no factors.
+
+Apply this to the positive and negative divisors in
+\eqref{eq:quotientdiv}. Their point sums agree, because the difference
+is the divisor of the already defined $J_r$. Thus $g=F_{D_+}/F_{D_-}$
+has the required divisor. The $v$ copies of $O$ cost no factors,
+the $v$ copies of $[-r]S$ cost $O(\log N)$, and the other points cost
+$O(e)$. Theorem~\ref{thm:normalizer} then fixes the constant.
+
+At an exceptional query point, evaluate each multiplicative factor by
+its local order and nonzero leading coefficient in a common parameter.
+Multiplication adds orders and multiplies leading coefficients;
+division subtracts orders and divides leading coefficients. The final
+value is zero, infinity, or the final coefficient according as the
+total order is positive, negative, or zero. This procedure never
+multiplies undefined intermediate projective values. A line has contact
+order at most three with a smooth cubic and a vertical line at most two,
+so bounded local expansions determine each factor. Ordinary smooth
+coordinate charts and the parameter $-x/y$ at $O$ provide these
+expansions. This is the classical local-unit form of Miller evaluation.
+The pair of order and leading coefficient is adequate for these
+multiplicative programs; it does not handle arbitrary sums with
+cancellation.
+
+The sets $Z,W$ are differences of circular intervals and can be generated
+as a bounded number of consecutive runs. Their seeds use $O(\log N)$
+group operations, and their enumeration uses $O(d)$ additions. The
+construction and evaluation therefore use $O(\log N+d)$ field
+operations in a model allowing unit inversions, zero tests, and the
+stated group-coordinate operations. Evaluating over an extension field
+is charged in that field. Reduction of a long input integer $r$, the
+certification of the order $N$, variable jet precision, and storage of
+the resulting program are additional tasks. The program has
+$O(\log N+d)$ factors; a streaming evaluation can use bounded
+accumulator storage without eliminating the program's storage cost.
+
+For the maximal interval $h=(N-1)/2$, one has $d=e=0$, $v=N$ and
+\[
+ \divi(J_r)=N[O]-N[[-r]S].
+\]
+This special case has an $O(\log N)$ Miller construction. The cost for
+general translated intervals retains its $d$ term.
+
+\section*{AI assistance}
+ChatGPT assisted with mathematical organization, drafting, and checking
+the arguments. It is an AI system; the displayed credit records that
+assistance and does not assign human publication responsibilities to it.
+
+\begin{thebibliography}{9}
+\bibitem{BFLS}
+D.~J.~Bernstein, L.~De~Feo, A.~Leroux, and B.~Smith,
+\emph{Faster computation of isogenies of large prime degree}, 2020.
+\href{https://arxiv.org/abs/2003.10118}{arXiv:2003.10118}.
+\bibitem{OOT}
+S.~Otsuki, H.~Onuki, and T.~Takagi,
+\emph{Improvement of the square-root V\'elu's formulas for isogeny-based
+cryptography}, JSIAM Letters \textbf{15} (2023), 61--64.
+\url{https://www.jstage.jst.go.jp/article/jsiaml/15/0/15_61/_article}.
+\bibitem{Miller}
+V.~S.~Miller, \emph{Short programs for functions on curves}, 1986.
+\url{https://crypto.stanford.edu/miller/miller.pdf}.
+\end{thebibliography}
+\end{document}

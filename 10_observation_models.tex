@@ -1,0 +1,409 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Rea}{\operatorname{Re}}
+\title{Affine equality queries and spectral separation\\for functions on a prime cycle}
+\author{\texttt{mrfrost001@protonmail.com}\and ChatGPT}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let a known function on a prime cycle differ from a constant at exactly
+$s$ points. Computing its two-variable coboundary from adaptive Boolean
+affine-equality queries has exact worst-case cost $3s$, provided the cycle
+has at least $5s$ elements. We prove this by examining the generic
+transcript and the three exceptional line families. We also record a
+bounded-exception transcript lemma and quantitative Fourier distances
+between a set with small nonzero Fourier coefficients and sum-free sets.
+For maximum sum-free sets in a prime cycle of order $6h+1$, the distance
+bound uses the complete three-family classification and needs no
+symmetry assumption. An elliptic cubic-character application and a
+rank-one determinant encoding illustrate the distinction between
+an observation identity and a constructed evaluator.
+\end{abstract}
+
+\section{An exact Boolean affine-query theorem}
+Let $n$ be prime and identify a cyclic group $\Gamma=\langle G\rangle$
+of order $n$ with $\F_n$ by $j\leftrightarrow[j]G$. This identification
+is used to state and prove the theorem, not supplied as extra query data.
+Fix a field $k$, a scalar $a\in k$, and a known function
+$F:\Gamma\to k$ with
+\[
+ S=\{P:F(P)\ne a\},\qquad |S|=s.
+\]
+The set $S$, its group labels, and all values $F|_S$ are public data.
+Given unknown $P,Q$, the allowed information consists solely of Boolean
+answers to queries
+\begin{equation}\label{eq:query}
+ [u]P+[v]Q=[w]G,\qquad u,v,w\in\F_n.
+\end{equation}
+The coefficients may depend on previous answers. Arbitrary computation
+on the public data and the answers is free in this query model. One
+query costs one unit. No coordinates or full field-valued observations
+of $P,Q$ are available through a separate channel.
+
+\begin{theorem}\label{thm:3s}
+If $n\geq5s$, the exact deterministic worst-case query complexity of
+\[
+ c(P,Q)=F(P+Q)-F(P)-F(Q)
+\]
+in the model \eqref{eq:query} is $3s$. For $s=0$ the value is the
+constant $-a$ and the cost is zero.
+\end{theorem}
+\begin{proof}
+An upper bound is obtained by asking, for each $R\in S$, the three
+questions $P=R$, $Q=R$, and $P+Q=R$. The answers identify every
+exceptional argument and its known value, giving $c$ in $3s$ tests.
+
+For the lower bound take $s\geq1$ and suppose that a correct algorithm
+always stops after at most $3s-1$ tests. Queries with $u=v=0$ have
+constant answers and can be removed. Every other query is an affine
+line in the plane $\F_n^2$ of input labels. Follow the branch on which
+all these tests are false. A union of $K<n$ lines has at most $Kn<n^2$
+points, so every prefix of this branch of length at most $3s-1$ is
+realized by some input. The algorithm stops at a leaf after $K\leq3s-1$
+tested lines, with one output $L$ on their complement.
+
+Choose a first coordinate $x\notin S$ that also avoids the tested
+vertical lines. There are at most $s+K<n$ forbidden choices. For that
+$x$, choose $y$ outside $S$, $S-x$, and the intersections with the
+other tested lines. At most $2s+K\leq5s-1<n$ values are forbidden.
+This point realizes the all-false transcript and has $c(x,y)=-a$,
+so $L=-a$.
+
+If a marked vertical line $x=x_0$, $x_0\in S$, was never tested,
+choose $y$ avoiding $S$, $S-x_0$, and all intersections with the
+tested lines. A tested vertical is disjoint from this one; every
+other tested line forbids at most one point. Again at most $2s+K<n$
+values are excluded. At the resulting point $c=-F(x_0)\ne-a$,
+a contradiction. Hence all $s$ marked verticals were tested.
+The identical argument with coordinates interchanged requires all
+$s$ marked horizontals.
+
+Finally suppose a marked diagonal $x+y=z_0$, $z_0\in S$, was not
+tested. On that diagonal avoid $x\in S$, $y\in S$, and the
+intersections with the tested lines. These exclude at most $2s+K<n$
+points. At a remaining point $c=F(z_0)-2a\ne-a$, again a
+contradiction. Thus the $s$ marked diagonals were also tested.
+The three families are distinct, forcing $K\geq3s$.
+\end{proof}
+
+\begin{remark}
+The theorem charges Boolean equality tests. A field-valued evaluation,
+a coordinate operation, or access to an arbitrary precomputed input
+table is a different information model. The proof does not establish
+that the size condition $n\geq5s$ is optimal. It also does not give a
+bounded-error randomized lower bound.
+\end{remark}
+
+\section{Queries with a small exceptional set}
+\begin{lemma}[Generic transcript]\label{lem:exception}
+Let $X$ be a finite set and $A\subset X$. Suppose each allowed query
+has a designated generic answer and differs from that answer on at
+most $b$ elements of $X$, even when the query is chosen adaptively.
+Any exact deterministic algorithm deciding membership in $A$ has
+worst-case depth at least
+\[
+ \left\lceil\frac{\min(|A|,|X\setminus A|)}b\right\rceil
+\]
+for $b\geq1$.
+\end{lemma}
+\begin{proof}
+Follow the branch of generic answers. After $t$ queries, at most $bt$
+elements have been excluded from that transcript. If
+$bt<\min(|A|,|X\setminus A|)$, at least one element of each class
+still realizes it. No correct algorithm can stop at that point.
+\end{proof}
+
+For example, let a rational function on an elliptic curve have its
+zero/pole support contained in four subgroup points. Observing only
+its valuation, or its zero/finite-unit/pole flag, after any public
+bijective affine subgroup map has generic answer ``unit'' outside at
+most four inputs. Lemma~\ref{lem:exception} applies with $b=4$.
+Observing its actual nonzero values is outside that hypothesis.
+
+\section{Fourier consequences of a deficit of additive triples}
+On $\Z/n\Z$, write
+\[
+ \widehat f(a)=\frac1n\sum_{j=0}^{n-1}f(j)e^{-2\pi i aj/n}.
+\]
+The normalization is fixed throughout. For $A\subset\Z/n\Z$, set
+$f=1_A$, $\delta=|A|/n$, and
+\[
+ t(A)=n^{-2}\#\{(x,y):x,y,x+y\in A\}.
+\]
+A set is sum-free when this count is zero, allowing $x=y$ in the
+definition. We use only elementary character orthogonality and the
+classification explicitly cited in Section~\ref{sec:maximum}.
+
+\begin{proposition}\label{prop:heavy}
+If $0<\delta<1$ and $t(A)<\delta^3$, then some $a\ne0$ satisfies
+\[
+ \Rea\widehat{1_A}(a)\leq
+ -\frac{\delta^3-t(A)}{\delta(1-\delta)}.
+\]
+In particular, a nonempty sum-free set of density $\delta$ has a
+nonzero Fourier coefficient of absolute value at least
+$\delta^2/(1-\delta)$.
+\end{proposition}
+\begin{proof}
+Orthogonality and Parseval give
+\[
+ t(A)=\delta^3+\sum_{a\ne0}|\widehat f(a)|^2\Rea\widehat f(a),
+ \qquad \sum_{a\ne0}|\widehat f(a)|^2=\delta(1-\delta).
+\]
+At least one real part is at most its weighted average. Taking $t=0$
+gives the final assertion. A nonempty sum-free set has density less
+than one, so the denominator is legitimate.
+\end{proof}
+
+\begin{theorem}[Distance to any sum-free set]\label{thm:anysumfree}
+Suppose $A\subset\Z/n\Z$ has density $\alpha$ with $0<\alpha<1$
+and $|\widehat{1_A}(a)|\leq U$ for every $a\ne0$, where $U\geq0$.
+For every sum-free set $B$,
+\[
+ \frac{|A\mathbin\triangle B|}{n}\geq
+ \max\left(0,\frac{\alpha^2-U(1-\alpha)}{1+\alpha+U}\right).
+\]
+\end{theorem}
+\begin{proof}
+Put $\epsilon=|A\triangle B|/n$ and $\delta=|B|/n$.
+Every Fourier coefficient changes by at most $\epsilon$, and
+$\delta\geq\alpha-\epsilon$. If $\epsilon<\alpha$, then $B$
+is nonempty. Proposition~\ref{prop:heavy}, together with monotonicity
+of $x^2/(1-x)$ on $[0,1)$, yields
+\[
+ \frac{(\alpha-\epsilon)^2}{1-\alpha+\epsilon}
+ \leq U+\epsilon.
+\]
+Expansion cancels the quadratic terms in $\epsilon$ and gives
+$\alpha^2-U(1-\alpha)\leq(1+\alpha+U)\epsilon$.
+If $\epsilon\geq\alpha$, the same claimed lower bound follows from
+$\alpha^2-U(1-\alpha)\leq\alpha(1+\alpha+U)$.
+The lower bound zero is automatic.
+\end{proof}
+
+\section{Distance to every maximum sum-free set}\label{sec:maximum}
+Let $n=6h+1\geq7$ be prime and put $m=2h=(n-1)/3$.
+The classification theorem of Balasubramanian, Prakash, and
+Ramana~\cite[Theorem~4.17]{BPR} says that every maximum sum-free
+subset of $\Z/n\Z$ is, after a nonzero dilation, one of
+\begin{align*}
+ I&=\{2h+1,\ldots,4h\},\\
+ J&=\{2h,4h+1\}\cup\{2h+2,\ldots,4h-1\},\\
+ K&=\{2h,\ldots,4h-1\}=I-1.
+\end{align*}
+All have $m$ elements; empty middle intervals are allowed when $h=1$.
+We invoke this published classification as a theorem. The Fourier
+estimates that follow are proved here.
+
+\begin{lemma}\label{lem:l1}
+For each maximum sum-free set $B$, with
+\[
+ L_n=\frac{16}{3}+\log\frac{n-1}{2},
+\]
+one has $\sum_a|\widehat{1_B}(a)|\leq L_n$.
+\end{lemma}
+\begin{proof}
+The geometric-sum formula for an interval gives, for $a\ne0$,
+\[
+ |\widehat{1_I}(a)|
+ \leq\frac1{n|\sin(\pi a/n)|}
+ \leq\frac1{2\min(a,n-a)},
+\]
+where $a$ is represented in $\{1,\ldots,n-1\}$ and
+$\sin(\pi x)\geq2x$ for $0\leq x\leq1/2$.
+Hence its nonzero-frequency sum is at most
+$H_{(n-1)/2}\leq1+\log((n-1)/2)$, while its zero coefficient is
+$m/n<1/3$. Translation preserves absolute Fourier values, so this
+also applies to $K$. The symmetric difference $I\triangle J$ has
+four points; the sum of the absolute Fourier coefficients of their
+indicator difference is at most four, by the triangle inequality.
+Finally a nonzero dilation permutes frequencies. Combining these facts
+with the classification proves the bound.
+\end{proof}
+
+\begin{theorem}\label{thm:maxdistance}
+Let $A$ have $m$ elements and satisfy
+$\max_{a\ne0}|\widehat{1_A}(a)|\leq U$. For every maximum sum-free
+set $B\subset\Z/n\Z$,
+\[
+ \left|\ |A\triangle B|-\left(2m-\frac{2m^2}{n}\right)\right|
+ \leq2nUL_n.
+\]
+No symmetry assumption $B=-B$ is required.
+\end{theorem}
+\begin{proof}
+Fourier orthogonality gives
+\[
+ \left||A\cap B|-\frac{m^2}{n}\right|
+ =\left|n\sum_{a\ne0}\widehat{1_A}(a)
+                          \overline{\widehat{1_B}(a)}\right|
+ \leq nUL_n.
+\]
+Use $|A\triangle B|=2m-2|A\cap B|$.
+\end{proof}
+
+\section{Application to a cubic character on an elliptic group}
+Let $p>3$, $E/\F_p:y^2=x^3+B$ with $B\ne0$, and assume that
+$E(\F_p)=\Gamma=\langle G\rangle$ has prime order $n>3$.
+Suppose $p\equiv4$ or $7\pmod9$. Fix a nontrivial cubic character
+$\chi_3:\F_p^\times\to\{1,\zeta,\zeta^2\}\subset\mathbb C$.
+Put
+\[
+ \psi_3(P)=3x(P)(x(P)^3+4B),\qquad
+ A_\eta=\{P\in\Gamma\setminus\{O\}:
+            \chi_3(\psi_3([3^{-1}]P))=\eta\}.
+\]
+The inverse of three is in $\Z/n\Z$. The division polynomial
+$\psi_3$ has eight simple zeros at the nonzero three-torsion points
+and a pole of order eight at $O$. Thus none of its finite zeros
+belongs to $\Gamma$, so the displayed character values are defined.
+
+\begin{proposition}\label{prop:cubic}
+The three sets $A_\eta$ have cardinality $m=(n-1)/3$, and for
+every nonzero subgroup frequency $a$,
+\[
+ |\widehat{1_{A_\eta}}(a)|\leq
+ U_p:=\frac{6\sqrt p+1/3}{n}.
+\]
+The same bounds hold after a translation or a nonzero scalar dilation
+of $A_\eta$.
+\end{proposition}
+\begin{proof}
+Choose a primitive cube root $\beta\in\F_p$. The automorphism
+$(x,y)\mapsto(\beta x,y)$ sends $\psi_3$ to $\beta\psi_3$ and
+commutes with multiplication by $3^{-1}$ on $\Gamma$.
+The character $\chi_3(\beta)$ is primitive because
+$(p-1)/3\not\equiv0\pmod3$. It cyclically permutes the three classes,
+which partition $\Gamma\setminus\{O\}$. This proves their sizes.
+
+We use the standard Weil bound for a rank-one character sum on a
+curve, including an unramified finite-order character twist. In the
+present case its constant is nine. Here are the geometric hypotheses
+and the dimension calculation: for each nontrivial power of $\chi_3$,
+the Kummer sheaf of $\psi_3$ has nontrivial tame monodromy at its
+eight simple zeros and at its order-eight pole. A group character of
+$E(\F_p)$ is the trace function of a rank-one sheaf obtained from the
+Lang isogeny $\pi-1$, whose derivative is $-1$, so this additional
+twist is unramified. The tensor product remains geometrically
+nontrivial at the nine punctures. On a genus-one curve with nine
+punctures its compactly supported Euler characteristic is $-9$;
+its zeroth and second compactly supported cohomology vanish, so the
+first has dimension nine. The Weil weight bound~\cite{Deligne}
+therefore gives absolute value at most $9\sqrt p$ for the complete
+twisted sum. This is the standard character-sum theorem being used;
+it is not a new estimate.
+
+Changing variables $P=[3]R$ in the finite group sum makes the
+argument of the cubic character simply $\psi_3(R)$; it only changes
+the group-character frequency. For $P\ne O$, expand the class
+indicator as
+\[
+ \frac13\left(1+\eta^{-1}\chi_3(\psi_3([3^{-1}]P))
+             +\eta^{-2}\chi_3(\psi_3([3^{-1}]P))^2\right).
+\]
+At a nonzero frequency the constant term summed over $P\ne O$
+is $-1$. Applying the two $9\sqrt p$ bounds and dividing by $3n$
+gives $U_p$. Translation multiplies a Fourier coefficient by a unit
+complex number, and nonzero dilation permutes the coefficients.
+\end{proof}
+
+Theorems~\ref{thm:anysumfree} and~\ref{thm:maxdistance} now apply
+with $U=U_p$ and $\alpha=m/n$. In particular every maximum sum-free
+$B$ satisfies
+\[
+ |A_\eta\triangle B|\geq
+ \max\left(0,\left\lceil2m-\frac{2m^2}{n}
+                  -(12\sqrt p+2/3)L_n\right\rceil\right).
+\]
+The clamp at zero is necessary when the numerical lower bound is
+negative. These estimates concern distance between fixed sets; they
+do not construct a Fourier coefficient from a short evaluation oracle.
+
+If a fixed source $F$ on $\Gamma$ is sampled using another generator
+$Q=[k]G$, $k\ne0$, its Fourier transform obeys
+\[
+ \widehat F_Q(b)=\widehat F(b/k),\qquad F_Q(j)=F([j]Q).
+\]
+This follows by changing the summation variable $j\mapsto kj$.
+Producing the source values or locating matching frequencies has its
+own cost. Choosing a different source for each $Q$ does not preserve
+this identity.
+
+\appendix
+\section{A determinant encoding and its representation cost}
+Let $1\leq M<n-1$, work over any field $k$, and let
+$e_0,\ldots,e_{n-1}$ be the standard basis of $k^n$.
+Define $Te_j=e_{j+1}$ with cyclic indices, and let $D$ be diagonal,
+with diagonal entry zero at $M+1$ and one elsewhere. For $0\leq j<n$
+let $\operatorname{ev}_j$ be the $j$th coordinate functional, and put
+\[
+ \Delta_j(z)=\det(D-zT+e_0\operatorname{ev}_j).
+\]
+\begin{proposition}
+One has the polynomial identity
+\[
+ \Delta_j(z)=-z^n+z^j\mathbf1_{j\geq M+1}.
+\]
+Consequently
+$-(1-\mathbf1_{j=0})\Delta_j(1)=\mathbf1_{1\leq j\leq M}$.
+\end{proposition}
+\begin{proof}
+Only the diagonal permutation and the complete cycle can contribute to
+$\det(D-zT)$, and the diagonal product is zero. Thus it is $-z^n$.
+Over $k(z)$, solve $(D-zT)g=e_0$. The cut row forces $g_M=0$;
+the other rows give
+\[
+ g_j=\begin{cases}0,&0\leq j\leq M,\\
+                 -z^{j-n},&M+1\leq j<n.
+       \end{cases}
+\]
+The rank-one determinant identity gives
+$\Delta_j(z)=(-z^n)(1+\operatorname{ev}_j(g))$, as claimed.
+Both sides are polynomials, so equality over $k(z)$ proves it over
+$k[z]$. Substitution at one proves the final formula.
+\end{proof}
+
+When the basis is indexed by elliptic points $[j]G$, the symbolic
+evaluation functional at a supplied point does not provide its unknown
+scalar label. A realization by a complete point table has $n$ entries
+and charges their construction, storage, and access. The determinant
+identity is exact, but an improvement in evaluation cost requires an
+actual representation and algorithm for these operators. This is why
+the identity and Theorem~\ref{thm:3s} do not conflict: they describe
+different allowed information and different computational models.
+
+\section*{AI assistance}
+ChatGPT assisted with mathematical organization, drafting, and checking
+the arguments. It is an AI system; the displayed credit records that
+assistance and does not assign human publication responsibilities to it.
+
+\begin{thebibliography}{9}
+\bibitem{BPR}
+R.~Balasubramanian, G.~Prakash, and D.~S.~Ramana,
+\emph{Sum-free subsets of finite abelian groups of type III},
+European Journal of Combinatorics \textbf{58} (2016), 181--202.
+\href{https://doi.org/10.1016/j.ejc.2016.06.001}{doi:10.1016/j.ejc.2016.06.001}.
+\href{https://arxiv.org/abs/0711.4317}{arXiv:0711.4317}, Theorem~4.17.
+\bibitem{Deligne}
+P.~Deligne, \emph{La conjecture de Weil. II}, Publications
+Math\'ematiques de l'IH\'ES \textbf{52} (1980), 137--252.
+\url{https://www.numdam.org/item/PMIHES_1980__52__137_0/}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,321 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\title{Five consecutive observations on a sextic elliptic quotient\\and independent quadratic lifts}
+\author{\texttt{mrfrost001@protonmail.com}\and ChatGPT}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let a cyclic subgroup of prime order $\ell>7$ on an elliptic curve of
+$j$-invariant zero be stable under its six origin-preserving automorphisms.
+We prove that five consecutive translates of the observation $x^3$ separate
+all subgroup points, whereas four consecutive translates always admit an
+explicit collision. The proof reduces to an elementary coefficient comparison
+for shifted sixth powers over $\F_\ell$. Two translates already generate the
+elliptic function field, and we give the complete algebraic form of their
+exceptional subgroup collisions. Separately, a Frobenius condition makes
+translated quadratic lifts independent: adjoining $m$ such radicals has
+degree $2^m$ and genus $1+3m2^{m-1}$. These statements describe different
+levels of recovery---function fields, finite fibres, and quadratic lifts---
+with their hypotheses and boundaries stated explicitly.
+\end{abstract}
+
+\section{Setting and relation to shifted powers}
+Throughout Sections~\ref{sec:scalar}--\ref{sec:elliptic}, $\ell>7$ is a prime
+with $\ell\equiv1\pmod 6$. Fix $\lambda\in\F_\ell$ satisfying
+$\lambda^2+\lambda+1=0$, and write
+\[
+ U_\ell=\{1,-1,\lambda,-\lambda,\lambda^2,-\lambda^2\}.
+\]
+For an integer $m\geq1$ define
+\[
+ \Psi_m:\F_\ell\longrightarrow\F_\ell^m,
+ \qquad j\longmapsto\bigl(j^6,(j+1)^6,\ldots,(j+m-1)^6\bigr).
+\]
+The comparison of shifted power observations belongs to the hidden shifted
+power and shifted power identity-testing problems studied by
+Bourgain, Garaev, Konyagin, and Shparlinski~\cite{BGKS}. Our assertion is a
+sharp constant for this particular consecutive window and exponent six.
+It makes no optimization claim for arbitrary observation positions.
+
+All polynomial equalities in Section~\ref{sec:scalar} are in $\F_\ell[T]$.
+When these are applied to an elliptic curve over $\F_q$, the scalar field
+$\F_\ell$ and the coordinate field $\F_q$ must be kept distinct.
+
+\section{The exact consecutive-window threshold}\label{sec:scalar}
+\begin{theorem}\label{thm:five}
+The map $\Psi_5$ is injective. The map $\Psi_4$ is not injective.
+Consequently five is the least length of an injective consecutive window
+of sixth-power observations over $\F_\ell$.
+\end{theorem}
+\begin{proof}
+Suppose $\Psi_5(j)=\Psi_5(k)$ and $j\ne k$. Set $A=j+2$ and $B=k+2$.
+The polynomial
+\[
+ F(T)=(T+A)^6-(T+B)^6
+\]
+has degree exactly five, leading coefficient $6(A-B)$, and vanishes at
+$-2,-1,0,1,2$. These five roots are distinct. Therefore
+\begin{equation}\label{eq:fivefactor}
+ F(T)=6(A-B)T(T^2-1)(T^2-4).
+\end{equation}
+The coefficient of $T^4$ in this identity gives
+$15(A^2-B^2)=0$, hence $A+B=0$. In particular $B=-A$ and $A\ne0$.
+The coefficients of $T^3$ and $T$ now give, respectively,
+\[
+ 40A^3=-60A,\qquad 12A^5=48A.
+\]
+Thus $A^2=-3/2$ and $A^4=4$. Squaring the first equality gives
+$9/4=4$, or $7=0$ in $\F_\ell$, a contradiction. Every division used
+here is legitimate because $\ell>7$.
+
+For the lower bound take
+\begin{equation}\label{eq:collision}
+ j=\lambda-1,\qquad k=-\lambda-2.
+\end{equation}
+The four denominators $k,k+1,k+2,k+3$ are nonzero. Indeed, a zero would
+force $\lambda$ to be one of $-2,-1,0,1$, which contradicts
+$\lambda^2+\lambda+1=0$ in characteristic greater than seven.
+Using that relation, direct multiplication gives
+\[
+ \frac{j}{k}=-\lambda,\quad
+ \frac{j+1}{k+1}=\lambda^2,\quad
+ \frac{j+2}{k+2}=\lambda,\quad
+ \frac{j+3}{k+3}=-\lambda^2.
+\]
+Each ratio has sixth power one. Also $j-k=2\lambda+1$ is nonzero:
+otherwise $\lambda=-1/2$ would imply $3=0$. Hence $j\ne k$ and
+$\Psi_4(j)=\Psi_4(k)$. Any shorter consecutive window is a projection
+of this collision.
+\end{proof}
+
+\begin{remark}
+Moving the window from $0,\ldots,m-1$ to $a,\ldots,a+m-1$ simply replaces
+$j$ and $k$ by $j+a$ and $k+a$. The threshold is consequently independent
+of the starting position. The hypotheses exclude the small characteristics
+in which the coefficient argument degenerates.
+\end{remark}
+
+\section{Transfer to an elliptic quotient}\label{sec:elliptic}
+Let $k=\F_q$ have characteristic greater than three and contain a primitive
+cube root $\beta$. Let
+\[
+ E/k:\quad y^2=x^3+b,\qquad b\in k^\times,
+\]
+with origin $O$. Put $\phi(x,y)=(\beta x,y)$ and
+$\mathcal U=\{\pm1,\pm\phi,\pm\phi^2\}$.
+Let $G\in E(k)$ have prime order $\ell>7$, and assume
+$\Gamma=\langle G\rangle$ is stable under $\phi$ and
+$\phi(G)=[\lambda]G$ with $\lambda\ne1$ in $\F_\ell$.
+Then $\lambda^2+\lambda+1=0$. In particular $\ell\equiv1\pmod6$.
+For $t\in\mathbb Z$ define the morphism to the projective line
+\[
+ a_t(P)=x(P+[t]G)^3,\qquad a_t(-[t]G)=\infty.
+\]
+
+\begin{lemma}\label{lem:fibre}
+For geometric points $P,Q\in E(\overline k)$,
+$x(P)^3=x(Q)^3$ in $\PP^1$ if and only if $P=\sigma Q$ for some
+$\sigma\in\mathcal U$. For subgroup points $P=[j]G,Q=[k]G$, this is
+equivalent to $j^6=k^6$ in $\F_\ell$.
+\end{lemma}
+\begin{proof}
+The only pole of $x^3$ is $O$, so the assertion at infinity is immediate.
+At finite points equality of cubes gives $x(P)=\beta^e x(Q)$ for
+some $e\in\{0,1,2\}$; the curve equation then gives
+$y(P)=\pm y(Q)$. This is precisely the stated orbit, including the
+ramified fibres. On $\Gamma$ the six automorphisms act by multiplication
+by the six elements of $U_\ell$. The roots of $X^6-1$ are exactly these
+elements, and a sixth power is zero exactly when its argument is zero.
+\end{proof}
+
+\begin{corollary}\label{cor:ellipticfive}
+The map $P\mapsto(a_0(P),\ldots,a_4(P))$ is injective on $\Gamma$.
+The corresponding map with four coordinates is not injective; an explicit
+collision is given by $P=[\lambda-1]G$ and $Q=[-\lambda-2]G$.
+\end{corollary}
+\begin{proof}
+Apply Lemma~\ref{lem:fibre} to each translate and then
+Theorem~\ref{thm:five}.
+\end{proof}
+
+\subsection{Two coordinates and the function field}
+\begin{proposition}\label{prop:birational}
+Writing $K=k(E)$, one has
+\[
+ K=k(a_0,a_1).
+\]
+Every fibre of $(a_0,a_1)$ on geometric points has at most six points.
+For distinct subgroup indices $j,k$, a two-coordinate collision is
+equivalent to the existence of $\sigma,\rho\in U_\ell$ satisfying
+\begin{equation}\label{eq:allcollisions}
+ \sigma\ne1,\qquad \sigma\ne\rho,\qquad
+ k=\frac{\rho-1}{\sigma-\rho},\qquad j=\sigma k,\qquad j\ne k.
+\end{equation}
+The final inequality discards any degenerate parameter choices.
+\end{proposition}
+\begin{proof}
+The pole divisor of $x^3$ is $6[O]$. Thus $[K:k(a_0)]=6$; the six
+distinct automorphisms in $\mathcal U$ fix $a_0$, and this is a Galois
+extension with group $\mathcal U$. Suppose $\sigma\in\mathcal U$
+also fixes $a_1$. Substituting $Q=P+G$ shows that the automorphism
+\[
+ Q\longmapsto\sigma Q+(G-\sigma G)
+\]
+fixes $x^3$ and hence belongs to $\mathcal U$. Every element of
+$\mathcal U$ fixes $O$, so $G-\sigma G=O$. The action on $G$ is
+faithful by hypothesis, giving $\sigma=1$. Galois correspondence now
+gives $k(a_0,a_1)=K$.
+
+The degree-six map $a_0$ has fibres of size at most six, so the same holds
+for the pair. A collision on $\Gamma$ gives
+$j=\sigma k$ and $j+1=\rho(k+1)$ for some $\sigma,\rho\in U_\ell$.
+If $\sigma=1$ then $j=k$. If $\sigma=\rho$ the second equation forces
+$\rho=1$. Otherwise solving the two equations gives
+\eqref{eq:allcollisions}. Conversely those equations imply both trace
+equalities by Lemma~\ref{lem:fibre}.
+\end{proof}
+
+Proposition~\ref{prop:birational} gives a direct finite candidate procedure.
+For a finite value $c=a_0(P)$, solve $X^3=c$ and then
+$Y^2=X^3+b$; retain the candidates satisfying the second observation.
+The value $a_0=\infty$ singles out $O$. This procedure returns a list of at most six candidates and does not
+promise a unique point in the exceptional two-coordinate fibres. Computing the scalar $j$ from a
+known point $[j]G$ is a separate problem. No scalar-recovery complexity
+bound follows from the field equality.
+
+\begin{proposition}[Linear translation spaces]\label{prop:linear}
+The $\ell$ functions $a_0,\ldots,a_{\ell-1}$ are linearly independent
+over $k$. A translation-invariant $k$-linear subspace of $K$ containing
+$a_0$ therefore has dimension at least $\ell$.
+\end{proposition}
+\begin{proof}
+The function $a_j$ has a pole of order six at $-[j]G$ and no other pole.
+In a constant-coefficient relation, the pole at $-[j]G$ can only come
+from the $j$th summand. Its coefficient must be zero, for every $j$.
+\end{proof}
+This dimension statement concerns linear spaces with constant
+coefficients. Rational generation, as in Proposition~\ref{prop:birational},
+allows multiplication and division and is a different assertion.
+
+\section{Independent translated quadratic lifts}
+Here $k=\F_q$ has odd characteristic, and $E/k:y^2=x^3+b$ is smooth
+with characteristic greater than three. Let $G\in E(k)$ have odd order
+$N$. The order need not be prime in this section. Choose $c\in k^\times$
+such that $x^3+c$ has three distinct roots in $k$ and $b-c$ is a nonsquare
+in $k$. These assumptions imply $b-c\ne0$.
+Over $\overline k$, write $B$ for the six zeros of $x^3+c$ on $E$.
+Each is simple: its $x$-coordinate and $y$-coordinate are nonzero, and
+$dx$ is nonzero there. Frobenius fixes their abscissas and sends their
+ordinates to their negatives, hence sends every $b_0\in B$ to $-b_0$.
+
+Set $K=\overline k(E)$, and define
+\[
+ d_j(P)=x(P+[j]G)^3+c,\qquad
+ L_m=K(\sqrt{d_0},\ldots,\sqrt{d_{m-1}}).
+\]
+The genus of a function field means the genus of its smooth projective
+curve of constants $\overline k$.
+
+\begin{theorem}\label{thm:radicals}
+For $1\leq m\leq N$ one has
+\[
+ [L_m:K]=2^m,\qquad g(L_m)=1+3m2^{m-1}.
+\]
+For $0\leq m<N$, the element $d_m$ is not a square in $L_m$, where
+$L_0=K$. For $m=N$ the next translate is $d_N=d_0$, so that the
+independence assertion stops at precisely the distinct translates.
+\end{theorem}
+\begin{proof}
+First the sets $B-[j]G$, $0\leq j<N$, are pairwise disjoint.
+If $b_0-[i]G=b_1-[j]G$, then
+$D=b_0-b_1=[i-j]G$ is rational over $k$. Frobenius also sends $D$
+to $-D$, so $2D=O$. Since $D$ lies in a group of odd order, $D=O$.
+It follows that $i=j$ modulo $N$, and then $b_0=b_1$.
+
+The divisor of $d_j$ has six simple zeros at $B-[j]G$ and its only pole,
+of order six, at $-[j]G$. That pole is not a zero of any other factor:
+all poles are rational, whereas a point of $B-[i]G$ cannot be rational,
+since its Frobenius displacement is twice a nonzero nonrational point
+of $B$. More directly, $b_0$ has a nonrational nonzero ordinate.
+Any nonempty product of distinct $d_j$ therefore has odd valuation
+at a zero unique to one selected factor. It is not a square in $K$.
+The corresponding classes in $K^\times/K^{\times2}$ are independent.
+
+For completeness, the elementary multiquadratic fact used here is that
+independent square classes $u_1,\ldots,u_m$ over a field of characteristic
+different from two generate an extension of degree $2^m$. Inductively,
+the quadratic subextensions of a multiquadratic extension correspond
+to nonempty products of its defining square classes, by its sign-change
+Galois group. A new independent class cannot become a square in the
+previous extension. This proves both the degree and the next-radical
+assertion.
+
+At each of the $6m$ distinct zeros, exactly one defining square class
+has odd valuation. In the completed local field over the algebraically
+closed constants every unit has a square root (Hensel lifting, since
+two is invertible). Thus the inertia group there has order two.
+The poles have even valuations and introduce no ramification, and
+there is no ramification elsewhere. The tame Riemann--Hurwitz formula
+for the degree-$2^m$ cover of the genus-one curve gives
+\[
+ 2g(L_m)-2
+ =2^m(2\cdot1-2)+6m\,2^{m-1}
+ =6m2^{m-1}.
+\]
+This is the asserted genus.
+\end{proof}
+
+\begin{remark}[Values and functions]
+For an individual rational input, all finite values $d_j(P)$ lie in
+$\F_q$, and their square roots can all be taken in $\F_{q^2}$.
+The exponential function-field degree in Theorem~\ref{thm:radicals}
+is therefore compatible with a single quadratic extension sufficing
+for pointwise evaluations. It gives an obstruction to expressing the
+next radical rationally in the preceding functions; it supplies no
+general arithmetic-circuit or time lower bound.
+\end{remark}
+
+\section*{Scope and reproducibility}
+All main assertions are established by the proofs above. No experimental
+counts, benchmark comparisons, or unverified computational certificates
+are used. The exact threshold concerns the specified fixed family of
+consecutive observations. Its bibliographic relationship to other
+small-exponent identity tests is a question of prior literature, separate
+from the proof of the stated theorem.
+
+\section*{AI assistance}
+ChatGPT assisted with mathematical organization, drafting, and checking
+the arguments. It is an AI system; the displayed credit records that
+assistance and does not assign human publication responsibilities to it.
+
+\begin{thebibliography}{9}
+\bibitem{BGKS}
+J.~Bourgain, M.~Z.~Garaev, S.~V.~Konyagin, and I.~E.~Shparlinski,
+\emph{On the hidden shifted power problem}, SIAM Journal on Computing
+\textbf{41} (2012), no.~6, 1524--1557.
+\href{https://doi.org/10.1137/110850414}{doi:10.1137/110850414}.
+\href{https://arxiv.org/abs/1110.0812}{arXiv:1110.0812}.
+\bibitem{Silverman}
+J.~H.~Silverman, \emph{The Arithmetic of Elliptic Curves}, second edition,
+Graduate Texts in Mathematics 106, Springer, 2009.
+\href{https://doi.org/10.1007/978-0-387-09494-6}{doi:10.1007/978-0-387-09494-6}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,589 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\divisor}{\operatorname{div}}
+\newcommand{\N}{\operatorname{N}}
+\title{Normalized torsion germs of elliptic division polynomials}
+\author{\texttt{mrfrost001@protonmail.com}\and ChatGPT}
+\date{}
+\hypersetup{pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the curve $y^2=x^3+7$, we give a completely normalized formula for
+the truncated germ of a division polynomial at a nonzero torsion point
+where that polynomial vanishes. Two values of neighbouring division
+polynomials and one logarithmic derivative determine the leading
+coefficient and the first relative coefficient. The remaining
+coefficients follow from the invariant differential and an elementary
+Laurent recurrence. We specify the unit hypotheses required to reduce
+the formula modulo $p$, $p^2$, or $p^3$, prove its compatibility with the
+finite normalization of Lauter and Stange, and derive a quadratic
+first-order lifting formula for a complex-multiplication orbit.
+A final section records the sign convention for Eisenstein
+endomorphism division functions. These are explicit local consequences
+of classical division-function identities; no claim of a new sigma
+function or of an algorithm for recovering an unknown scalar is made.
+\end{abstract}
+
+\section{Scope, conventions, and finite precision}
+
+Division functions, their composition identities, and their sigma
+representations are classical. Lauter and Stange give a finite-field
+normalization and its evaluation from a point
+\cite[Theorems~6 and~8]{LS}. Algebraic translated sigma series and the
+corresponding division-polynomial quotient occur explicitly in
+Katagiri and Kobayashi \cite[Definition~3.1 and Lemma~3.7]{KK}.
+Satoh treats division functions for complex multiplication
+\cite{Satoh}; Stange develops division functions for arbitrary
+isogenies \cite{Stange}. The purpose of this note is a directly usable
+local specification, including the leading unit at a torsional zero,
+the precise denominators, and the distinction between a genuine germ
+and a function prescribed only on a finite set. Historical priority of
+this particular presentation is not asserted.
+
+Let $p>7$ be prime, and put
+\[
+ E:\ y^2=x^3+7,\qquad
+ \omega=\frac{dx}{2y},\qquad
+ D=2y\frac{\partial}{\partial x}+3x^2\frac{\partial}{\partial y}.
+\]
+The smooth projective completion has origin $O$. We use the standard
+division-polynomial convention $\psi_1=1$, $\psi_2=2y$ and
+$\psi_{-m}=-\psi_m$. In characteristic zero,
+\begin{align}
+ \divisor(\psi_m)&=[m]^*(O)-m^2(O),\label{eq:divisor}\\
+ \psi_{ab}&=(\psi_a\circ[b])\psi_b^{a^2},\label{eq:composition}\\
+ x\circ[m]&=x-\frac{\psi_{m+1}\psi_{m-1}}{\psi_m^2}.
+ \label{eq:xformula}
+\end{align}
+In the invariant formal coordinate $z$ at $O$, normalized by
+$dz=\omega$ and $z=-x/y+O((-x/y)^2)$, the leading term is
+\begin{equation}
+ \psi_m(z)=(-1)^{m-1}m z^{1-m^2}(1+O(z^2)).
+ \label{eq:origin-leading}
+\end{equation}
+These conventions agree with $\psi_2=2y$, since
+$x=z^{-2}+\cdots$ and $y=-z^{-3}+\cdots$. In particular, signs must be
+changed when comparing with the convention $\Psi_2=-2y$ in
+\cite{Stange}: $\psi_m=(-1)^{m-1}\Psi_m$.
+
+We shall work with
+\begin{equation}
+ R_e=\Z/p^e\Z,\qquad e\in\{1,2,3\},\qquad
+ n\ge5,\quad \gcd(n,p(p-1))=1,\quad p\nmid n+1.
+ \label{eq:hypotheses}
+\end{equation}
+Let $Q\in E(R_e)$ satisfy $[n]Q=O$, and suppose its reduction has exact
+order $n$. This is a genuine torsion lift. The reduction is neither
+$O$ nor a point of order two, so $2y(Q)$ is a unit. Also
+$\psi_{n+1}(Q)$ and $\psi_{n+2}(Q)$ are units: their reductions are
+nonzero because $[n+1]\bar Q=\bar Q$ and
+$[n+2]\bar Q=[2]\bar Q\ne O$.
+
+There is a unique compatible $n$-torsion lift of $\bar Q$ to
+$E(\Z_p)$. Indeed, multiplication by $n$ is invertible on the kernel
+of reduction, so an arbitrary lift has a unique correction in that
+kernel which makes it $n$-torsion. It reduces to the specified $Q$.
+We use this lift to prove identities in characteristic zero and then
+reduce their integral truncations to $R_e$.
+
+For finite $Q$ the notation $Q+z$ means the invariant formal flow
+\begin{equation}
+ X'=2Y,\qquad Y'=3X^2,\qquad (X(0),Y(0))=(x(Q),y(Q)).
+ \label{eq:flow}
+\end{equation}
+In $R_e$, this notation will be used only to the stated finite order.
+The coefficient recurrences divide by positive integers smaller than
+$p$. No infinite exponential coordinate with ordinary differentiation
+in characteristic $p$ is being assumed.
+
+\section{The normalization and its conormal coefficient}
+
+Define the two units or scalars
+\begin{equation}
+ B(Q)=\frac{\psi_{n+2}(Q)}{2y(Q)\psi_{n+1}(Q)^2},\qquad
+ \Sigma(Q)^{n^2}=B(Q),\qquad
+ H(Q)=\frac{D\psi_{n+1}(Q)}{n(n+1)\psi_{n+1}(Q)}.
+ \label{eq:state}
+\end{equation}
+The $n^2$th root is unique in $R_e^\times$ because
+$\gcd(n,p^{e-1}(p-1))=1$. The analogous root is unique in
+$\Z_p^\times$. All three expressions use the same torsion lift.
+
+\begin{lemma}[The first conormal coefficient]\label{lem:conormal}
+With the hypotheses above,
+\begin{equation}
+ D\psi_n(Q)=-n\Sigma(Q)^{-n^2}.
+ \label{eq:conormal}
+\end{equation}
+In particular, this coefficient is a unit.
+\end{lemma}
+\begin{proof}
+Apply \eqref{eq:xformula} with $m=n+1$ and differentiate before
+specializing to $Q$. Since $\psi_n(Q)=0$, the derivative of its
+cofactor does not contribute. The invariant differential gives
+$D(x\circ[n+1])(Q)=2(n+1)y(Q)$. Thus
+\[
+ 2(n+1)y(Q)=2y(Q)
+       -\frac{\psi_{n+2}(Q)}{\psi_{n+1}(Q)^2}D\psi_n(Q).
+\]
+Division by the displayed units proves
+$D\psi_n(Q)=-n/B(Q)$, which is \eqref{eq:conormal}.
+\end{proof}
+
+\begin{lemma}[Value association]\label{lem:association}
+Let $m>0$ with $\gcd(m,n)=1$. Define $\Sigma([m]Q)$ by
+\eqref{eq:state} with the same $n$. Then
+\begin{equation}
+ \Sigma([m]Q)=\psi_m(Q)\Sigma(Q)^{m^2}.
+ \label{eq:association}
+\end{equation}
+This identity is valid in $\Z_p$ and hence in every $R_e$.
+\end{lemma}
+\begin{proof}
+Use \eqref{eq:composition} in the two orders to obtain
+\[
+ \psi_n([m]R)\psi_m(R)^{n^2}
+   =\psi_m([n]R)\psi_n(R)^{m^2}.
+\]
+We may compute over $\Q_p$, even when $p\mid m$. At $R=Q+z$, the
+coefficient of $z$ on the left is
+$mD\psi_n([m]Q)\psi_m(Q)^{n^2}$.
+On the right, \eqref{eq:origin-leading} and
+\eqref{eq:conormal} give the coefficient
+\[
+ (-1)^{m-1}m n^{1-m^2}
+       \bigl(-n\Sigma(Q)^{-n^2}\bigr)^{m^2}
+       =-mn\Sigma(Q)^{-n^2m^2}.
+\]
+The sign is negative because $m^2+m-1$ is odd. Substitute the
+conormal formula at $[m]Q$ and cancel the nonzero scalar $-mn$ in
+$\Q_p$. We get
+\[
+ \psi_m(Q)^{n^2}
+   =\Sigma([m]Q)^{n^2}\Sigma(Q)^{-n^2m^2}.
+\]
+All factors are $p$-adic units. The injectivity of the $n^2$th-power
+map on $\Z_p^\times$ proves the assertion and its reductions.
+\end{proof}
+
+\begin{corollary}[Identification with the finite normalization]
+Let $\bar\Sigma$ be the reduction of $\Sigma(Q)$ to $\F_p$. Then
+\begin{equation}
+ \bar\Sigma^{n^2}
+   =\frac{\psi_{p-1}(\bar Q)}{\psi_{p-1+n}(\bar Q)}.
+ \label{eq:LS}
+\end{equation}
+Consequently $\bar\Sigma$ is the value $\phi(\bar Q)$ defined in
+\cite[Theorem~6, formula~(3)]{LS}, with the same division-polynomial
+convention.
+\end{corollary}
+\begin{proof}
+Both $p-1$ and $p-1+n$ are coprime to $n$, and their multiples of $Q$
+are equal. Apply \eqref{eq:association} twice and divide. The exponent
+of $\bar\Sigma$ is
+$(p-1+n)^2-(p-1)^2\equiv n^2\pmod{p-1}$. Unique extraction of the
+$n^2$th root gives the claimed identification.
+\end{proof}
+
+\begin{remark}
+This identification uses the defining formula~(3) of \cite{LS}.
+It does not use its displayed formula~(4), whose exponent $n^2-1$
+would give an inconsistent specialization at $n=1$ if read literally
+with the point-valued definition of $\phi$. The association identity
+\eqref{eq:association} has been proved here independently.
+\end{remark}
+
+\section{The complete truncated germ at a torsional zero}
+
+The origin abscissa in invariant coordinate is
+\begin{equation}
+ W(z)=z^{-2}+\sum_{i\ge0}w_i z^i,
+ \qquad w_0=w_1=w_2=w_3=0,\quad w_4=-1.
+ \label{eq:W}
+\end{equation}
+The two identities $W''=6W^2$ and $W'^2=4W^3+28$ give
+\begin{equation}
+ (i-4)(i+3)w_i=6\sum_{j+k=i-2}w_jw_k\quad(i\ge5),
+ \label{eq:Wrec}
+\end{equation}
+where $j,k\ge0$. The second identity fixes $w_4=-1$ at the
+exceptional index omitted from the recurrence.
+
+\begin{lemma}[The logarithmic differential identity]\label{lem:log}
+In characteristic zero,
+\begin{equation}
+ D^2\log\psi_d=d^2(x-x\circ[d])
+ \label{eq:logsecond}
+\end{equation}
+as rational functions, where $D^2\log f=D(Df/f)$.
+\end{lemma}
+\begin{proof}
+At each nonzero $d$-torsion point, $\psi_d$ has a simple zero. In a
+translated invariant coordinate its logarithmic second derivative has
+principal part $-z^{-2}$. The same is true of the right-hand side,
+because $x([d](T+z))=W(dz)$. Neither side has a simple-pole term.
+At $O$, both principal parts are $(d^2-1)z^{-2}$, by
+\eqref{eq:origin-leading} and \eqref{eq:W}. Their difference $F$ is
+therefore constant. To determine it, extend the characteristic-zero
+field to contain a primitive cube root $\beta$, and use
+$\alpha(x,y)=(\beta x,y)$. The divisor of $\psi_d$ is stable under
+$\alpha$, so $\psi_d\circ\alpha$ is a constant multiple of
+$\psi_d$. Since $\alpha^*\omega=\beta\omega$, differentiating twice
+gives $(D^2\log\psi_d)\circ\alpha=\beta^{-2}D^2\log\psi_d$.
+Also $x\circ\alpha=\beta x$, and $\alpha$ commutes with $[d]$.
+Thus $F\circ\alpha=\beta F$, because $\beta^{-2}=\beta$.
+A constant with this property is zero.
+\end{proof}
+
+\begin{theorem}[Normalized zero germ]\label{thm:germ}
+Assume \eqref{eq:hypotheses} and \eqref{eq:state}. Let $d=an>0$,
+$p\nmid d$, and $2\le L\le p-4$. Write
+$X(z)=\sum_{i\ge0}X_i z^i$ for the flow \eqref{eq:flow}. Set
+\begin{equation}
+ A_1=d^2H(Q),\qquad
+ A_j=\frac{d^2X_{j-2}-d^j w_{j-2}}{j(j-1)}
+       \quad(2\le j\le L-1).
+ \label{eq:Aj}
+\end{equation}
+Then in $R_e[[z]]/(z^{L+1})$ the true division-polynomial germ is
+\begin{equation}
+ \boxed{\displaystyle
+ \psi_d(Q+z)=-d\Sigma(Q)^{-d^2}z
+          \exp\!\left(\sum_{j=1}^{L-1}A_jz^j\right)
+          \pmod{z^{L+1}}.}
+ \label{eq:germ}
+\end{equation}
+The exponential denotes its finite truncation, through degree $L-1$.
+Every integer denominator required by these formulas is a unit in
+$R_e$.
+\end{theorem}
+\begin{proof}
+Put $b=n+1$ and write
+$\psi_n(Q+z)=a_0z(1+hz+O(z^2))$.
+Lemma~\ref{lem:conormal} gives $a_0=-n\Sigma(Q)^{-n^2}$.
+Compare the first relative coefficients in
+\[
+ \psi_n([b]R)\psi_b(R)^{n^2}
+     =\psi_b([n]R)\psi_n(R)^{b^2}.
+\]
+The relative origin expansion \eqref{eq:origin-leading} has no
+linear term, so this comparison gives
+\[
+ bh+n^2 D\log\psi_b(Q)=b^2h.
+\]
+Since $nb=b^2-b$ is a unit, $h=n^2H(Q)$.
+
+Next use $\psi_{an}=(\psi_a\circ[n])\psi_n^{a^2}$. Its leading
+coefficient at $Q$ is
+\[
+ (-1)^{a-1}a n^{1-a^2}a_0^{a^2}
+      =-an\Sigma(Q)^{-(an)^2},
+\]
+and its first relative coefficient is $a^2h=d^2H(Q)$.
+This calculation applies to even as well as odd $a$.
+
+Over $\Q_p$, divide $\psi_d(Q+z)$ by its leading coefficient times
+$z$ and take the formal logarithm $A(z)$ with zero constant term.
+Because $dQ=O$, Lemma~\ref{lem:log} gives
+\[
+ A''(z)=d^2\bigl(X(z)-W(dz)\bigr)+z^{-2}
+       =\sum_{i\ge0}(d^2X_i-d^{i+2}w_i)z^i.
+\]
+The already computed linear coefficient is $A_1=d^2H(Q)$.
+Integrating the displayed identity twice gives \eqref{eq:Aj}.
+Exponentiation proves the identity over $\Q_p$.
+
+It remains to justify its reduction. The flow coefficients needed
+in \eqref{eq:Aj} have index at most $L-3$ and are obtained from
+\eqref{eq:flow} by division by integers less than $p$.
+For \eqref{eq:Wrec}, the required indices satisfy
+$5\le i\le L-3\le p-7$; hence neither $i-4$ nor $i+3$ is divisible
+by $p$. The separately assigned coefficient $w_4$ has no
+denominator. Finally, $j(j-1)$ in \eqref{eq:Aj} and the factorials
+through $(L-1)!$ in the exponential are units. The leading coefficient
+and $H,\Sigma$ are integral by \eqref{eq:state}. The complete
+truncation is therefore integral and reduces to the stated identity
+over $R_e$.
+\end{proof}
+
+\begin{corollary}[A quadratic coefficient algorithm]
+After $x(Q),y(Q),H(Q),\Sigma(Q)$ have been prepared, the coefficients
+in \eqref{eq:germ} can be computed using
+$O(L^2+\log p)$ operations in $R_e$ and $O(L)$ retained ring
+elements, for fixed $e\in\{1,2,3\}$. Integer input reading and
+reduction are additional costs.
+\end{corollary}
+\begin{proof}
+Compute the flow and Laurent coefficients by the recurrences above.
+Their convolution sums take $O(L^2)$ ring operations and $O(L)$
+storage. Generate $d^j$ successively. If
+$\exp A(z)=\sum E_jz^j$, use
+\[
+ E_0=1,\qquad
+ E_j=\frac1j\sum_{i=1}^{j}iA_iE_{j-i}
+       \quad(1\le j\le L-1).
+\]
+This has the same bounds. The power of $\Sigma$ is computed after
+reducing $-d^2$ modulo $p^{e-1}(p-1)$, using $O(\log p)$ ring
+multiplications. The required integer reciprocals can be prepared
+with a constant number of ring inversions and $O(L)$
+multiplications, or accounted for as individual inversions. These
+counts describe a classical quadratic series algorithm, not an
+optimal series-multiplication bound.
+\end{proof}
+
+For clarity, preparation is not free. A division-polynomial ladder
+evaluated at $Q$ computes the neighbouring values in
+$O(\log n)$ ring operations; applying the same arithmetic to first
+derivatives has constant overhead. Its only fixed coordinate
+denominator is $2y(Q)$, which is a unit. Subsequent divisions in
+\eqref{eq:state} are also by units. Extracting $\Sigma$ amounts to
+an inverse exponent modulo $p^{e-1}(p-1)$ followed by powering.
+The integer operations and the encoding of $p,n,d$ must be charged
+separately in a bit model. This construction assumes the specified
+torsion lift as input; preparing a lift from another representation
+is an additional step. No minimality theorem for the two scalar
+quantities $H$ and $\Sigma$ is asserted.
+
+\section{A first-order normalization on a CM orbit}
+
+Let $\eta\in\F_p^\times$ satisfy $\eta^6=1$, and let
+$\widehat\eta\in\Z_p^\times$ be its sixth-root lift. The
+automorphism
+\[
+ \alpha_\eta(x,y)=(\widehat\eta^{-2}x,
+                         \widehat\eta^{-3}y)
+\]
+satisfies $\alpha_\eta^*\omega=\widehat\eta\omega$.
+Assume that $\alpha_\eta(Q)=[a]Q$ for an integer $a$ modulo $n$.
+The equality also holds for the compatible torsion lift, by
+uniqueness of that lift. In this section assume in addition
+$p\nmid n+2$.
+
+\begin{lemma}[CM values and genuine first derivatives]
+For every positive $d\equiv a\pmod n$,
+\begin{align}
+ \psi_d(Q)&=\widehat\eta\Sigma(Q)^{1-d^2},
+       \label{eq:CMvalue}\\
+ D\log\psi_d(Q)&=d(d-\widehat\eta^{-1})H(Q).
+       \label{eq:CMjet}
+\end{align}
+The first identity is in $\Z_p$; the second is an equality of genuine
+logarithmic derivatives at that point.
+\end{lemma}
+\begin{proof}
+Weighted homogeneity gives
+$\psi_m\circ\alpha_\eta=\widehat\eta^{1-m^2}\psi_m$.
+Differentiate this identity at $Q$ for $m=n$ and apply
+Lemma~\ref{lem:conormal}. Unique root extraction gives
+$\Sigma(\alpha_\eta Q)=\widehat\eta\Sigma(Q)$.
+Since $\gcd(d,n)=1$, Lemma~\ref{lem:association} proves
+\eqref{eq:CMvalue}.
+
+For the derivative, use the composition identity with $b=n+1$:
+\[
+ \psi_d([b]R)\psi_b(R)^{d^2}
+    =\psi_b([d]R)\psi_d(R)^{b^2}.
+\]
+Let $L_m=D\log\psi_m(Q)$. Differentiation at $Q$ gives
+$bL_d+d^2L_b=d\widehat\eta^{-1}L_b+b^2L_d$,
+because $D\log\psi_b(\alpha_\eta Q)=
+\widehat\eta^{-1}L_b$. Divide by $b^2-b=nb$ and use
+$L_b=nbH$. This proves \eqref{eq:CMjet}. In particular,
+\eqref{eq:CMjet} was obtained by differentiating a rational-function
+identity, not by differentiating the finite value formula
+\eqref{eq:CMvalue}.
+\end{proof}
+
+For a unit $U\in\Z/p^2\Z$, put
+\[
+ \mathcal L_p(U)=-\frac{U^{p-1}-1}{p}\pmod p.
+\]
+The quotient is taken in $\Z/p^2\Z$ before reduction. This is an
+additive map from the multiplicative unit group to $\F_p$, with
+$\mathcal L_p(1+pu)=u$ and $\mathcal L_p(\widehat\eta)=0$.
+Writing $\widetilde Q$ for the genuine torsion lift modulo $p^2$,
+define
+\begin{equation}
+ u(Q)=\frac{\mathcal L_p(\psi_{n+1}(\widetilde Q))}
+                         {1-(n+1)^2}.
+ \label{eq:u}
+\end{equation}
+The additional unit assumption makes this well defined. Formula
+\eqref{eq:association} with $m=n+1$ implies
+$u(Q)=\mathcal L_p(\Sigma(\widetilde Q))$.
+
+\begin{theorem}[Quadratic first-order normal form]\label{thm:quadratic}
+Let $\widehat v$ be any unit modulo $p^2$ lifting
+$\bar\Sigma(Q)$, and let
+$S=\widetilde Q+\operatorname{formal}(pz)$ for $z\in\F_p$.
+Here a formal parameter with derivative one at $O$ defines the same
+first-order displacement. Set
+\[
+ \Delta=\mathcal L_p(\widehat v)-u(Q),\qquad A=zH(Q)\pmod p,
+ \qquad
+ \frac{\psi_d(S)}{\widehat\eta\widehat v^{1-d^2}}=1+pB_d.
+\]
+Then, for all $d>0$ congruent to $a$ modulo $n$,
+\begin{equation}
+ B_d=(d^2-1)\Delta+A d(d-\eta^{-1}).
+ \label{eq:quadratic}
+\end{equation}
+Replacing $\widehat v$ by $\widehat v(1+pw)$ changes $B_d$ by
+$(d^2-1)w$. For the family $d=a+nt$, the unique $w\in\F_p$
+which removes the quadratic coefficient in $t$ is $w=-(\Delta+A)$.
+The resulting expression is
+\begin{equation}
+ B_d^{\mathrm{flat}}=A(1-d/\eta).
+ \label{eq:flat}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Equation~\eqref{eq:CMvalue} implies that the displayed quotient
+reduces to one, so $B_d$ exists uniquely. The first-order Taylor
+formula and \eqref{eq:CMjet} give
+\[
+ \mathcal L_p(\psi_d(S))
+     =(1-d^2)u(Q)+z d(d-\eta^{-1})H(Q).
+\]
+Subtract $(1-d^2)\mathcal L_p(\widehat v)$ and use the two
+identities for $\mathcal L_p$ above. This gives
+\eqref{eq:quadratic}. A change by $1+pw$ replaces $\Delta$ by
+$\Delta+w$. The coefficient of $t^2$ is
+$n^2(\Delta+w+A)$, and $n$ is a unit in $\F_p$.
+This proves uniqueness of the choice of $w$; substitution gives
+\eqref{eq:flat}.
+\end{proof}
+
+When $A\ne0$, the line \eqref{eq:flat} vanishes at
+$t=(\eta-a)/n$; when $A=0$, it is identically zero. This root is
+fixed by the stated normalization data. It is different from the
+factor $d-\eta^{-1}$ in the genuine logarithmic derivative.
+We have used the descriptive term ``first-order normal form'' rather
+than identifying this elementary unit logarithm with an unspecified
+Bockstein operator.
+
+\section{The Eisenstein sign convention}
+
+This section is over characteristic zero. Let
+$\beta^2+\beta+1=0$ and let $\beta$ act on $E$ by
+$(x,y)\mapsto(\beta x,y)$. For
+$\lambda\in\Z[\beta]\setminus\{0\}$, write
+$q=\N(\lambda)$ for its norm. We identify $\lambda$ with the scalar
+by which its endomorphism acts on the invariant differential.
+
+\begin{proposition}[Classical CM normalization]
+The geometric sum of the points of $\ker\lambda$ is $O$.
+There is therefore a unique rational function $W_\lambda$ with
+\begin{equation}
+ \divisor(W_\lambda)=\lambda^*(O)-q(O),\qquad
+ W_\lambda(z)=(-1)^{q-1}\lambda z^{1-q}(1+O(z)).
+ \label{eq:CM-normalization}
+\end{equation}
+With $W_0=0$, it satisfies
+$W_{-\lambda}=-W_\lambda$, $W_2=2y$, and
+$W_\varepsilon=\varepsilon$ for every unit
+$\varepsilon\in\Z[\beta]^\times$. Its composition identity is
+\begin{equation}
+ W_{\lambda\mu}=(W_\lambda\circ\mu)W_\mu^{\N(\lambda)}.
+ \label{eq:CM-composition}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Points of $\ker\lambda$ outside $E[2]$ cancel in opposite pairs.
+The group $E[2]$ is a vector space of dimension one over
+$\Z[\beta]/2\Z[\beta]\simeq\F_4$: the three nonzero points are
+cyclically permuted by $\beta$. Multiplication by $\lambda$ on
+this line has kernel either zero or all of $E[2]$. Both have sum
+$O$. Thus the kernel sum is zero.
+
+The divisor in \eqref{eq:CM-normalization} has degree zero and
+sum $O$, hence is principal on the elliptic curve. A prescribed
+nonzero leading coefficient makes its function unique.
+The assertions for $-\lambda$, $2$, and the units follow from
+their divisors and leading coefficients. For composition, the
+divisors of both sides of \eqref{eq:CM-composition} agree.
+Their leading coefficients agree as well, since
+\[
+ (-1)^{\N(\lambda)-1+
+             \N(\lambda)(\N(\mu)-1)}
+        =(-1)^{\N(\lambda\mu)-1}.
+\]
+Uniqueness proves the identity.
+\end{proof}
+
+This is the unbiased CM setting of Satoh \cite[Sections~2--5]{Satoh},
+with its signs made explicit. The associated addition identities,
+Ward recurrences, and binary evaluation rules are classical and are
+not additional contributions of this note. At a prime of good
+reduction, a characteristic-zero leading coefficient cannot simply
+be reduced as a nonzero normalization when the reduced differential
+of the endomorphism vanishes. The torsion-germ theorem avoids that
+issue by requiring $p\nmid d$.
+
+\section*{Scope of the conclusions}
+
+The results concern actual local expansions, a specified torsion
+lift, and explicitly normalized division functions. They do not
+establish minimality of the state $(H,\Sigma)$, a general
+characteristic-order master identity, a norm identity for an
+arbitrary Verschiebung, or a method for extracting an unknown
+discrete logarithm. The quadratic operation bound counts the
+stated arithmetic after preparation; it is not a new general
+complexity bound for power series.
+
+\section*{Authorship and assistance}
+
+The visible author credit is the supplied contact identifier and
+ChatGPT. ChatGPT is an AI system and assisted with editorial
+reconstruction, mathematical exposition, and consistency checks.
+This disclosure does not represent independent human refereeing or
+certify that final human verification has taken place.
+
+\begin{thebibliography}{9}
+\bibitem{LS}
+K.~E. Lauter and K.~E. Stange,
+\emph{The elliptic curve discrete logarithm problem and equivalent
+hard problems for elliptic divisibility sequences},
+in Selected Areas in Cryptography---SAC 2008,
+Lecture Notes in Computer Science \textbf{5381},
+Springer, 2009, pp.~309--327.
+\href{https://doi.org/10.1007/978-3-642-04159-4_20}{doi:10.1007/978-3-642-04159-4\_20}.
+Preprint: \url{https://arxiv.org/abs/0803.0728}.
+
+\bibitem{KK}
+Y.~Katagiri and S.~Kobayashi,
+\emph{$p$-adic properties of division polynomials and algebraic
+sigma functions}, preprint, 2026.
+\url{https://arxiv.org/abs/2609.07024}.
+
+\bibitem{Satoh}
+T.~Satoh, \emph{Generalized division polynomials},
+Mathematica Scandinavica \textbf{94} (2004), no.~2, 161--184.
+\href{https://doi.org/10.7146/math.scand.a-14436}{doi:10.7146/math.scand.a-14436}.
+
+\bibitem{Stange}
+K.~E. Stange, \emph{Division polynomials for arbitrary isogenies},
+Research in Number Theory \textbf{12} (2026), article~53.
+\href{https://doi.org/10.1007/s40993-026-00741-2}{doi:10.1007/s40993-026-00741-2}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,568 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\remn}{\operatorname{rem}}
+\newcommand{\rk}{\operatorname{rank}}
+\title{Local marks in elliptic products:\\first traces, double collisions, and moving quotient algebras}
+\author{\texttt{mrfrost001@protonmail.com}\and ChatGPT}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give explicit formulas for several local coefficients of elliptic
+products. A first reciprocal trace collapses to a state with three slope
+evaluations and a scalar constructed by binary addition. Its second
+normal coefficient retains an incomplete abscissa trace. For marked
+root families, we construct a coherent second coefficient and a
+five-dimensional algebra that detects moving roots at collisions of
+multiplicity at most two. An oriented elliptic graph yields its genuine
+geometric second coefficient by polynomial arithmetic. Finally, a
+connection term in a moving quotient algebra gives the correct
+componentwise derivative and explains why a pointwise finite-field
+projector cannot simply be differentiated. All source construction,
+root-multiplicity, and unit hypotheses are explicit.
+\end{abstract}
+
+\section{Notation and the coefficient contracts}
+On a smooth short Weierstrass curve
+$E/k:y^2=f(x)=x^3+ax+b$ in characteristic greater than three,
+write $D$ for the invariant derivation
+\[
+ Dx=2y,\qquad Dy=f'(x),\qquad\omega=dx/(2y).
+\]
+A first-order deformation in direction $D$ has
+$x(P_\epsilon)=x(P)+2y(P)\epsilon$ modulo $\epsilon^2$.
+An invariant parameter through second order can be chosen so that
+\begin{equation}\label{eq:flow}
+ x(P_\epsilon)=x(P)+2y(P)\epsilon+f'(x(P))\epsilon^2
+                  \pmod{\epsilon^3}.
+\end{equation}
+For the short Weierstrass parameter $-x/y$ at the origin, this is also
+the second-order expansion of translation by the corresponding formal
+point. Only two is inverted at this order.
+
+By a supplied product or quotient circuit we mean its actual arithmetic
+representation, together with the unit conditions needed for every
+division. A coefficient identity does not by itself supply a faster
+representation of a long product. The use of coefficient algebras for
+elliptic product evaluation is already part of the framework
+of Bernstein, De Feo, Leroux, and Smith~\cite{BFLS}. The formulas below
+specify particular coefficients and their behavior at collisions.
+
+\section{A three-slope formula for a first reciprocal trace}\label{sec:slopes}
+For this section take $E:y^2=x^3+B$ and let $G=(a,b)$ have odd
+order $n\geq5$. Thus $b\ne0$. The order may equal the characteristic.
+For $r\geq0$ define rational functions
+\[
+ v(P)=x(P)-a,\qquad
+ A_r(P)=\sum_{j=0}^{r-1}\frac1{v(P+[j]G)},\qquad
+ N_r(P;\epsilon)=\prod_{j=0}^{r-1}(v(P+[j]G)+\epsilon).
+\]
+Empty sums and products are zero and one. At a nonzero odd-order
+anchor $H$ set
+\[
+ c(P,H)=\frac{y(P)-y(H)}{x(P)-x(H)},\qquad c(P,O)=0.
+\]
+At $P=H$ use the tangent value; at $P=-H$ this is a genuine pole.
+Let $\lambda(H,K)$ be the chord or tangent slope when
+$H,K,H+K\ne O$, and set it equal to zero if an input is $O$ or
+$K=-H$. All anchors in this section lie in $\langle G\rangle$.
+
+\begin{lemma}[Slope cocycle]\label{lem:slope}
+As rational functions of $P$,
+\begin{equation}\label{eq:slopecocycle}
+ c(P,H)+c(P+H,K)=c(P,H+K)+\lambda(H,K).
+\end{equation}
+The operation
+\[
+ (H,d)*(K,e)=(H+K,d+e+\lambda(H,K))
+\]
+on $\langle G\rangle\times k$ is associative with identity $(O,0)$.
+\end{lemma}
+\begin{proof}
+For nonzero $H$, the differential $c(P,H)\omega$ has only simple
+poles, at $O$ and $-H$, with residues $-1$ and $1$. The apparent
+singularity at $H$ is removable with the tangent value. Thus the
+left side of \eqref{eq:slopecocycle} minus $c(P,H+K)$ has no poles
+when $H,K,H+K\ne O$. It is constant. At $O$, with parameter
+$z=-x/y$, one has $c(P,H)=-z^{-1}+O(z)$, so its constant value is
+$c(H,K)=\lambda(H,K)$. Tangency is the regular limit of the same
+identity. If an anchor is $O$ the formula is immediate. If $K=-H$,
+the addition law gives $c(P+H,-H)=-c(P,H)$ directly, proving the
+remaining case.
+
+Apply \eqref{eq:slopecocycle} to three anchors in the two associative
+orders. The rational-function terms cancel, leaving
+\[
+ \lambda(H,K)+\lambda(H+K,L)
+ =\lambda(K,L)+\lambda(H,K+L).
+\]
+This is exactly associativity of the stated operation.
+\end{proof}
+
+Let $(H,d_r)=(G,0)^{*r}$, so $H=[r]G$. Binary powering constructs
+it with $O(\log(r+1))$ merges. Induction using the cocycle gives
+\begin{equation}\label{eq:binarysum}
+ \sum_{j=0}^{r-1}c(P+[j]G,G)=c(P,H)+d_r.
+\end{equation}
+
+\begin{theorem}[Constructed first trace]\label{thm:firsttrace}
+With the preceding state, one has
+\begin{equation}\label{eq:firsttrace}
+ A_r(P)=\frac{c(P,-G)-c(P,H-G)-c(P,H)-2d_r
+                   +\lambda(H-G,G)}{2b}.
+\end{equation}
+If $r=qn+s$ with $0\leq s<n$, then
+$d_r=qd_n+d_s$, $A_n=-d_n/b$, and $A_r=qA_n+A_s$.
+\end{theorem}
+\begin{proof}
+The chord formulas give
+\[
+ c(P-G,G)=-c(P,-G),\qquad
+ c(P-G,G)+c(P,G)=-\frac{2b}{x(P)-a}.
+\]
+Sum the second equality over $P+[j]G$ and use
+\eqref{eq:binarysum} at $P$ and $P-G$.
+The cocycle with ordered anchors $G,H-G$, applied at $P-G$, eliminates
+$c(P-G,H)$ and gives precisely \eqref{eq:firsttrace}.
+When $H=O$ the formula reduces to $A_r=-d_r/b$.
+The state for a full period has point component $O$, so its scalar
+components add under repeated periods. This proves the three periodic
+identities.
+\end{proof}
+
+The formula defines a rational function on all of $E$. At an exceptional
+query, coincident anchors must first be combined and their principal
+parts canceled before a finite value is extracted. Its pole structure
+is then determined by a bounded number of slope functions. With public
+anchor coordinates prepared, evaluation away from the remaining poles
+uses a bounded number of field operations and inversions. Over $\F_p$,
+an implementation using finite-field powers for zero tests and unit
+inverses has $O(\log p)$ query gates. This counts the slope expression,
+not a separately unspecified constructor for $N_r(P;0)$.
+
+\subsection{The next coefficient retains an incomplete trace}
+Put
+\[
+ S_{2,r}(P)=\sum_{j=0}^{r-1}\frac1{v(P+[j]G)^2},\qquad
+ X_r(P)=\sum_{j=0}^{r-1}x(P+[j]G).
+\]
+\begin{proposition}\label{prop:secondtrace}
+The following are identities of rational functions:
+\begin{align}
+ 4b^2S_{2,r}={}&2X_r+x(P-G)+x(P+[r]G)-x(P)
+                -x(P+[r-1]G)\notag\\
+ &-2ra-6a^2A_r,\label{eq:secondtrace}\\
+ \frac{[\epsilon^2]N_r(P;\epsilon)}{N_r(P;0)}
+ ={}&\frac{A_r^2-S_{2,r}}2.\label{eq:secondcoef}
+\end{align}
+\end{proposition}
+\begin{proof}
+Writing $v=x(P)-a$, the addition formulas give
+\[
+ x(P+G)+x(P-G)=2a+\frac{6a^2}{v}+\frac{4b^2}{v^2}.
+\]
+Summing over $P+[j]G$ leaves the four boundary terms displayed in
+\eqref{eq:secondtrace}. Equation~\eqref{eq:secondcoef} is the
+identity between the second elementary symmetric sum and the first
+two power sums of the reciprocals.
+\end{proof}
+
+Thus, given $A_r$ and the boundary translations, computing the
+normalized second coefficient is equivalent by explicit rational
+operations to computing the incomplete trace $X_r$. At poles or zeros
+these equations are interpreted as identities of germs, not as
+unreduced quotients of point values. No fast constructor for an arbitrary
+incomplete trace follows from the first-trace state alone.
+
+\section{Coherent selective second coefficients}\label{sec:selective}
+Let $k$ have characteristic different from two. Consider a polynomial
+\[
+ T(X)=\gamma\prod_{i=1}^d(X-r_i),\qquad\gamma\in k^\times,
+\]
+whose roots retain their labels even when they coincide. For given
+velocities $w_i\in k$, define the polynomial cofactors and sums
+\[
+ E_i=\gamma\prod_{j\ne i}(X-r_j),\qquad
+ M=\sum_iw_iE_i,\qquad W=\sum_iw_i^2E_i.
+\]
+
+\begin{proposition}\label{prop:selective}
+The expression
+\begin{equation}\label{eq:B2}
+ B_2=\frac{M^2+TW'-WT'}{2T}
+\end{equation}
+is a polynomial of degree at most $d-2$, with the zero polynomial
+understood when $d<2$. It satisfies
+\[
+ T+\epsilon M+\epsilon^2B_2
+ =\gamma\prod_i(X-r_i+\epsilon w_i)\pmod{\epsilon^3}.
+\]
+For Boolean weights $w_i\in\{0,1\}$ one has $W=M$.
+\end{proposition}
+\begin{proof}
+In $k(X)$,
+\[
+ M/T=\sum_i\frac{w_i}{X-r_i},\qquad
+ (W/T)'=-\sum_i\frac{w_i^2}{(X-r_i)^2}.
+\]
+Therefore the expression in \eqref{eq:B2} equals
+\[
+ \gamma\sum_{i<j}w_iw_j\prod_{a\ne i,j}(X-r_a).
+\]
+This polynomial identity proves divisibility, the degree bound, and
+the product expansion, including repeated roots.
+\end{proof}
+The division in \eqref{eq:B2} is exact polynomial division before
+evaluation. At a root it must not be implemented as division by the
+zero scalar $T(t)$. The cofactors or another proved producer of $M,W$
+are part of the input construction; the identity does not make that
+preparation free.
+
+\section{Five coefficients at a collision}\label{sec:J5}
+Define the five-dimensional algebra
+\[
+ \mathcal J=k[z,\epsilon]/(z^2,z\epsilon^2,\epsilon^3),
+ \qquad(1,z,\epsilon,z\epsilon,\epsilon^2).
+\]
+For a supplied family $R(X,\epsilon)$ its value at $X=t+z$ has
+coordinates $(r_{00},r_{10},r_{01},r_{11},r_{02})$.
+For the family of Proposition~\ref{prop:selective}, these are
+$(T(t),T'(t),M(t),M'(t),B_2(t))$.
+
+For reference, multiplication in $\mathcal J$ can be done with ten
+scalar products. For coordinates $a,b$, put
+\begin{gather*}
+ m_0=a_0b_0,\quad m_z=a_zb_z,\quad m_\epsilon=a_\epsilon b_\epsilon,\\
+ c_z=(a_0+a_z)(b_0+b_z)-m_0-m_z,\quad
+ c_\epsilon=(a_0+a_\epsilon)(b_0+b_\epsilon)-m_0-m_\epsilon,\\
+ c_\times=(a_z+a_\epsilon)(b_z+b_\epsilon)-m_z-m_\epsilon,\\
+ c_{z\epsilon}=a_0b_{z\epsilon}+a_{z\epsilon}b_0+c_\times,\quad
+ c_{\epsilon^2}=a_0b_{\epsilon^2}+a_{\epsilon^2}b_0+m_\epsilon.
+\end{gather*}
+The answer is $(m_0,c_z,c_\epsilon,c_{z\epsilon},c_{\epsilon^2})$;
+these formulas use sixteen additions or subtractions. Associativity
+comes from the quotient-algebra definition.
+
+\begin{theorem}[A total marked-collision test]\label{thm:J5}
+Let $k=\F_q$ have odd characteristic. Assume that near a finite query
+$t$, the source splits into formal root factors over $k$, at most two
+of which are incident at $t$, and its remaining factor is a unit.
+An incident root is called marked if its first velocity is nonzero.
+Write $Z(a)=1-a^{q-1}$. Then
+\begin{align}\label{eq:reader}
+ \mathcal M(t)=Z(r_{00})\bigl\{&
+  (1-Z(r_{10}))(1-Z(r_{01}))\notag\\
+  &+Z(r_{10})(1-Z(r_{11})Z(r_{02}))\bigr\}
+\end{align}
+equals one precisely when a marked root is incident, and is zero
+otherwise. It is a total expression on all five-tuples; its stated
+meaning requires the source hypotheses.
+\end{theorem}
+\begin{proof}
+With no incident root, $r_{00}\ne0$, so the output is zero. With one
+incident factor $z-v\epsilon+O(\epsilon^2)$ and remaining constant
+unit $u$, one has $r_{10}=u$ and $r_{01}=-uv$. Formula
+\eqref{eq:reader} therefore tests $v\ne0$.
+With two incident factors,
+\[
+ r_{00}=r_{10}=r_{01}=0,\qquad
+ r_{11}=-u(v_1+v_2),\qquad r_{02}=uv_1v_2.
+\]
+Accelerations and derivatives of the remaining unit do not change
+these coefficients. Both of the last two entries vanish exactly when
+$v_1=v_2=0$: the product being zero makes one velocity zero, and then
+their sum makes the other zero. The second term of \eqref{eq:reader}
+is exactly the Boolean disjunction of their nonzeroness tests.
+\end{proof}
+
+If $q\equiv3\pmod4$, the anisotropic sum of squares gives the shorter
+equivalent formula on this source domain:
+\[
+ \mathcal M(t)=Z(r_{00})\bigl(1-Z(A)\bigr),\qquad
+ A=r_{01}^2+Z(r_{10})(r_{11}^2+r_{02}^2).
+\]
+At a simple root it tests $r_{01}$; at a double root, $-1$ being a
+nonsquare ensures that $r_{11}^2+r_{02}^2$ vanishes exactly when
+both do. Formula~\eqref{eq:reader} works without that congruence
+condition, with more scalar zero tests. Neither formula covers a
+triple collision: $(z-\epsilon)^3=0$ in $\mathcal J$ even though
+three moving roots are present. All zero tests act on the extracted
+scalar coefficients, not inside the nilpotent coefficient algebra.
+
+\section{The true geometric second coefficient of an oriented graph}
+Let $E:y^2=f(x)=x^3+ax+b$, and let
+$P_i=(x_i,y_i)$, $1\leq i\leq m$, be supplied finite points with
+distinct abscissas. Let
+\[
+ U(X)=\prod_i(X-x_i),\qquad V(x_i)=y_i,\quad\deg V<m.
+\]
+This is the usual polynomial representation of the oriented points;
+constructing $U$ and the interpolation polynomial $V$ is a separate
+task. Such representations are classical in divisor arithmetic,
+including Mumford's and Cantor's approaches~\cite{Mumford,Cantor}.
+Put
+\[
+ L=\remn_U(VU'),\qquad K_2=\frac{L^2-f(U')^2}{U},\qquad
+ s_1=\sum_i x_i=-[X^{m-1}]U.
+\]
+The numerator for $K_2$ is divisible by $U$, since $V^2=f\pmod U$.
+
+\begin{theorem}\label{thm:geometric}
+Under simultaneous invariant translation of the points,
+\[
+ \prod_i(X-x(P_{i,\epsilon}))
+ =U-2L\epsilon+B_{\rm geom}\epsilon^2\pmod{\epsilon^3},
+\]
+where
+\begin{equation}\label{eq:geom}
+ B_{\rm geom}=2K_2+2fU''+f'U'+(s_1-mX)U.
+\end{equation}
+For $m=0$ set $U=1$ and all other displayed polynomials equal to zero.
+\end{theorem}
+\begin{proof}
+By interpolation,
+\[
+ A=L/U=\sum_i\frac{y_i}{X-x_i},\qquad S=U'/U=\sum_i\frac1{X-x_i}.
+\]
+The root motion \eqref{eq:flow} and the second elementary symmetric
+sum give
+\[
+ \frac{B_{\rm geom}}U
+ =2A^2-2\sum_i\frac{f(x_i)}{(X-x_i)^2}
+          -\sum_i\frac{f'(x_i)}{X-x_i}.
+\]
+For a monic cubic with no quadratic term, exact Taylor expansion yields
+\begin{align*}
+ \sum_i\frac{f(x_i)}{(X-x_i)^2}
+ &=f\left(S^2-\frac{U''}U\right)-f'S+2mX+s_1,\\
+ \sum_i\frac{f'(x_i)}{X-x_i}&=f'S-3mX-3s_1.
+\end{align*}
+Substitution gives \eqref{eq:geom} in the fraction field and therefore
+as a polynomial identity. The first coefficient is $-2L$ by the same
+interpolation identity.
+\end{proof}
+
+The genuine five coefficients at $X=t$ are consequently
+$(U,U',-2L,-2L',B_{\rm geom})(t)$. If the points form a positive
+interval in an odd-order subgroup, then $U$ is squarefree and
+$L(x_i)=y_iU'(x_i)\ne0$. The zero set of $U$ already decides the
+symmetric support; the additional coefficients retain its specified
+geometric motion. Dense construction and application retain their
+polynomial-degree costs. Given $U,V$, schoolbook polynomial operations
+compute the extra data in $O(m^2)$ field operations, and Horner
+evaluation uses $O(m)$.
+
+\section{Two genuine normal directions for a simple interval product}
+Let $E/\F_p:y^2=x^3+B$, $p>3$, and let $G$ have odd order $n$.
+For $1\leq H<n/2$ define
+\[
+ F_H(Q,G,R)=\prod_{r=1}^H\bigl(x(Q)-x([r]G+R)\bigr).
+\]
+At $R=O$, the first direction moves $G$ by the invariant tangent and
+the second moves $R$ by that tangent, with $Q$ fixed. At
+$Q=\pm[r]G$,
+\[
+ (F_H)_G=-2r y([r]G)V_r,\qquad
+ (F_H)_R=-2y([r]G)V_r,\qquad
+ V_r=\prod_{s\ne r}(x([r]G)-x([s]G))\ne0.
+\]
+Thus for any actual moving unit $U$, the product $P=UF_H$ satisfies
+\begin{equation}\label{eq:twonormalconsumer}
+ (1-P^{p-1})P_G P_R^{p-2}
+ =\begin{cases}r\pmod p,&Q=\pm[r]G, 1\leq r\leq H,\\
+                 0,&\text{otherwise},\end{cases}
+\end{equation}
+at finite subgroup queries. The origin is assigned zero. At a hit,
+derivatives of the unit multiply $F_H=0$ and cancel in the ratio;
+off support the zero-test factor vanishes. This is a total formula
+when $p>3$, even if $P_R=0$ off support. The output is an unsigned
+distance residue, not a sign bit; integer decoding needs an injective
+range modulo $p$.
+
+There is a direct coefficient-algebra realization of the usual
+square-root product method. Suppose first $H_0=2ab\leq H$ and put
+$m_0=(np+1)/2$. For $0\leq i<a$, $0\leq j<b$ set
+\[
+ W_i=[m_0+b+2bi]G+R,\qquad V_j=[m_0+j]G.
+\]
+The difference and sum indices reduce to $2bi+b-j$ and
+$2bi+b+j+1$, which partition $1,\ldots,H_0$. Because
+$2m_0=np+1$, the same equalities hold for their tangent weights
+modulo $p$. Thus this integer lift is also the correct first-order
+half-point lift.
+Now evaluate these source formulas at the deformations $G_\epsilon,R_\rho$
+of the fixed points $G,O$ in the first-order algebra
+\[
+ \F_p[\epsilon,\rho]/(\epsilon,\rho)^2.
+\]
+The point $[np]G_\epsilon$ has reduction $O$ and zero tangent, since
+the differential of $[np]$ is multiplication by $np=0$ in $\F_p$.
+It is therefore $O$ in this algebra. With $W_i,V_j$ now denoting
+the deformed source points, the two addition branches give
+\[
+ \prod_{i,j}\Phi(x(Q);x(W_i),x(V_j))
+ =\left(\prod_{i,j}(x(W_i)-x(V_j))^2\right)
+                   F_{H_0}(Q,G_\epsilon,R_\rho),
+\]
+where
+\begin{equation}\label{eq:Phi9}
+ \Phi(T;X,Y)=(X-Y)^2T^2-2\{XY(X+Y)+2B\}T
+                         +X^2Y^2-4B(X+Y).
+\end{equation}
+This equality is asserted in the stated first-order algebra at the
+fixed torsion point. It does not assert a rational identity for an
+unrestricted variable $G$ or determine higher jets. At the base
+point all selected source points are finite and every difference
+$x(W_i)-x(V_j)$ is nonzero: a zero would make a selected sum or
+difference the origin, while all its indices lie in $[1,H_0]$.
+The prefactor is therefore a unit in the two-direction algebra.
+Product trees followed by monic remainder trees evaluate the left
+side over that algebra. Monic division avoids inversion of
+query-dependent leading coefficients. Adding fewer than $2b$ tail
+factors handles $H-H_0$ when $a=\lfloor H/(2b)\rfloor$.
+For $b$ of order $\sqrt H$, the three channel computation has
+$O(\mathsf M(d)\log d)$ polynomial-arithmetic cost and
+$O(d\log d)$ retained-tree storage, where $d=a+b+H-H_0=O(\sqrt H)$.
+Tiny intervals can be evaluated directly. The coefficient algebra has
+dimension three, so this is a constant-factor extension of the
+ordinary algorithm in~\cite{BFLS}, with point preparation, input
+integer work, and the final finite-field powers additionally charged.
+
+\section{Reduced row algebras and their moving connection}\label{sec:rows}
+Let $k=\F_p$, $p>3$, let $c_1,\ldots,c_a\in k$ be distinct, and
+write
+\[
+ q(Z)=\prod_i(Z-c_i),\qquad \mathcal A=k[Z]/q.
+\]
+An element is represented by a polynomial of degree less than $a$.
+For a supplied polynomial $P_T(Z)$ put $A_T=P_T\bmod q$ and
+$e_T=1-A_T^{p-1}$ in $\mathcal A$. Under the split decomposition
+$\mathcal A\simeq\prod_i k$, this is the idempotent selecting exactly
+the rows where $P_T(c_i)=0$.
+
+\begin{lemma}[Explicit trace]\label{lem:trace}
+For $b\in\mathcal A$,
+\[
+ \Tr_{\mathcal A/k}(b)=[Z^{a-1}]\remn_q(bq').
+\]
+If $e_T$ selects exactly one row $c_*$, then
+$\Tr(e_T)=1$, $\Tr(Ze_T)=c_*$, and
+$e_Tq'\bmod q=q/(Z-c_*)$.
+\end{lemma}
+\begin{proof}
+For a polynomial $g$ of degree less than $a$, the leading coefficient
+in its Lagrange interpolation is $\sum_i g(c_i)/q'(c_i)$.
+Apply this to $g=\remn_q(bq')$. It yields $\sum_i b(c_i)$, the
+trace of the diagonal multiplication operator. The remaining assertions
+follow by evaluating in every component; polynomials of degree less
+than $a$ are uniquely determined by those values.
+\end{proof}
+If at most one row can vanish, $\Tr(e_T)$ is its exact Boolean
+membership value. With multiple rows it is a count modulo $p$ and
+must not be interpreted as a Boolean disjunction.
+
+Let now $c_i(\epsilon)$ be moving rows, with distinct reductions,
+and let $q_\epsilon=\prod_i(Z-c_i(\epsilon))$. A dot denotes the
+coefficient of $\epsilon$. Define in the base algebra
+\[
+ v=-\dot q(q')^{-1},\qquad
+ \nabla P=\dot P+vP_Z\pmod q.
+\]
+The inverse exists because $q$ is squarefree.
+
+\begin{theorem}[Moving-row correction]\label{thm:connection}
+In the component indexed by $i$, $\nabla P$ equals the derivative of
+$P_\epsilon(c_i(\epsilon))$. If monic division gives
+$P_\epsilon=q_\epsilon s_\epsilon+a_\epsilon$, $\deg a_\epsilon<a$,
+then
+\[
+ \dot a=\dot P-\dot q\,s\pmod q,\qquad
+ \nabla P=\dot a+v a_Z\pmod q.
+\]
+For a selected singleton row, the correct derivative contracted with
+its base projector is $\Tr(e\nabla P)$, with the trace and $e$ held
+fixed after they are constructed.
+\end{theorem}
+\begin{proof}
+Differentiate $q_\epsilon(c_i(\epsilon))=0$ to obtain
+$v(c_i)=\dot c_i$. The chain rule gives the first assertion.
+Differentiating $P=qs+a$ and reducing modulo $q$ gives the first
+remainder identity. Since $\dot q+vq'=0\pmod q$, adding the
+term $vP_Z$ gives the second one. The trace with a singleton
+idempotent evaluates precisely that component.
+\end{proof}
+
+Suppose the selected local factor at a hit is
+$u(T,\epsilon)(T-\alpha-w\epsilon+O(\epsilon^2))$, with
+$u(\alpha,0)\ne0$. Put
+\[
+ D_*=\Tr(e\,\partial_TP),\qquad B_*=\Tr(e\nabla P).
+\]
+Then $D_*\ne0$ and $B_*=-wD_*$. At a miss both contractions are
+zero if $e=0$. Consequently $-B_*D_*^{p-2}$ is the total selected
+velocity, zero on misses. For common invariant translation of two
+elliptic source points, a difference branch is fixed and a sum
+branch has abscissa velocity $4y(U_i+V_j)$. Retaining the
+singleton-row and simple-local-factor hypotheses above, and with the
+output support avoiding two-torsion and the origin, $B_*^{p-1}$ and
+$\Tr(e)-B_*^{p-1}$ are therefore the two exact sheet indicators.
+Constructing the modulus, its derivative, its inverse $q'^{-1}$,
+the product, and the projector is part of the cost.
+
+\begin{remark}[A finite-field projector is not a transported idempotent]
+An actual transported idempotent satisfies
+$\dot e+ve_Z=0\pmod q$. Applying the finite-field formula inside
+a nilpotent algebra need not impose this condition. Already in
+$\F_p[\epsilon]/(\epsilon^2)$, the value formula applied to
+$A=1+\epsilon$ gives $1-A^{p-1}=\epsilon$, which is not an
+idempotent. Construct the base projector first and then use the
+connection in Theorem~\ref{thm:connection}.
+\end{remark}
+
+There is also a direct limitation on a proposed low-rank query update.
+Multiplication by $A_T-A_S$ is diagonal in the split basis, so
+\[
+ \rk(M_{A_T}-M_{A_S})=\#\{i:P_T(c_i)\ne P_S(c_i)\}.
+\]
+If every row polynomial has exact positive degree $D$ in $T$, then
+for fixed $S$ at most $aD$ field values of $T$ give a rank smaller
+than $a$, by a union bound on their nonzero difference polynomials.
+A one-dimensional nullspace at a collision and a rank-one change of
+query are different assertions. This calculation concerns this
+represented multiplication operator, not arbitrary compressed algorithms.
+
+\section*{AI assistance}
+ChatGPT assisted with mathematical organization, drafting, and checking
+the arguments. It is an AI system; the displayed credit records that
+assistance and does not assign human publication responsibilities to it.
+
+\begin{thebibliography}{9}
+\bibitem{BFLS}
+D.~J.~Bernstein, L.~De~Feo, A.~Leroux, and B.~Smith,
+\emph{Faster computation of isogenies of large prime degree}, 2020.
+\href{https://arxiv.org/abs/2003.10118}{arXiv:2003.10118}.
+\bibitem{Mumford}
+D.~Mumford, \emph{Tata Lectures on Theta II: Jacobian Theta Functions
+and Differential Equations}, Progress in Mathematics 43,
+Birkh\"auser, 1984.
+\bibitem{Cantor}
+D.~G.~Cantor, \emph{Computing in the Jacobian of a hyperelliptic curve},
+Mathematics of Computation \textbf{48} (1987), no.~177, 95--101.
+\href{https://doi.org/10.1090/S0025-5718-1987-0866101-0}{doi:10.1090/S0025-5718-1987-0866101-0}.
+\end{thebibliography}
+\end{document}

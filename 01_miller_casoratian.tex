@@ -1,0 +1,1052 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\divisor}{div}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Span}{span}
+\newcommand{\F}{\mathbf F}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\pole}{\divisor_{\infty}}
+\newcommand{\zero}{\divisor_{0}}
+\title{Reduced Miller Connections and Consecutive Zeros\newline on Elliptic Curves}
+\author{\texttt{mrfrost001@protonmail.com}\and ChatGPT}
+\date{}
+\hypersetup{pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $G$ have odd prime order $n\geq5$ on an elliptic curve in
+characteristic $p>3$, and let $H\in\langle G\rangle\setminus\{O,G\}$.
+Choose rational functions $r_T$ with divisor
+$[T-G]+[O]-[T]-[-G]$, and write $\sigma f(P)=f(P+G)$.
+For arbitrary nonzero constants $a,b$ and a nonzero integer $\nu$, put
+$u=ar_G^\nu$, $v=br_H^\nu$ and
+\[
+\Delta_\nu=(u-1)(v\sigma v-1)-(v-1)(u\sigma u-1).
+\]
+We prove that $\Delta_\nu$ is nonzero whenever $\nu<0$, or whenever
+$\nu>0$ and $2\nu/p^{v_p(\nu)}<n$.
+The proof combines valuations, translation-invariant divisors and an
+exact Frobenius factorization. For normalized Miller functions over
+$\F_q$, this gives bounds $3m+9$ and $6m+9$ for consecutive zeros of
+a fixed nonzero affine combination of two such functions, where
+$m=|\nu|/p^{v_p(|\nu|)}$ and $\nu\equiv n\pmod{q-1}$.
+When $\#E(\F_q)=n$, the exponent $\nu=2-t$, with $t$ the Frobenius
+trace, always satisfies the criterion; the resulting bounds are
+$O(\sqrt q)$. The case $n=p$ has a separate bound of five.
+Supporting appendices give explicit local-unit evaluation and
+Lang-fibre residue formulae within the classical Miller and
+elliptic-period frameworks.
+\end{abstract}
+
+\section{Introduction}
+
+Let $F_T$ be a rational function on an elliptic curve with divisor
+$n[T]-n[O]$, where $T$ is an $n$-torsion point. Its degree is $n$.
+When $n$ is comparable to the size of a finite base field, a bound
+obtained by counting the zeros of a linear combination of these
+functions directly may therefore be weak. Translation by a torsion
+point supplies multiplicative relations of the form
+\[
+ \frac{F_T(P+G)}{F_T(P)}=c_T r_T(P)^n,
+ \qquad \deg r_T=2.
+\]
+At rational points, the exponent $n$ may be replaced by a smaller
+integer congruent to it modulo $q-1$. This replacement is an identity
+of finite values, not an identity of rational functions. In particular,
+nonvanishing of an unreduced determinant does not by itself establish
+nonvanishing of the determinant obtained after reducing the exponent.
+
+The main result below resolves that nonvanishing question for every
+negative exponent and for a specified range of positive exponents.
+The criterion is uniform in the two nonzero multiplicative constants.
+After specializing to the constants supplied by normalized Miller
+functions, it yields bounds on consecutive zeros of
+\[
+ AF_G+BF_H+C,
+\]
+with $A,B,C$ fixed throughout the run. The hypotheses and the distinction
+between rational-function identities and identities on $\F_q$-points
+are essential to the argument.
+
+The surrounding methods are classical. Miller's construction gives
+short programs for functions of prescribed divisor and explicitly
+describes the propagation of leading local units through zeros and
+poles \cite{Miller}. Couveignes, Ezome and Lercier give a normal basis
+over the field of an elliptic quotient \cite[Lemma~1]{CEL}; the
+Riemann--Roch basis statement used here is a reformulation of that
+framework. Combot studies rational and hyperexponential solutions of
+elliptic difference equations using divisors and translation orbits,
+over number fields with a nontorsion translation \cite{Combot}.
+M\'erai and Winterhof use nonvanishing translated rational functions
+and degree bounds to study the linear complexity of elliptic sequences
+\cite[Lemma~1 and Theorem~1]{MW}. Here the specific issue is the
+nondegeneracy of an exponent-reduced determinant under a finite-order
+translation in positive characteristic.
+
+Sections~\ref{sec:geometric}--\ref{sec:full} contain the main theorem
+and its finite-field applications. The appendices make explicit some
+supporting constructions. They are included as implementation and
+residue-theoretic background, without a separate novelty claim for
+Miller evaluation, elliptic normal bases, or the general Casoratian
+criterion.
+
+\section{The geometric nondegeneracy theorem}\label{sec:geometric}
+
+Throughout this section, $k$ is algebraically closed of characteristic
+$p>3$, $E/k$ is an elliptic curve with origin $O$, and $G$ has odd
+prime order $n\geq5$. Put $\Gamma=\langle G\rangle$ and fix
+$H\in\Gamma\setminus\{O,G\}$. For a geometric point $Q$, the symbol
+$[Q]$ denotes the corresponding divisor. Translation acts by pullback:
+\[
+ \sigma f(P)=f(P+G),\qquad \sigma^*[Q]=[Q-G].
+\]
+We use the standard genus-one divisor criterion: a degree-zero divisor
+$\sum_Q d_Q[Q]$ is principal if and only if
+$\sum_Q[d_Q]Q=O$. We also use Riemann--Roch in genus one and the
+degree and Frobenius properties of elliptic isogenies
+\cite[Chapters~II and IV]{Milne}.
+
+For $T=G,H$, choose $r_T\in k(E)^*$ satisfying
+\begin{equation}\label{eq:rdiv}
+ \divisor(r_T)=[T-G]+[O]-[T]-[-G].
+\end{equation}
+The group sum of this divisor is zero, so such a function exists.
+There is no cancellation between its positive and negative parts,
+including when $T=-G$; its degree is two. On a Weierstrass model
+$y^2=x^3+a_2x^2+a_4x+a_6$, one may take
+\begin{equation}\label{eq:rexplicit}
+ r_G=\frac1{x-x(G)},\qquad
+ r_T=\frac{x-x(T-G)}{L_{T,-G}}\quad(T\neq O,G),
+\end{equation}
+where $L_{T,-G}$ is the nonvertical chord, or the tangent when
+$T=-G$, written with coefficient one on $y$.
+The line divisor verifies \eqref{eq:rexplicit} with intersection
+multiplicities.
+
+Let $a,b\in k^*$ and let $\nu$ be a nonzero integer. Define
+\begin{align}
+ u&=ar_G^\nu,&v&=br_H^\nu,\\
+ U&=u\sigma u,&V&=v\sigma v,\\
+ \Delta_\nu(a,b)&=(u-1)(V-1)-(v-1)(U-1).
+ \label{eq:delta}
+\end{align}
+All four functions $u,v,\sigma u,\sigma v$ are nonconstant.
+For a positive integer $s$, $v_p(s)$ denotes its $p$-adic valuation.
+
+\begin{theorem}[Nondegeneracy]\label{thm:main}
+For every $a,b\in k^*$, the function $\Delta_\nu(a,b)$ is nonzero if
+\[
+ \nu<0,
+ \qquad\text{or}\qquad
+ \nu>0\ \text{ and }\ \frac{2\nu}{p^{v_p(\nu)}}<n.
+\]
+\end{theorem}
+
+\begin{lemma}[The divisor obstruction]\label{lem:obstruction}
+Set $B=(v-1)/(u-1)$. Then
+\begin{equation}\label{eq:coboundary}
+ \Delta_\nu=0\quad\Longleftrightarrow\quad
+ \frac{\sigma B}{B}=\frac uv.
+\end{equation}
+If these conditions hold, the degree-zero divisor
+\begin{equation}\label{eq:D}
+ D=\divisor(B)-\nu([G]-[H])
+\end{equation}
+is translation invariant. For $\nu=m>0$, writing
+$Z_u=\zero(u-1)$ and $Z_v=\zero(v-1)$ gives
+\begin{equation}\label{eq:Dzero}
+ D=Z_v-Z_u,\qquad \deg Z_u=\deg Z_v=2m.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The divisions defining $B$ and $\sigma B$ are legitimate in the
+function field. Direct expansion gives
+\[
+ \Delta_\nu=(u-1)(\sigma u-1)(v\sigma B-uB),
+\]
+which proves \eqref{eq:coboundary}. Moreover,
+\[
+ \divisor(u/v)=\nu([O]-[G]-[H-G]+[H])
+   =(\sigma^*-1)\bigl(\nu([G]-[H])\bigr).
+\]
+Taking divisors in \eqref{eq:coboundary} proves
+$(\sigma^*-1)D=0$. If $\nu=m>0$, a pole of $u$ or $v$ retains
+its order on subtracting one. Consequently
+\[
+ \divisor(u-1)=Z_u-m[G]-m[-G],\qquad
+ \divisor(v-1)=Z_v-m[H]-m[-G].
+\]
+Subtracting proves \eqref{eq:Dzero}. The two pole divisors both have
+degree $2m$, also when $H=-G$ and its two written pole terms coincide.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+First let $\nu=-m<0$. At $O$, the valuations of
+$(u,v,\sigma u,\sigma v)$ are
+\[
+ (-2m,-m,m,0)\quad\text{if }H\neq2G,
+ \qquad
+ (-2m,-m,m,-m)\quad\text{if }H=2G.
+\]
+Indeed, $r_G$ has a double zero at $O$, $r_H$ has a simple zero
+there, and evaluation of a translated divisor at $O$ means evaluation
+of the original divisor at $G$. Expand
+\[
+ \Delta_\nu=uv\sigma v-vu\sigma u-u+v-v\sigma v+u\sigma u.
+\]
+The first monomial has order $-3m$ when $H\neq2G$, and $-4m$
+when $H=2G$. Every other displayed monomial has order at least
+$-2m$. Thus there is a unique term of lowest valuation, and the sum
+cannot vanish.
+
+Next suppose $\nu=m>0$ and $2m<n$. If $\Delta_m=0$,
+Lemma~\ref{lem:obstruction} gives a translation-invariant divisor
+$D=Z_v-Z_u$ whose positive and negative parts have degrees at most
+$2m$. Every geometric orbit under translation by $G$ has exactly
+$n$ points: an equality $P+jG=P$ forces $jG=O$. A nonzero
+translation-invariant effective divisor therefore has degree at least
+$n$. Both parts of $D$ must vanish, so
+\[
+ \divisor(B)=m([G]-[H]).
+\]
+The divisor criterion would imply $[m](G-H)=O$. Since $G-H$ has
+prime order $n$ and $0<m<n$, this is impossible.
+
+Finally write $\nu=p^e\mu$, where $e=v_p(|\nu|)$ and
+$p\nmid\mu$. Choose $a_0,b_0\in k^*$ with
+$a_0^{p^e}=a$ and $b_0^{p^e}=b$. Frobenius and translation commute,
+and \eqref{eq:delta} gives the exact identity
+\begin{equation}\label{eq:frob}
+ \Delta_\nu(a,b)=\Delta_\mu(a_0,b_0)^{p^e}.
+\end{equation}
+The two cases already proved apply to $\mu$. This is an identity
+in $k(E)$; no reduction of exponents on a finite set of points is
+used in this step.
+\end{proof}
+
+\subsection{Zero counts with multiplicities removed}
+
+\begin{proposition}\label{prop:zerocount}
+Suppose that $\Delta_\nu\neq0$, and put
+$m=|\nu|/p^{v_p(|\nu|)}$.
+If $\nu>0$, $\Delta_\nu$ has at most $3m$ distinct geometric
+zeros outside $O$. If $\nu<0$, it has at most $6m$ distinct
+geometric zeros in total.
+\end{proposition}
+
+\begin{proof}
+By \eqref{eq:frob}, it suffices to consider the signed exponent
+$m$ or $-m$, since taking a positive Frobenius power does not change
+the set of zeros. Telescoping \eqref{eq:rdiv} gives
+\begin{align}
+ \divisor(U)&=\nu([O]+[-G]-[G]-[-2G]),\\
+ \divisor(V)&=\nu([O]+[H-2G]-[H]-[-2G]).
+ \label{eq:telescoping}
+\end{align}
+For $\nu=m>0$, each of the two products in
+\eqref{eq:delta} has pole divisor bounded by
+\[
+ m([G]+[H]+[-G]+[-2G]).
+\]
+This remains a valid divisor inequality when some points coincide.
+At $O$, $u,v,U,V$ vanish to orders at least $2m,m,m,m$,
+respectively. In the expansion
+$uV-vU-u+v-V+U$, every term consequently has order at least $m$.
+The total zero degree is at most $4m$, and at least $m$ is at $O$.
+There are at most $3m$ distinct zeros elsewhere.
+
+For $\nu=-m$, the two product pole divisors are bounded by
+\[
+ m(3[O]+[H-2G]),\qquad
+ m(2[O]+[H-G]+[-G]),
+\]
+respectively. Their coefficientwise maximum is bounded by
+\begin{equation}\label{eq:negativepoles}
+ m(3[O]+[H-G]+[H-2G]+[-G]),
+\end{equation}
+which has degree $6m$. The inequality also covers $H=2G$, when
+$[H-2G]=[O]$. Thus the number of distinct zeros is at most $6m$.
+\end{proof}
+
+\begin{remark}\label{rem:unclassified}
+For positive $\nu$ with $2\nu/p^{v_p(\nu)}\geq n$, the argument
+does not classify degeneracy for arbitrary constants. In that range,
+Lemma~\ref{lem:obstruction} still gives a necessary invariant-divisor
+condition. The constants in Proposition~\ref{prop:zerocount} and in
+the run bounds below are sufficient bounds; no optimality is asserted.
+\end{remark}
+
+\section{Miller functions and the ordinary Casoratian}\label{sec:miller}
+
+Now let $k=\F_q$ with $p>3$, and suppose $G,H\in E(k)$ satisfy
+the preceding order conditions. Work with the smooth model
+\begin{equation}\label{eq:model}
+ E:\quad y^2=F(x)=x^3+a_2x^2+a_4x+a_6,
+ \qquad t_O=-x/y.
+\end{equation}
+For every nonzero $T\in\Gamma$, let $F_T=f_{n,T}$ be the unique
+function with
+\begin{equation}\label{eq:millerdiv}
+ \divisor(F_T)=n[T]-n[O],\qquad
+ F_T=t_O^{-n}+\text{terms of higher order at }O.
+\end{equation}
+These are normalized Miller functions. They are defined over $k$:
+the divisor and the normalization are rational, so Frobenius fixes
+the unique normalized function. The functions \eqref{eq:rexplicit}
+are also defined over $k$.
+
+\begin{lemma}[Translation constants]\label{lem:translation}
+There are unique $c_T\in k^*$ satisfying
+\begin{equation}\label{eq:translation}
+ \frac{\sigma F_T}{F_T}=c_T r_T^n.
+\end{equation}
+Replacing $r_T$ by $\lambda r_T$ replaces $c_T$ by
+$c_T\lambda^{-n}$. If $\lambda\in k^*$ and
+$\nu\equiv n\pmod{q-1}$, then $c_T r_T^\nu$ is unchanged.
+\end{lemma}
+
+\begin{proof}
+The two sides of \eqref{eq:translation} without the constant have
+the same divisor by \eqref{eq:rdiv} and \eqref{eq:millerdiv}.
+Their quotient is a nonzero constant, and rationality puts that
+constant in $k$. The rescaling formula follows by substitution.
+For the reduced expression, the additional factor is
+$\lambda^{\nu-n}$, equal to one for $\lambda\in\F_q^*$.
+\end{proof}
+
+The restriction $\lambda\in\F_q^*$ in the last assertion is
+necessary. It cannot be replaced by arbitrary rescaling over the
+algebraic closure. The geometric theorem allows arbitrary $a,b$;
+its finite-field application below uses precisely the constants
+$c_G,c_H$ from \eqref{eq:translation}.
+
+We record the independence needed to treat the characteristic-order
+case. Let $K=k(E)$ and $K_0=K^{\langle\sigma\rangle}$.
+
+\begin{lemma}[A classical quotient-field basis]\label{lem:quotient}
+Every $k$-basis of $L(n[O])$ is a $K_0$-basis of $K$.
+This includes $n=p$.
+\end{lemma}
+
+\begin{proof}
+The $n$ translations give a separable extension $K/K_0$ of degree
+$n$, by the fixed-field theorem for a finite group of automorphisms.
+Let $e_1,\ldots,e_n$ be a $k$-basis of $L(n[O])$. Over an extension
+containing a generic point $P$ of $E$, consider
+\[
+ M(P)=\bigl(e_i(P+jG)\bigr)_{0\leq j<n,\,1\leq i\leq n}.
+\]
+Its kernel is the Riemann--Roch space of
+$n[O]-\sum_{j=0}^{n-1}[P+jG]$. This degree-zero divisor could
+be principal only if its group sum were zero. Its group sum is
+$-[n]P$, because $\sum_{j=0}^{n-1}jG=O$ for odd $n$.
+The morphism $[n]$ is a nonconstant isogeny, also when $n=p$,
+so $[n]P\neq O$ generically. The matrix is therefore invertible.
+Any $K_0$-linear relation between the $e_i$, after application of
+the $n$ powers of $\sigma$, would contradict this invertibility.
+The equality $[K:K_0]=n$ completes the proof.
+\end{proof}
+
+This lemma is also obtained from the elliptic normal-basis framework
+of \cite[Lemma~1]{CEL}: the subgroup divisor
+$\sum_{S\in\Gamma}[S]$ is linearly equivalent to $n[O]$, and
+multiplication by a common nonzero function followed by a change
+of $k$-basis preserves independence over $K_0$.
+
+\begin{lemma}\label{lem:threeindependent}
+The functions $1,F_G,F_H$ are linearly independent over $k$,
+and hence over $K_0$. Their consecutive Casoratian
+\begin{equation}\label{eq:W}
+ W(P)=\det
+ \begin{pmatrix}
+ 1&F_G(P)&F_H(P)\\
+ 1&F_G(P+G)&F_H(P+G)\\
+ 1&F_G(P+2G)&F_H(P+2G)
+ \end{pmatrix}
+\end{equation}
+is a nonzero rational function.
+\end{lemma}
+
+\begin{proof}
+The map $F_G:E\to\PP^1$ is separable of degree $n$.
+If it were inseparable, primality of $n$ would force $n=p$ and
+$F_G=h^p$ over the algebraic closure. Then
+$\divisor(h)=[G]-[O]$, contrary to the genus-one divisor criterion.
+If $1,F_G,F_H$ were dependent, their different zero divisors would
+force a relation $F_H=aF_G+b$ with $ab\neq0$. The map $F_G$
+would then have three distinct totally ramified fibres, at $G,O,H$.
+The different degree of a separable degree-$n$ map $E\to\PP^1$
+is $2n$, while these three points contribute at least $3(n-1)>2n$.
+This contradicts Riemann--Hurwitz, including its wild-ramification
+inequality \cite[Section~53.12]{StacksRH}. The three functions
+therefore extend to a $k$-basis of $L(n[O])$, and
+Lemma~\ref{lem:quotient} proves their $K_0$-independence.
+
+Set $d_G=\sigma F_G-F_G$ and $d_H=\sigma F_H-F_H$.
+The function $d_G$ is nonzero, since its two summands have poles
+at different points. Row subtraction in \eqref{eq:W} gives
+$W=d_G\sigma d_H-d_H\sigma d_G$. If $W=0$, the ratio
+$b=d_H/d_G$ belongs to $K_0$, and so does $F_H-bF_G$.
+This contradicts the $K_0$-independence just proved.
+\end{proof}
+
+\section{Consecutive zeros over a finite field}\label{sec:runs}
+
+\begin{definition}
+A zero run of length $r$ for a function $\Phi$ is a sequence
+$P,P+G,\ldots,P+(r-1)G$ of distinct rational points, all different
+from $O$, at which $\Phi$ vanishes. Coefficients in $\Phi$ are
+fixed for the entire sequence. Thus $r\leq n$, and if
+$E(k)=\Gamma$, necessarily $r\leq n-1$.
+\end{definition}
+
+\begin{theorem}[Reduced-exponent run bounds]\label{thm:runs}
+Let $\nu\neq0$ satisfy $\nu\equiv n\pmod{q-1}$, put
+$m=|\nu|/p^{v_p(|\nu|)}$, and suppose that $\nu<0$ or
+that $\nu>0$ and $2m<n$. Every zero run of a nonzero function
+\[
+ \Phi=AF_G+BF_H+C,\qquad A,B,C\in k,
+\]
+has length
+\begin{equation}\label{eq:runbounds}
+ r\leq
+ \begin{cases}
+ 3m+9,&\nu>0,\\
+ 6m+9,&\nu<0.
+ \end{cases}
+\end{equation}
+The same conclusion holds for coefficients in the algebraic closure,
+provided the evaluation points remain $k$-rational.
+\end{theorem}
+
+\begin{proof}
+Use $a=c_G$ and $b=c_H$ from Lemma~\ref{lem:translation} in
+the definition of $\Delta_\nu$. Let
+\begin{equation}\label{eq:exceptional}
+ \mathcal B=\{O,G,H,H-G,H-2G,-G,-2G\}.
+\end{equation}
+Outside this set, the functions $r_G,r_H,\sigma r_G,\sigma r_H$
+have finite nonzero values. Reduction modulo $q-1$ therefore gives
+\begin{equation}\label{eq:finiteidentity}
+ W(P)=F_G(P)F_H(P)\Delta_\nu(P)
+ \qquad(P\in E(k)\setminus\mathcal B).
+\end{equation}
+Indeed, the multiplier from the first row to the second is $u$ or
+$v$, and from the first to the third is $u\sigma u$ or
+$v\sigma v$. Factoring the two first-row values and subtracting
+the first row gives exactly \eqref{eq:delta}. Equation
+\eqref{eq:finiteidentity} is asserted only at these rational points.
+
+If $r\geq3$, each of the $r-2$ triples in a zero run has the
+nonzero column null vector $(C,A,B)^{\mathsf t}$, so its determinant
+$W$ vanishes. All entries are regular because the triple avoids
+$O$. The $r-2$ starting points are distinct. At most seven belong
+to $\mathcal B$. At every other start, $F_GF_H$ is nonzero, so
+\eqref{eq:finiteidentity} forces a zero of $\Delta_\nu$.
+Theorem~\ref{thm:main} proves that this last function is nonzero.
+Proposition~\ref{prop:zerocount} now gives
+$r-2-7\leq3m$ for $\nu>0$, and $r-2-7\leq6m$ for $\nu<0$.
+Runs of length at most two already satisfy the displayed bounds.
+The null-vector argument uses no rationality of $A,B,C$.
+\end{proof}
+
+\begin{theorem}[Characteristic-order bound]\label{thm:anomalous}
+If $n=p$, every zero run of a nonzero function in
+$\Span_k\{1,F_G,F_H\}$ has length at most five.
+\end{theorem}
+
+\begin{proof}
+Before reducing any exponent, column factorization gives the
+rational-function identity
+\[
+ W=F_GF_H\Delta_p(c_G,c_H).
+\]
+The field $k$ is perfect. Applying \eqref{eq:frob} with exponent
+$p$ yields $W=F_GF_H V_0^p$ for a rational function $V_0$.
+Every valuation of $F_GF_H$, and hence of $W$, is divisible by
+$p$. By Lemma~\ref{lem:threeindependent}, $W\neq0$.
+
+Its only possible poles are $O,-G,-2G$, each of order at most
+$p$. To see the order bound, expand the determinant: each term
+contains a value of $F_G$ from one row and a value of $F_H$ from
+a different row. Those two factors have their poles at different
+points, since $n\geq5$. Thus the pole degree is at most $3p$.
+Every zero has order at least $p$, so there are at most three
+distinct geometric zeros of $W$. A zero run of length $r\geq3$
+provides $r-2$ distinct zero starts for $W$, with no poles because
+each triple avoids $O$. Hence $r-2\leq3$.
+\end{proof}
+
+\section{Prime-order rational groups}\label{sec:full}
+
+\begin{corollary}\label{cor:full}
+Suppose $p>3$ and
+$\#E(\F_q)=n=q+1-t$ is an odd prime at least five. For any
+generator $G$, any $H\in E(\F_q)\setminus\{O,G\}$, and the
+actual normalized Miller constants, the choice
+\[
+ \nu=2-t
+\]
+satisfies the nondegeneracy criterion of Theorem~\ref{thm:main}.
+Consequently \eqref{eq:runbounds} holds unconditionally for this
+choice, with $m=|2-t|/p^{v_p(|2-t|)}$. These are $O(\sqrt q)$
+bounds. When $n=p$, Theorem~\ref{thm:anomalous} gives the
+stronger bound five.
+\end{corollary}
+
+\begin{proof}
+Since $q$ and $n$ are odd, $t$ is odd; hence $\nu$ is nonzero.
+Also $n=(q-1)+\nu$. Negative $\nu$ is covered by the main
+theorem. If $\nu>0$ and $q\geq11$, Hasse's bound gives
+\[
+ n-2\nu=q+t-3\geq q-2\sqrt q-3>0.
+\]
+This implies $2m<n$. The remaining possible field sizes are
+$q=5,7$. Hasse's interval and primality give
+\[
+\begin{array}{c|c}
+q&(n,\nu)\\ \hline
+5&(5,1),(7,3)\\
+7&(5,-1),(7,1),(11,5),(13,7).
+\end{array}
+\]
+The sole positive pair failing $2\nu<n$ is $(q,n,\nu)=(7,13,7)$.
+Here $\nu=p$, so $m=1$ and $2m<n$. Finally,
+$|\nu|\leq2+2\sqrt q$ by Hasse, proving the stated order of growth.
+\end{proof}
+
+\begin{example}[A nonvacuous bound]
+Over $\F_{101}$, consider
+\[
+ E:y^2=x^3+3x+23,\qquad G=(0,15).
+\]
+The discriminant factor $4\cdot3^3+27\cdot23^2$ is $49$ modulo
+$101$, so the curve is smooth. The following addition-chain data
+verify $[103]G=O$:
+\[
+\begin{array}{c|rrrrrrr}
+j&1&2&4&8&16&32&64\\ \hline
+x(jG)&0&100&45&36&53&65&89\\
+y(jG)&15&76&79&78&36&74&73
+\end{array}
+\]
+and
+$96G=(85,11)$, $100G=(86,21)$, $102G=(0,86)=-G$.
+Since $103$ is prime, $G$ has order $103$. Hasse's interval
+$[82,122]$ contains no other positive multiple of $103$, so
+$\#E(\F_{101})=103$. Thus $t=-1$, $\nu=3$, and $m=3$.
+For example, with $H=2G$, every zero run of any fixed nonzero
+$AF_G+BF_H+C$ has length at most $18$, compared with the
+$102$ rational points available away from $O$.
+The example verifies the applicability of the bound and does not
+assert that length $18$ is attained.
+\end{example}
+
+\section{Scope}
+
+The results concern genuine zeros of a fixed affine combination of
+two prescribed Miller functions. They do not bound arbitrary
+character-value patterns, arbitrary functions of those values, or
+arbitrary arithmetic circuits. The positive-exponent regime excluded
+in Remark~\ref{rem:unclassified} remains outside the theorem.
+Determining sharp constants and classifying that remaining regime
+are separate questions. No algorithm for recovering elliptic discrete
+logarithms follows from these zero-run bounds.
+
+\appendix
+\section{Classical Miller evaluation through local units}\label{app:units}
+
+This appendix gives explicit finite-field formulae for the leading-unit
+method already described by Miller \cite[p.~5]{Miller}. The construction
+is multiplicative. It does not evaluate removable sums by adding their
+leading units.
+
+Continue with \eqref{eq:model}. The invariant differential and its
+dual derivation are
+\[
+ \omega=\frac{dx}{2y},\qquad Dx=2y,\qquad Dy=F'(x).
+\]
+At a finite point choose a local parameter $s$ with $Ds(P)=1$.
+For a function $h=s^e(\alpha+O(s))$, $\alpha\neq0$, call
+$\alpha$ its leading unit. Leading units multiply and invert when
+the same local parameter is used.
+
+\begin{lemma}[Bounded line units]\label{lem:units}
+For a nonvertical line $L=y-\lambda x-\mu$, its leading unit at a
+finite rational point is the first nonzero entry in
+\begin{align*}
+ A_0&=L,& A_1&=F'-2\lambda y,\\
+ A_2&=yF''-\lambda F',& A_3&=4y^2.
+\end{align*}
+For a vertical line $v=x-a$, the corresponding list is
+$B_0=x-a$, $B_1=2y$, $B_2=F'$.
+At $O$, the leading units in the parameter $t_O$ are $-1$ for
+$L$ and $1$ for $v$.
+\end{lemma}
+
+\begin{proof}
+At a point where all preceding derivatives vanish, the leading
+coefficient of order $j< p$ is $D^jh(P)/j!$, since $Ds(P)=1$.
+The first three line entries are $L$, $DL$, $D^2L/2$.
+If these all vanish, then $F'=2\lambda y$ and
+$y(F''-2\lambda^2)=0$. Smoothness excludes $y=0$ in this case,
+because it would also give $F'=0$. Thus $F''=2\lambda^2$, and
+direct differentiation, using $F'''=6$, gives
+$D^3L/6=4y^2\neq0$. For a vertical line, the entries are
+$v,Dv,D^2v/2$; if the first two vanish, smoothness gives
+$F'\neq0$. At infinity, $x=t_O^{-2}+\cdots$ and
+$y=-t_O^{-3}+\cdots$, proving the stated units.
+\end{proof}
+
+For $c\in\F_q$, put $z(c)=1-c^{q-1}$. Finite-point selection is
+therefore implemented by
+\begin{align}
+ U_L&=A_0+z(A_0)\bigl(A_1+z(A_1)(A_2+z(A_2)A_3)\bigr),\\
+ U_v&=B_0+z(B_0)\bigl(B_1+z(B_1)B_2\bigr).
+ \label{eq:unitselectors}
+\end{align}
+Each selected value is nonzero; its reciprocal is its $(q-2)$nd power.
+
+For arbitrary $j\geq1$, write $f_{j,T}$ for the normalized function
+with divisor
+\[
+ j[T]-[[j]T]-(j-1)[O].
+\]
+The double brackets indicate the divisor of the point $[j]T$.
+If $A+B\neq O$ and $A,B\neq O$, the normalized Miller leaf is
+$g_{A,B}=-L_{A,B}/(x-x(A+B))$. If $B=-A\neq O$, it is
+$x-x(A)$; if either point is $O$, it is one. In every case
+\[
+ \divisor(g_{A,B})=[A]+[B]-[A+B]-[O],
+\]
+and its leading unit at $O$ is one. Hence
+\begin{equation}\label{eq:millerrecurrence}
+ f_{i+j,T}=f_{i,T}f_{j,T}g_{[i]T,[j]T},\qquad f_{1,T}=1.
+\end{equation}
+
+\begin{proposition}[Total finite-field evaluation]\label{prop:total}
+Applying the binary recurrence \eqref{eq:millerrecurrence} to the
+selected local units computes the leading unit of $f_{n,T}$ at every
+rational point. Away from $O,T$, it equals the rational value of
+$f_{n,T}$. Returning zero at $T$ and infinity at $O$ gives its
+total value as a map $E(\F_q)\to\PP^1(\F_q)$.
+The preparation and one evaluation each require
+$O(\log n\log q)$ ordinary base-field operations, including the
+public point operations. The construction also applies when $n=p$.
+\end{proposition}
+
+\begin{proof}
+In a fixed local parameter, initial Laurent terms multiply, square
+and divide even when intermediate orders cancel. Induction along
+\eqref{eq:millerrecurrence} therefore computes the leading unit of
+the final rational function. The final divisor is known from
+\eqref{eq:millerdiv}; its order is zero except at $O,T$.
+Each leaf needs only the bounded lists of Lemma~\ref{lem:units},
+irrespective of the final zero order $n$. There are at most
+$\lfloor\log_2 n\rfloor+\operatorname{popcount}(n)-1$ leaves,
+where $\operatorname{popcount}(n)$ is the number of ones in its
+binary expansion. Every zero test or nonzero reciprocal uses
+$O(\log q)$ multiplications by binary powering. Public chord,
+tangent and point operations have the same bound when reciprocals
+are implemented by powering. This proves the cost and includes
+characteristic-order torsion.
+
+For an explicit total projective output, take ordinary projective
+coordinates $[X:Y:Z]$ on $E$, and set
+\[
+ e=ZZ^{q-2},\quad x=XZ^{q-2},\quad y=YZ^{q-2},\quad
+ d_T=e\,z(x-x(T))z(y-y(T)).
+\]
+Use $e$ to select the finite-point units in \eqref{eq:unitselectors}
+or the units at $O$ in Lemma~\ref{lem:units}. If $U$ is the resulting
+compiled unit, output
+\[
+ [(1-d_T)U:e].
+\]
+This is $[0:1]$ at $T$, $[1:0]$ at $O$, and $[F_T(P):1]$
+elsewhere; it is always a nonzero pair.
+\end{proof}
+
+\section{Normalized reciprocal identities and a quadratic fibre}\label{app:quadratic}
+
+The following formulae specify constants and a scalar evaluation
+within the same Miller framework. Write $G=(h,y_G)$, let
+$f=F_G$, and use $r_G=1/(x-h)$ in \eqref{eq:translation}.
+
+\begin{proposition}\label{prop:reflection}
+Let $c=c_G$. Then
+\begin{equation}\label{eq:reflection}
+ c=\frac{(-2y_G)^n}{f(-G)},\qquad
+ f(P)f(-P)=-(x(P)-h)^n,\qquad
+ f(P)f(G-P)=-c.
+\end{equation}
+If $C_G=(y+y_G)/(x-h)$, there is a polynomial $Q_n\in k[U]$
+of degree $n$ and leading coefficient $-1$ such that
+\begin{equation}\label{eq:Qn}
+ f-c/f=Q_n(C_G).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+At $P=-G$, use $s=t_O(P+G)$. Since $Ds(-G)=1$, one has
+$x(P)-h=-2y_G s+O(s^2)$ and $f(P+G)=s^{-n}+\cdots$.
+Comparing leading terms in
+$f(P+G)/f(P)=c/(x(P)-h)^n$ gives the first formula.
+The divisor of $f(P)f(-P)$ equals that of $(x-h)^n$.
+The leading unit of $f(-P)$ at $O$ is $-1$ because $n$ is
+odd, giving the second formula. Apply the translation identity
+at $-P$ to obtain the third.
+
+The involution $\iota(P)=G-P$ fixes $C_G$. Indeed, the line
+$y=u(x-h)-y_G$ passes through $-G$, and its other two intersections
+sum to $G$. The function $C_G$ has simple poles at $O,G$ and
+therefore degree two; hence its field is the fixed field of
+$\iota$. By \eqref{eq:reflection}, $f-c/f=f+f\circ\iota$ lies
+in $k(C_G)$. Its only poles are $O,G$, each of order $n$, so
+it is a polynomial in $C_G$ of degree $n$. At $O$,
+$C_G=-t_O^{-1}+\cdots$ and $f-c/f=t_O^{-n}+\cdots$;
+oddness of $n$ gives the leading coefficient $-1$.
+\end{proof}
+
+If $\gcd(n,q-1)=1$, the translation norm also has its exact
+normalization:
+\[
+ \prod_{j=0}^{n-1}\bigl(x(P+jG)-h\bigr)=c.
+\]
+The product has zero divisor, hence is a constant $N\in k^*$.
+Multiplying the $n$ translated identities
+$\sigma f/f=c/(x-h)^n$ gives $N^n=c^n$.
+The $n$th-power map on $k^*$ is injective under the stated
+coprimality condition, so $N=c$.
+
+For $u\in\F_q$, put
+\begin{align}
+ r&=u^2-a_2-h,&
+ s&=a_4+a_2h+h^2+hu^2+2y_G u,\\
+ B_u&=k[X]/(X^2-rX+s),&Y&=u(X-h)-y_G.
+ \label{eq:quadratic}
+\end{align}
+The identity
+\begin{equation}\label{eq:factorization}
+ F(X)-Y^2=(X-h)(X^2-rX+s)
+\end{equation}
+shows that $B_u$ is the degree-two fibre algebra for $C_G=u$.
+This also holds at the removable value of $C_G$ at $-G$:
+the fixed factor $X-h$ removes one intersection with $-G$, and
+the residual quadratic retains the correct intersection multiplicity.
+Its residue points are finite and different from $G$, because
+$Y(h)=-y_G\neq y_G$. Its residue fields embed in $\F_{q^2}$.
+
+\begin{proposition}[A scalar reflection trace]\label{prop:quadratic}
+Evaluate the local-unit program for $f$ in $B_u$, using
+$1-A^{q^2-1}$ as the residue zero test and $V^{q^2-2}$ as the
+residue reciprocal. Write the result as $W=A+BX$. Then
+\begin{equation}\label{eq:algebratrace}
+ Q_n(u)=\Tr_{B_u/k}(W)=2A+rB.
+\end{equation}
+This holds for split, nonsplit and repeated fibres. It gives an
+$O(\log n\log q)$ base-field evaluation of $Q_n$ on $\F_q$.
+\end{proposition}
+
+\begin{proof}
+In every residue field, the zero tests and reciprocals have the
+required finite-field meanings. Proposition~\ref{prop:total} thus
+shows that the image of $W$ is the value of $f$ at the corresponding
+point. For distinct residue points $P,\iota(P)$, the algebra trace
+is their sum, equal to $Q_n(u)$ by \eqref{eq:Qn}. In a repeated
+fibre, $\iota(P)=P$; the trace kills the nilpotent part and is
+$2f(P)=Q_n(u)$. The trace of multiplication by $A+BX$, using
+$X^2=rX-s$, is $2A+rB$.
+
+Arithmetic in the two-dimensional algebra uses a constant number
+of base-field operations per addition or multiplication. For example,
+\[
+ (A+BX)(C+DX)=(AC-sBD)+(AD+BC+rBD)X.
+\]
+The powers in each of $O(\log n)$ leaves take $O(\log q)$ algebra
+multiplications. The constants and public point operations have the
+same bound as in Proposition~\ref{prop:total}.
+\end{proof}
+
+In a nonreduced algebra the displayed tests need not be idempotents,
+and the displayed reciprocal need not be an inverse in $B_u$.
+Only their images in residue fields were used in the proof.
+Likewise, this finite-field evaluation program does not give a formal
+polynomial identity over every extension with the same exponent gates.
+
+\section{A Lang-fibre residue identity in the elliptic-period framework}
+\label{app:lang}
+
+Assume in this appendix that $E(\F_q)=\Gamma=\langle G\rangle$
+has odd prime order $n\geq5$, that $n\neq p$, and that
+$n\nmid q-1$. These extra hypotheses are not required in the main
+nondegeneracy theorem. Let $\pi$ be the $q$-power Frobenius of $E$,
+$\varphi=\pi-[1]$, and
+\[
+ D_\Gamma=\sum_{S\in\Gamma}[S],\qquad
+ \mathcal F_A=\varphi^{-1}(A)\quad(A\in\Gamma\setminus\{O\}).
+\]
+The isogeny $\varphi$ is separable, with kernel $\Gamma$ and degree
+$n$. Thus $\mathcal F_A$ is a reduced degree-$n$ divisor disjoint
+from $\Gamma$. The identities below are an explicit application
+of residue duality and normalized Miller functions, using the
+elliptic-period setting of \cite{CEL}.
+
+Write $A=(a,b)$, set $m=q-1$, and put $R=[m]A\neq O$.
+Define
+\begin{equation}\label{eq:rho}
+ \rho_A=\frac{y^q+y}{x^q-x}+\frac{y-b}{x-a}.
+\end{equation}
+
+\begin{lemma}\label{lem:rho}
+The divisor of this function is
+\begin{equation}\label{eq:rhodiv}
+ \divisor(\rho_A)=\mathcal F_A-D_\Gamma+m[-A]-m[O].
+\end{equation}
+Its zeros on $\mathcal F_A$ are simple, and on that fibre
+\begin{equation}\label{eq:Drho}
+ D\rho_A=a-x^q.
+\end{equation}
+Here $D\rho_A$ means the derivative of the global expression
+\eqref{eq:rho}, taken before restricting to the fibre.
+\end{lemma}
+
+\begin{proof}
+If $P\in\mathcal F_A$, then $\pi(P)=P+A$.
+The points $-P,\pi(P),-A$ are collinear, so the two slopes in
+\eqref{eq:rho} sum to zero. Their denominators are units on the
+fibre. Indeed, $x(P)=a$ would make $P=\pm A$ rational.
+If $x(P)^q=x(P)$, then $\pi(P)=P$ or $-P$.
+The first gives $A=O$; in the second, $[2]P=-A$ and applying
+Frobenius gives $A=-A$, impossible for nonzero $A$ of odd order.
+
+At a rational point other than $O,-A$, the first term has a simple
+pole of residue $-1$ with respect to $\omega$, and the second
+term is regular, including its removable value at $A$.
+There are no nonzero rational points with $y=0$, because the group
+has odd order. At a nonrational point with $x^q=x$, one has
+$y^q=-y$; the zero of the numerator cancels the simple zero of
+the denominator. At $O$, the leading term of $\rho_A$ is
+$-t_O^{-q}$.
+
+At $-A$, use $s=x-a$, and write $y=-b+\delta(s)$ with
+$\delta(0)=0$. The combined numerator of \eqref{eq:rho} is
+\[
+ (x-a)(y^q+b)+(y-b)(x^q-a)
+   =s\delta(s)^q+(-2b+\delta(s))s^q.
+\]
+It has order exactly $q$, since $b\neq0$. The combined denominator
+$s(s^q-s)$ has order two. Hence $\ord_{-A}\rho_A=q-2$.
+The poles found have total degree $q+n-2$. The $n$ fibre zeros
+and this zero of order $q-2$ already account for that degree.
+This proves \eqref{eq:rhodiv} and simplicity of every fibre zero.
+
+For the derivative, set $h=(y-b)/(x-a)$ and
+$j=(y^q+y)/(x^q-x)$. The addition formula on \eqref{eq:model}
+gives $Dh=x-x(P+A)$. On the fibre, $j=-h$ and $x(P+A)=x^q$.
+Differentiating the original quotient for $j$ gives
+\[
+ Dj=\frac{F'(x)+2yj}{x^q-x}
+    =Dh\,\frac{x-a}{x^q-x}\quad\text{on }\mathcal F_A.
+\]
+Thus $D\rho_A=Dh(x^q-a)/(x^q-x)=a-x^q$, as asserted.
+\end{proof}
+
+\begin{proposition}[Residue weights]\label{prop:weights}
+With $f_{m,-A}$ normalized as in Appendix~\ref{app:units}, put
+\[
+ \eta_A=-\frac{(x-x(R))f_{m,-A}}{\rho_A},\qquad
+ w_A=-\left.\frac{(x-x(R))f_{m,-A}}{D\rho_A}\right|_{\mathcal F_A}.
+\]
+Then
+\begin{equation}\label{eq:eta}
+ \divisor(\eta_A)=D_\Gamma-[O]+[R]-\mathcal F_A,
+ \qquad \eta_A(O)=1,
+\end{equation}
+and for every $f\in L(D_\Gamma)$,
+\begin{equation}\label{eq:residuedual}
+ \sum_{P\in\mathcal F_A} f(P)w_A(P)
+   =-\operatorname{Res}_O(f\omega).
+\end{equation}
+The same fibre weight has the expression
+\begin{equation}\label{eq:weightmiller}
+ w_A=\left.\frac1{(x-a)f_{q-1,A}}\right|_{\mathcal F_A}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The divisor of $(x-x(R))f_{m,-A}$ is
+$m[-A]+[R]-(m+1)[O]$. Subtract \eqref{eq:rhodiv} to
+obtain \eqref{eq:eta}. Its numerator has leading unit $1$ and
+order $-q$ at $O$, whereas $\rho_A$ has leading unit $-1$;
+the additional minus sign yields $\eta_A(O)=1$.
+In the differential $f\eta_A\omega$, all rational poles except
+possibly $O$ are canceled by the zeros of $\eta_A$.
+At a simple fibre zero of $\rho_A$, its residue is $f(P)w_A(P)$.
+At $O$, its residue equals that of $f\omega$.
+The global residue theorem \cite[Chapter~32, Theorem~12]{Guerzhoy}
+proves \eqref{eq:residuedual}.
+
+The divisors and leading units at $O$ give
+\[
+ f_{m,A}f_{m,-A}=\frac{(x-a)^m}{x-x(R)}.
+\]
+Use \eqref{eq:Drho} and $x^q-a=(x-a)^q$ to obtain
+\[
+ w_A=\frac{(x-x(R))f_{m,-A}}{(x-a)^q}
+     =\frac1{(x-a)f_{m,A}}
+\]
+on $\mathcal F_A$. This proves \eqref{eq:weightmiller}.
+\end{proof}
+
+The global representative on the right of \eqref{eq:weightmiller}
+has divisor $q[O]+[R]-[-A]-q[A]$. Equality on the fibre does
+not permit it to replace the global expression for $w_A$ inside
+a derivative.
+
+\subsection{The adjacent normal basis and its dual difference}
+
+For completeness, the connection with the classical elliptic normal
+basis can be stated without choosing coordinates in advance.
+For $j\in\mathbf Z/n\mathbf Z$, define
+\[
+ C_j(P)=\frac{y(P-jG)+y(G)}{x(P-jG)-x(G)},\quad
+ c_* =\sum_j C_j,\quad
+ u_j=C_j+\frac{1-c_*}{n}.
+\]
+Removable values are interpreted as rational germs. The residues of
+$C_j\omega$ at $jG,(j+1)G$ are $-1,1$, respectively.
+Their sum has no poles, so $c_*\in k$, and $\sum_j u_j=1$.
+
+Choose $T\in\mathcal F_G$ and write $L=k(T)$.
+
+\begin{proposition}\label{prop:dual}
+The values $\theta_j=u_j(T)$ form a normal basis of
+$L=\F_{q^n}$, with $\theta_j^q=\theta_{j-1}$ and
+$\sum_j\theta_j=1$. Let $\beta_j$ be the trace-dual basis:
+$\Tr_{L/k}(\theta_i\beta_j)=\delta_{ij}$. Then
+\begin{equation}\label{eq:dualdifference}
+ w_G(T)=\beta_0-\beta_{n-1},\qquad
+ (1-\mathrm{Fr})\beta_0=w_G(T),\qquad
+ \Tr_{L/k}\beta_0=1,
+\end{equation}
+where $\mathrm{Fr}(z)=z^q$. Equivalently, the unique solution of
+the last two conditions is
+\begin{equation}\label{eq:weightedtrace}
+ \beta_0=\frac1n-\frac1n\sum_{j=0}^{n-1}j\,\mathrm{Fr}^j(w_G(T)).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The residues show that a relation $\sum_j a_j u_j=0$ forces
+$a_{j-1}=a_j$ for every $j$. Since $\sum_j u_j=1$, their
+common value must be zero. Riemann--Roch gives
+$\dim L(D_\Gamma)=n$, so the $u_j$ form a basis of this space.
+The equation $\pi(T)=T+G$ gives $\pi^j(T)=T+jG$, so the
+Frobenius orbit has exactly $n$ points and $[L:k]=n$.
+The Frobenius relation $\pi^2-[t]\pi+[q]=0$ gives
+\[
+ [n]T=[t-2]G=[q-1]G\neq O.
+\]
+If evaluation at $T$ killed a nonzero element of $L(D_\Gamma)$,
+it would vanish on all of $\mathcal F_G$, forcing its divisor
+to be $\mathcal F_G-D_\Gamma$. The group sum would then be
+$[n]T\neq O$, a contradiction. Evaluation is therefore an
+isomorphism onto $L$. Translation gives $u_j(P+G)=u_{j-1}(P)$,
+which proves the assertions about $\theta_j$.
+
+The trace pairing of the finite separable extension $L/k$ is
+nondegenerate. Apply \eqref{eq:residuedual} to $u_i$.
+Its right-hand side is $1$ for $i=0$, $-1$ for $i=n-1$,
+and zero otherwise. The left-hand side is
+$\Tr_{L/k}(\theta_i w_G(T))$. Hence
+$w_G(T)=\beta_0-\beta_{n-1}$. Invariance of the trace pairing
+under Frobenius gives $\mathrm{Fr}(\beta_j)=\beta_{j-1}$.
+Also $\Tr\beta_0=\Tr((\sum_i\theta_i)\beta_0)=1$.
+
+Put $w=w_G(T)$. Its trace is zero by \eqref{eq:dualdifference}.
+A direct cyclic shift yields
+\[
+ (1-\mathrm{Fr})\sum_{j=0}^{n-1}j\,\mathrm{Fr}^j w=-nw.
+\]
+Thus \eqref{eq:weightedtrace} satisfies the additive equation and
+has trace one. Two such solutions differ by an element of $k$,
+whose trace is $n$ times itself; since $n\neq p$, the difference
+must be zero.
+\end{proof}
+
+Formula \eqref{eq:weightedtrace} specifies the dual element once the
+extension and its arithmetic have been constructed. The formula
+does not assert that constructing or representing a degree-$n$
+extension element, or performing its final trace pairing, has
+constant cost.
+
+\section*{Contribution disclosure}
+
+ChatGPT is an AI system that assisted with the organization, algebraic
+checking, and English drafting of this manuscript.
+
+\begin{thebibliography}{9}
+
+\bibitem{CEL}
+J.-M. Couveignes, T. Ezome and R. Lercier,
+\emph{Elliptic periods and primality proving}, extended version,
+arXiv:0810.2853v4.
+\url{https://arxiv.org/abs/0810.2853v4}.
+
+\bibitem{Combot}
+T. Combot,
+\emph{Hyperexponential solutions of elliptic difference equations},
+arXiv:2205.00041.
+\url{https://arxiv.org/abs/2205.00041}.
+
+\bibitem{MW}
+L. M\'erai and A. Winterhof,
+\emph{On the linear complexity profile of some sequences derived
+from elliptic curves}, arXiv:1509.06909v2.
+\url{https://arxiv.org/abs/1509.06909v2}.
+
+\bibitem{Miller}
+V. S. Miller,
+\emph{Short Programs for Functions on Curves}, manuscript, 1986.
+\url{https://crypto.stanford.edu/miller/miller.pdf}.
+
+\bibitem{Milne}
+J. S. Milne,
+\emph{Elliptic Curves}, second edition,
+World Scientific, 2021.
+\url{https://www.jmilne.org/math/Books/EC2.pdf}.
+
+\bibitem{StacksRH}
+The Stacks Project Authors,
+\emph{The Stacks Project}, Section 53.12, Riemann--Hurwitz,
+Tags 0C1B and 0C1F.
+\url{https://stacks.math.columbia.edu/tag/0C1B}.
+
+\bibitem{Guerzhoy}
+P. Guerzhoy,
+\emph{Riemann--Roch theorem for curves}, lecture notes,
+Chapters 32--34.
+\url{https://math.hawaii.edu/~pavel/RR_course_notes.pdf}.
+
+\end{thebibliography}
+\end{document}

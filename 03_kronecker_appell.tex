@@ -1,0 +1,1017 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={},pdfauthor={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\divisor}{div}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Cart}{Cart}
+\DeclareMathOperator{\Ver}{Ver}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\Zp}{\mathbb Z_{(p)}}
+\title{Integral Kronecker--Appell Coefficients\texorpdfstring{\\}{ }and a Cartier--Miller Row}
+\author{\texttt{mrfrost001@protonmail.com}\and ChatGPT}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We fix the exponential normalization of a classical Kronecker generating
+function on an equianharmonic elliptic curve and study its Appell
+coefficients near the first characteristic resonance.  For
+$p>7$ with $p\equiv1\pmod6$, the polynomial $p a_p$ is integral at $p$
+although $a_{p-1}$ need not be.  Its second derivative, divided by $p$
+before reduction, recovers $a_{p-2}$, and a change to an algebraic
+parameter gives an explicit congruence modulo $p^2$.
+An independently normalized Miller function identifies the same
+nonresonant coefficient with a local Cartier coefficient and with a
+specified linear row of its odd polynomial numerator.  Finally, a
+universal Bernoulli denominator theorem excludes one fixed finite
+polynomial-section model for two Appell targets.  The statements specify
+their coefficient rings, local precision, and normalization factors.
+They do not identify an unspecified complex-multiplication norm with the
+formal polynomial, or bound general arithmetic circuits.
+\end{abstract}
+
+\section{Introduction and scope}
+
+The Kronecker function provides a classical generating series for
+elliptic analogues of Bernoulli numbers.  An exponential factor changes
+its coefficients and becomes especially significant when one divides by
+a prime before reducing modulo that prime.  The purpose of this note is
+to keep three operations explicit: normalization of the characteristic
+zero generating series, extraction across its first $p$-denominator,
+and comparison with a rational function on the reduced elliptic curve.
+
+The generating series itself is classical.  Our notation is related
+explicitly to the Kronecker theta function studied by Bannai and
+Kobayashi \cite{BannaiKobayashi}.  The Appell relation and its differential
+equation follow directly from that normalization.  Section~\ref{sec:integral}
+gives an elementary proof of the required integrality and records a
+coefficient congruence modulo $p^2$.  It uses only formal inversion of
+the invariant logarithm and coefficient recurrences.
+
+Section~\ref{sec:miller} gives a separate comparison with a normalized
+Miller function.  The local parameter there is an actual rational
+function whose invariant derivative equals one to a specified finite
+order.  No infinite characteristic-$p$ elliptic logarithm is assumed.
+The resulting coefficient is a linear functional of one parity component
+of the Miller numerator; its weights satisfy an explicit rational
+recurrence.  A rational-point specialization on $y^2=x^3+7$ fixes the
+scaling and sign conventions.  An identification with the logarithmic
+derivative of a separate isogeny kernel, or with a separately defined
+complex-multiplication norm, would require further normalization data
+and is not part of the theorem.
+
+Section~\ref{sec:fixed-model} proves a restricted obstruction.  A fixed
+finite polynomial section has rational coefficient profiles with only
+finitely many denominator primes.  The Appell targets have profiles
+that violate this property, by the classical universal von Staudt
+theorem in \cite{AdelbergHongRen}.  The statement concerns universal
+polynomial identities for varying primes.  A value table on one finite
+field does not determine the rational profiles used in the argument.
+
+Throughout, $[z^j]F$ denotes coefficient extraction from a formal Laurent
+series.  Integrality at $p$ means membership in $\Zp$ or in the stated
+polynomial ring over $\Zp$.  Reductions of rational coefficients are
+made only after integrality has been proved.  Coefficients of an ordinary
+series and coefficients multiplied by a factorial will always carry
+different notation.
+
+\section{The normalized formal series}
+\label{sec:formal}
+
+Work first over $\mathbb Q[U,V]$ and put $C=V^2-U^3$.  Define a formal
+parameter $s$ and its invariant logarithm by
+\begin{equation}
+ w(s)=\int_0^s(1+Ct^6)^{-1/2}\,\dd t
+ =\sum_{r\geq0}\binom{-1/2}{r}
+                \frac{C^r s^{6r+1}}{6r+1}.
+ \label{eq:invariant-log}
+\end{equation}
+The constant term of each radical is one.  The series $w(s)=s+O(s^7)$
+has a compositional inverse $s=s(w)$.  Set
+\begin{equation}
+ x(w)=s(w)^{-2},\qquad
+ y(w)=-s(w)^{-3}\sqrt{1+Cs(w)^6},\qquad D=\frac{\dd}{\dd w}.
+ \label{eq:formal-curve}
+\end{equation}
+Then $y^2=x^3+C$, $Dx=2y$, and $Dy=3x^2$.  In particular,
+\[
+ x=w^{-2}+\sum_{j\geq4}c_jw^j,
+ \qquad c_j=0\quad\hbox{unless }j\equiv4\pmod6.
+\]
+These definitions are valid formally even when $C=0$.  When $C\ne0$
+they are the Laurent expansions of the usual Weierstrass functions for
+invariants $g_2=0$ and $g_3=-4C$.
+
+Define
+\begin{equation}
+ r(w)=\frac{y(w)-V}{x(w)-U},\qquad
+ r+w^{-1}=\sum_{\nu\geq1}b_\nu w^\nu.
+ \label{eq:r-definition}
+\end{equation}
+Let $Z$ be independent of $U,V$.  There is a unique Laurent series
+$H\in w^{-1}\mathbb Q[Z,U,V][[w]]$ such that
+\begin{equation}
+ DH=(Z+r)H,\qquad wH=1+Zw+O(w^2).
+ \label{eq:H-definition}
+\end{equation}
+Write
+\begin{equation}
+ wH=\sum_{j\geq0}a_j(Z,U,V)w^j
+     =\sum_{j\geq0}A_j(Z,U,V)\frac{w^j}{j!},
+ \qquad A_j=j!a_j.
+ \label{eq:Appell-coefficients}
+\end{equation}
+
+\begin{proposition}[Recurrences and the Appell relation]
+\label{prop:recurrences}
+The coefficients are rational polynomials and satisfy
+\begin{align}
+ j a_j&=Za_{j-1}+\sum_{\nu=1}^{j-1}b_\nu a_{j-1-\nu},
+                      &&j\geq1, \label{eq:first-recurrence}\\
+ \partial_Za_j&=a_{j-1},&
+ \partial_ZA_j&=jA_{j-1}. \label{eq:Appell-identity}
+\end{align}
+Here $a_{-1}=0$.  The first coefficients are
+\[
+ a_0=1,\quad a_1=Z,\quad
+ a_2=\frac{Z^2-U}{2},\quad
+ a_3=\frac{Z^3-3UZ-2V}{6}.
+\]
+The same coefficients satisfy, for $j\geq4$,
+\begin{equation}
+ j(j-3)a_j=2Z(j-2)a_{j-1}-(Z^2-U)a_{j-2}
+                  +2\sum_{\nu\geq4}c_\nu a_{j-\nu-2}.
+ \label{eq:second-recurrence}
+\end{equation}
+Absent coefficients in the sum are zero.
+\end{proposition}
+
+\begin{proof}
+Substitution of \eqref{eq:Appell-coefficients} into
+\eqref{eq:H-definition} gives \eqref{eq:first-recurrence} and uniqueness.
+Since $r$ is independent of $Z$,
+$H(w;Z,U,V)=e^{Zw}H(w;0,U,V)$, which proves
+\eqref{eq:Appell-identity}.  Direct expansion gives the initial values.
+Using $V^2=U^3+C$ and $y^2=x^3+C$, one computes
+\[
+ Dr+r^2=2x+U.
+\]
+Indeed the numerator of the left side over $(x-U)^2$ is
+$3x^2(x-U)-2y(y-V)+(y-V)^2=(2x+U)(x-U)^2$.
+Thus $D^2H-2ZDH+(Z^2-2x-U)H=0$; comparison of coefficients gives
+\eqref{eq:second-recurrence}.
+\end{proof}
+
+For completeness, $D^2x=6x^2$ and $y^2=x^3+C$ give
+\begin{equation}
+ c_4=-\frac C7,\qquad
+ c_j=\frac6{(j-4)(j+3)}
+                 \sum_{\nu\geq4}c_\nu c_{j-2-\nu}\quad(j\geq5).
+ \label{eq:wp-recurrence}
+\end{equation}
+One may therefore construct all coefficients without evaluating
+transcendental functions.
+
+The classical normalization can also be seen analytically.  On a
+complex smooth curve choose $q$ with
+$U=\wp_C(q)$ and $V=\wp'_C(q)/2$.  The addition formula for the zeta
+function shows that
+\begin{equation}
+ H(w;Z,U,V)=e^{(Z-\zeta_C(q))w}
+       \frac{\sigma_C(q+w)}{\sigma_C(q)\sigma_C(w)}.
+ \label{eq:sigma-formula}
+\end{equation}
+Both the differential equation and the leading coefficient verify the
+formula.  If a reduced theta function is written as
+$\vartheta(z)=e^{-e_2^*z^2/2}\sigma_C(z)$, put
+$F_1(q)=\vartheta'(q)/\vartheta(q)$ and
+$\Theta(q,w)=\vartheta(q+w)/(\vartheta(q)\vartheta(w))$.
+Then the identical expression is
+\[
+ H(w;Z,U,V)=e^{(Z-F_1(q))w}\Theta(q,w).
+\]
+This is the explicit exponential gauge relating our formal coefficients
+to the Kronecker normalization of \cite{BannaiKobayashi}.  The rational
+recurrences, rather than analytic choices of periods, define the
+coefficients used below.
+
+\section{The first characteristic resonance}
+\label{sec:integral}
+
+Fix a prime $p>7$ with $p\equiv1\pmod6$, and write $e=(p-1)/6$.
+All assertions in this section hold over
+$R=\Zp[U,V]$, with $C=V^2-U^3$.  Define the polynomial
+\begin{equation}
+ h_C=\binom{(p-1)/2}{(p-1)/3}C^e\in R.
+ \label{eq:Hasse-polynomial}
+\end{equation}
+The same notation denotes its reduction when the coefficient ring is
+clear.  It is the coefficient of $x^{p-1}$ in
+$(x^3+C)^{(p-1)/2}$.
+
+\begin{lemma}[The first nonintegral terms]
+\label{lem:first-denominator}
+The coefficients $c_j$ with $j<p-3$ lie in $R$, and
+$pc_{p-3}\in R$ with
+\begin{equation}
+ pc_{p-3}\equiv2h_C\pmod p.
+ \label{eq:c-resonance}
+\end{equation}
+The coefficients $b_\nu$ with $\nu\leq p-3$ lie in $R$,
+$pb_{p-2}\in R$ with
+\begin{equation}
+ pb_{p-2}\equiv-h_C\pmod p,
+ \label{eq:b-resonance}
+\end{equation}
+and $b_{p-1}$ lies in $R$.
+\end{lemma}
+
+\begin{proof}
+All coefficients of $w(s)$ of degree less than $p$ are integral at $p$.
+Its degree-$p$ coefficient is $u_e/p$, where
+$u_e=\binom{-1/2}{e}C^e\in R$.  Formal inversion is integral up to
+degree $p-1$, and its degree-$p$ coefficient is
+$-u_e/p$ plus an integral polynomial in the preceding coefficients.
+Since $x=s(w)^{-2}$, it follows that $c_{p-3}=2u_e/p$ plus an
+integral term.  In characteristic $p$,
+\[
+ \binom{-1/2}{e}\equiv\binom{3e}{e}
+                         =\binom{3e}{2e},
+\]
+which proves \eqref{eq:c-resonance} and the earlier integrality.
+
+An exact expression obtained from \eqref{eq:r-definition} is
+\begin{equation}
+ r+\frac1w=
+ \frac{-Uw-Vw^2+\sum_{j\geq4}\frac{j+2}{2}c_jw^{j+1}}
+      {1-Uw^2+\sum_{j\geq4}c_jw^{j+2}}.
+ \label{eq:r-quotient}
+\end{equation}
+The first possible denominator divisible by $p$ in the numerator is
+at degree $p-2$, with coefficient $(p-1)c_{p-3}/2$.  The denominator
+has no linear term and its first possibly nonintegral coefficient is
+at degree $p-1$.  Hence the coefficient of degree $p-2$ is this
+displayed term plus an integral term, proving \eqref{eq:b-resonance}.
+It cannot contribute to the next degree through a linear denominator
+coefficient.  Also $c_{p-2}=0$ by its congruence class modulo six.
+The first nonintegral denominator coefficient is multiplied by a
+numerator of positive order.  These facts prove integrality of
+$b_{p-1}$ as well.
+\end{proof}
+
+\begin{theorem}[Integral divided extraction]
+\label{thm:divided-extraction}
+The polynomials $a_j$ are in $R[Z]$ for $0\leq j\leq p-2$.
+The polynomial $\mathcal F_p=p a_p$ also lies in $R[Z]$, and
+\begin{equation}
+ a_{p-2}=\frac1p\partial_Z^2\mathcal F_p
+ \quad\hbox{in }\mathbb Q[Z,U,V].
+ \label{eq:exact-extraction}
+\end{equation}
+There is a polynomial $\eta_p\in\Fp[U,V]$ such that
+\begin{equation}
+ \mathcal F_p\equiv-Z^p+h_CZ+\eta_p(U,V)\pmod p.
+ \label{eq:p-center}
+\end{equation}
+In particular $A_p=(p-1)!\mathcal F_p$ is integral at $p$.
+The nonconstant part $A_{p-1}(Z,U,V)-A_{p-1}(0,U,V)$ is integral
+at $p$ as well.
+\end{theorem}
+
+\begin{proof}
+The first recurrence and Lemma~\ref{lem:first-denominator} give the
+integrality of $a_j$ through $j=p-2$ by induction, since $j$ is then a
+unit at $p$.  At the next index,
+\[
+ a_{p-1}=\frac{b_{p-2}}{p-1}+I(Z),\qquad I(Z)\in R[Z].
+\]
+In the recurrence for $p a_p$, the only possibly nonintegral terms
+are consequently
+\[
+ \frac{Zb_{p-2}}{p-1}+b_{p-2}a_1
+       =\frac{pZb_{p-2}}{p-1},
+\]
+which are integral.  This proves the assertion about $\mathcal F_p$.
+Twice applying the Appell relation proves \eqref{eq:exact-extraction}.
+
+A polynomial of degree at most $p$ whose second derivative vanishes
+over $\Fp$ has only degrees $p,1,0$.  The leading coefficient of
+$\mathcal F_p$ is $1/(p-1)!\equiv-1$ by Wilson's theorem.  Its linear
+coefficient is $p a_{p-1}(0)$, which is congruent to $h_C$ by
+\eqref{eq:b-resonance}.  This proves \eqref{eq:p-center}; one can take
+$\eta_p$ to be the reduction of $\mathcal F_p(0)$.  Finally, the sole
+possibly nonintegral term in the displayed formula for $a_{p-1}$ is
+constant in $Z$.  Multiplication by $(p-1)!$ proves the last assertion.
+\end{proof}
+
+Choose integral lifts $\widetilde h_C$ and $\widetilde\eta_p$ of the
+last two coefficients, and define $\mathcal W_p\in R[Z]$ by
+\begin{equation}
+ \mathcal F_p=-Z^p+\widetilde h_CZ+\widetilde\eta_p+p\mathcal W_p.
+ \label{eq:correction-definition}
+\end{equation}
+The theorem immediately gives
+\begin{equation}
+ a_{p-2}\equiv Z^{p-2}+\partial_Z^2\mathcal W_p\pmod p.
+ \label{eq:correction-extraction}
+\end{equation}
+Changing either lift changes $\mathcal W_p$ by an affine polynomial
+and leaves its second derivative unchanged.  Exact division by $p$
+in \eqref{eq:exact-extraction} must take place before reduction.
+Knowledge of \eqref{eq:p-center} alone does not supply that quotient.
+
+\begin{proposition}[An algebraic-parameter coefficient]
+\label{prop:algebraic-coefficient}
+Use the parameter $s$ of \eqref{eq:invariant-log} and define
+\begin{equation}
+ \mathcal B_p=p!\,[s^p]\bigl(s w'(s)H(w(s);Z,U,V)\bigr).
+ \label{eq:Bp-definition}
+\end{equation}
+Then $\mathcal B_p\in R[Z]$ and
+\begin{equation}
+ \mathcal B_p\equiv A_p-p h_C Z\pmod{p^2}.
+ \label{eq:Bp-congruence}
+\end{equation}
+This is a coefficient identity for the specified formal series.
+\end{proposition}
+
+\begin{proof}
+In $H=\sum_{j\geq0}a_jw^{j-1}$, the $j=0$ term contributes
+$s w'/w$, a series in $s^6$, so it has no term of degree $p$.
+For $j\geq1$,
+\[
+ [s^p](s w'w^{j-1})=\frac pj[s^p]w^j.
+\]
+The $j=p$ term in \eqref{eq:Bp-definition} is $A_p$.
+Terms with $1<j<p$ vanish unless $j\equiv1\pmod6$, and hence have
+$j\leq p-6$.  Their $a_j$ and $[s^p]w^j$ are integral: only
+coefficients of $w$ below degree $p$ can enter the latter.  Their
+factor $p!p/j$ is divisible by $p^2$.
+For $j=1$, the contribution is $p!u_eZ$, where $u_e$ is as in the
+proof of Lemma~\ref{lem:first-denominator}.  Wilson's theorem and
+$u_e\equiv h_C\pmod p$ give $p!u_eZ\equiv-p h_CZ\pmod{p^2}$.
+All higher indices contribute zero, proving both assertions.
+\end{proof}
+
+\section{A local Cartier coefficient of a Miller function}
+\label{sec:miller}
+
+In this section work over $\Fp$, with the same assumptions on $p$, and
+let $C\in\Fp^\times$.  Put
+\[
+ E_C:\ y^2=x^3+C,\qquad \omega=\frac{\dd x}{2y},\qquad
+ \dd f=(Df)\omega.
+\]
+Let $T=(a,b)\in E_C(\Fp)$ have odd order greater than one and prime to
+$p$.  Write $[p]T=-S$ with $S=(U,V)$.  Then $S\ne O$ and $V\ne0$.
+The degree-zero divisor
+$p[T]-[-S]-(p-1)[O]$ is principal.  Define its Miller function $M_T$
+by
+\begin{equation}
+ \divisor(M_T)=p[T]-[-S]-(p-1)[O],\qquad
+ M_T=\tau^{-(p-1)}(1+O(\tau)),\qquad \tau=-x/y.
+ \label{eq:Miller-normalization}
+\end{equation}
+Existence of the principal divisor follows from the group law, and its
+leading unit fixes the scalar.  Since its data are rational over $\Fp$,
+the normalized function is rational over $\Fp$.  Miller's divisor
+construction \cite{Miller} is one way to represent it.
+
+\begin{lemma}[Polynomial parity components]
+\label{lem:Miller-parity}
+There are unique polynomials $P_T,B_T\in\Fp[x]$ such that
+\begin{align}
+ M_T&=\frac{P_T(x)+yB_T(x)}{x-U}, \label{eq:Miller-pair}\\
+ \deg P_T&=(p+1)/2,\quad P_T\text{ is monic},\quad
+ \deg B_T\leq(p-3)/2,\nonumber\\
+ P_T^2-(x^3+C)B_T^2&=(x-a)^p(x-U). \label{eq:Pell-identity}
+\end{align}
+Define
+\begin{equation}
+ L_T=[x^{(p-3)/2}]B_T.
+ \label{eq:LT-definition}
+\end{equation}
+Then the following is an identity of rational functions on $E_C$:
+\begin{equation}
+ -\frac{DM_T}{M_T}=L_T+\frac{y-V}{x-U}.
+ \label{eq:horizontal-Miller}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Multiplication by $x-U$ removes every finite pole of $M_T$ and gives
+a pole of order $p+1$ at $O$.  The coordinate ring of $E_C\setminus\{O\}$
+is $\Fp[x]\oplus y\Fp[x]$, with pole orders $2$ and $3$ for $x$ and
+$y$.  This gives \eqref{eq:Miller-pair} and the degree bounds.  The
+leading-unit normalization makes $P_T$ monic.  Multiplication by the
+image under $(x,y)\mapsto(x,-y)$ and comparison of divisors and leading
+terms proves \eqref{eq:Pell-identity}.
+
+The differential $\dd M_T/M_T$ can have poles only at $-S$ and $O$:
+the multiplicity $p[T]$ contributes zero residue in characteristic $p$.
+This assertion also covers coincident divisor points, by adding their
+multiplicities first.  The residues at $-S$ and $O$ are $-1$ and $1$.
+The differential $(y-V)\omega/(x-U)$ has the opposite residues and no
+other poles.  Their sum is therefore a regular differential and is a
+constant multiple of $\omega$.  In an odd local parameter with
+$x=\tau^{-2}+O(\tau^4)$ and $y=-\tau^{-3}+O(\tau^3)$,
+\[
+ M_T=\tau^{-(p-1)}(1-L_T\tau+O(\tau^2)).
+\]
+The constant term in $DM_T/M_T$ is $-L_T$, and the constant term in
+$(y-V)/(x-U)$ is zero.  The resulting constant gives
+\eqref{eq:horizontal-Miller}.
+\end{proof}
+
+To compare local coefficients, an actual parameter is needed.
+Write $\omega=g(\tau)\dd\tau$, with $g(0)=1$, and define the rational
+function
+\begin{equation}
+ \theta=\sum_{j=0}^{p-2}\frac{[\tau^j]g}{j+1}\tau^{j+1}
+       \in\Fp(\tau)\subset\Fp(E_C).
+ \label{eq:theta-definition}
+\end{equation}
+All denominators in this finite sum are units.  The series $g$ is a
+series in $\tau^6$.  In particular $\theta$ is odd, is a uniformizer
+at $O$, and
+\begin{equation}
+ D\theta=1+O(\theta^{p-1}),\qquad
+ \theta=\tau+O(\tau^7).
+ \label{eq:theta-precision}
+\end{equation}
+Here and below $O(\theta^m)$ is a statement about the local Laurent
+series at $O$, not about values at other points.
+
+One verification of these assertions works integrally before reduction.
+Writing $x=\tau^{-2}X$ in $\tau=-x/y$ gives
+$X^2(X-1)=-C\tau^6$, with $X(0)=1$.
+The implicit equation has derivative one at $X=1$, so
+$X\in\Zp[C][[\tau^6]]$, and
+$g=1-\tau X'/(2X)$.  Truncating its integral before degree $p$ gives
+\eqref{eq:theta-definition}.  This also proves that the expansions of
+$x,y$ in $\theta$, through every coefficient used below, are the
+reductions of their expansions in the characteristic-zero invariant
+parameter $w$.  The first potentially nonintegral logarithm term has
+degree $p$ and does not enter these coefficients.
+
+We use the Cartier operator on rational differentials over $\Fp$ in its
+local form
+\begin{equation}
+ \Cart\left(\sum_j d_j\theta^j\dd\theta\right)
+      =\sum_j d_{pj+p-1}\theta^j\dd\theta.
+ \label{eq:Cartier-local}
+\end{equation}
+In particular $\Cart(f^p\eta)=f\Cart(\eta)$.  These local formulas
+define the usual coordinate-independent Cartier operator
+\cite{Cartier}.
+
+\begin{theorem}[The Cartier--Miller row]
+\label{thm:Miller-row}
+With the above hypotheses and normalizations, define
+\[
+ \kappa_T=\Cart(\theta^2\omega/M_T),\qquad
+ \Lambda_C(B)=\sum_{r=0}^{e-1}\mu_{3r}[x^{3r}]B,
+\]
+where $e=(p-1)/6$ and the weights are defined in $\Fp$ by
+\begin{equation}
+ \mu_0=1,\qquad
+ \mu_{3r}=-\frac{2(3r-1)(3r-2)C}{(3r+1)(6r+1)}\mu_{3r-3}
+                 \quad(1\leq r\leq e-1).
+ \label{eq:row-weights}
+\end{equation}
+Then $\kappa_T$ is regular at $O$, vanishes there, and
+\begin{equation}
+ [\theta]\frac{\kappa_T}{\omega}
+   =a_{p-2}(L_T,U,V)=\Lambda_C(B_T).
+ \label{eq:Miller-row}
+\end{equation}
+The Appell coefficient on the right is reduced after the integrality
+assertion of Theorem~\ref{thm:divided-extraction}.
+\end{theorem}
+
+\begin{proof}
+Put $H_T=\tau^{-p}/M_T$.  In characteristic $p$, the logarithmic
+derivative of $\tau^{-p}$ vanishes.  Lemma~\ref{lem:Miller-parity}
+therefore gives
+\[
+ DH_T=\left(L_T+\frac{y-V}{x-U}\right)H_T,
+ \qquad \theta H_T=1+L_T\theta+O(\theta^2).
+\]
+Write $D=q(\theta)\dd/\dd\theta$, where
+$q=1+O(\theta^{p-1})$.  Comparison with the recurrence
+\eqref{eq:first-recurrence} determines the coefficients of
+$\theta H_T$ uniquely through index $p-2$: all divisions have index
+less than $p$, the coefficients of $r+1/\theta$ through degree $p-3$
+are the integral reductions already constructed, and $q-1$ can first
+alter the recurrence at index $p-1$.  Consequently
+\begin{equation}
+ [\theta^{p-3}]H_T=a_{p-2}(L_T,U,V).
+ \label{eq:horizontal-coefficient}
+\end{equation}
+
+Since $1/M_T=\tau^pH_T$, Cartier semilinearity gives
+\[
+ \kappa_T=\tau\Cart(\theta^2H_T\omega).
+\]
+The differential inside Cartier has order one at $O$.  The constant
+coefficient of its Cartier image, in $\dd\theta$, is
+$[\theta^{p-1}](\theta^2H_T/q)$.  Because
+$q^{-1}-1=O(\theta^{p-1})$, this coefficient equals
+$[\theta^{p-3}]H_T$.  Also $\tau=\theta+O(\theta^7)$ and
+$\omega/\dd\theta$ has constant coefficient one.  This proves
+regularity, vanishing, and the first equality in \eqref{eq:Miller-row}.
+
+For the second equality use \eqref{eq:Pell-identity} to obtain
+\[
+ H_T=\left(\frac{-y}{x(x-a)}\right)^p(P_T-yB_T).
+\]
+The rational function in parentheses is $\theta+O(\theta^2)$.
+Its $p$th power is therefore $\theta^p(1+O(\theta^p))$.
+Since $P_T-yB_T$ has pole order at most $p+1$, the latter error
+cannot affect the coefficient of degree $p-3$.  Thus
+\[
+ [\theta^{p-3}]H_T=[\theta^{-3}](P_T-yB_T)
+                              =-[\theta^{-3}]yB_T.
+\]
+The last equality uses that $x$ is even in the odd parameter $\theta$.
+Choose the polynomial primitive $J$ with $J'=B_T$ and $J(0)=0$.
+It exists since $\deg J\leq(p-1)/2<p$.  As $DJ=2yB_T$, and
+$(q-1)\dd J/\dd\theta$ has order at least $-1$, extraction at
+degree $-3$ gives
+\[
+ -[\theta^{-3}]yB_T=[\theta^{-2}]J(x).
+\]
+
+The series $x(\theta)$ has only powers congruent to $-2$ modulo six.
+Therefore $[\theta^{-2}]x^k=0$ unless $k\equiv1\pmod3$.
+Define
+$\mu_{3r}=[\theta^{-2}]x^{3r+1}/(3r+1)$ in the required range.
+The degree bound on $B_T$ leaves exactly $0\leq r\leq e-1$.
+To compute these coefficients, use
+\[
+ D^2x^k=2k(2k+1)x^{k+1}+4k(k-1)Cx^{k-2}.
+\]
+For $k=3r\leq3e-3$, replacing $D^2$ by
+$\dd^2/\dd\theta^2$ changes the Laurent series only in degrees
+at least $p-3-2k\geq4$.  A second ordinary derivative has zero
+coefficient at degree $-2$.  Taking this coefficient in the last
+identity gives \eqref{eq:row-weights}.  Its denominators are below
+$p$ and nonzero, and $\mu_0=1$.  Expansion of $J$ now gives
+$[\theta^{-2}]J=\Lambda_C(B_T)$.
+\end{proof}
+
+\begin{remark}[Precision and reflection]
+The theorem compares a horizontal germ only through index $p-2$.
+In characteristic $p$, an infinite horizontal solution is not fixed
+by its leading coefficient: multiplication by a series in $\theta^p$
+preserves the relevant differential equation.  The finite range and
+the actual rational parameter are essential.
+Reflection gives $M_{-T}(x,y)=M_T(x,-y)$, since $p-1$ is even.
+Thus $B_{-T}=-B_T$, and the row changes sign.  This accounts for a
+change from a negative to a positive ordinate insertion without an
+implicit normalization constant.
+\end{remark}
+
+\subsection{A rational-point specialization and its precise limit}
+
+Let $E_7/\Fp$ have full rational group of odd prime order $n>3$, with
+$n\ne p$.  Retain $p>7$ and $p\equiv1\pmod6$, assume ordinarity,
+and let $h$ be the nonzero reduction of the integer $p+1-n$.
+Put $C=7h^6$ and
+\[
+ \iota_h:E_7\longrightarrow E_C,\qquad
+ (x,y)\longmapsto(h^2x,h^3y).
+\]
+For $Q\in E_7(\Fp)\setminus\{O\}$ define
+\begin{equation}
+ T=-\iota_h(Q)=(h^2x(Q),-h^3y(Q)),\qquad
+ S=\iota_h([p]Q).
+ \label{eq:physical-insertion}
+\end{equation}
+Then $[p]T=-S$, and every hypothesis of
+Theorem~\ref{thm:Miller-row} holds.  If $\pi$ denotes Frobenius,
+the dual isogeny $\Ver$ satisfies $\pi\Ver=[p]$; since $Q$ and
+$\Ver(Q)$ are rational, $[p]Q=\Ver(Q)$.
+The quadratic-character point count shows that the Hasse coefficient
+on $E_7$ equals $h$ modulo $p$.  Since $h^{p-1}=1$, the coefficient
+$h_C$ on $E_C$ also equals $h$.
+
+Consequently the precisely defined local quantity
+\begin{equation}
+ -\frac1{2h}[\theta]\frac{\kappa_T}{\omega}
+       =-\frac1{2h}a_{p-2}(L_T,U,V)
+       =-\frac1{2h}\Lambda_C(B_T)
+ \label{eq:normalized-local-mark}
+\end{equation}
+has the stated common normalization.  Using the positive insertion
+$-T=\iota_h(Q)$ replaces the last expression by
+$\Lambda_C(B_{-T})/(2h)$.
+
+The parameter $L_T$ in this statement is defined by
+\eqref{eq:LT-definition}.  Identifying it with the value at $Q$ of
+a logarithmic derivative of a separately chosen Verschiebung-kernel
+function requires an additional isogeny normalization theorem.
+Likewise, Proposition~\ref{prop:algebraic-coefficient} does not identify
+$\mathcal B_p$ with a norm defined from a lift of an isogeny.  Such
+a comparison must specify the lift, the differential multiplier, and
+which oriented endomorphism reduces to $\Ver$, and must prove the
+coefficientwise comparison modulo $p^2$.  Neither the kernel alone
+nor a finite set of rational-point comparisons supplies those data.
+No such additional norm identification is asserted here.
+
+\section{Two elementary checks on the normalization}
+\label{sec:checks}
+
+For a scalar $a$, the integral polynomial
+\[
+ W_a(Z)=\frac{(Z+a)^p-Z^p-a^p}{p}
+\]
+has a simple divided-coefficient evaluation.  Compute its numerator
+at $Z=z+\epsilon$ in the ring
+\[
+ (\mathbb Z/p^2\mathbb Z)[\epsilon]/(\epsilon^3).
+\]
+Divide the three resulting coefficients by $p$ and reduce modulo $p$.
+The result is
+\[
+ (W_a(z),W_a'(z),W_a''(z)/2).
+\]
+Division here means the canonical
+map $p\mathbb Z/p^2\mathbb Z\longrightarrow\Fp$; its inputs are
+known to be divisible by $p$.  The result depends only on $a,z$
+modulo $p$, because $W_a$ is an integer polynomial.  Binary powering
+takes $O(\log p)$ operations in this fixed rank-three ring, and
+\[
+ W_a''(Z)\equiv Z^{p-2}-(Z+a)^{p-2}\pmod p.
+\]
+This evaluates the displayed scalar polynomial; it is not an
+evaluation algorithm for $\mathcal W_p$ in
+\eqref{eq:correction-definition}.
+
+There is also a direct check at the singular specialization $C=0$.
+For $U=\xi^2,V=\xi^3$, the formal definitions give
+\[
+ x=w^{-2},\quad y=-w^{-3},\quad
+ H=w^{-1}(1-\xi w)e^{(Z+\xi)w}.
+\]
+Thus, for $j\geq1$,
+\[
+ a_j=\frac{(Z+\xi)^j}{j!}
+       -\frac{\xi(Z+\xi)^{j-1}}{(j-1)!},
+ \qquad
+ a_{p-2}\equiv(Z+3\xi)(Z+\xi)^{p-3}\pmod p.
+\]
+This verifies the signs and factorial convention in a degeneration.
+It does not replace the nonsingular hypotheses of
+Theorem~\ref{thm:Miller-row}.
+
+\section{An obstruction for a fixed polynomial-section model}
+\label{sec:fixed-model}
+
+This section concerns one fixed family of polynomial sections.  The
+coefficients and support of the family are independent of the prime.
+The comparison is an equality of polynomials in independent variables,
+and not an equality on a prescribed finite set of values.
+
+\subsection{A specialization of universal Bernoulli numbers}
+
+Write
+\[
+ wH(w;Z,U,V)=\sum_{m\geq0}A_m(Z,U,V)\frac{w^m}{m!},
+ \qquad \gamma_m=A_m(0,0,1).
+\]
+Thus $\gamma_m$ is factorially normalized; it is not the ordinary
+coefficient of $w^m$.  The specialized curve has $C=1$.
+Define formal series over $\mathbf Q$ by
+\begin{align*}
+ F(s)&=\int_0^s\frac{\dd t}{\sqrt{1+t^6}},
+ &G&=F^{-1},\\
+ R_0(s)&=\bigl(\sqrt{1+s^6}-s^3\bigr)^{1/3},
+ &K(s)&=\frac{R_0(s)-1}{s},
+\end{align*}
+where each radical has constant term one.  Define $\beta_m$ by
+\begin{equation}
+ \frac{w}{G(w)}=\sum_{m\geq0}\beta_m\frac{w^m}{m!}.
+ \label{eq:universal-specialization}
+\end{equation}
+These are universal Bernoulli numbers under the specialization
+\begin{equation}
+ c_{6r}=\binom{-1/2}{r},\qquad c_i=0\quad(6\nmid i),
+ \qquad
+ F(s)=s+\sum_{i\geq1}c_i\frac{s^{i+1}}{i+1}.
+ \label{eq:bernoulli-c}
+\end{equation}
+
+\begin{lemma}[An integral comparison]
+\label{lem:bernoulli-bridge}
+For every $m\geq1$,
+\begin{equation}
+ \frac{\gamma_m-\beta_m}{m}
+ =\left.
+   \left(\sqrt{1+s^6}\frac{\dd}{\dd s}\right)^{m-1}K(s)
+   \right|_{s=0}
+ \in\mathbf Z[1/6].
+ \label{eq:bernoulli-bridge}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For the specialization $Z=U=0,V=1$, put
+$x=s^{-2}$ and $y=-s^{-3}\sqrt{1+s^6}$.
+Then $\dd w/\dd s=(1+s^6)^{-1/2}$, so $s=G(w)$.
+The logarithmic derivative in the defining rank-one equation is
+\[
+ \frac{y-1}{x}=-\frac{\sqrt{1+s^6}}s-s^2.
+\]
+Multiplying it by $\dd w/\dd s$ and integrating gives
+\begin{equation}
+ H(w;0,0,1)=\frac{R_0(G(w))}{G(w)}.
+ \label{eq:radical-H}
+\end{equation}
+The multiplicative constant is one by the leading term $H\sim w^{-1}$.
+For an algebraic verification of the integration,
+$\dd\log R_0/\dd s=-s^2/\sqrt{1+s^6}$.
+Subtracting \eqref{eq:universal-specialization} from $w$ times
+\eqref{eq:radical-H} gives the series $wK(G(w))$.
+The operator $\dd/\dd w$ on a series in $G(w)$ is
+$D_s=\sqrt{1+s^6}\,\dd/\dd s$.  Coefficient extraction therefore
+gives \eqref{eq:bernoulli-bridge}.
+
+The series $\sqrt{1+s^6}$ belongs to $\mathbf Z[1/2][[s]]$.
+Solving $R_0^3=\sqrt{1+s^6}-s^3$ recursively divides only by three,
+so $R_0,K\in\mathbf Z[1/6][[s]]$.
+The operator $D_s$ preserves that series ring, proving integrality.
+\end{proof}
+
+We use the following local consequence of the classical universal
+von Staudt theorem: for an odd prime $\ell$, if
+$m=r(\ell-1)$ and $\ell\nmid m$, then the universal Bernoulli
+polynomial satisfies
+\begin{equation}
+ \ell\beta_m\equiv-c_{\ell-1}^{\,r}\pmod\ell,
+ \qquad \ell\beta_m\text{ is }\ell\text{-integral}.
+ \label{eq:uvs-local}
+\end{equation}
+Here the parameters $c_i$ are specialized to $\ell$-integral
+quantities.  This follows from Clarke's theorem in the formulation
+and proof of Adelberg, Hong, and Ren
+\cite[Theorem 3.1]{AdelbergHongRen}; we use only its local statement
+at an odd prime with $\ell\nmid m$.
+
+\begin{lemma}[Two denominator weights]
+\label{lem:two-denominator-weights}
+Let $\ell\equiv1\pmod6$ be prime and $1\leq r<\ell$.
+Put $m=r(\ell-1)$ and
+\[
+ h_\ell=\binom{(\ell-1)/2}{(\ell-1)/6}\pmod\ell.
+\]
+Then $h_\ell\ne0$, and
+\begin{equation}
+ \ell\gamma_m\equiv-h_\ell^{\,r}\pmod\ell,
+ \qquad v_\ell(\gamma_m)=-1.
+ \label{eq:gamma-denominator}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $e=(\ell-1)/6$, formula \eqref{eq:bernoulli-c} gives
+$c_{\ell-1}=\binom{-1/2}{e}\equiv\binom{(\ell-1)/2}{e}=h_\ell$.
+The numerator and denominator factorials in the last binomial coefficient
+are all below $\ell$, so it is nonzero modulo $\ell$.
+The integer $m=r(\ell-1)$ is an $\ell$-adic unit.
+Apply \eqref{eq:uvs-local}, and then
+Lemma~\ref{lem:bernoulli-bridge}; the latter changes $\beta_m$ by an
+$\ell$-integral quantity because $\ell>3$.
+The resulting nonzero residue proves the exact valuation.
+\end{proof}
+
+\subsection{Stable coefficients of a fixed polynomial section}
+
+Fix a finite polynomial of the form
+\begin{equation}
+ f(t;L,U,V)=(1-Lt)^2+
+   \sum_{(i,j,k)\in\mathcal S}
+      q_{i,j,k}U^iV^jL^{k-2i-3j}t^k,
+ \label{eq:fixed-f}
+\end{equation}
+where $q_{i,j,k}\in\mathbf Q$, $i,j,k$ are nonnegative integers,
+$i+j>0$, and $k\geq2i+3j$.
+The finite set $\mathcal S$ and all coefficients are fixed.
+For an odd prime $p$ not dividing their denominators and a fixed
+positive integer $a$, set
+\begin{equation}
+ H_{p,a}(L,U,V)=[t^{p-a}]f(t;L,U,V)^{(p-1)/2}.
+ \label{eq:model-section}
+\end{equation}
+Only $a=1,2$ will be needed.
+
+\begin{lemma}[A stable rational profile]
+\label{lem:stable-profile}
+Let $D$ be a positive integer clearing the denominators of all
+$q_{i,j,k}$.  For each fixed $a\geq1$ and $w\geq0$, there exists
+$C_{a,w}\in\mathbf Z[1/(2D)]$ such that, for all sufficiently
+large primes $p$,
+\begin{equation}
+ [L^{p-a-w}]H_{p,a}(L,0,1)\equiv C_{a,w}\pmod p.
+ \label{eq:stable-profile}
+\end{equation}
+Both the rational number and the threshold may depend on $a,w,f$,
+but not on $p$.
+\end{lemma}
+
+\begin{proof}
+After setting $U=0,V=1$, combine equal terms and write
+\[
+ \delta(t)=\sum_{(j,k)\in\mathcal T}q_{j,k}L^{k-3j}t^k,
+ \qquad j\geq1,\quad k\geq3j.
+\]
+For a tuple of multiplicities $e=(e_{j,k})$, define
+\[
+ b=\sum e_{j,k},\qquad K_e=\sum k e_{j,k},\qquad
+ w_e=3\sum j e_{j,k}.
+\]
+There are only finitely many tuples with $w_e=w$, because
+$b\leq w/3$.  For such a tuple, the term in the binomial expansion
+of $((1-Lt)^2+\delta)^{(p-1)/2}$ contributes
+\begin{multline}
+ \binom{(p-1)/2}{b}\binom{b}{(e_{j,k})}
+       \prod q_{j,k}^{e_{j,k}}
+       (-1)^{p-a-K_e}\\
+ {}\times\binom{p-1-2b}{K_e+a-1-2b}
+ \label{eq:profile-term}
+\end{multline}
+to the coefficient in \eqref{eq:stable-profile}.
+The lower index in the last binomial coefficient is nonnegative
+because $K_e\geq3b$.  Once $p$ is larger than all fixed indices,
+reduction modulo $p$ changes the two binomial factors to
+$\binom{-1/2}{b}$ and
+$(-1)^{K_e+a-1-2b}\binom{K_e+a-1}{2b}$.
+The latter sign cancels $(-1)^{p-a-K_e}$ because $p$ is odd.
+Thus one can take
+\begin{equation}
+ C_{a,w}=
+ \sum_{w_e=w}
+ \binom{b}{(e_{j,k})}\prod q_{j,k}^{e_{j,k}}
+ \binom{-1/2}{b}\binom{K_e+a-1}{2b}.
+ \label{eq:stable-rational}
+\end{equation}
+The multinomial and last binomial coefficients are integers, and
+$\binom{-1/2}{b}=(-1)^b\binom{2b}{b}/4^b$ lies in
+$\mathbf Z[1/2]$.  This proves the asserted common localization.
+\end{proof}
+
+\begin{theorem}[Failure of the fixed model]
+\label{thm:fixed-model-obstruction}
+No polynomial \eqref{eq:fixed-f} has the following property for
+either $a=1$ or $a=2$: for every sufficiently large prime
+$p\equiv1\pmod6$, all positive-degree coefficients in $L$ of
+$H_{p,a}(L,U,V)$ agree modulo $p$ with those of
+$A_{p-a}(L,U,V)$ as polynomials in the independent variables $U,V$.
+
+For $a=1$, the statement only compares the nonconstant part of
+$A_{p-1}$; it requires no reduction of its possibly nonintegral
+constant term.  In particular, subtracting a constant to give an
+integral normalization of that first target cannot evade the obstruction.
+\end{theorem}
+
+\begin{proof}
+The Appell identity gives, in characteristic zero,
+\[
+ A_{p-a}(L,0,1)=
+ \sum_{w=0}^{p-a}\binom{p-a}{w}\gamma_w L^{p-a-w}.
+\]
+Fix $w$ before varying $p$.  For all sufficiently large primes,
+the coefficient with this weight reduces to
+\begin{equation}
+ (-1)^w\binom{w+a-1}{a-1}\gamma_w.
+ \label{eq:target-profile}
+\end{equation}
+The coefficient is well-defined for such primes because $\gamma_w$
+is a fixed rational number.  Equality of the proposed universal
+sections would imply that \eqref{eq:stable-rational} and
+\eqref{eq:target-profile} are congruent for infinitely many primes
+$p\equiv1\pmod6$.  Two rational numbers with this property are
+equal: after clearing their fixed denominators, the numerator of
+their difference has infinitely many prime divisors.
+
+Now choose a prime $\ell\equiv1\pmod6$ not dividing $6D$.
+For $a=1$ take $w=\ell-1$.  Lemma~\ref{lem:two-denominator-weights}
+gives $v_\ell(\gamma_w)=-1$, whereas
+$C_{1,w}\in\mathbf Z[1/(2D)]$ is $\ell$-integral.  This is a
+contradiction.
+For $a=2$ take $w=2(\ell-1)$.  The target profile is
+$(w+1)\gamma_w$, and $w+1=2\ell-1$ is an $\ell$-adic unit.
+Its valuation is again $-1$, contradicting the same integrality
+of $C_{2,w}$.  In both arguments, $\ell$ and $w$ are fixed first,
+and only then is $p$ allowed to grow so that $p-a-w>0$ and the
+stable-coefficient formula applies.
+\end{proof}
+
+There are infinitely many primes congruent to one modulo six, so the
+prime selections in this proof are legitimate.  One elementary argument
+is to apply $X^2+X+1$ to a multiple of three and of any proposed finite
+list of such primes.  A prime divisor of the resulting value is new,
+is different from three, and has an element of order three in its
+multiplicative group.
+
+The second weight is necessary for the displayed proof of the second
+target: at $w=\ell-1$, the factor $w+1=\ell$ would remove the
+denominator being used.  More generally, the same argument for a fixed
+positive shift $a$ uses $w=a(\ell-1)$ with $\ell>a$, since
+$\binom{w+a-1}{a-1}\equiv(-1)^{a-1}\pmod\ell$.
+
+The theorem excludes precisely the fixed finite model
+\eqref{eq:fixed-f}.  Extensions to other constructions require a proof
+that their fixed-weight coefficient profiles are rational, independent
+of $p$, and lie in a common localization with only finitely many
+denominator primes.  Bounds on arbitrarily chosen modular
+representatives alone do not give that property.  The argument gives no
+obstruction to a construction depending on $p$, to variable-index
+integration, to general rational circuits, or to evaluation at a single
+prime.
+
+
+\section{Computational interpretation and limitations}
+
+The recurrences in Section~\ref{sec:formal} construct the coefficients
+explicitly.  At a specified input, direct dense coefficient arithmetic
+through index $p$ has length growing with $p$.  Similarly,
+$\Lambda_C(B_T)$ has $e=(p-1)/6$ specified coefficient positions.
+The existence of a short program for the value of a Miller function
+does not by itself give a short program for this coefficient row.
+An application needs either those coefficients or an independently
+proved way to apply the functional to the chosen representation.
+
+The coefficient $a_{p-2}$, the divided derivative in
+\eqref{eq:exact-extraction}, and the local Cartier coefficient in
+\eqref{eq:Miller-row} are equal under their stated substitutions.
+The proofs do not make a characteristic-zero germ interchangeable
+with a finite table, nor an arbitrary norm interchangeable with the
+formal algebraic coefficient $\mathcal B_p$.  The fixed-model
+obstruction excludes only the explicitly specified construction for
+varying primes.  It supplies no general lower bound for arithmetic
+circuits and no discrete-logarithm algorithm.
+
+\section*{Contributions and disclosure}
+
+The author identified by \texttt{mrfrost001@protonmail.com} supplied
+the mathematical research material and the research questions.
+ChatGPT, an artificial-intelligence system, assisted with formal
+derivations, proof reconstruction, bibliographic comparison, and the
+preparation of this manuscript.  This disclosure does not assert
+that an independent human referee or final human review has approved
+the manuscript.  The classical generating function and universal
+Bernoulli denominator theorem are attributed explicitly; no
+exhaustive priority or originality certification is claimed.
+
+\begin{thebibliography}{9}
+
+\bibitem{AdelbergHongRen}
+A.~Adelberg, S.~Hong, and W.~Ren,
+Bounds of divided universal Bernoulli numbers and universal Kummer
+congruences, \emph{Proceedings of the American Mathematical Society}
+\textbf{136} (2008), no.~1, 61--71.
+\href{https://doi.org/10.1090/S0002-9939-07-09025-9}
+{doi:10.1090/S0002-9939-07-09025-9}.
+
+\bibitem{BannaiKobayashi}
+K.~Bannai and S.~Kobayashi,
+Algebraic theta functions and the $p$-adic interpolation of
+Eisenstein--Kronecker numbers,
+\emph{Duke Mathematical Journal} \textbf{153} (2010), no.~2, 229--295.
+\href{https://doi.org/10.1215/00127094-2010-024}
+{doi:10.1215/00127094-2010-024}.
+
+\bibitem{Cartier}
+P.~Cartier,
+Une nouvelle op\'eration sur les formes diff\'erentielles,
+\emph{Comptes rendus de l'Acad\'emie des sciences de Paris}
+\textbf{244} (1957), 426--428.
+\url{https://www.ihes.fr/wp-content/uploads/2024/09/CartierCRAS57.pdf}.
+
+\bibitem{Miller}
+V.~S.~Miller,
+Short programs for functions on curves, unpublished manuscript (1986).
+\url{https://crypto.stanford.edu/miller/miller.pdf}.
+
+\end{thebibliography}
+\end{document}

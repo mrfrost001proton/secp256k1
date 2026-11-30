@@ -1,0 +1,519 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\divisor}{\operatorname{div}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathcal T}
+\title{Rational gauges for an elliptic translation cocycle:\\
+existence, minimal pole support, and descent}
+\author{\texttt{mrfrost001@protonmail.com}\and ChatGPT}
+\date{}
+\hypersetup{pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the rational difference equation
+$\gamma(P+G)-\gamma(P)=\kappa(P)-c(P)$ on $y^2=x^3+7$, where
+$\kappa(P)=-d/(2y(P)y(P+G))$ and $G=(g,d)$.
+For a point $G$ of odd order $n$ invertible in the coefficient field,
+the trace condition determines the invariant term $c$. If $g\ne0$,
+the least number of distinct geometric poles of a solution is
+$n+1$ or $n+2$, according to an explicit residue condition.
+We determine the corresponding minimum for a solution defined over
+the coefficient field, including the value $n+3$ when the nonzero
+two-torsion points form one Galois orbit. We also prove the
+exceptional formula when $g=0$, the obstruction at order equal to
+the characteristic, and the obstruction for an infinite-order
+translation. The arguments use additive Hilbert~90 and the
+genus-one residue theorem; the contribution is the explicit
+classification for this particular cocycle.
+\end{abstract}
+
+\section{The cocycle and the question}
+
+Let $k$ be a field of characteristic different from $2$, $3$, and $7$.
+Let
+\[
+ E:\ y^2=x^3+7,\qquad \omega=\frac{dx}{2y},\qquad
+ G=(g,d)\in E(k),\quad d\ne0.
+\]
+Write $\tau(P)=P+G$ and $\sigma f=f\circ\tau$ on $k(E)$.
+The rational function of interest is
+\begin{equation}
+ \kappa(P)=-\frac{d}{2y(P)y(P+G)}.
+ \label{eq:kappa}
+\end{equation}
+The right side specifies a rational function, including at the
+points where an affine coordinate in the formula is infinite.
+We seek a rational $\gamma$ and an invariant rational $c$ such that
+\begin{equation}
+ (\sigma-1)\gamma=\kappa-c,\qquad \sigma c=c.
+ \label{eq:gauge}
+\end{equation}
+Every pole count below is the number of \emph{distinct geometric
+points} at which $\gamma$ has a pole, irrespective of pole order.
+In particular, it is not the degree of the polar divisor.
+
+For finite-order translation, the trace criterion for solvability
+is the classical additive form of Hilbert~90. The broader problem
+of elliptic summability and its residue obstructions is treated by
+Arreche and Babbitt \cite{AB}, whose main setting is non-torsion
+translation. The realization of simple principal parts
+used here is the standard genus-one consequence of Riemann--Roch
+and duality \cite{Stacks}. We give all the elementary deductions
+needed for this cocycle, without asserting historical priority for
+the resulting support constants.
+
+One source of \eqref{eq:kappa} is the family
+\begin{equation}
+ E_s:\ y^2=x^3+7+s(x-g)^2,
+ \qquad G_s=(g,d).
+ \label{eq:family}
+\end{equation}
+On its smooth locus, put
+\[
+ V_s=2y\partial_x+(3x^2+2s(x-g))\partial_y,
+ \qquad
+ D_s=\partial_s+\frac{(x-g)^2}{2y}\partial_y.
+\]
+These derivations preserve the equation of the surface, and $D_s$
+holds the abscissa fixed. For $q_s(P)=P+G_s$, the addition formula is
+\[
+ x(q_s(P))=\frac{(y-d)^2}{(x-g)^2}-s-x-g.
+\]
+Hence $D_sx(q_s(P))=-d/y(P)$. Comparing the abscissa component of
+the vertical vector fields gives
+\begin{equation}
+ (q_s)_*D_s-D_s|_{q_s(P)}
+       =-\frac{d}{2y(P)y(P+G_s)}V_s|_{q_s(P)}.
+ \label{eq:splitting}
+\end{equation}
+Translation preserves $V_s$. Replacing $D_s$ by $D_s+\gamma V_s$
+therefore changes its coefficient from $\kappa$ to
+$\kappa+\gamma-\sigma\gamma$. Equation~\eqref{eq:gauge} asks for
+this coefficient to be invariant. This interpretation is
+meromorphic: $D_s$ itself has poles at two-torsion.
+
+\section{The six poles and their residues}
+
+Assume from now on that $G$ has odd finite order $n\ge3$ or infinite
+order. Let $\T=E[2]\setminus\{O\}$ over an algebraic closure, and
+write $T=(a_T,0)$, so that $a_T^3=-7$.
+
+\begin{lemma}\label{lem:residues}
+The function $\kappa$ has divisor
+\begin{equation}
+ \divisor(\kappa)=3(O)+3(-G)
+               -\sum_{T\in\T}(T)-\sum_{T\in\T}(T-G).
+ \label{eq:divisor}
+\end{equation}
+Its six poles are distinct and simple. With
+\begin{equation}
+ r_T=\frac{(g-a_T)^2}{18a_T^4},\qquad R=\frac{g}{21},
+ \label{eq:residues}
+\end{equation}
+one has
+\begin{equation}
+ \Res_T(\kappa\omega)=r_T,\qquad
+ \Res_{T-G}(\kappa\omega)=-r_T,\qquad
+ \sum_{T\in\T}r_T=R.
+ \label{eq:ressum}
+\end{equation}
+Every $r_T$ is nonzero.
+\end{lemma}
+\begin{proof}
+The divisor of $y$ is $\sum_{T\in\T}(T)-3(O)$. Translating it gives
+\eqref{eq:divisor}. An intersection between the two sets of poles
+would imply that $G$ is a difference of two points of order two,
+which is incompatible with the assumption on its order.
+Also $g\ne a_T$: otherwise $d^2=g^3+7=0$.
+
+At $T$, $y$ is a local parameter and
+$\omega=dy/(3a_T^2)+O(y)\,dy$.
+The addition law gives
+\[
+ y(T+G)=-\frac{3d a_T^2}{(g-a_T)^2}.
+\]
+Substitution in \eqref{eq:kappa} gives the first residue formula.
+At $T-G$, translate the local parameter from $T$ and use
+$T-G=-(T+G)$ to obtain the opposite residue.
+
+To compute the sum, use $a_T^{-3}=-1/7$ and the fact that the sums
+of the roots $a_T$, and of their squares, are zero. Expanding
+$(g-a_T)^2/a_T^4$ shows that the terms involving $g^2/a_T^4$ and
+$1/a_T^2$ have zero sum, while
+$\sum_T(-2g/a_T^3)=6g/7$. Division by $18$ yields $g/21$.
+\end{proof}
+
+For finite odd order $n$, the three orbits
+\[
+ \mathcal O_T=\{T+jG:j\in\Z/n\Z\},\qquad T\in\T,
+\]
+are pairwise disjoint. Indeed, an equality between two such points
+would place a point of order at most two in the odd-order subgroup
+$\langle G\rangle$.
+
+\begin{lemma}[The full-turn trace]\label{lem:trace}
+If $G$ has odd finite order $n$, then
+\begin{equation}
+ \rho_n:=\sum_{i=0}^{n-1}\sigma^i\kappa\in k
+ \label{eq:rho}
+\end{equation}
+is constant. This holds whether or not $n$ is invertible in $k$.
+\end{lemma}
+\begin{proof}
+All summands have only simple poles. Their residues cancel
+successively on each $\mathcal O_T$, by \eqref{eq:ressum}.
+Thus the sum has no poles. A regular function on the projective
+geometrically integral curve $E$ is constant, and the expression is
+defined over $k$.
+\end{proof}
+
+In evaluating \eqref{eq:rho} at $O$, the terms at $O$ and $-G$ are
+zero by \eqref{eq:divisor}. Thus, if $y_j=y([j]G)$,
+\begin{equation}
+ \rho_n=\sum_{j=1}^{n-2}-\frac{d}{2y_jy_{j+1}}.
+ \label{eq:rho-finite}
+\end{equation}
+This is an exact finite sum, not a claim that its $n-2$ summands
+can be generated at constant cost.
+
+\section{Solvability and the geometric minimum}
+
+We recall the principal-parts fact in the precise form needed.
+
+\begin{lemma}[Simple residues on a genus-one curve]\label{lem:principal}
+Let $S$ be a finite nonempty set of geometric points on an elliptic
+curve. A choice of residues $a_P$ is realized by a meromorphic
+differential having at most simple poles in $S$ if and only if
+$\sum_{P\in S}a_P=0$. If the support and the residues are defined
+over $k$ at separable closed points, such a differential can be
+chosen over $k$.
+\end{lemma}
+\begin{proof}
+The necessity is the global residue theorem. For sufficiency over
+an algebraically closed field, put $D=\sum_{P\in S}(P)$.
+Riemann--Roch in genus one gives
+$\dim H^0(E,\Omega_E(D))=\deg D$. The residue map has kernel
+$H^0(E,\Omega_E)$, of dimension one, so its image has dimension
+$\deg D-1$. It is contained in the hyperplane of tuples with sum
+zero, of the same dimension, and therefore equals it.
+Over $k$, the same exact sequence and dimension argument use
+residues in the residue fields of the closed points, and their
+field traces in the sum. These are linear maps over $k$.
+The assertion follows without averaging over a Galois group.
+\end{proof}
+
+\begin{theorem}[Existence and geometric pole minimum]\label{thm:minimum}
+Suppose $G$ has odd order $n\ge3$ and $n$ is invertible in $k$.
+Equation~\eqref{eq:gauge} has a solution in $k(E)$ if and only if
+\begin{equation}
+ c=\rho_n/n.
+ \label{eq:c}
+\end{equation}
+Every two solutions differ by a function in $k(E)^\sigma$.
+If $g\ne0$, the least number of geometric poles of a solution over
+an algebraic closure is
+\begin{equation}
+ \begin{cases}
+ n+1,&nr_T=R\text{ for at least one }T\in\T,\\
+ n+2,&\text{otherwise}.
+ \end{cases}
+ \label{eq:min}
+\end{equation}
+Both minima are attained by functions with only simple poles.
+\end{theorem}
+\begin{proof}
+Apply the cyclic trace $N=1+\sigma+\cdots+\sigma^{n-1}$ to
+\eqref{eq:gauge}. Since $N(\sigma-1)=0$ and $Nc=nc$, the trace
+condition is $nc=\rho_n$, including when $c$ was initially allowed
+to be a nonconstant invariant function. Conversely set
+$f=\kappa-\rho_n/n$. Then $Nf=0$ and
+\begin{equation}
+ \gamma=\frac1n\sum_{i=0}^{n-1}i\sigma^if
+ \label{eq:averaging}
+\end{equation}
+satisfies $(\sigma-1)\gamma=f$: shifting the sum gives
+$n f-Nf$. The difference between two solutions is invariant.
+
+For the minimum, let $c_{T,j}$ be the residue of $\gamma\omega$
+at $T+jG$. Translation preserves $\omega$, so
+\eqref{eq:gauge} and Lemma~\ref{lem:residues} imply
+\[
+ c_{T,j+1}-c_{T,j}
+       =r_T\boldsymbol 1_{j=0}-r_T\boldsymbol 1_{j=-1}.
+\]
+Its solutions are
+\begin{equation}
+ c_{T,0}=t_T-r_T,\qquad c_{T,j}=t_T\quad(j\ne0),
+ \label{eq:orbit-pattern}
+\end{equation}
+with one free scalar $t_T$ per orbit. The numbers of nonzero
+residues on this orbit are respectively $1$, $n-1$, and $n$ as
+$t_T=0$, $t_T=r_T$, or $t_T\notin\{0,r_T\}$.
+On an orbit outside these three, residues of a solution are
+constant; a nonzero such residue requires all $n$ points of the
+orbit to be poles.
+
+If all nonzero residues are on the three forced orbits, the
+global residue theorem is exactly
+\begin{equation}
+ n\sum_{T\in\T}t_T=R.
+ \label{eq:constraint}
+\end{equation}
+Because $R\ne0$, at least one $t_T$ is nonzero. With exactly one
+such scalar, it must be $R/n$. The resulting support has size
+$n+1$ if $R/n=r_T$, and $n+2$ otherwise. With at least two
+nonzero scalars, the support is at least
+$2(n-1)+1\ge n+2$. An extra orbit carrying nonzero residues costs
+at least $n+3$, since each forced orbit already has at least one
+nonzero residue. Extra poles with zero residue cannot improve any
+of these bounds, and higher-order principal parts cannot remove a
+point at which a nonzero residue is forced. This proves the lower
+bound for arbitrary rational solutions, not just for simple-pole
+solutions.
+
+To attain the bounds, choose one $T$ and put $t_T=R/n$, with the
+other two scalars zero. The residues sum to zero. By
+Lemma~\ref{lem:principal}, they are realized by a differential
+$\gamma\omega$ with simple poles at exactly the points having
+nonzero residues. The function $(\sigma-1)\gamma-\kappa$ then
+has at most simple poles and every residue is zero; it is
+therefore constant. Its cyclic trace makes the constant
+$-\rho_n/n$. This is a solution of \eqref{eq:gauge} with the
+required support.
+\end{proof}
+
+\section{The minimum over the coefficient field}
+
+The geometric minimum need not be attained by a function defined
+over $k$. The three nonzero two-torsion points are separable, since
+the characteristic is not two. There are three possibilities for
+their Galois orbits.
+
+\begin{theorem}[Descent of the minimum]\label{thm:descent}
+Assume the hypotheses of Theorem~\ref{thm:minimum}, and $g\ne0$.
+For a solution $\gamma\in k(E)$, the least number of geometric
+poles is as follows:
+\begin{center}
+\begin{tabular}{ll}
+\hline
+Galois orbits on $\T$ & Minimum\\
+\hline
+$1+1+1$ & $n+1$ if some $nr_T=R$, otherwise $n+2$\\
+$1+2$, with rational point $T_0$ & $n+1$ if $nr_{T_0}=R$, otherwise $n+2$\\
+$3$ & $n+3$\\
+\hline
+\end{tabular}
+\end{center}
+Every listed minimum is attained with simple poles. No perfectness
+assumption on $k$ is required.
+\end{theorem}
+\begin{proof}
+Since $G$ is rational, Galois acts on the forced orbits exactly as
+it acts on $T$. A residue pattern \eqref{eq:orbit-pattern} descends
+precisely when the scalars $t_T$ are equivariant.
+
+If all $T$ are rational, the choices in
+Theorem~\ref{thm:minimum} are defined over $k$ and descend by
+Lemma~\ref{lem:principal}. In the $1+2$ case, take
+$t_{T_0}=R/n$ and the other two scalars zero. This gives the stated
+upper bound. A support of size $n+1$ must have exactly one active
+forced orbit, by the lower-bound proof. That orbit must be Galois
+fixed, hence it must be $\mathcal O_{T_0}$. This proves the
+criterion for attaining $n+1$ over $k$.
+
+Suppose now that $\T$ is one Galois orbit. The property $t_T=0$
+is Galois invariant, so either all three scalars vanish or all
+three are nonzero. In the second case, the support is at least
+$3(n-1)\ge n+3$. In the first case, the forced residues sum to
+$-R\ne0$; at least one additional orbit must have nonzero
+residues. Such an orbit contributes at least $n$ points, giving
+the same lower bound $n+3$.
+
+For attainment, take residue $-r_T$ at each $T$, zero at the other
+points of its forced orbit, and residue $R/n$ at every point of
+$\langle G\rangle$. These supports are disjoint. This
+prescription is defined over $k$ and its total residue is zero.
+Lemma~\ref{lem:principal} realizes it over $k$ with exactly
+$3+n$ simple poles. The difference equation follows by the
+same no-pole and trace argument as before.
+\end{proof}
+
+\section{The exceptional and obstructed cases}
+
+\begin{proposition}[The case $g=0$]\label{prop:gzero}
+If $g=0$, then $G$ has order three and
+\begin{equation}
+ \gamma=-\frac1{6y},\qquad c=\frac1{6d},\qquad
+ \rho_3=\frac1{2d}
+ \label{eq:gzero}
+\end{equation}
+solve \eqref{eq:gauge}. The minimum number of geometric poles,
+over $k$ or an algebraic closure, is three.
+\end{proposition}
+\begin{proof}
+The tangent at $(0,d)$ has slope zero, so $[2]G=-G$ and $G$ has
+order three. At $T=(a_T,0)$, the differential
+$-\omega/(6y)$ has residue $-1/(18a_T^2)=-r_T$.
+Thus $(\sigma-1)\gamma-\kappa$ has no poles, and evaluating it
+at $O$ gives $-1/(6d)$. Taking its trace gives
+$\rho_3=3/(6d)$. The displayed $\gamma$ has exactly the three
+simple poles in $\T$. Any solution has at least one nonzero
+residue on each of the three disjoint forced orbits, by
+\eqref{eq:orbit-pattern}; hence fewer than three poles is
+impossible.
+\end{proof}
+
+\begin{lemma}[Additive Hilbert~90 in arbitrary characteristic]
+Let $L/K$ be a finite cyclic Galois extension with generator
+$\sigma$ and degree $n$. Then
+\[
+ \ker\Tr_{L/K}=\operatorname{im}(\sigma-1).
+\]
+\end{lemma}
+\begin{proof}
+Both sides are $K$-linear subspaces. The kernel of $\sigma-1$ is
+$K$, so its image has dimension $n-1$. The trace map is nonzero
+for a finite separable extension, and therefore its kernel also
+has dimension $n-1$. Since the trace of $(\sigma-1)h$ is zero,
+the two subspaces agree. This argument does not divide by $n$.
+\end{proof}
+
+\begin{theorem}[Order equal to the characteristic]\label{thm:wild}
+If $\operatorname{char}k=p$ and $G$ has order $p$, then
+$\rho_p\ne0$. Equation~\eqref{eq:gauge} has no rational solution,
+even when $c$ is allowed to be any invariant rational function.
+\end{theorem}
+\begin{proof}
+Here $p\ne2,3,7$. Proposition~\ref{prop:gzero} implies $g\ne0$,
+so $R\ne0$. The automorphism $\sigma$ has order $p$ and acts
+faithfully on $k(E)$, so $k(E)/k(E)^\sigma$ is a cyclic separable
+Galois extension of degree $p$.
+
+Suppose $\rho_p=0$. Additive Hilbert~90 would give a rational
+$\gamma$ satisfying $(\sigma-1)\gamma=\kappa$. Its residues on
+the three forced orbits would still have the pattern
+\eqref{eq:orbit-pattern}. The total on one such orbit would be
+$pt_T-r_T=-r_T$, and any other orbit, which also has $p$ points,
+would have constant residues with total zero. The total of all
+residues of $\gamma\omega$ would consequently be $-R\ne0$,
+contrary to the global residue theorem. Thus $\rho_p\ne0$.
+
+For an invariant rational $c$, one has $Nc=pc=0$ in characteristic
+$p$. Taking the trace of \eqref{eq:gauge} would therefore give
+$0=\rho_p$, the required contradiction.
+\end{proof}
+
+\begin{theorem}[Infinite-order translation]\label{thm:infinite}
+If $G$ has infinite order, \eqref{eq:gauge} has no rational
+solution. It also has no solution in a finite $\sigma$-stable
+extension of $k(E)$ whose degree is invertible in $k$, where
+$\sigma$ is required to extend the given translation.
+\end{theorem}
+\begin{proof}
+An invariant rational function on $E$ has an invariant finite
+polar divisor. Since every translation orbit is infinite, it has
+no poles and is constant; in particular $c$ is constant.
+Also $g\ne0$, by Proposition~\ref{prop:gzero}.
+
+Finite support on the orbit $T+\Z G$ forces the residue recurrence
+to have residue $-r_T$ at $T$ and zero elsewhere. On any other
+orbit an invariant, finitely supported residue sequence is zero.
+The sum of all residues of a putative $\gamma\omega$ would
+therefore be $-R\ne0$. This proves nonexistence over $k(E)$.
+
+Suppose there were a solution in a finite extension $L/k(E)$,
+of degree $e$ invertible in $k$, with an extending automorphism
+still denoted $\sigma$. Field trace commutes with this
+automorphism. Applying $e^{-1}\Tr_{L/k(E)}$ to the equation gives
+a solution downstairs, with an invariant rational term equal to
+the normalized trace of $c$. That term is constant by the first
+paragraph, contradicting the rational nonexistence just proved.
+\end{proof}
+
+\section{A geometric meaning of the trace}
+
+The constant $\rho_n$ also measures an infinitesimal failure of
+the finite-order relation to persist in the family
+\eqref{eq:family}. This does not require $n$ to be invertible.
+
+\begin{proposition}
+If $G$ has odd finite order $n$ on $E=E_0$, then, with
+$z=-x/y$ as a formal parameter at the origin,
+\begin{equation}
+ \rho_n=\left.\frac{d}{ds}z([n]G_s)\right|_{s=0}.
+ \label{eq:velocity}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Iterating \eqref{eq:splitting} and using translation invariance
+of $V_s$ shows that the transverse coefficient of $q_s^n$ on
+the central fibre is
+$\sum_{i=0}^{n-1}\kappa(P+iG)=\rho_n$.
+Now $q_s^n$ is translation by $[n]G_s$, and $q_0^n$ is the
+identity. At the origin, $V_s z(O)=1$. The meromorphic transverse
+lift is regular there and has $D_s z(O)=0$: explicitly,
+\[
+ D_s(-x/y)=\frac{x(x-g)^2}{2y^3},
+\]
+which vanishes at $O$. Apply the iterated identity at the origin
+and evaluate on $z$. Its left side is the derivative in
+\eqref{eq:velocity}, and its right side is $\rho_n$.
+\end{proof}
+
+In particular, Theorem~\ref{thm:wild} proves that this transverse
+velocity is nonzero when the central point has order $p$ in
+characteristic $p$. This is a statement about the specified
+family and cocycle, not an assertion about every deformation of
+every torsion point.
+
+\section*{Interpretation and limits}
+
+The trace criterion is classical, and the support calculation is
+a finite-orbit residue optimization. Pole counts do not bound
+the size of an arbitrary arithmetic circuit, and the explicit
+formula \eqref{eq:averaging} retains $n$ terms. Neither small
+polar support nor the geometric interpretation of $\rho_n$
+provides a method for inverting a scalar multiplication map.
+The exact historical novelty of the support classification is
+not established here.
+
+\section*{Authorship and assistance}
+
+The visible author credit is the supplied contact identifier and
+ChatGPT. ChatGPT is an AI system and assisted with editorial
+reconstruction, mathematical exposition, and consistency checks.
+No independent human refereeing or completed final human review
+is represented by this disclosure.
+
+\begin{thebibliography}{9}
+\bibitem{AB}
+C.~E. Arreche and M.~W. Babbitt,
+\emph{Panorbital residues and elliptic summability},
+preprint, 2025.
+\url{https://arxiv.org/abs/2508.18247}.
+
+\bibitem{Stacks}
+The Stacks Project Authors, \emph{The Stacks Project},
+Section~53.5, Riemann--Roch, especially Lemma~53.5.2,
+Tag~0B5B.
+\url{https://stacks.math.columbia.edu/tag/0B5B}.
+\end{thebibliography}
+\end{document}
