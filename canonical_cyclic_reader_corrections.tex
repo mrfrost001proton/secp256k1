@@ -1,0 +1,325 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{corollary}[proposition]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[proposition]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf1}
+\title{Corrected specifications for canonical cyclic readers}
+\author{\texttt{mrfrost001@protonmail.com}\and ChatGPT}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give self-contained corrections to four specifications that arise in
+cyclic-group reader constructions: factorization through a matrix over
+a finite chain ring, integer versus finite-label transport in a division
+construction, the translation law for a relative multiplication carry,
+and the meaning of capped residue lists. In the nineteen-residue case,
+the correct translation includes a canonical wrap count; omitting it
+fails even on a finite, nonidentity shifted point. A list cap can
+reduce the nominal search space while discarding the true label.
+The purpose is correctness and reproducibility of specifications.
+The algebraic tools are standard, and no new general factorization
+theorem, discrete-logarithm algorithm, or performance improvement is
+claimed.
+\end{abstract}
+
+\section{Scope and conventions}
+
+Let $\Gamma=\langle G\rangle$ be a cyclic group of order $n>2$,
+written additively, with identity $O$. For a point $P\in\Gamma$,
+$k(P)$ denotes the unique integer in $\{0,\ldots,n-1\}$ such that
+$P=[k(P)]G$. This notation is used in proofs and specifications;
+it is not an available input to a reader. Brackets denote group
+multiplication, while floors and integer quotients use canonical
+integer representatives.
+
+The corrections below are logically independent. They apply to the
+stated algebraic models and do not certify the correctness or failure
+of every implementation bearing a related name. All conclusions
+follow from the supplied proofs; no experimental success rate is
+used as a premise. This is a technical correction note, not a claim
+of priority for its elementary mathematical ingredients.
+
+\section{Kernel inclusion over a finite chain ring}
+
+The failure of a submodule to split does not, by itself, obstruct
+matrix factorization in the following finite-free setting.
+
+\begin{proposition}\label{prop:ring}
+Let $R=\Z/\ell^e\Z$, where $\ell$ is prime and $e\ge1$.
+For matrices $D:R^d\to R^a$ and $C:R^d\to R^b$,
+\[
+ \ker D\subseteq\ker C
+ \quad\Longleftrightarrow\quad
+ C=\Lambda D\quad\hbox{for some }\Lambda:R^a\to R^b.
+\]
+\end{proposition}
+\begin{proof}
+Choose invertible $U,V$ giving the rectangular Smith form
+\[
+ D'=UDV=\operatorname{diag}(\ell^{a_1},\ldots,\ell^{a_r},0,\ldots),
+ \qquad 0\le a_i<e,
+\]
+and put $C'=CV$. In this basis the kernel inclusion is preserved.
+For $i\le r$, the vector $\ell^{e-a_i}e_i$ belongs to
+$\ker D'$, so the $i$th column of $C'$ is annihilated by
+$\ell^{e-a_i}$. In $R$ its entries therefore belong to
+$\ell^{a_i}R$; when $a_i=0$, this simply imposes no restriction.
+Every column corresponding to a zero column of $D'$ is zero.
+Choose a quotient of the $i$th column of $C'$ by $\ell^{a_i}$
+as column $i$ of a $b\times a$ matrix $B$, and set its remaining
+columns to zero. Then $C'=BD'$, hence $C=BUD$.
+Take $\Lambda=BU$. Conversely, $C=\Lambda D$ immediately
+implies $\ker D\subseteq\ker C$.
+\end{proof}
+
+This elementary Smith-form proof is consistent with the extension
+properties of maps over finite chain rings discussed in
+\cite{Honold}. It requires finite free ambient modules and the
+specific coefficient ring. It does not assert that every submodule
+is a direct summand. Nor does a rank comparison modulo $\ell$
+replace the divisibility conditions modulo $\ell^e$.
+
+The same equivalence can fail over other rings. Over $\Z$,
+$D=[2]$ and $C=[1]$ have the same zero kernel, but the equation
+$1=2\Lambda$ has no integral solution. Thus the coefficient ring
+must remain part of a reader's specification.
+
+\section{Integer labels and finite division labels}
+
+Fix $1<M<n$ with $\gcd(M,n)=1$, and let $\mu M\equiv1\pmod n$.
+For a fixed target $P$, consider the $M$ labelled points
+\[
+ Y_r=[\mu](P-[r]G),\qquad r=0,\ldots,M-1.
+\]
+They form a finite labelled set in $\Gamma\times\{0,\ldots,M-1\}$.
+This is not the geometric fibre of the multiplication map on
+an elliptic curve.
+
+\begin{proposition}\label{prop:transport}
+On $\Gamma\times\Z$, the map
+\[
+ T(Y,r)=(Y-[\mu]G,r+1)
+\]
+preserves $\pi(Y,r)=[M]Y+[r]G$ and satisfies
+\[
+ T^M(Y,r)=(Y-G,r+M).
+\]
+On labels $0,\ldots,M-1$, the permutation preserving the same
+target is instead
+\[
+ \overline T(Y,r)=
+ \begin{cases}
+ (Y-[\mu]G,r+1),&0\le r<M-1,\\
+ (Y-[\mu]G+G,0),&r=M-1.
+ \end{cases}
+\]
+It satisfies $\overline T^{\,M}=\mathrm{id}$.
+\end{proposition}
+\begin{proof}
+The identity $[M\mu]G=G$ proves preservation of $\pi$ for $T$.
+After $M$ integer-label steps, the point has moved by $-G$.
+At the finite-label wrap, subtracting $M$ from the label removes
+$[M]G$ from its contribution to $\pi$; adding $G$ to the point
+restores exactly that contribution. In one complete finite cycle,
+the net point displacement is $-[M\mu]G+G=O$.
+\end{proof}
+
+Consequently one cannot infer nontrivial finite-cycle displacement
+by reducing $r+M$ to $r$ in the integer-label formula and leaving
+the point unchanged. The extra $+G$ at the wrap is necessary.
+
+For clarity, the canonical sector also has an exact specification.
+There is a unique $h_r\in\{0,\ldots,M-1\}$ such that
+\[
+ M k(Y_r)+r=k(P)+h_r n.
+\]
+The stated range follows because the left side minus $k(P)$ is
+a multiple of $n$ strictly between $-n$ and $Mn$. Reduction
+modulo $M$ gives
+\[
+ h_r\equiv n^{-1}(r-k(P))\pmod M.
+\]
+Thus $r\mapsto h_r$ is a permutation, and its zero sector occurs
+at $r=k(P)\bmod M$. All $M$ point equations hold; those equations
+alone do not select the zero sector.
+
+\section{The larger shift in a relative carry}
+
+For a positive integer $a$, define
+\[
+ C_a(P)=\left\lfloor\frac{a k(P)}n\right\rfloor.
+\]
+For the fixed $M$ above, use values in $\Z/M\Z$:
+\[
+ \kappa_M(P)=-C_M(P),\qquad
+ \Omega_M(P)=\kappa_M(P)-\kappa_M([M]P).
+\]
+For a nonnegative integer $u$, define an \emph{integer} count
+\[
+ B_u(P)=\sum_{t=1}^{Mu}\ind_{\{O\}}([M]P+[t]G).
+\]
+The empty sum is zero. Multiple visits to $O$ are counted
+with their multiplicities.
+
+\begin{proposition}\label{prop:carry}
+The following identities hold modulo $M$:
+\begin{align}
+ \kappa_M(P+[u]G)-\kappa_M(P)&=-B_u(P),\label{eq:first}\\
+ \Omega_M(P+[u]G)-\Omega_M(P)
+ &=B_{Mu}([M]P)-B_u(P).\label{eq:second}
+\end{align}
+In particular, the first term on the right of
+\eqref{eq:second} has subscript $Mu$, not $u$.
+\end{proposition}
+\begin{proof}
+Write $K=k(P)$, $s=k([M]P)$, and
+$v=\lfloor(K+u)/n\rfloor$. Then
+\[
+ k(P+[u]G)=K+u-nv,\qquad
+ MK=nC_M(P)+s.
+\]
+Taking the integer quotient by $n$ gives
+\[
+ C_M(P+[u]G)-C_M(P)
+ =\left\lfloor\frac{s+Mu}{n}\right\rfloor-Mv.
+\]
+The floor counts exactly the multiples of $n$ met by
+$s+1,\ldots,s+Mu$, so it equals $B_u(P)$.
+Negating and reducing modulo $M$ proves \eqref{eq:first}.
+The second occurrence of $\kappa_M$ in $\Omega_M$ has input
+$[M]P$ and undergoes the shift $[Mu]G$. Applying
+\eqref{eq:first} with that input and shift, then subtracting,
+proves \eqref{eq:second}.
+\end{proof}
+
+This proof also covers shifts crossing more than one period.
+Replacing the count by a Boolean wrap flag would
+not preserve that generality. The identity specifies a function;
+it does not supply an inexpensive way to evaluate all its terms.
+
+\section{Nineteen-residue transport and capped lists}
+
+\subsection{The missing offset wrap}
+
+Assume now $n\equiv8\pmod{19}$, so $n^{-1}\equiv12\pmod{19}$.
+Fix a core point $P$ and its canonical scalar $K=k(P)$.
+For an integer offset $u$, write
+\[
+ K+u=k'+wn,\qquad 0\le k'<n,
+ \qquad r\equiv k'\pmod{19}.
+\]
+The intended offset-independent label is
+$D\equiv-12K\pmod{19}$.
+
+\begin{proposition}\label{prop:19}
+The exact transport is
+\[
+ D\equiv12(u-r)-w\pmod{19}.
+\]
+Omitting $w$ fails even when the shifted point is finite and
+nonidentity.
+\end{proposition}
+\begin{proof}
+The equality for canonical representatives gives
+$u-r\equiv-K+wn\pmod{19}$. Multiplication by $12$ gives
+$12(u-r)\equiv-12K+w$, proving the formula.
+For the counterexample take $K=n-1$ and $u=2$.
+Then $k'=1$, $w=1$, and $r=1$; the shifted point is $G$.
+The expression without the wrap gives $12$, whereas
+$-12(n-1)\equiv11\pmod{19}$.
+\end{proof}
+
+This is a counterexample to an arithmetic transport rule applied
+to a truthful residue input. It does not assert that a particular
+backend actually produces a singleton at that point, or that a
+particular recorded run discarded the truth.
+
+The label has the usual radix interpretation at suitable successive
+levels. For $j\ge1$, if $K_j=k([19^j]P)$ and
+$C_{j-1}=\lfloor19K_{j-1}/n\rfloor$, then
+\[
+ K_j=19K_{j-1}-nC_{j-1},\qquad
+ -12K_j\equiv C_{j-1}\pmod{19}.
+\]
+Because $0\le C_{j-1}<19$, this congruence identifies that carry.
+It does not remove the offset wrap required when $K_j$ is observed
+through a translated point.
+
+\subsection{A cardinality reduction is not a containment guarantee}
+
+Let the label alphabet be $\mathcal A=\{0,\ldots,18\}$.
+A sound list rule must satisfy
+$D(P)\in S(P)\subseteq\mathcal A$ for every input in its
+claimed domain. A cardinality bound alone does not imply this.
+
+For example, suppose every incoming list is $\mathcal A$.
+Their intersection and union are both $\mathcal A$.
+A subsequent cap keeping the fifteen most supported labels,
+with ties resolved by increasing label, returns
+$\{0,\ldots,14\}$. It removes four labels despite receiving
+no distinguishing information, and fails whenever the true
+label is one of those removed. Calling the intermediate
+intersection safe does not make the later cap sound.
+
+For a Cartesian product of twelve lists, replacing nineteen choices
+per list by fifteen gives the nominal ratio
+\[
+ \frac{19^{12}}{15^{12}},\qquad
+ \log_2\frac{19^{12}}{15^{12}}
+ =12\log_2(19/15)\approx4.09244.
+\]
+This is the logarithm of a list-cardinality ratio. It is not,
+without additional hypotheses, a number of correctly recovered
+bits or an information-theoretic quantity. Containment must be
+proved or assessed separately; correlations and compatibility
+between positions also matter when counting actual scalar
+candidates.
+
+An error rate measured on outcomes used to choose the policy is
+not an independent estimate of its generalization error. A fresh
+evaluation independent of that choice, or an analysis explicitly
+accounting for selection, is needed for a justified estimate.
+This is the established model-selection issue discussed by
+Cawley and Talbot~\cite{CT}; it is not a new validation principle.
+Even an independent finite evaluation supplies empirical evidence,
+not a universal containment proof.
+
+\section{Consequences for a complete reader}
+
+A correct specification must retain its coefficient ring,
+canonical representative conventions, wrap counts, and list
+containment claim. A usable algorithm must additionally construct
+its inputs from the permitted public data and pay for their
+production, conversion, application, extraction, verification,
+and memory. None of the corrected identities by itself supplies
+the missing phase, residue, or canonical scalar.
+
+\paragraph{Authorship and preparation.}
+ChatGPT assisted with organization, algebraic exposition, and
+editorial review. The human submitting author is responsible for
+the manuscript, attribution, and the chosen venue's authorship
+and disclosure requirements.
+
+\begin{thebibliography}{9}
+\bibitem{Honold} T. Honold,
+\emph{Linear Codes and Geometry over Finite Chain Rings},
+ZiF lecture notes, 2009.
+\url{https://www.geometrie.tuwien.ac.at/zif-cg09/pdf/lecture_honold.pdf}.
+\bibitem{CT} G. C. Cawley and N. L. C. Talbot,
+\emph{On Over-fitting in Model Selection and Subsequent Selection
+Bias in Performance Evaluation},
+Journal of Machine Learning Research \textbf{11} (2010), 2079--2107.
+\url{https://www.jmlr.org/papers/v11/cawley10a.html}.
+\end{thebibliography}
+\end{document}

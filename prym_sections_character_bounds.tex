@@ -1,0 +1,705 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\can}{\operatorname{can}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Swan}{\operatorname{Swan}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\Lcal}{\mathcal L}
+\newcommand{\Kcal}{\mathcal K}
+\title{Odd-order character bounds for two canonical Prym sections}
+\author{\texttt{mrfrost001@protonmail.com}\and ChatGPT}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study a section of the Prym surface associated with the double cover
+$Y^3=X^4+189\longrightarrow E$, where $E:y^2=x^3+7$ over a prime
+field. The section chooses the smaller canonical square root and
+subtracts an elliptic component. For two translated copies of this
+section, we prove a character-sum bound uniform in the orders of all
+odd-order Prym characters, including an arbitrary elliptic character
+twist. The proof uses a genus-nine fiber product, its two deck
+involutions, and rank-one character sheaves. Its three cohomological
+constants are $20$, $26$, and $32$; Fourier completion of the two root
+choices gives an explicit $O(\sqrt p\log^2p)$ bound. No cyclicity or
+exact cardinality of the Prym group is required. A Fourier corollary
+bounds correlation with canonical scalar parity for fixed functions of
+two cyclic quotient coordinates. Affine parity, interval tests, and
+comparisons of canonical representatives have logarithmic Fourier
+mass. For the standard secp256k1 parameters these particular tests
+have absolute prediction advantage below $2^{-86}$, even when the
+quotient coordinates are supplied. The general character-sheaf method
+is classical; the contribution is the explicit section, independence
+argument, conductor calculation, and resulting restricted correlation
+statement.
+\end{abstract}
+
+\section{Setting and main estimate}
+
+Let $p>7$ be prime, $p\equiv3\pmod4$, and fix $a\in\F_p$ with
+$a^2=-3$. Assume
+\[
+ E:\ y^2=x^3+7,\qquad E(\F_p)=\langle G\rangle,\qquad
+ \#E(\F_p)=n>1\ \hbox{odd}.
+\]
+Write $O$ for the identity and put
+\begin{equation}\label{eq:half}
+ h=(n+1)/2,\qquad H=[h]G.
+\end{equation}
+Thus $[2h]P=P$ on $E(\F_p)$, and $H$ has order $n$.
+The smooth projective curve, involution, and double cover used below are
+\begin{equation}\label{eq:cover}
+ C:\ Y^3=X^4+189,\qquad
+ \tau(X,Y)=(-X,Y),\qquad
+ f(X,Y)=\left(-\frac Y3,\frac{aX^2}{9}\right).
+\end{equation}
+Let $\infty$ be its unique point at infinity, $J=\Jac(C)$,
+$\alpha(R)=[R-\infty]$, and
+\[
+ A=(\ker f_*)^0=\operatorname{im}(1-\tau_*)\subseteq J.
+\]
+Here $A$ is a two-dimensional Prym variety. The superscript $0$ denotes
+the identity component; connectedness of the norm kernel will be
+justified below.
+
+For an integer $N\ge1$, let $\can_N$ take values in
+$\{0,\ldots,N-1\}$. For $P\ne O$, set
+\begin{equation}\label{eq:section}
+ \begin{gathered}
+ u_P=-3x(P),\qquad v_P=-3a\,y(P),\qquad
+ \epsilon(P)=\chi_2(v_P),\\
+ r(P)=\min\{\can_p(r):r^2=\epsilon(P)v_P\},\qquad
+ R_P=(r(P),u_P),\\
+ T(P)=\epsilon(P)\alpha(R_P)-f^*([h]P),\qquad T(O)=0.
+ \end{gathered}
+\end{equation}
+The symbol $\chi_2$ is the quadratic character of $\F_p$.
+Equation~\eqref{eq:section} defines a function
+$T:E(\F_p)\to A(\F_p)$, not a morphism of algebraic varieties.
+The choice of canonical representatives is part of its definition.
+
+Define a half-interval sign on $\F_p$ by
+\[
+ \kappa(0)=0,\qquad
+ \kappa(x)=
+ \begin{cases}
+  1,&1\le\can_p(x)\le(p-1)/2,\\
+ -1,&(p+1)/2\le\can_p(x)\le p-1.
+ \end{cases}
+\]
+With $e_p(x)=\exp(2\pi i\can_p(x)/p)$, put
+\begin{equation}\label{eq:lambda}
+ \widehat\kappa(\nu)=\frac1p\sum_{x\in\F_p}\kappa(x)e_p(-\nu x),
+ \qquad \Lambda_p=\sum_{\nu\in\F_p}|\widehat\kappa(\nu)|,
+ \qquad K_p=2+(20+52\Lambda_p+32\Lambda_p^2)\sqrt p.
+\end{equation}
+All logarithms below are natural.
+
+\begin{theorem}\label{thm:main}
+Let $\chi_0,\chi_1:A(\F_p)\to\C^\times$ be characters of odd
+order, not both trivial, and let $\psi:E(\F_p)\to\C^\times$ be
+any character. Then
+\begin{equation}\label{eq:main}
+ \left|\sum_{P\in E(\F_p)}
+ \chi_0(T(P))\chi_1(T(P-H))\psi(P)\right|\le K_p,
+ \qquad \Lambda_p<3+2\log p.
+\end{equation}
+The estimate does not require $A(\F_p)$ to be cyclic, to have odd
+cardinality, or to have cardinality coprime to $n$.
+\end{theorem}
+
+\paragraph{Established framework and specific content.}
+The underlying curve belongs to the bielliptic Picard family studied
+by Laga and Shnidman~\cite[\S2.5]{LS}; its Prym geometry is established.
+Katz~\cite[\S9.1.2bis and Proposition~9.1.3]{Katz} proves character
+bounds for Jacobians uniform in character order, using the Lang
+isogeny, Abel--Jacobi, and the Weil bounds. We use that established
+method. The additional work here concerns the particular two
+translated sections in~\eqref{eq:section}: preservation and independence
+of their odd-order characters, the genus and pole data of their fiber
+product, and completion of two minimum-root conditions. The explicit
+Fourier consequences in Sections~\ref{sec:fourier}--\ref{sec:native}
+apply to specified families of functions. These calculations provide
+an explicit worked result; no claim of priority for the general
+method or of exhaustive novelty certification is made.
+
+\section{The cover and its canonical section}
+
+\begin{lemma}\label{lem:geometry}
+The curve $C$ is smooth of genus three. The cover $f$ has branch set
+$E[2]$, and $\infty$ is rational, fixed by $\tau$, and maps to $O$.
+At $\infty$, $X$ and $Y$ have pole orders three and four. The kernel
+of $f_*:J\to E$ is connected. If
+$u=1-\tau_*:J\to A$ and $\iota:A\hookrightarrow J$, then
+\begin{equation}\label{eq:prym}
+ u\iota=[2],\qquad uf^*=0,\qquad
+ \delta:=u\alpha:C\to A,\qquad \delta(R)=[R-\tau R].
+\end{equation}
+\end{lemma}
+\begin{proof}
+The change of coordinates $u_P=-3x(P)$, $v_P=-3a\,y(P)$ gives
+$u_P^3=v_P^2+189$. Thus $C$ is the quadratic cover obtained by
+adjoining $X$ with $X^2=v_P$. The divisor of $v_P$ on $E$ has simple
+zeros at the three nonzero geometric points of $E[2]$ and a pole of
+order three at $O$. These four odd valuations give precisely four
+branch points. The extension is geometrically connected, and
+Riemann--Hurwitz gives $2g(C)-2=4$. The affine equation is smooth:
+its two partial derivatives could vanish together only at $(0,0)$,
+which is not on the curve. The ramified point above $O$ is unique and
+therefore rational. Pulling back the pole orders of $x,y$ gives the
+asserted orders of $Y,X$.
+
+For completeness, ramification also settles the component issue.
+The kernel of $f^*:E\to J$ lies in $E[2]$, since $f_*f^*=[2]$.
+A nontrivial geometric two-torsion line bundle in that kernel would
+define an \'etale double cover of $E$ through which $f$ factors.
+The factor map has degree one, contradicting ramification of $f$.
+Since $p\ne2$, the possible kernel is reduced, so $f^*$ is an
+injection of abelian varieties. Duality then gives connected kernel
+for its dual norm $f_*$. These are the usual ramified Prym
+identities~\cite[\S\S1--3]{Mumford}. The identity
+$f^*f_*=1+\tau_*$ shows that $\tau_*$ acts as $-1$ on this kernel;
+it gives the first two formulas in~\eqref{eq:prym} and
+$A=\operatorname{im}(1-\tau_*)$. Finally $\tau\infty=\infty$
+gives the formula for $\delta$.
+\end{proof}
+
+There is no nonzero rational two-torsion on $E$, so $v_P\ne0$ for
+$P\ne O$. As $\chi_2(-1)=-1$, exactly
+$\epsilon(P)v_P$ is a square. Its smaller root lies in
+$\{1,\ldots,(p-1)/2\}$. Direct substitution gives
+$R_P\in C(\F_p)$ and $f(R_P)=\epsilon(P)P$. Consequently
+\[
+ f_*T(P)=\epsilon(P)^2P-[2h]P=0.
+\]
+Lemma~\ref{lem:geometry} proves $T(P)\in A(\F_p)$. Applying $u$
+to its definition gives the useful exact identity
+\begin{equation}\label{eq:double}
+ [2]T(P)=\epsilon(P)\delta(R_P),\qquad P\ne O.
+\end{equation}
+At $O$ we use $T(O)=0$ and $\delta(\infty)=0$.
+
+If $\chi$ has odd order $d$, define
+\begin{equation}\label{eq:eta}
+ \eta_\chi=\chi^{(d+1)/2}.
+\end{equation}
+Then $\eta_\chi^2=\chi$ and $\ord(\eta_\chi)=d$. Equation
+\eqref{eq:double} implies
+\begin{equation}\label{eq:trace-section}
+ \chi(T(P))=\eta_\chi(\delta(R_P))^{\epsilon(P)}.
+\end{equation}
+This uses a square root in a finite odd-order character group. It
+neither divides the whole group $A(\F_p)$ by two nor asserts that
+$[2]$ is an isomorphism of abelian varieties.
+
+\section{Character sheaves and exact odd orders}
+
+Fix a prime $\ell\ne p$ and an identification of the roots of unity
+in $\overline{\mathbb Q}_\ell$ with their complex counterparts.
+For an abelian variety $B/\F_p$ and a character $\xi$ of
+$B(\F_p)$, write $\Lcal_{B,\xi}$ for the normalized rank-one Lang
+sheaf with trace $\xi$ on $B(\F_p)$. The Lang isogeny
+$1-\operatorname{Frob}_p:B\to B$ is finite \'etale, has kernel
+$B(\F_p)$, and has geometrically connected source. It follows that
+\begin{equation}\label{eq:lang}
+ \ord_{\rm geom}(\Lcal_{B,\xi})=\ord(\xi),\qquad
+ v^*\Lcal_{B,\xi}=\Lcal_{B',\xi\circ v}
+\end{equation}
+for a homomorphism $v:B'\to B$. These sheaves are lisse on all of
+$B$, of finite monodromy, and pure of weight zero. The trace
+normalization fixes trace one at the origin. This is precisely the
+Lang construction used by Katz~\cite[\S9.1.2bis]{Katz}.
+
+\begin{lemma}\label{lem:exact}
+For an odd-order character $\chi$ of order $d$, the sheaf
+\[
+ \Kcal_\chi=\delta^*\Lcal_{A,\eta_\chi}
+\]
+is lisse on all of $C$, pure of weight zero, and has geometric order
+exactly $d$. Its trace is
+$\gamma_\chi(R)=\eta_\chi(\delta(R))$, and
+\begin{equation}\label{eq:tau}
+ \tau^*\Kcal_\chi\simeq\Kcal_\chi^{-1},\qquad
+ \gamma_\chi(\infty)=1.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The character $\theta=\eta_\chi\circ u$ of $J(\F_p)$ takes
+values among the $d$th roots of unity. Its restriction to $A(\F_p)$
+is $\eta_\chi\circ[2]=\chi$, so it has order exactly $d$.
+By~\eqref{eq:lang}, $u^*\Lcal_{A,\eta_\chi}$ has geometric
+order $d$. Abel--Jacobi induces an isomorphism
+\[
+ \pi_1(C_{\overline{\F}_p},\infty)^{\rm ab}
+ \simeq\pi_1(J_{\overline{\F}_p},0),
+\]
+including finite abelian quotients whose order is divisible by $p$
+\cite[Proposition~9.1]{Milne}. Its pullback therefore preserves the
+order. The remaining statements follow from
+$\delta\tau=[-1]\delta$ and $\delta(\infty)=0$.
+\end{proof}
+
+\section{The translated fiber product and its involutions}
+
+Put $s_0=O$, $s_1=H$. For
+$\varepsilon=(\varepsilon_0,\varepsilon_1)\in\{1,-1\}^2$,
+let $W_\varepsilon$ be the smooth projective normalization of
+\begin{equation}\label{eq:fiber}
+ X_i^2=\varepsilon_i v_{P-s_i},\qquad
+ Y_i=u_{P-s_i},\qquad i=0,1.
+\end{equation}
+Write $\pi:W_\varepsilon\to E$ and
+$\rho_i:W_\varepsilon\to C$ for the projections. They satisfy
+\[
+ f\rho_i=[\varepsilon_i]\circ(\pi-s_i).
+\]
+Let $\sigma_i$ change the sign of $X_i$ and fix the other coordinate.
+
+\begin{lemma}\label{lem:fiber}
+The map $\pi$ is a geometrically connected cover of degree four
+with deck group $(\Z/2\Z)^2$. Each $\rho_i$ has degree two, and
+$g(W_\varepsilon)=9$. The reduced divisor
+$D_\infty=\pi^{-1}(\{O,H\})_{\rm red}$ consists of four geometric
+points. The function $X_i$ has two poles of order three above $s_i$;
+these two pole supports are disjoint.
+\end{lemma}
+\begin{proof}
+The two quadratic covers of $E$ have branch sets $E[2]$ and
+$H+E[2]$. An intersection would imply $H\in E[2]$, impossible
+because $H$ has odd order greater than one. Thus their quadratic
+function-field extensions are distinct even over
+$\overline{\F}_p$ and their compositum has degree four. Above each
+of the eight branch points there are two points of ramification
+index two. Riemann--Hurwitz gives
+$2g(W_\varepsilon)-2=8\cdot2=16$. In particular there are two
+geometric points above each of $O,H$. Pulling back
+$X_i^2=\varepsilon_i v_{P-s_i}$ at these ramified points gives
+pole order three for $X_i$. The other coordinate is regular there.
+\end{proof}
+
+Let $\chi_i$ have odd order $d_i$ and set
+\[
+ \mathcal F_i=\rho_i^*\Kcal_{\chi_i},\qquad
+ \mathcal B_\varepsilon=
+ \mathcal F_0^{\varepsilon_0}\otimes
+ \mathcal F_1^{\varepsilon_1}.
+\]
+Pullback by $\rho_i$ preserves the geometric order $d_i$. Indeed,
+the kernel of the rank-one monodromy representation defines a
+connected cyclic \'etale cover of $C_{\overline{\F}_p}$ of degree
+$d_i$. This extension is linearly disjoint from the degree-two
+extension associated with $\rho_i$, since $d_i$ is odd.
+Moreover,
+\begin{equation}\label{eq:decks}
+ \sigma_i^*\mathcal F_i\simeq\mathcal F_i^{-1},\qquad
+ \sigma_i^*\mathcal F_{1-i}\simeq\mathcal F_{1-i}.
+\end{equation}
+
+\begin{lemma}\label{lem:independence}
+The geometric order of $\mathcal B_\varepsilon$ is
+$\operatorname{lcm}(d_0,d_1)$. If $\chi_0,\chi_1$ are not both
+trivial, then, for every elliptic character $\psi$, the sheaf
+\begin{equation}\label{eq:Aeps}
+ \mathcal A_\varepsilon=
+ \mathcal B_\varepsilon\otimes\pi^*\Lcal_{E,\psi}
+\end{equation}
+is geometrically nontrivial.
+\end{lemma}
+\begin{proof}
+If $\mathcal B_\varepsilon^s$ is geometrically trivial, apply
+$\sigma_i^*$ and divide by the original relation. By
+\eqref{eq:decks}, $\mathcal F_i^{2s}$ is geometrically trivial.
+Hence $d_i\mid2s$, and oddness gives $d_i\mid s$. The converse
+is immediate, proving the order formula.
+
+The elliptic factor $\pi^*\Lcal_{E,\psi}$ is fixed by both
+$\sigma_i$. If~\eqref{eq:Aeps} were geometrically trivial, the
+same operation would make $\mathcal F_i^2$ trivial. Thus
+$d_0=d_1=1$, contrary to the hypothesis. This argument imposes no
+coprimality condition on the elliptic and Prym character orders.
+\end{proof}
+
+\section{Conductor calculation and the minimum-root conditions}
+
+Let $U_\varepsilon=W_\varepsilon\setminus D_\infty$. For
+$\nu=(\nu_0,\nu_1)\in\F_p^2$, tensor
+$\mathcal A_\varepsilon|_{U_\varepsilon}$ with the
+Artin--Schreier sheaf of phase $\nu_0X_0+\nu_1X_1$, and call the
+result $\mathcal A_{\varepsilon,\nu}$. Its trace at $w$ is
+\[
+ B_\varepsilon(w)e_p(\nu_0X_0(w)+\nu_1X_1(w)),\qquad
+ B_\varepsilon(w)=
+ \gamma_{\chi_0}(\rho_0w)^{\varepsilon_0}
+ \gamma_{\chi_1}(\rho_1w)^{\varepsilon_1}\psi(\pi w).
+\]
+If $t=\#\{i:\nu_i\ne0\}$, the additive phase has $2t$ poles of
+order three. Their disjoint supports prevent cancellation. A pole of
+order three, prime to $p$, has Artin--Schreier Swan conductor three;
+the unramified factor $\mathcal A_\varepsilon$ does not change it.
+Thus the total Swan conductor is $6t$. The local pole rule and the
+Grothendieck--Ogg--Shafarevich formula may be found with proofs in
+\cite[Example~4.88 and Theorem~10.1]{KR}.
+
+These rank-one sheaves have finite monodromy and weight zero. For
+$t=0$ they are geometrically nontrivial by
+Lemma~\ref{lem:independence}; for $t>0$ their wild ramification
+implies the same fact. Therefore $H_c^0=H_c^2=0$. Using genus nine
+and all four geometric punctures, the Euler characteristic gives
+\begin{equation}\label{eq:dimension}
+ \dim H_c^1(U_{\varepsilon,\overline{\F}_p},
+                 \mathcal A_{\varepsilon,\nu})
+ =-(2-2\cdot9-4-6t)=20+6t.
+\end{equation}
+The trace formula and Deligne's weight bound
+\cite[\S1.4 and Corollary~3.3.4]{Deligne} consequently yield
+\begin{equation}\label{eq:complete}
+ \left|\sum_{w\in U_\varepsilon(\F_p)}
+ B_\varepsilon(w)e_p(\nu_0X_0(w)+\nu_1X_1(w))\right|
+ \le(20+6t)\sqrt p.
+\end{equation}
+The constants $20,26,32$ concern a single rank-one constituent, not
+the regular representation of its Lang cover. This is why they are
+independent of character order.
+
+We next bound the Fourier cost of the canonical root choice. Write
+$m=(p-1)/2$ and $H_m=\sum_{j=1}^m1/j$. As
+$\kappa=2\ind_{\{1,\ldots,m\}}+\ind_{\{0\}}-1$, one has
+$\widehat\kappa(0)=0$ and, for $\nu\ne0$,
+\[
+ |\widehat\kappa(\nu)|
+ \le\frac{2}{p|\sin(\pi\can_p(\nu)/p)|}+\frac1p.
+\]
+Pairing $j,p-j$ and using $\sin(\pi j/p)\ge2j/p$ gives
+\begin{equation}\label{eq:lambda-proof}
+ \Lambda_p\le2H_m+\frac{p-1}{p}<3+2\log p.
+\end{equation}
+
+For $P\notin\{O,H\}$, exactly one sign pair
+$\varepsilon_i=\chi_2(v_{P-s_i})$ gives a rational fiber in
+$W_\varepsilon$. That fiber consists of the four choices of the two
+nonzero square roots. No rational point of $U_\varepsilon$ has
+$X_i=0$, since that would give nonzero rational two-torsion on $E$.
+The exact indicator of the one pair of minimum roots is therefore
+\[
+ J_{\min}(w)=
+ \frac{(1+\kappa(X_0(w)))(1+\kappa(X_1(w)))}4.
+\]
+Expand both $\kappa$ factors by their normalized Fourier series.
+Their zero coefficients vanish, so the terms with zero, one, and two
+factors use respectively $t=0,1,2$ in~\eqref{eq:complete}. It follows
+that
+\begin{equation}\label{eq:completion}
+ \left|\sum_{w\in U_\varepsilon(\F_p)}
+       J_{\min}(w)B_\varepsilon(w)\right|
+ \le\frac{20+52\Lambda_p+32\Lambda_p^2}{4}\sqrt p.
+\end{equation}
+Finally, the trace identity~\eqref{eq:trace-section} gives the exact
+decomposition
+\begin{align*}
+ &\sum_{P\in E(\F_p)}\chi_0(T(P))\chi_1(T(P-H))\psi(P)\\
+ &\quad=\chi_1(T(-H))+\chi_0(T(H))\psi(H)
+ +\sum_{\varepsilon\in\{1,-1\}^2}
+    \sum_{w\in U_\varepsilon(\F_p)}J_{\min}(w)B_\varepsilon(w).
+\end{align*}
+The first two terms are exactly the inputs $O,H$ and each has
+absolute value one. Summing~\eqref{eq:completion} over the four
+sign pairs proves Theorem~\ref{thm:main}. The four geometric
+punctures have already entered~\eqref{eq:dimension}; they are
+distinct from the two exceptional rational inputs reinstated here.
+
+\section{A Fourier corollary for the original scalar parity}
+\label{sec:fourier}
+
+For a finite abelian group $B$ and $F:B\to\C$, use normalized
+Fourier coefficients
+\[
+ \widehat F(\xi)=\frac1{|B|}\sum_{x\in B}F(x)\overline{\xi(x)},
+ \qquad \mathcal B_B(F)=\sum_{\xi\ne1}|\widehat F(\xi)|.
+\]
+Let $t:A(\F_p)\twoheadrightarrow\Z/d\Z$ be a fixed surjective
+homomorphism, with $d$ odd. For $Q\in E(\F_p)$ define
+\begin{equation}\label{eq:coords}
+ x_0(Q)=t(T([h]Q)),\qquad
+ x_1(Q)=t(T([h](Q-G))).
+\end{equation}
+For a fixed function $F:(\Z/d\Z)^2\to\C$, $|F|\le1$, put
+$B_F=\mathcal B_{(\Z/d\Z)^2}(F)$ and
+\begin{equation}\label{eq:advantage}
+ \Delta_F=\frac1{2n}\left|
+ \sum_{k=0}^{n-1}(-1)^k F(x_0([k]G),x_1([k]G))\right|.
+\end{equation}
+For a sign-valued predictor this is its absolute deviation of success
+probability from $1/2$, for uniform $k$, allowing a global output
+reversal.
+
+\begin{lemma}\label{lem:parity-mass}
+For odd $N>1$, the function $q_N(x)=(-1)^{\can_N(x)}$ satisfies
+\[
+ \widehat q_N(j)=\frac{2}{N(1+e^{-2\pi i j/N})},\qquad
+ \widehat q_N(0)=\frac1N,\qquad
+ \mathcal B_{\Z/N\Z}(q_N)<2+\log N.
+\]
+In particular, for $w(j)=(-1)^{\can_n(2j)}$,
+\begin{equation}\label{eq:weight}
+ \sum_{j\bmod n}w(j)=1,\qquad
+ L_n:=\sum_{j\bmod n}|\widehat w(j)|<3+\log n.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The coefficient formula is the finite geometric sum. With
+$m=(N-1)/2$, pairing nonzero frequencies gives
+\[
+ \mathcal B(q_N)=\frac2N\sum_{j=1}^m\frac1{\cos(\pi j/N)}
+ \le2\sum_{r=0}^{m-1}\frac1{2r+1}
+ \le2+\log(N-2)<2+\log N.
+\]
+The first inequality uses
+$\cos(\pi j/N)=\sin(\pi(N/2-j)/N)$ and
+$\sin(\pi x/N)\ge2x/N$ on $[0,N/2]$.
+For the next inequality, separate $r=0$ and integrate the decreasing
+function $1/(2x+1)$ on $[0,m-1]$. Multiplication by two permutes
+the domain and the Fourier frequencies, proving~\eqref{eq:weight}.
+\end{proof}
+
+\begin{corollary}\label{cor:fourier}
+Under the hypotheses above,
+\begin{equation}\label{eq:fourier-bound}
+ \Delta_F\le\frac{1+B_FL_nK_p}{2n}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Reparametrize $Q=[2]P$ with $P=[j]G$. Equations
+\eqref{eq:half} and~\eqref{eq:coords} give coordinates
+$t(T(P)),t(T(P-H))$, while the original scalar parity becomes
+$w(j)=(-1)^{\can_n(2j)}$.
+
+Every nonzero frequency pair $(r,s)$ of $F$ induces the characters
+$\chi_r(Z)=\exp(2\pi i r t(Z)/d)$ and $\chi_s$. Surjectivity of
+$t$ ensures they are not both trivial. Their orders divide the odd
+integer $d$. Expanding $w$ in characters of $E(\F_p)$ and applying
+Theorem~\ref{thm:main} bounds this frequency's weighted sum by
+$L_nK_p$. The constant coefficient contributes
+$\widehat F(0,0)\sum_jw(j)=\widehat F(0,0)$, whose modulus is at
+most one. Summation and division by $2n$ give the result.
+\end{proof}
+
+\section{Three families with logarithmic Fourier mass}
+\label{sec:functions}
+
+The next elementary fact accounts for noninvertible multipliers.
+If $L:B\to B'$ is any homomorphism and $b\in B'$, then
+\begin{equation}\label{eq:affine}
+ \mathcal B_B(F\circ(L+b))\le\mathcal B_{B'}(F).
+\end{equation}
+Indeed, expand $F$ on $B'$, multiply its coefficients by $\xi(b)$,
+and group all characters having the same pullback $\xi\circ L$.
+The triangle inequality gives~\eqref{eq:affine}; frequencies that
+become trivial enter the new constant coefficient. For a function
+bounded by one, that new coefficient is still bounded by one.
+
+Suppose $d\ge3$ is odd, and put $m=(d-1)/2$. All parameters
+$a_0,a_1,b_0,b_1\in\Z/d\Z$ below are fixed, and the multipliers
+may be nonunits or zero. The following bounds hold on
+$(\Z/d\Z)^2$:
+\begin{center}
+\begin{tabular}{p{0.67\linewidth}l}
+\hline
+Function & Bound on $B_F$\\
+\hline
+$(-1)^{\can_d(a_0x+a_1y+b_0)}$ & $<2+\log d$\\[2pt]
+$2\ind_I(a_0x+a_1y+b_0)-1$, $I$ a cyclic interval
+& $\le2H_m$\\[2pt]
+Comparison of $\can_d(a_0x+b_0)$ and
+$\can_d(a_1y+b_1)$, either fixed tie sign
+& $\le3H_m$\\
+\hline
+\end{tabular}
+\end{center}
+The bounds are also unchanged by reversing the output sign.
+For $d=1$ all three functions are constant and $B_F=0$.
+
+The parity row follows from Lemma~\ref{lem:parity-mass} and
+\eqref{eq:affine}. For an interval of length $q$, the nonzero
+Fourier coefficients of its sign function satisfy
+\[
+ |\widehat{(2\ind_I-1)}(j)|
+ =\frac2d\frac{|\sin(\pi jq/d)|}{|\sin(\pi j/d)|}
+ \le\frac2{d|\sin(\pi j/d)|}.
+\]
+Pairing frequencies and using the sine inequality gives $2H_m$.
+Empty and full intervals are constant.
+
+For the comparison row, let $s(x)=\can_d(x)/d$ and let $C_+(x,y)$
+be $+1$ when $\can_d(x)\ge\can_d(y)$ and $-1$ otherwise. Exactly,
+\begin{equation}\label{eq:compare}
+ C_+(x,y)=1+2\{s(x)-s(y)-s(x-y)\}.
+\end{equation}
+For nonzero $j$, a differentiated geometric sum gives
+\[
+ \widehat s(j)=-\frac1{d(1-e^{-2\pi i j/d})},\qquad
+ \mathcal B(s)=\frac1d\sum_{j=1}^m\frac1{\sin(\pi j/d)}
+ \le\frac{H_m}{2}.
+\]
+Apply~\eqref{eq:affine} to the three terms of~\eqref{eq:compare}
+to obtain $B_{C_+}\le3H_m$. The comparator with tie sign $-1$ is
+$C_-(x,y)=-C_+(y,x)$ and has the same bound. A final affine
+pullback gives the row as stated. In particular, all three families
+have $B_F=O(\log d)$ without an invertibility assumption.
+
+These estimates concern fixed functions in the displayed families.
+An arbitrary function on two coordinates need not have small Fourier
+mass. Allowing query-dependent coefficients or unrestricted further
+processing changes the class of functions and requires a separate
+argument.
+
+\section{A numerical corollary for standard secp256k1 parameters}
+\label{sec:native}
+
+The standard domain parameters~\cite[\S2.4.1]{SEC2} give
+\[
+ p=2^{256}-2^{32}-977,\qquad E:\ y^2=x^3+7,
+\]
+with prime group order
+\[
+ \begin{split}
+ n={}&\mathtt{FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFE}\\[-2pt]
+     &\mathtt{BAAEDCE6AF48A03BBFD25E8CD0364141}
+       \quad\text{(hexadecimal concatenation)}.
+ \end{split}
+\]
+The cofactor is one. Here $p\equiv7\pmod{12}$, so $p\equiv3\pmod4$
+and $-3$ is a square in $\F_p$. Thus the preceding results apply
+with either choice of $a$.
+
+\begin{corollary}\label{cor:native}
+For these domain parameters, every fixed function from one of the
+three families in Section~\ref{sec:functions}, applied to the two
+coordinates~\eqref{eq:coords} of any odd cyclic quotient of
+$A(\F_p)$, satisfies $\Delta_F<2^{-86}$.
+\end{corollary}
+\begin{proof}
+We use only the dimension of $A$, not its exact point count. The
+Weil bound for an abelian surface~\cite[Theorem~19.1]{MilneAV} gives
+\[
+ d\le\#A(\F_p)\le(\sqrt p+1)^4<2^{513}.
+\]
+For the last inequality,
+$2^{128}+1<(9/8)2^{128}$ and $(9/8)^4<2$ suffice.
+Since $\log2<1$, the three Fourier bounds above are all less than
+$2048$. Also
+\[
+ \Lambda_p<515,\qquad L_n<259,\qquad
+ K_p<K_{\rm up}:=2+8514000\cdot2^{128},
+\]
+where $20+52\cdot515+32\cdot515^2=8514000$. Set
+$N=1+2048\cdot259K_{\rm up}$. The following integer inequalities
+make the estimate explicit:
+\[
+ \begin{split}
+ N&=1060865+4516098048000\cdot2^{128},\\
+ 4516098048000&<5\cdot2^{40},\qquad
+ N<5\cdot2^{168},\qquad 2n>5\cdot2^{254}.
+ \end{split}
+\]
+The inequality for $N$ follows with room for its constant term:
+the integer coefficient is at most $5\cdot2^{40}-1$, and
+$1060865<2^{128}$. The last inequality follows directly from the
+displayed hexadecimal value of $n$. Corollary~\ref{cor:fourier}
+now gives $\Delta_F<N/(2n)<2^{-86}$.
+\end{proof}
+
+\section{Interpretation and computational scope}
+
+The main theorem is a finite character-sum estimate. It applies even
+if the cyclic quotient coordinates in~\eqref{eq:coords} are provided
+as ideal auxiliary data. It bounds the particular fixed parity,
+interval, and comparison functions described above; it is not a
+lower bound for arbitrary circuits or arbitrary functions of those
+data. It also does not assert statistical independence of the two
+section values.
+
+The Lang sheaves are a proof device, and their existence does not
+give an efficient character evaluator or an efficient cyclic
+coordinate. Any proposed implementation must separately account for
+fixed preprocessing, construction and representation of the Prym
+class, conversion to quotient coordinates, application of the chosen
+function, extraction and verification of its output, and peak memory.
+In particular, evaluation of $t$ is an additional input to an
+algorithmic claim. No point enumeration, timing experiment, exact
+Prym order, or construction of a quotient generator is used as a
+premise in this note.
+
+\paragraph{Authorship and preparation.}
+ChatGPT assisted with organization, algebraic exposition, and editorial
+review. The human submitting author is responsible for the manuscript,
+source attribution, and compliance with the chosen venue's authorship
+and disclosure requirements.
+
+\begin{thebibliography}{9}
+\bibitem{LS} J. Laga and A. Shnidman,
+\emph{The geometry and arithmetic of bielliptic Picard curves},
+Journal of the London Mathematical Society \textbf{112}(5) (2025),
+e70347. \href{https://doi.org/10.1112/jlms.70347}{doi:10.1112/jlms.70347}.
+\url{https://math.huji.ac.il/~shnidman/BPC.pdf}.
+
+\bibitem{Katz} N. M. Katz,
+\emph{Twisted L-Functions and Monodromy},
+Annals of Mathematics Studies \textbf{150}, Princeton University Press,
+2002, \S9.1.2bis and Proposition~9.1.3.
+\url{https://web.math.princeton.edu/~nmk/twistedLfctnov052001.pdf}.
+
+\bibitem{Milne} J. S. Milne,
+\emph{Jacobian Varieties}, in G. Cornell and J. H. Silverman (eds.),
+\emph{Arithmetic Geometry}, Springer, 1986, pp.\ 167--212;
+author's revised notes, 2021, Proposition~9.1.
+\url{https://www.jmilne.org/math/xnotes/JVs.pdf}.
+
+\bibitem{MilneAV} J. S. Milne,
+\emph{Abelian Varieties}, in G. Cornell and J. H. Silverman (eds.),
+\emph{Arithmetic Geometry}, Springer, 1986, pp.\ 103--150;
+author's revised notes, 2022, Theorem~19.1.
+\url{https://www.jmilne.org/math/xnotes/AVs.pdf}.
+
+\bibitem{Mumford} D. Mumford,
+\emph{Prym Varieties I}, in L. V. Ahlfors et al.\ (eds.),
+\emph{Contributions to Analysis}, Academic Press, 1974,
+pp.\ 325--350.
+\url{https://www.dam.brown.edu/people/mumford/alg_geom/papers/1974a--PrymVar-I-NC.pdf}.
+
+\bibitem{KR} L. Kindler and K. R\"ulling,
+\emph{Introductory course on $\ell$-adic sheaves and their
+ramification theory on curves}, lecture notes,
+arXiv:1409.6899, version 3, 2016,
+Example~4.88 and Theorem~10.1.
+\url{https://arxiv.org/abs/1409.6899}.
+
+\bibitem{Deligne} P. Deligne,
+\emph{La conjecture de Weil. II},
+Publications Math\'ematiques de l'IH\'ES \textbf{52} (1980),
+137--252, \S1.4 and Corollary~3.3.4.
+\url{https://publications.ias.edu/sites/default/files/Number40.pdf}.
+
+\bibitem{SEC2} Standards for Efficient Cryptography Group,
+\emph{Standards for Efficient Cryptography 2 (SEC 2):
+Recommended Elliptic Curve Domain Parameters}, version 2.0,
+2010, \S2.4.1.
+\url{https://www.secg.org/sec2-v2.pdf}.
+\end{thebibliography}
+\end{document}
