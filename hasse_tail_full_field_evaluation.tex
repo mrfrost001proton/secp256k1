@@ -1,0 +1,495 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\Ga}{\mathbb G_a}
+\newcommand{\ord}{\operatorname{ord}}
+\title{Evaluating an elliptic Hasse tail\protect\\over the entire prime field}
+\author{\texttt{mrfrost001@protonmail.com}\and ChatGPT}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For $E:y^2=x^3+7$ over a prime field, write
+$(X^3+7)^{(p-1)/2}=U(X)+hX^{p-1}+X^pT(X)$, where
+$h$ is the Frobenius trace and $\deg U\le p-2$.
+Under explicit hypotheses on the group order and the residue of $h$,
+we give a formula for $T(a)$ at every $a\in\Fp$, including those
+for which $a^3+7$ is a nonsquare. The formula selects between two
+even division-polynomial indices and uses their values and derivatives.
+An explicit recurrence computes these data without intermediate
+inversions. Given the verified group order, preparation and evaluation
+use $O(\log p)$ public integer operations and $O(\log p)$ scalar
+field operations, respectively, with $O(\log p)$ stored field elements.
+The field bound still holds when inversion is replaced by binary powering.
+We also recover the genuine first two spatial Hasse coefficients from
+the differential equation for $T$. The argument uses the classical
+characteristic-$p$ zeta function and division-function identities;
+the contribution is the all-input scalar formula, its unit-denominator
+proof, and its explicit arithmetic realization.
+\end{abstract}
+
+\section{The coefficient and the evaluation formula}
+
+Throughout, $p$ is a prime satisfying
+\begin{equation}\label{eq:hypotheses}
+ p>3,\qquad p\equiv1\pmod6,\qquad p\ne7.
+\end{equation}
+Let
+\[
+ f(X)=X^3+7,\qquad E/\Fp:\ y^2=f(x),\qquad
+ n=\#E(\Fp),\qquad h=p+1-n.
+\]
+We assume
+\begin{equation}\label{eq:orderhyp}
+ n\text{ is odd},\qquad h\bmod p\notin\{0,1,-1\}.
+\end{equation}
+In indices such as $p-h$, the symbol $h$ denotes this integer trace.
+In a field formula it denotes its residue in $\Fp$. The public data
+include a verified value of $n$, hence of $h$. The cost of obtaining
+or certifying that value is separate from the evaluation cost below.
+
+Put $b=(p-1)/2$ and define
+\begin{equation}\label{eq:tail}
+ T(X)=\sum_{3j\ge p}\binom bj7^{\,b-j}X^{3j-p}\in\Fp[X].
+\end{equation}
+Its degree is $(p-3)/2$ and its leading coefficient is one.
+This sum defines the target; the algorithm will not construct its
+coefficient array.
+
+Let $\psi_m$ be the usual division polynomial, in the convention
+$\psi_1=1$, $\psi_2=2y$. Define polynomials $q_m(X)$ by
+\begin{equation}\label{eq:qdef}
+ \psi_m(x,y)=
+ \begin{cases}
+ q_m(x),&m\text{ odd},\\
+ 2yq_m(x),&m\text{ even},
+ \end{cases}
+ \qquad q_0=0.
+\end{equation}
+The initial values and all recurrences needed for their evaluation
+are given in Section~\ref{sec:algorithm}. The prime denotes the
+ordinary polynomial derivative in $X$.
+
+\begin{theorem}[Evaluation on both quadratic sectors]\label{thm:main}
+Assume~\eqref{eq:hypotheses}--\eqref{eq:orderhyp}. Set
+\[
+ N_+=p+1-h,\quad N_-=p+1+h,\qquad
+ m_+=N_+-1=p-h,\quad m_-=N_--1=p+h.
+\]
+These are positive even indices $m_+,m_-$. For any $a\in\Fp$, put
+\[
+ \eta=f(a)^{(p-1)/2},\qquad e=\frac{1+\eta}{2},
+\]
+and form
+\begin{align}
+ z&=q_{m_-}(a)+e\bigl(q_{m_+}(a)-q_{m_-}(a)\bigr),\label{eq:z}\\
+ z_1&=q'_{m_-}(a)+e\bigl(q'_{m_+}(a)-q'_{m_-}(a)\bigr).
+ \label{eq:z1}
+\end{align}
+Then $\eta\in\{1,-1\}$, $z\ne0$, and
+\begin{equation}\label{eq:main}
+ \boxed{\displaystyle
+ T(a)=-\frac{3a^2z+2f(a)z_1}{h f(a)z}.}
+\end{equation}
+In particular, its denominator is nonzero for every scalar input.
+Given the stated public data, an explicit scalar program evaluates
+the formula with $O(\log p)$ additions, subtractions and multiplications
+in $\Fp$, and $O(\log p)$ field elements of storage. No square root
+or extension-field element is required by that program.
+\end{theorem}
+
+The selector in~\eqref{eq:z}--\eqref{eq:z1} only chooses which
+already computed polynomial value is used. It is not differentiated.
+Section~\ref{sec:jets} gives the spatial derivatives of the target
+polynomial itself.
+
+\subsection{The Hasse coefficient and its differential equation}
+
+There is a unique decomposition
+\begin{equation}\label{eq:decomposition}
+ f(X)^b=U(X)+hX^{p-1}+X^pT(X),\qquad \deg U\le p-2.
+\end{equation}
+To identify its middle coefficient, count points by
+$n=p+1+\sum_{a\in\Fp} f(a)^b$ and sum each monomial over $\Fp$.
+Since $\deg f^b<2(p-1)$, the only positive exponent contributing
+to this sum is $p-1$, whose sum is $-1$. Thus its coefficient is
+$h$ in $\Fp$.
+
+\begin{proposition}\label{prop:hasse}
+As a polynomial identity in $\Fp[X]$,
+\begin{equation}\label{eq:hasse}
+ T(X)=[t^p]\bigl((X+t)^3+7\bigr)^{(p-1)/2}.
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:ode}
+ 2f(X)T'(X)+3X^2T(X)=-hX.
+\end{equation}
+\end{proposition}
+\begin{proof}
+For $0\le k<2p$, the binomial coefficient $\binom{k}{p}$ is
+zero modulo $p$ for $k<p$ and one for $k\ge p$. This also follows
+directly by comparing coefficients in
+$(1+t)^{p+r}=(1+t^p)(1+t)^r$ over $\Fp$.
+Apply this to each monomial in $f(X)^b$ to obtain~\eqref{eq:hasse}.
+
+The general identity $f'T+2fT'=-AX+B$ for the tail in
+$f^{(p-1)/2}=U+AX^{p-1}+X^pT$ is the lemma in
+Voloch~\cite[Section~2]{Voloch}. Here $A=h$ and $B=0$:
+$B$ is the coefficient of $X^{p-2}$ in $U$, and that exponent
+is not divisible by three. For a direct check, differentiate
+\eqref{eq:decomposition} and use
+$2f(f^b)'+f'f^b=0$. The polynomial
+$X^p(2fT'+f'T)$ has degree at most $p+1$; its coefficients
+at degrees $p+1$ and $p$ are respectively $-h$ and $B=0$.
+This proves~\eqref{eq:ode}.
+\end{proof}
+
+\section{Classical torsion lifts and the proof of the formula}
+
+We specify the external elliptic-function input so that its
+normalization is part of the proof. Write $\omega=dx/(2y)$
+and $t=-x/y$ at the origin. On the additive extension of $E$,
+use the affine fibre coordinate $q$ with generic addition law
+\begin{equation}\label{eq:addition}
+ q(P+Q)=q(P)+q(Q)+\frac{y(Q)-y(P)}{x(Q)-x(P)}.
+\end{equation}
+The regular coordinate above the origin is $q-1/t=q+y/x$;
+its value at the identity of the extension is zero.
+The slope expression in~\eqref{eq:addition} is interpreted by the
+extension charts where an ordinary chord denominator vanishes.
+
+We use the following established description from
+Voloch~\cite[Section~2, definition and Proposition~2; Section~4]{Voloch}.
+For an ordinary elliptic curve in characteristic $p$, its normalized
+zeta coordinate on the Verschiebung cover satisfies, with coordinates
+pulled back from $E$,
+\begin{equation}\label{eq:zeta}
+ q^p-hq=-yT(x).
+\end{equation}
+Its addition law is~\eqref{eq:addition}. The same description
+realizes the prime-to-$p$ torsion of the additive extension. The
+normalization of $q$ above the origin fixes the additive ambiguity.
+These are classical inputs, not new zeta identities asserted here.
+Our hypothesis $h\not\equiv0\pmod p$ is precisely the ordinary
+case needed in this use of the description.
+
+For clarity, the torsion coordinate is canonical. If $N$ is prime
+to $p$ and $[N]P=O$, the fibre above $P$ has a unique point killed
+by $N$ in the additive extension: any two lifts differ by an
+element of $\Ga$, on which multiplication by $N$ is invertible.
+Write $q(P)$ for the coordinate of this lift when $P\ne O$.
+It lies in the zeta realization in~\eqref{eq:zeta}: Verschiebung
+is an isomorphism on $N$-torsion, because its degree is $p$.
+Frobenius commutes with the canonical lift. In the chosen chart
+its action on the fibre coordinate is $q\mapsto q^p$, and
+inversion sends $q$ to $-q$.
+
+\begin{lemma}[Division logarithm]\label{lem:division}
+Let $m$ be positive and prime to $p$, and put $D=2y\,d/dx$.
+As a rational identity on the additive extension, on the charts
+where the terms are defined,
+\begin{equation}\label{eq:divisionlog}
+ \frac{D\psi_m(P)}{\psi_m(P)}
+   =m q([m]P)-m^2q(P).
+\end{equation}
+\end{lemma}
+\begin{proof}
+This is the classical logarithmic derivative of the division-function
+formula. In characteristic zero, the sigma expression is
+$\psi_m(P(u))=c_m\sigma(mu)/\sigma(u)^{m^2}$, with a nonzero
+constant $c_m$ depending on the sign convention; see
+Silverman~\cite[Section~2, Lemma~7]{SilvermanDivision}.
+Its logarithmic derivative is $m\zeta(mu)-m^2\zeta(u)$.
+With~\eqref{eq:addition}, this is exactly the right side of
+\eqref{eq:divisionlog}. Any added fibre coordinate cancels,
+because multiplication by $m$ multiplies that coordinate by $m$.
+
+Both sides are rational expressions obtained from the universal
+short Weierstrass addition law and division functions over
+$\mathbb Z[1/(6m),\alpha,\beta,\Delta^{-1}]$, where
+$\Delta=-16(4\alpha^3+27\beta^2)$ is the discriminant of
+$y^2=x^3+\alpha x+\beta$. Clearing all denominators gives an
+identity over this torsion-free coefficient ring. The
+characteristic-zero identity therefore specializes in the
+stated characteristic. The constant sign $c_m$ disappears under
+logarithmic differentiation.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}: the identity and units]
+If $f(a)=0$ for some $a\in\Fp$, then $(a,0)$ would be a rational
+point of order two, contrary to the odd order of $E(\Fp)$.
+Thus $f(a)\ne0$, and Euler's criterion gives $\eta=\pm1$.
+
+Choose $y$ with $y^2=f(a)$ only for this proof. Then
+$P=(a,y)\in E(\mathbb F_{p^2})$ satisfies
+$\pi P=\eta P$, where $\pi$ is Frobenius. The standard
+relation $\pi^2-[h]\pi+[p]=0$ gives
+\[
+ [N_\eta]P=O,\qquad N_\eta=p+1-\eta h.
+\]
+For this relation and the Hasse bound used below, see
+\cite[Chapter~V]{SilvermanAEC}. Since $h\not\equiv\pm1$,
+$N_\eta$ is prime to $p$. Take the canonical $N_\eta$-torsion
+lift of $P$. Frobenius equivariance and uniqueness give
+$q(P)^p=\eta q(P)$; hence~\eqref{eq:zeta} gives
+\begin{equation}\label{eq:Tq}
+ T(a)=(h-\eta)\frac{q(P)}{y}.
+\end{equation}
+
+Set $m=m_\eta=N_\eta-1=p-\eta h$. The order $n$ is odd,
+so the integer $h$ is odd, and both $m_+,m_-$ are even.
+They are positive by $|h|\le2\sqrt p$ and $p\ge13$.
+Moreover, $m$ is prime to $p$ and $[m]P=-P\ne O$.
+The divisor of $\psi_m$ therefore implies $\psi_m(P)\ne0$.
+Since $y\ne0$, it follows that $q_m(a)\ne0$.
+
+Apply Lemma~\ref{lem:division} to this lift. Its multiplication
+by $m$ is the canonical lift of $-P$, so the right side is
+$-mN_\eta q(P)$. On the other hand, $\psi_m=2yq_m$ and
+$Dy=3x^2$, which yield
+\[
+ \frac{D\psi_m(P)}{y\psi_m(P)}
+   =\frac{3a^2}{f(a)}+2\frac{q'_m(a)}{q_m(a)}.
+\]
+Consequently
+\begin{equation}\label{eq:qderivative}
+ \frac{q(P)}y=
+ -\frac{3a^2/f(a)+2q'_m(a)/q_m(a)}{mN_\eta}.
+\end{equation}
+In $\Fp$ one has
+\[
+ mN_\eta=(-\eta h)(1-\eta h)=h(h-\eta).
+\]
+Its factors are nonzero. Combining~\eqref{eq:Tq} with
+\eqref{eq:qderivative} and cancelling $h-\eta$ proves
+\eqref{eq:main}, since $e$ selects exactly $q_m(a)$ and
+$q'_m(a)$ in~\eqref{eq:z}--\eqref{eq:z1}.
+This also proves every asserted unit condition. The unselected
+division-polynomial value can be zero; it is never inverted.
+The arithmetic and storage bounds follow from the construction
+in the next section.
+\end{proof}
+
+\section{An explicit program and its costs}\label{sec:algorithm}
+
+The following polynomial recurrences are the classical division
+recurrences after removing $2y$ from the even terms. Division
+recurrences and their logarithmic evaluation have a long history;
+see, for example, the discussion in
+Stange~\cite[Section~1]{Stange}. Our sign convention
+$\psi_2=2y$ is fixed in~\eqref{eq:qdef}; changing the sign of
+every even division function does not change the logarithmic
+derivative used above.
+
+The seeds are
+\begin{equation}\label{eq:seeds}
+ \begin{split}
+ q_0&=0,\qquad q_1=q_2=1,\\
+ q_3&=3X^4+84X,\\
+ q_4&=2(X^6+140X^3-392).
+ \end{split}
+\end{equation}
+Put $c(X)=16f(X)^2$. Using the seeds first, for even indices
+$2s\ge6$ use
+\begin{equation}\label{eq:even}
+ q_{2s}=q_s\bigl(q_{s+2}q_{s-1}^2-q_{s-2}q_{s+1}^2\bigr),
+\end{equation}
+and for odd indices $2s+1\ge5$ use
+\begin{equation}\label{eq:odd}
+ q_{2s+1}=
+ \begin{cases}
+ c q_{s+2}q_s^3-q_{s-1}q_{s+1}^3,&s\text{ even},\\
+ q_{s+2}q_s^3-c q_{s-1}q_{s+1}^3,&s\text{ odd}.
+ \end{cases}
+\end{equation}
+Substitution of~\eqref{eq:qdef} and $y^2=f(x)$ in the usual
+division recurrences proves these identities. In particular,
+neither~\eqref{eq:even} nor~\eqref{eq:odd} divides by a
+previous division-polynomial value.
+
+At input $a$, evaluate every required entry as the pair
+$(q_j(a),q'_j(a))$. Pair addition is componentwise, and
+pair multiplication is
+\begin{equation}\label{eq:dual}
+ (v,v_1)(w,w_1)=(vw,v_1w+vw_1).
+\end{equation}
+The polynomial $c$ is likewise evaluated as $(c(a),c'(a))$.
+This is ordinary differentiation of the polynomial recurrences,
+so it computes genuine derivatives even when an intermediate
+value happens to be zero.
+
+\begin{proposition}[Size of the dependency graph]\label{prop:graph}
+For one or two initial indices of size $O(p)$,
+\eqref{eq:seeds}--\eqref{eq:odd} require only $O(\log p)$
+distinct indexed entries, with a bounded number at every recursive
+depth. Their values and first derivatives can therefore be
+computed using $O(\log p)$ field operations and stored pairs.
+\end{proposition}
+\begin{proof}
+Every nonseed child of an index $j$ lies within distance two of
+$j/2$. Starting from an initial index $m$, the indices at depth
+$d$ therefore lie within a fixed bounded distance of $m/2^d$:
+their distance is bounded by the geometric sum
+$2+1+1/2+\cdots<4$. Two starting indices give at most two such
+bounded intervals per depth. Once indices are bounded, the recursion
+terminates at the seeds, because every child of $j\ge5$ is smaller
+than $j$. There are $O(\log m)$ depths.
+
+At each node, the displayed recurrences use a fixed number of
+pair additions and multiplications. Shared indices are evaluated
+once and reused. This proves both operation and storage bounds.
+\end{proof}
+
+One complete evaluation consists of the following steps.
+\begin{enumerate}
+\item Prepare the dependency graph for $m_+,m_-$ and the binary
+powering schedules for $(p-1)/2$ and $p-2$ from the public data.
+\item Compute $f(a)$ and $\eta=f(a)^{(p-1)/2}$. Evaluate the
+seeds and then the graph using~\eqref{eq:dual}.
+\item Form $e,z,z_1$ by~\eqref{eq:z}--\eqref{eq:z1} and
+$d=h f(a)z$. Compute $d^{-1}=d^{p-2}$ by binary powering.
+\item Return $-(3a^2z+2f(a)z_1)d^{-1}$.
+\end{enumerate}
+Every step uses scalar arithmetic in $\Fp$; the square root in
+the proof is absent from the program. There is no inverse of an
+unselected or intermediate division-polynomial value.
+
+The graph has $O(\log p)$ nodes, each labelled by an integer with
+$O(\log p)$ bits. At each depth its bounded lists of indices can
+be merged by a bounded number of comparisons, so preparing the
+graph requires $O(\log p)$ operations on such public integers.
+This is not a constant bit cost: a straightforward implementation
+uses $O((\log p)^2)$ bit operations for this preparation.
+Writing the arithmetic instructions also has size $O(\log p)$.
+Certification of the input group order is additional, as specified
+in Section~1.
+
+Online, the two exponentiations, the polynomial graph, the selection
+and the final product together use $O(\log p)$ additions,
+subtractions and multiplications. Thus the bound includes the
+cost of inversion rather than treating it as a free operation.
+If $C_p$ bounds the bit cost of a scalar field operation in the
+chosen implementation, online bit cost is $O(C_p\log p)$.
+The memoized implementation stores $O(\log p)$ field elements
+and $O(\log p)$ public indices, or $O((\log p)^2)$ bits in total
+up to the representation overhead. The output is one field element.
+
+\section{Genuine spatial Hasse coefficients}\label{sec:jets}
+
+For $a\in\Fp$, write
+\[
+ T(a+t)=\sum_{j\ge0}t_jt^j,
+ \qquad t_j=T^{[j]}(a).
+\]
+These are coefficients of the actual polynomial~\eqref{eq:tail},
+not derivatives of a finite-field selector.
+
+\begin{corollary}\label{cor:jets}
+After computing $t_0=T(a)$, the first two spatial coefficients are
+\begin{align}
+ t_1&=\frac{-ha-3a^2t_0}{2f(a)},\label{eq:jet1}\\
+ t_2&=\frac{-h-9a^2t_1-6at_0}{4f(a)}.\label{eq:jet2}
+\end{align}
+In particular, $t_2$ is the second Hasse coefficient, equal to
+$T''(a)/2$, and not the second ordinary derivative.
+These two coefficients require only a fixed number of additional
+field operations once the inverse used in Theorem~\ref{thm:main}
+has been obtained.
+\end{corollary}
+\begin{proof}
+Take the constant and linear coefficients of
+\eqref{eq:ode} at $X=a+t$. This gives~\eqref{eq:jet1} and
+\eqref{eq:jet2}. The denominators are nonzero because
+$p>3$ and $f(a)\ne0$. Moreover, the evaluation program already
+has $d^{-1}$ with $d=hf(a)z$, so
+$f(a)^{-1}=hz\,d^{-1}$ needs no additional inversion.
+\end{proof}
+
+For completeness, put
+\[
+ f_0=f(a),\quad f_1=3a^2,\quad f_2=3a,\quad f_3=1.
+\]
+The same equation gives, for $1\le k<p$,
+\begin{equation}\label{eq:jetrecurrence}
+ 2k f_0t_k
+ =-h\bigl(a\mathbf1_{k=1}+\mathbf1_{k=2}\bigr)
+  -\sum_{i=1}^{\min(3,k)}(2k-i)f_i t_{k-i}.
+\end{equation}
+The coefficient $2kf_0$ is a unit. Thus a prescribed order below
+$p$ is recovered successively from the value. Computing many
+coefficients additionally requires their own arithmetic, storage,
+and the inverses of the public integers $k$; no constant-cost
+claim is made for an unbounded requested precision.
+
+The distinction between~\eqref{eq:jetrecurrence} and formal
+differentiation of the evaluation program is necessary. A scalar
+formula that agrees with $T$ at every element of $\Fp$ may differ
+from it by a multiple of $X^p-X$. Its derivatives can consequently
+disagree. The sector selector $e$ is a value-level device;
+\eqref{eq:ode} provides the required polynomial jets.
+
+\section{Relation to the classical formulas and scope}
+
+The tail polynomial, its differential equation and its connection
+with the characteristic-$p$ zeta function are classical
+\cite{Voloch}. Division functions, sigma normalization and
+logarithmic evaluation of their recurrences are also established
+\cite{SilvermanDivision,Stange}. Formula~\eqref{eq:main} combines
+these ingredients with the two Frobenius eigenspaces
+$\pi P=\pm P$. Its unit proof covers every scalar $a\in\Fp$,
+including an abscissa in the nonsquare sector, while all actual
+arithmetic remains in $\Fp$.
+
+The result evaluates a specified polynomial of degree $(p-3)/2$
+using its elliptic structure. Its degree alone would not suggest
+the size of this evaluation program. Conversely, an inexpensive
+evaluation of this coefficient does not imply an inexpensive
+evaluation of an arbitrary marked product, a prescribed interval
+indicator, or an unknown scalar on an elliptic curve. The theorem
+has no such consequence and contains no experimental operation
+counts or recovered-point claims.
+
+\begin{thebibliography}{9}
+\bibitem{Voloch}
+J.~F. Voloch,
+An analogue of the Weierstrass zeta-function in characteristic $p$,
+\emph{Acta Arithmetica} \textbf{79} (1997), 1--6.
+Section~2, its tail lemma, definition and Proposition~2;
+Section~4 for the universal extension.
+\url{https://www.math.canterbury.ac.nz/~f.voloch/Pdfs/zeta3.pdf}.
+
+\bibitem{SilvermanDivision}
+J.~H. Silverman,
+$p$-adic properties of division polynomials and elliptic
+divisibility sequences, arXiv:math/0404412 (2004),
+Sections~1--2, especially Lemma~7.
+\url{https://arxiv.org/abs/math/0404412}.
+
+\bibitem{Stange}
+K.~E. Stange, Division polynomials for arbitrary isogenies,
+\emph{Research in Number Theory} \textbf{12}, article~53 (2026).
+Section~1 records the classical recurrences, their evaluation
+and the division-function sign conventions.
+\url{https://doi.org/10.1007/s40993-026-00741-2}.
+
+\bibitem{SilvermanAEC}
+J.~H. Silverman, \emph{The Arithmetic of Elliptic Curves},
+second edition, Graduate Texts in Mathematics~106,
+Springer, 2009, Chapter~V.
+\url{https://doi.org/10.1007/978-0-387-09494-6}.
+\end{thebibliography}
+\end{document}

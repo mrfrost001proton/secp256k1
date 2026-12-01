@@ -1,0 +1,431 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ind}{\mathbf1}
+\title{An elliptic resolvent with a small tensor operator\protect\\
+and a large reciprocal-source unfolding}
+\author{\texttt{mrfrost001@protonmail.com}\and ChatGPT}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $G$ have odd order $n$ on a smooth elliptic curve over a field
+of characteristic different from two and three. We study exact
+binary tensor representations of the cyclic operator $(I+T_G)^{-1}$
+and of a reciprocal coordinate source. The zero-padded operator has
+a matrix product representation of bond dimension at most twelve.
+In contrast, an $A\times B$ unfolding of the reciprocal source has
+full column rank whenever $AB<n$ and $A-2>2B$, uniformly in the
+base point and in arbitrary finite replacements at its two poles.
+For the secp256k1 subgroup this gives a bond lower bound
+$2^{127}-1$ at the cut separating the lowest 129 index bits from
+the highest 127 bits. A fully specified finite-part source has the
+same rank bound, although applying the resolvent to it reduces to
+one short rational formula with three exceptional point values.
+The result separates operator representation, input representation,
+and evaluation of a particular output. It does not give a lower
+bound for arbitrary circuits or a discrete-logarithm algorithm.
+\end{abstract}
+
+\section{Definitions and relation to earlier work}
+
+Let $K$ be a field of characteristic different from two and three,
+and let
+\[
+ E:\ y^2=x^3+\alpha x+\beta
+\]
+be smooth. Fix $G=(g,\eta)\in E(K)$ of odd order $n>3$.
+Thus $\eta\ne0$. Write $\Gamma=\langle G\rangle$ and let $O$
+be its identity. On the $K$-vector space of all functions
+$f:\Gamma\to K$, define
+\[
+ (T_G f)(P)=f(P+G),\qquad R=(I+T_G)^{-1}.
+\]
+The inverse exists by the finite identity proved below. An index
+$j$ always means the known position in the ordered list
+$O,G,\ldots,(n-1)G$. A tensor indexed by this list does not itself
+provide the index of a point supplied only by its coordinates.
+
+For a tensor $v(i_1,\ldots,i_D)$ with binary modes, an exact
+tensor train is a factorization
+\[
+ v(i_1,\ldots,i_D)=A_1(i_1)\cdots A_D(i_D),
+\]
+where $A_j(i_j)$ has size $r_{j-1}\times r_j$ and
+$r_0=r_D=1$. The integers $r_j$ are the bond dimensions. At a cut
+after mode $j$, the unfolding matrix is a product of matrices with
+inner dimension $r_j$; hence its ordinary matrix rank is at most
+$r_j$. This algebraic fact holds over every field. For an operator,
+each mode contains a pair of bits, one row bit and one column bit;
+the analogous factorization is a matrix product operator (MPO).
+Binary reshaping is often called the quantized tensor-train (QTT)
+format. These conventions agree with the general framework of
+Oseledets~\cite{Oseledets}.
+
+Small tensor representations of inverse circulant matrices have
+substantial precedents. Vysotsky and Rakhuba~\cite{VR} give bounds
+and explicit QTT constructions for inverses of banded complex
+circulants of power-of-two size. Our elementary construction uses
+an odd cyclic order, zero padding, and exact field arithmetic.
+The rank argument for the input uses the classical fact that a
+nonzero rational function on a proper curve has equal total zero
+and pole degrees. Related translated-function arguments occur in
+the study of elliptic sequence complexity; see
+M\'erai and Winterhof~\cite{MW}, especially their Lemma~1.
+
+The contribution considered here is the explicit combination of
+a uniform rectangular source-rank theorem, arbitrary finite
+patches at both poles, its binary-cut consequence, and a short
+exact contraction of a source satisfying the same bound.
+We make no claim of priority for the general tensor framework,
+circulant compression, or the zero-pole method.
+
+\section{A twelve-state representation of the operator}
+
+\begin{proposition}\label{prop:inverse}
+For odd $n$,
+\[
+ R=\frac12\sum_{j=0}^{n-1}(-1)^j T_G^j.
+\]
+In the ordered point basis, with output index $a$ and input
+index $b$ in $\{0,\ldots,n-1\}$,
+\begin{equation}\label{eq:entries}
+ R_{ab}=\frac{(-1)^{a+b}}2
+ \begin{cases}1,&a\le b,\\-1,&a>b.\end{cases}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Multiplying the finite alternating sum by $I+T_G$ cancels
+the interior terms and gives $I+T_G^n=2I$. The unique shift
+carrying index $a$ to index $b$ is $b-a$ when $b\ge a$ and
+$b-a+n$ otherwise. Since $n$ is odd, their alternating signs
+are respectively $(-1)^{a+b}$ and $-(-1)^{a+b}$.
+\end{proof}
+
+Put $D=\lceil\log_2 n\rceil$. Extend $R$ to a $2^D\times2^D$
+matrix by setting entries to zero outside $a,b<n$.
+
+\begin{theorem}\label{thm:mpo}
+With paired row and column bits in most-significant-first order,
+the padded matrix has an exact MPO with all bond dimensions
+at most twelve. Its cores can be written using $O(D)$ field
+entries and $O(D)$ operations on the public binary expansion of $n$.
+\end{theorem}
+\begin{proof}
+Read the bits of $a,b,n$ from most significant to least significant.
+Use a state $(u,v,c)$ with
+\[
+ u,v\in\{0,1\},\qquad c\in\{-1,0,1\}.
+\]
+The flag $u$ records whether the prefix of $a$ is already strictly
+less than the prefix of $n$; flag $v$ does the same for $b$.
+The value $c$ records whether the prefix of $a$ is less than,
+equal to, or greater than the prefix of $b$. There are twelve states.
+
+The initial state is $(0,0,0)$. At a site with bits
+$(a_j,b_j)$ and public bit $n_j$, a flag already equal to one
+stays one. A zero flag becomes one when its input bit is less
+than $n_j$, stays zero when the bits agree, and rejects the
+transition when its input bit is greater. If $c\ne0$, retain it;
+otherwise replace it by the comparison of $a_j$ and $b_j$.
+Thus each state and each input bit pair have at most one
+nonzero outgoing transition. Assign weight one to every
+permitted transition, except at the last site, where the
+weight is $(-1)^{a_j+b_j}$.
+
+At the end, give weight zero unless $u=v=1$. For an accepted
+state give weight $1/2$ if $c\le0$ and $-1/2$ if $c=1$.
+The flags impose the strict inequalities $a,b<n$. The last
+bit gives $(-1)^{a+b}$, and the final comparison supplies
+the remaining sign in~\eqref{eq:entries}. Therefore the
+product of these transition matrices, with the initial and
+terminal vectors absorbed into the first and last cores,
+equals the padded operator. There are at most 48 nonzero
+transitions per site, independently of $n$.
+\end{proof}
+
+This is a representation of an operator acting on a vector
+whose index ordering is already specified. It includes neither
+a constructor for an arbitrary input vector nor a coordinate-to-index
+map for an unknown point.
+
+\section{A uniform full-rank reciprocal unfolding}
+
+Define the rational function
+\[
+ r(P)=\frac1{x(P)-g}.
+\]
+It has simple poles at $G,-G$, a double zero at $O$, and no
+other poles. At $O$, use its regular value zero. Let
+$\widetilde r:\Gamma\to K$ agree with $r$ away from $G,-G$,
+and assign arbitrary finite values at those two points.
+
+\begin{theorem}\label{thm:rank}
+Let $A,B$ be positive integers satisfying
+\begin{equation}\label{eq:conditions}
+ A\ge3,\qquad AB<n,\qquad A-2>2B.
+\end{equation}
+For every $P\in\Gamma$, the matrix
+\[
+ H_P(a,b)=\widetilde r(P+[a+Ab]G),
+ \qquad 0\le a<A,\quad 0\le b<B,
+\]
+has rank $B$. The same conclusion holds over every extension
+field of $K$, and is independent of the two assigned finite values.
+\end{theorem}
+\begin{proof}
+Work over an arbitrary extension field and, when discussing
+geometric points, its algebraic closure. Consider
+\[
+ f_b(Z)=\frac1{x(Z+[Ab]G)-g},\qquad 0\le b<B.
+\]
+Its poles are the two simple points $G-[Ab]G$ and
+$-G-[Ab]G$. Pole sets from different columns are disjoint.
+Indeed, an equality between two such poles would imply
+\[
+ A(b-b')\equiv0,2,\text{ or }-2\pmod n.
+\]
+For $b\ne b'$, its absolute integer value is at least three
+and at most $A(B-1)<n-A\le n-3$, so none of these congruences
+is possible. Thus any nonzero linear combination
+$F=\sum_b c_b f_b$ has an uncancelled pole and is a nonzero
+rational function with total pole degree at most $2B$.
+
+Suppose the columns of $H_P$ were dependent, with coefficients
+$c_b$ not all zero. The $AB$ integers $a+Ab$ are all distinct
+in $\{0,\ldots,AB-1\}$, hence distinct modulo $n$.
+Consequently at most two matrix entries meet the patched
+points $G,-G$. Delete the rows containing these entries;
+at most two rows are deleted. For every remaining row the
+dependence is an ordinary rational-function identity evaluated
+at $Z=P+[a]G$, so $F$ vanishes there. These are at least
+$A-2$ distinct points and none is a pole of any $f_b$.
+This gives more than $2B$ zeros, contradicting the equality
+of zero and pole degrees for a nonzero rational function on
+a proper smooth curve.
+\end{proof}
+
+\begin{remark}
+The strict inequality $A-2>2B$ pays explicitly for both
+possible patched rows. No smooth interpolation of the assigned
+values is assumed. The proof does not estimate a numerical
+condition number or an approximate rank.
+\end{remark}
+
+\section{An exact binary-cut consequence}
+
+For the secp256k1 parameters~\cite{SEC2}, let
+\begin{align*}
+ p&=2^{256}-2^{32}-977,\\
+ n&=2^{256}-\Delta,\\
+ \Delta&=432420386565659656852420866394968145599.
+\end{align*}
+Here $E:y^2=x^3+7$ over $\F_p$, and $G$ is any generator
+of its order-$n$ group. For every $P\in\Gamma$, define a
+256-mode binary tensor by the vector
+\[
+ v_P(j)=
+ \begin{cases}
+ \widetilde r(P+[j]G),&0\le j<n,\\
+ 0,&n\le j<2^{256}.
+ \end{cases}
+\]
+
+\begin{corollary}\label{cor:native}
+The unfolding that groups the lowest 129 index bits against
+the highest 127 index bits has rank at least $2^{127}-1$.
+An exact tensor train in consecutive binary order must therefore
+have bond dimension at least $2^{127}-1$ at that cut.
+\end{corollary}
+\begin{proof}
+Take $A=2^{129}$ and $B=2^{127}-1$. Then
+\[
+ AB=2^{256}-2^{129}<2^{256}-\Delta=n,
+ \qquad A-2>2B,
+\]
+where the first inequality follows from the displayed public
+integer $\Delta<2^{129}$. In the unfolding $j=a+Ab$, take
+all $A$ rows and its first $B$ columns. Every selected index
+is below $n$, so this is precisely the full-rank matrix of
+Theorem~\ref{thm:rank}. A matrix has rank at least that of
+any submatrix. The tensor-train conclusion follows from
+the rank factorization at the cut.
+\end{proof}
+
+The bound survives field extension, reversal of the entire
+bit order, and invertible changes of basis applied separately
+to the binary modes. For the last assertion, the unfolding
+is multiplied on its two sides by invertible Kronecker products;
+rank is unchanged. Reversal transposes the relevant cut.
+Internal tensor-train gauge changes leave the tensor itself
+unchanged. These observations do not cover arbitrary permutations
+interleaving the two sides, different tensor-network topologies,
+or noninvertible contractions.
+
+\section{A high-rank source with a short exact image}
+
+The previous lower bound is not, by itself, a lower bound
+for evaluating $R\widetilde r$ at a supplied point. We now
+give a source that proves this distinction on the same curve
+and with the same large unfolding.
+
+Set
+\[
+ \rho=\frac{3g^2+\alpha}{4\eta^2}.
+\]
+Define two total functions on $\Gamma$ by
+\begin{equation}\label{eq:finitepart}
+ r_{\mathrm{fp}}(P)=
+ \begin{cases}
+ (x(P)-g)^{-1},&P\notin\{O,G,-G\},\\
+ 0,&P=O,\\
+ -\rho,&P\in\{G,-G\},
+ \end{cases}
+\end{equation}
+and
+\begin{equation}\label{eq:b}
+ b(P)=
+ \begin{cases}
+ \dfrac{y(P)+\eta}{2\eta(x(P)-g)},&P\notin\{O,G,-G\},\\[4pt]
+ 0,&P\in\{O,G\},\\
+ -\rho,&P=-G.
+ \end{cases}
+\end{equation}
+The subscript is simply a name for the explicit convention
+in~\eqref{eq:finitepart}; it is not an implicit regularization rule.
+
+\begin{proposition}\label{prop:short}
+These functions satisfy, at every point of $\Gamma$,
+\[
+ b(P)+b(P+G)=r_{\mathrm{fp}}(P),
+ \qquad Rr_{\mathrm{fp}}=b.
+\]
+Thus the large unfolding bound applies to a source whose
+resolvent image is given by~\eqref{eq:b} using a fixed number
+of field operations, including divisions, and exceptional-point tests.
+\end{proposition}
+\begin{proof}
+First treat the rational-function calculation. For a generic
+point $P=(x,y)$ let
+$s=(y-\eta)/(x-g)$ be the slope of the chord through $P,G$.
+If $P+G=(x',y')$, the addition law gives
+\[
+ y'+\eta=-s(x'-g).
+\]
+Consequently
+\[
+ \frac{y+\eta}{2\eta(x-g)}
+ +\frac{y'+\eta}{2\eta(x'-g)}
+ =\frac{y+\eta}{2\eta(x-g)}-\frac{s}{2\eta}
+ =\frac1{x-g}.
+\]
+The quotient defining $b$ has a removable singularity at
+$-G$. Using $x-g$ as parameter there gives the limit
+\[
+ \frac1{2\eta}\left.\frac{dy}{dx}\right|_{-G}
+ =-\frac{3g^2+\alpha}{4\eta^2}=-\rho.
+\]
+Thus the rational identity specializes to every
+$P\notin\{O,G,-G\}$, including $P=-2G$, where $P+G=-G$
+uses this regular value. There are no other exceptional points
+in that specialization.
+
+At $P=-G$ the sum of the assigned values is $-\rho+0$;
+at $P=O$ it is $0+0$. For $P=G$, the tangent slope is
+$s_G=(3g^2+\alpha)/(2\eta)$. Since $n>3$ is odd,
+$2G$ is neither $O$ nor $\pm G$, and the tangent addition
+formula gives
+\[
+ b(2G)=-\frac{s_G}{2\eta}=-\rho.
+\]
+This proves the identity at the last exceptional point.
+Applying the inverse from Proposition~\ref{prop:inverse}
+proves $Rr_{\mathrm{fp}}=b$. Theorem~\ref{thm:rank}
+allows exactly these two finite replacements, so its rank
+conclusion remains valid.
+\end{proof}
+
+This operation count treats a field division as one operation.
+Over $\F_p$, replacing inversions and equality tests by binary
+powering gives $O(\log p)$ additions and multiplications. One can
+mask the exceptional inputs before applying the ordinary formula;
+its selected denominator is nonzero on that chart.
+
+For comparison, if $r_0$ instead assigns zero at both poles,
+then the exact difference is
+\[
+ r_0=r_{\mathrm{fp}}+\rho(\delta_G+\delta_{-G}),
+ \qquad
+ Rr_0=b+\rho R(\delta_G+\delta_{-G}),
+\]
+where $\delta_H(P)=\ind_{\{P=H\}}$. This identity isolates
+the correction but does not make its index-dependent resolvent
+weights available from unknown point coordinates.
+
+\section{Consequences and limits}
+
+There are three distinct mathematical objects in this example.
+The operator has a uniformly bounded MPO. Its reciprocal input
+has a large exact unfolding in a specified binary order. A
+particular image nevertheless has a short pointwise formula.
+The first fact does not construct the second object, and the
+second fact does not preclude the third.
+
+The rank theorem rules out a small exact tensor train of that
+input across that cut. It does not rule out a short rational
+evaluation program, a compressed representation in a different
+ordering, approximation in a separately specified metric, or
+a direct evaluation of a selected contraction. Conversely,
+Theorem~\ref{thm:mpo} alone gives no end-to-end complexity bound
+when the input cores have not been constructed.
+
+For an algorithm using these representations, preparation,
+input production, conversion to cores, application, extraction,
+verification, and storage must all be charged. The present note
+proves representation statements and one explicit pointwise
+identity. It contains no claim of faster discrete-logarithm
+recovery and no experimental performance claim.
+
+\begin{thebibliography}{9}
+\bibitem{Oseledets}
+I.~V. Oseledets, Tensor-train decomposition,
+\emph{SIAM Journal on Scientific Computing} \textbf{33} (2011),
+2295--2317. \url{https://doi.org/10.1137/090752286}.
+
+\bibitem{VR}
+L. Vysotsky and M. Rakhuba,
+Tensor rank bounds and explicit QTT representations for the
+inverses of circulant matrices, arXiv:2205.04335 (2022),
+especially Section~3.
+\url{https://arxiv.org/abs/2205.04335}.
+
+\bibitem{MW}
+L. M\'erai and A. Winterhof,
+On the linear complexity profile of some sequences derived
+from elliptic curves, \emph{Designs, Codes and Cryptography}
+\textbf{81} (2016), 259--267.
+\url{https://doi.org/10.1007/s10623-015-0140-0};
+\url{https://arxiv.org/abs/1509.06909}.
+
+\bibitem{SEC2}
+Standards for Efficient Cryptography Group,
+\emph{SEC 2: Recommended Elliptic Curve Domain Parameters},
+version 2.0 (2010), Section~2.4.1.
+\url{https://www.secg.org/sec2-v2.pdf}.
+\end{thebibliography}
+\end{document}

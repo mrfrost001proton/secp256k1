@@ -1,0 +1,599 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=26mm]{geometry}
+\usepackage{microtype,booktabs,xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\OO}{O}
+\newcommand{\FS}{\operatorname{FS}}
+\newcommand{\divisor}{\operatorname{div}}
+\newcommand{\Norm}{\operatorname{N}}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\title{Cubic Symmetry, Norm Support,\\and Exact Interval Geometry}
+\author{\texttt{mrfrost001@protonmail.com}\\ChatGPT}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study how much support and interval information survives the cubic
+automorphism of a curve with $j$-invariant zero. For a centered weighted
+divisor on a cyclic subgroup of split prime order $n$, its cubic norm is
+the $n$th power of a rational function of the ordinate. The reduced
+numerator and denominator each have degree $d$, where
+$|d-n/24|\le\sqrt n/2+\pi\sqrt3/6$. Two Euclidean floor sums compute
+$d$ from the public cubic multiplier. For the standard secp256k1 order
+and the interval radius $h=(2^{256}-n-1)/2$, an explicit Eisenstein
+lattice certificate gives a sharp bound of four for every translated
+nonreal-unit intersection. It also determines the minimum number of
+six-unit orbits meeting a translated interval, and the exact capacity
+of a consecutive-baby table with arbitrary translated query states.
+These are support and set-cover results. They neither construct the
+marked norm factors cheaply nor give a lower bound for general
+arithmetic circuits or a faster discrete-logarithm algorithm.
+\end{abstract}
+
+\section{Scope and classical antecedents}
+
+Endomorphism lattices, divisor norms, and Euclidean lattice counting
+are established methods. The GLV construction uses efficiently
+computable elliptic endomorphisms and their integer relation
+lattices~\cite{glv}; the standard secp256k1 lattice constants also
+appear in the primary implementation~\cite{secp-code}. Cubic subgroups
+modulo $a^2+ab+b^2$ and square-root error estimates for related
+Dedekind sums are treated by Louboutin and Munsch, particularly
+Section~6 and Proposition~6.4 of~\cite{lm}. Negation and equivalence
+classes in interval discrete-logarithm algorithms likewise have a
+substantial prior literature; see~\cite{bsgs}.
+
+The purpose here is to give a self-contained, quantitative account of
+three specific effects of cubic symmetry: the support surviving a
+centered divisor norm, the number of quotient values remaining after
+translation of a specified interval, and the capacity of one specified
+lookup cover. No novelty is claimed for the underlying methods, and
+the exact formulas are presented without an assertion of bibliographic
+priority. The proofs use symbolic arguments and fixed public integer
+identities; no experimental operation counts enter the conclusions.
+
+\section{The support of a centered cubic norm}
+
+Let $k$ be a field of characteristic different from $2,3,7$, and let
+$E/k:y^2=x^3+7$. Assume that $k$ contains a primitive cube root
+$\xi$, that $G\in E(k)$ has prime order $n>3$ with
+$n\ne\operatorname{char}k$, and that
+\[
+ \phi(x,y)=(\xi x,y),\qquad
+ \phi(G)=[r]G,\qquad r^2+r+1=0\pmod n.
+\]
+Thus $r$ has order three in $\F_n^\times$ and $n\equiv1\pmod3$.
+Put $m=(n-1)/2$ and write $\bar j\in[-m,m]$ for the centered
+representative of $j\in\Z/n\Z$. There is a unique rational function
+$B\in k(E)^\times$ satisfying
+\begin{equation}\label{eq:B}
+ \divisor B=-\sum_{j=1}^{n-1}\bar j\,[jG],\qquad B(\OO)=1.
+\end{equation}
+Indeed, this divisor has degree zero and its sum in the elliptic group
+is zero, because $\sum_{j=1}^{n-1}j^2=0$ in $\F_n$ for $n>3$.
+The divisor criterion for a genus-one curve therefore applies
+\cite[Chapter~I, Section~4]{milne}. Its support avoids $\OO$, so the
+normalization is valid and fixes the scalar.
+
+For a cubic orbit $\mathcal O=\{j,rj,r^2j\}$ in $\F_n^\times$, set
+\[
+ s(\mathcal O)=
+ \frac{\bar j+\overline{rj}+\overline{r^2j}}{n}\in\{-1,0,1\}.
+\]
+The ordinate $y_{\mathcal O}=y([j]G)$ is constant on this orbit.
+Distinct cubic orbits have distinct ordinates: the fibre of $y$ is
+given by $x^3=y^2-7$, and its exceptional fixed points have order
+dividing three, so are absent from this nonzero prime-order subgroup.
+Define the monic polynomials
+\begin{equation}\label{eq:factors}
+ A_\pm(Y)=\prod_{s(\mathcal O)=\pm1}(Y-y_{\mathcal O}),
+ \qquad R(Y)=\frac{A_-(Y)}{A_+(Y)}.
+\end{equation}
+Negation interchanges the signs of $s$ and gives a bijection between
+the two sets of factors. Their common degree is denoted by $d$.
+
+\begin{proposition}[Exact norm and surviving support]\label{prop:norm}
+The polynomials $A_+$ and $A_-$ are coprime and
+\begin{equation}\label{eq:norm}
+ B(P)B(\phi P)B(\phi^2P)=R(y(P))^n.
+\end{equation}
+The rational function $R$ has degree $d$. Exactly $6d$ nonidentity
+points have nonzero valuation in the left side of~\eqref{eq:norm};
+the other $n-1-6d$ valuations cancel.
+\end{proposition}
+\begin{proof}
+At a point $[j]G$ the valuation of the left side is
+$-(\bar j+\overline{rj}+\overline{r^2j})=-ns(\mathcal O)$.
+The map $y:E\to\mathbf P^1$ is unramified at these points, since its
+ramification there would force $x=0$. Consequently the right side
+has exactly the same valuations. The two monic polynomials have the
+same degree, so $R(y(P))$ tends to one as $P\to\OO$.
+Both sides of~\eqref{eq:norm} are one at $\OO$; their quotient is a
+constant with value one. Distinct ordinate fibres give coprimality.
+Each of the $2d$ surviving cubic orbits has three points.
+\end{proof}
+
+\subsection{An exact public degree computation}
+
+For $N\ge0$, $q>0$, and integers $a,b$, put
+\[
+ \FS(N,q,a,b)=\sum_{i=0}^{N-1}\floor{\frac{ai+b}{q}}.
+\]
+The chosen integer representative of $r$ below is $1\le r<n$.
+
+\begin{proposition}[Two floor sums]\label{prop:floor}
+The degree in Proposition~\ref{prop:norm} satisfies
+\begin{equation}\label{eq:floor}
+ 3d=\FS(m,n,r+1,r-m)-\FS(m,n,r,r-m-1).
+\end{equation}
+Given $n$ and $r$, this is computable with $O(\log n)$ Euclidean
+iterations and a constant number of $O(\log n)$-bit registers.
+\end{proposition}
+\begin{proof}
+The sum of three centered representatives is a multiple of $n$ and
+has absolute value less than $3n/2$. It equals $n$ exactly when all
+three are positive. If one were nonpositive, the two positive terms
+could sum to at most $n-1$; conversely three positive terms must sum
+to the only positive multiple $n$ in range. Hence $3d$ counts the
+integers $1\le j\le m$ for which
+\[
+ m+1-j\le rj\bmod n\le m.
+\]
+For $0\le L\le U<n$ and any integer $v$, the indicator of
+$L\le v\bmod n\le U$ is
+\[
+ \floor{\frac{v-L}{n}}-
+ \floor{\frac{v-U-1}{n}}.
+\]
+Substituting $v=rj$, $L=m+1-j$, $U=m$, and $j=i+1$
+gives~\eqref{eq:floor}.
+
+For completeness, the following algorithm specifies every floor-sum
+operation. The division convention is
+$(u,v)=\operatorname{divmod}(z,q)$ with $z=uq+v$ and $0\le v<q$,
+also for negative $z$. All assignments in the last line are simultaneous.
+\begin{quote}\small
+\begin{verbatim}
+FloorSum(N,q,a,b):
+    total = 0
+    repeat:
+        (u,a) = divmod(a,q)
+        (v,b) = divmod(b,q)
+        total = total + u*N*(N-1)/2 + v*N
+        (H,c) = divmod(a*N+b,q)
+        if H == 0: return total
+        (N,q,a,b) = (H,a,q,c)
+\end{verbatim}
+\end{quote}
+The first two divisions remove the integral linear part of the sum.
+For $0\le a,b<q$, set $H=\floor{(aN+b)/q}$ and $c=aN+b-qH$.
+If $H>0$, then $a>0$, and counting horizontal rows gives
+\begin{align*}
+ \FS(N,q,a,b)
+ &=\sum_{j=1}^{H}\left(N-\ceil{\frac{qj-b}{a}}\right)\\
+ &=\sum_{j=1}^{H}\floor{\frac{q(H-j)+c}{a}}
+ =\FS(H,a,q,c).
+\end{align*}
+This proves the reciprocal step and termination. The moduli follow
+the Euclidean algorithm; $N$ never increases after normalization.
+In~\eqref{eq:floor}, every intermediate integer has $O(\log n)$ bits.
+Thus the iteration and storage claims follow. With schoolbook integer
+arithmetic, $O((\log n)^3)$ bit operations is a conservative bound.
+This is the classical Euclidean floor-sum procedure, also specified
+in the primary implementation~\cite{floor-sum}.
+\end{proof}
+
+The input multiplier $r$ is public data in this statement. Finding it,
+if it is not supplied, is a separate task. Computing $d$ does not
+construct any ordinate or coefficient in~\eqref{eq:factors}.
+
+\subsection{A uniform linear support bound}
+
+\begin{theorem}[Uniform surviving degree]\label{thm:degree}
+For every prime and cubic multiplier in the preceding domain,
+\begin{equation}\label{eq:degree}
+ \left|d-\frac n{24}\right|
+ \le\frac{\sqrt n}{2}+\frac{\pi\sqrt3}{6}
+ <\frac{\sqrt n}{2}+1.
+\end{equation}
+In particular $d\ge n/48$ for $n\ge676$, and
+$n-1-6d=3n/4+O(\sqrt n)$.
+\end{theorem}
+\begin{proof}
+Let $\omega=e^{2\pi i/3}$. Embed the integer pair $(j,k)$ as
+$j-k\omega$. The congruence lattice $k\equiv rj\pmod n$ maps onto
+the ideal
+\[
+ \mathfrak a=\ker\bigl(\Z[\omega]\longrightarrow\F_n,
+                  \ \omega\longmapsto r^2\bigr).
+\]
+Indeed $j-kr^2=0$ is equivalent to $k=rj$.
+This ideal has index $n$. The ring $\Z[\omega]$ is norm-Euclidean:
+rounding both real coefficients in the basis $1,\omega$ leaves
+$u+v\omega$ with $|u|,|v|\le1/2$ and
+$u^2-uv+v^2\le3/4<1$. Euclidean division proves that every ideal
+is principal. Write $\mathfrak a=(\alpha)$; its index implies
+$|\alpha|^2=\Norm(\alpha)=n$.
+
+The lattice therefore has covolume
+$\Delta=\sqrt3 n/2$. Its centered fundamental parallelogram, with
+edge vectors $\alpha,\alpha\omega$, lies in the disk of radius
+\[
+ \rho=\frac{\sqrt{3n}}2.
+\]
+Under the same embedding, the open triangle
+\[
+ 0<x,y<n/2,\qquad x+y>n/2
+\]
+is equilateral with side $n/2$, area $A=\sqrt3 n^2/16$, and
+perimeter $P=3n/2$. Since $n$ is odd, its boundary has no integer
+points. Its lattice points are exactly the pairs counted in
+Proposition~\ref{prop:floor}, so there are $3d$ of them.
+
+Take the union of the fundamental cells centered at these $3d$
+lattice points. It has area $3d\Delta$. It is contained in the
+outer parallel set of the triangle at distance $\rho$ and contains
+its inner parallel set at distance $\rho$, up to boundaries of
+area zero. The outer area excess is $P\rho+\pi\rho^2$.
+The inner area loss is at most $P\rho$: when $\rho$ is below the
+inradius this follows by shrinking the equilateral triangle, and
+when it is above the inradius the inner set is empty and the same
+inequality still holds. Consequently
+\[
+ |3d\Delta-A|\le P\rho+\pi\rho^2.
+\]
+Dividing by $3\Delta$ gives~\eqref{eq:degree}, since
+$A/(3\Delta)=n/24$. Finally, for $x=\sqrt n\ge26$,
+$x^2/48-x/2-1\ge26^2/48-13-1=1/12>0$,
+and the left side is increasing. This proves the claimed threshold.
+The cancellation count follows from Proposition~\ref{prop:norm}.
+\end{proof}
+
+Thus dense coefficient lists or explicit root lists for $R$ require
+$\Theta(n)$ slots. This is a statement about those representations.
+A high-degree polynomial can have a short arithmetic circuit, so
+Theorem~\ref{thm:degree} gives no general circuit lower bound.
+The lattice-point argument is an elementary geometric method; the
+related cubic-subgroup estimates in~\cite{lm} should be included in
+any further investigation of priority or sharper constants.
+
+\section{The native relation lattice and translated intervals}
+
+We now use the standard prime order $n$ of secp256k1 from
+SEC~2, Section~2.4.1~\cite{sec2}. To display the integer without a
+long line, it is specified in hexadecimal:
+\[
+ n=\mathtt{0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141}.
+\]
+Define
+\begin{align*}
+ h&=(2^{256}-n-1)/2
+   =216210193282829828426210433197484072799,\\
+ a&=64502973549206556628585045361533709077,\\
+ b&=303414439467246543595250775667605759171,\\
+ D&=2h,\qquad C=2a+b,\qquad\delta=2^{32}+977.
+\end{align*}
+The symbol $h$ is the interval radius, not the cofactor in SEC~2.
+Direct integer substitution gives
+\begin{equation}\label{eq:cert}
+ a^2+ab+b^2=n,\qquad D=C+\delta,
+\end{equation}
+and the strict inequalities
+\begin{equation}\label{eq:ineq}
+ C(D+13)<2n,\qquad a(D+C)<n,\qquad
+ n>2D+26,\qquad D-13>\max(a,b).
+\end{equation}
+These are finite, reproducible integer certificates. No group
+operation is needed to verify them. Set
+\[
+ \lambda=ab^{-1}\pmod n,\qquad
+ U=\{\pm1,\pm\lambda,\pm\lambda^2\},\qquad
+ I=\{-h,-h+1,\ldots,h\}\subset\F_n.
+\]
+Equation~\eqref{eq:cert} implies $\lambda^2+\lambda+1=0$;
+choosing the other root leaves $U$ unchanged.
+
+\begin{lemma}[Eight short relations]\label{lem:eight}
+Let
+\[
+ \Lambda=\{(x,y)\in\Z^2:x-\lambda y=0\pmod n\},\qquad
+ v_1=(a,b),\quad v_2=(a+b,-a).
+\]
+Then $v_1,v_2$ form a basis, and the nonzero lattice vectors in
+$|x|,|y|\le D+13$ are exactly
+\[
+ \pm v_1,\quad\pm v_2,\quad
+ \pm(v_1+v_2),\quad\pm(v_1-v_2).
+\]
+All eight lie in $[-D,D]^2$. Only $\pm v_1$ have two odd
+coordinates, and none has two even coordinates.
+\end{lemma}
+\begin{proof}
+Both vectors satisfy the congruence and their determinant is $-n$.
+The congruence lattice also has index $n$, proving the basis claim.
+For $(x,y)=uv_1+wv_2$, inversion gives
+\[
+ u=\frac{ax+(a+b)y}{n},\qquad
+ w=\frac{bx-ay}{n}.
+\]
+By~\eqref{eq:ineq}, both absolute values are less than two.
+Thus $u,w\in\{-1,0,1\}$. Conversely the eight nonzero possibilities
+have coordinates among $a,b,a+b,2a+b,b-a$ and their negatives;
+all have absolute value at most $D$ by~\eqref{eq:cert} and the
+positivity of $a,b$. Both $a,b$ are odd, which proves the parity
+assertions.
+\end{proof}
+
+\begin{theorem}[Sharp translated intersection bound]\label{thm:four}
+For every $c\in\F_n$ and every $u\in U\setminus\{1,-1\}$,
+\begin{equation}\label{eq:four}
+ |(I-c)\cap u(I-c)|\le4.
+\end{equation}
+Equality is attained for some center and nonreal unit.
+\end{theorem}
+\begin{proof}
+For $u=\lambda$, each intersection element corresponds uniquely to
+$(x,y)\in I^2$ with $x-\lambda y=(1-\lambda)c$. These pairs form
+one affine $\Lambda$-coset. The difference of any two belongs to
+$[-D,D]^2$. By Lemma~\ref{lem:eight}, each of its two basis
+coefficients belongs to $\{-1,0,1\}$. Across the whole coset
+intersection, each coefficient therefore takes at most two consecutive
+integer values. There are at most four pairs.
+
+For $u=-\lambda$, the congruence is
+$x+\lambda y=(1+\lambda)c$; replacing $y$ by $-y$ reduces it to
+the same argument since $I=-I$. Interchanging coordinates handles
+the inverse multipliers $\lambda^2$ and $-\lambda^2$.
+For sharpness let $z_0=(-h,a-h)$. The four pairs
+\[
+ z_0,\quad z_0+v_1,\quad z_0+v_2,\quad z_0+v_1+v_2
+\]
+all lie in $I^2$: their first coordinates are
+$-h,a-h,a+b-h,C-h$ and their second coordinates are
+$a-h,a+b-h,-h,b-h$. Choose
+$c=(z_{0,x}-\lambda z_{0,y})/(1-\lambda)$ in $\F_n$.
+All four satisfy the required affine congruence.
+\end{proof}
+
+\begin{theorem}[Exact minimum orbit count]\label{thm:orbits}
+Let $q(c)$ be the number of full $U$-orbits that meet $I-c$,
+including the zero orbit if present. Then $q(c)\ge h$ for all $c$,
+with equality exactly at $c=(n-1)/2,(n+1)/2$. Also $q(0)=h+1$.
+If $t$ is the least signed representative of $2c$ and $|t|\le13$,
+then more precisely
+\begin{equation}\label{eq:orbit-count}
+ q(c)=
+ \begin{cases}
+ h+1+|t|/2,&t\text{ even},\\
+ h+(|t|-1)/2,&t\text{ odd}.
+ \end{cases}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Put $S=I-c$, $s=2h+1$, $r_-=|S\cap(-S)|$, and
+$z=\mathbf1_{\{0\in S\}}$. If $r_{\mathcal A}$ is the number of
+points of $S$ in a full orbit $\mathcal A$, double counting gives
+\[
+ E:=\sum_{\mathcal A}r_{\mathcal A}^2
+   =\sum_{u\in U}|S\cap uS|-5z\le s+r_-+16.
+\]
+The subtraction accounts for the stabilizer of zero; every nonzero
+orbit has trivial stabilizer. Cauchy--Schwarz gives $q(c)E\ge s^2$.
+If $s-r_-\ge14$, then
+\[
+ q(c)\ge\frac{s^2}{2s+2}
+       =h+\frac1{4h+4}>h,
+\]
+so the integer $q(c)$ is at least $h+1$.
+
+Because $n>2D+26$, two intervals of diameter $D$ at displacement
+$t\in[-(n-1)/2,(n-1)/2]$ have intersection
+$r_-=\max(0,s-|t|)$. Hence the remaining cases have $|t|\le13$.
+Multiplication by two preserves the orbit partition and maps $S$
+onto the integer progression
+\[
+ J_t=\{2k-t:-h\le k\le h\}\subset[-D-13,D+13].
+\]
+There is no modular ambiguity in this displayed range. Its number
+of negation classes is $(s+|t|+z)/2$, where $z=1$ exactly when
+$t$ is even. This follows by counting the paired elements of
+$J_t\cap(-J_t)$, whose cardinality is $s-|t|$.
+
+If $t$ is even, both coordinates of a pair from $J_t^2$ are even.
+Lemma~\ref{lem:eight} excludes every nonzero nonreal-unit relation,
+so no distinct negation classes merge. If $t$ is odd, the same
+lemma, together with coordinate interchange and sign changes,
+shows that every such relation is between members of
+$\{\pm a,\pm b\}$. All four belong to $J_t$, because
+$D-13>\max(a,b)$. They comprise two negation classes, and
+$a=\lambda b$ merges exactly these two into one $U$-orbit.
+Subtracting this one merger in the odd case gives
+\eqref{eq:orbit-count}. Its minimum occurs exactly at $t=\pm1$,
+which gives the two asserted centers.
+\end{proof}
+
+On secp256k1, the quotient coordinate $x^3$, with $\OO$ mapped to
+infinity, separates precisely these six-unit orbits. Equal cubes
+give a cubic rotation of the abscissa and either sign of the
+ordinate. Theorem~\ref{thm:orbits} therefore says that translating
+the interval before taking this quotient still leaves at least $h$
+distinct values. It addresses this quotient representation only.
+
+\section{Exact capacity of a consecutive-baby cover}
+
+For an integer $B\ge1$ with $2B<a$, let
+\[
+ S_B=\{uj\bmod n:u\in U,\ 0\le j\le B\}.
+\]
+A cover consists of arbitrary translates $c_i+S_B$ whose union
+contains $I$; points outside $I$ are allowed. Its stated resource
+measure counts $B$ nonzero baby entries and one unit for each
+translated query state. This is a set-cover measure, not a count
+of base-field operations.
+
+\begin{theorem}[Exact capacity and optimum]\label{thm:cover}
+For every $c\in\F_n$,
+\begin{equation}\label{eq:capacity}
+ |I\cap(c+S_B)|\le2B+1.
+\end{equation}
+The minimum number of translates is exactly
+\begin{equation}\label{eq:tmin}
+ t_{\min}(B)=\ceil{\frac{2h+1}{2B+1}}.
+\end{equation}
+The minimum total entry-and-state count in this family is
+\begin{equation}\label{eq:qopt}
+ \min_B\bigl(B+t_{\min}(B)\bigr)
+ =\ceil{2\sqrt{h+\tfrac12}-\tfrac12}
+ =29408175277145627651.
+\end{equation}
+One minimizing pair is
+\[
+ B=14704087638572813825,\qquad
+ t=14704087638572813826.
+\]
+\end{theorem}
+\begin{proof}
+The six rays of $S_B$ lift under $(e,f)\mapsto e+\lambda f$ to
+\[
+ H_B=\{(e,0):-B\le e\le B\}
+ \cup\{(0,f),(f,f):1\le|f|\le B\}.
+\]
+The diagonal rays represent $\pm\lambda^2$ because
+$1+\lambda=-\lambda^2$. If $(e,f)$ and $(e',f')$ give two hits
+$k,k'\in I$ after the same translation, then
+\[
+ (x,y)=(e-e'-(k-k'),-(f-f'))\in\Lambda,
+ \quad |x|\le D+2B,\quad |y|\le2B<a.
+\]
+Writing this vector as $uv_1+wv_2$, its first coefficient obeys
+\[
+ |u|\le\frac{aD+C(2B)}n
+       <\frac{a(D+C)}n<1.
+\]
+Thus $u=0$, and $y=-aw$ forces $w=0$. In particular $f=f'$:
+all hits belong to one row of $H_B$. The row $f=0$ has $2B+1$
+points, and every other row has two. This proves~\eqref{eq:capacity}.
+The union bound yields the lower bound in~\eqref{eq:tmin}. It is
+attained by centers
+\[
+ c_i=-h+B+i(2B+1),\qquad0\le i<t_{\min}(B),
+\]
+whose real rows tile an interval containing $I$.
+
+For a fixed integer total $q=B+t$, the maximum of
+$t(2B+1)$ over integer $B,t$ is
+\[
+ \floor{\frac{(2q+1)^2}{8}},
+\]
+attained at $B=\floor{q/2}$ and $t=\ceil{q/2}$. Solving the
+inequality that this maximum be at least $2h+1$ gives the ceiling
+in~\eqref{eq:qopt}. At the displayed native pair, $2B<a$, so the
+capacity theorem applies. Exact substitution shows that the
+capacity for $q-1$ is short by $16828566000173070524$, whereas
+the capacity for $q$ exceeds $2h+1$ by $12579609276972557127$.
+This certifies the integer ceiling without numerical square roots.
+Even if the family were extended to $B$ with $2B\ge a$, its entry
+count alone would exceed this optimum, since $a>2q$.
+\end{proof}
+
+The attaining cover uses only the real rows already available from
+negation. The result therefore establishes no improvement over the
+corresponding Kummer baby-step/giant-step cover. A point-input
+implementation must additionally construct public points and keys,
+store and search its dictionary, form every translated query state,
+recover the matching unit, check the candidate interval label, and
+pay for its field representations. None of those operations is
+included for free in~\eqref{eq:qopt}.
+
+\section{What the quotient results determine}
+
+The three conclusions have different, precise meanings.
+Proposition~\ref{prop:floor} computes a degree efficiently from
+public integers. Theorem~\ref{thm:degree} proves that the reduced
+cubic norm retains linearly many roots and poles in its explicit
+representation. Theorems~\ref{thm:orbits} and~\ref{thm:cover}
+give exact cardinality and covering bounds for the native interval.
+They do not supply the functions $A_\pm$ or an interval selector
+with a new evaluation cost.
+
+A simple general observation also separates quotient information
+from interval membership. Let $J=\{0,\ldots,M-1\}\subset\F_n$,
+where $2\le M\le n-2$. If an affine map $x\mapsto ux+v$ preserves
+$J$, it fixes the centroid $(M-1)/2$. Its centered second moment is
+\[
+ \sum_{j=0}^{M-1}\left(j-\frac{M-1}{2}\right)^2
+ =\frac{M(M^2-1)}{12}\ne0\quad\text{in }\F_n.
+\]
+Preservation therefore forces $u^2=1$. In particular, membership
+in a proper interval of these lengths cannot be a function of one
+observation invariant under a nontrivial cubic multiplier, including
+after a fixed translation of the quotient center. Additional
+oriented observations, derivatives, or nonlinear computations are
+outside that assertion. Neither this observation nor a support
+degree estimate is a general obstruction to such computations.
+
+\begin{thebibliography}{9}
+\bibitem{glv}
+R.~P.~Gallant, R.~J.~Lambert, and S.~A.~Vanstone,
+Faster point multiplication on elliptic curves with efficient
+endomorphisms, in \emph{Advances in Cryptology---CRYPTO 2001},
+Lecture Notes in Computer Science 2139, Springer, 2001, pp.~190--200.
+\url{https://doi.org/10.1007/3-540-44647-8_11}.
+
+\bibitem{secp-code}
+The libsecp256k1 contributors,
+\emph{Scalar implementation}, endomorphism lattice and scalar splitting.
+\url{https://github.com/bitcoin-core/secp256k1/blob/master/src/scalar_impl.h}.
+
+\bibitem{lm}
+S.~R.~Louboutin and M.~Munsch,
+Mean square values of $L$-functions over subgroups for nonprimitive
+characters, Dedekind sums and bounds on relative class numbers,
+\emph{Canadian Journal of Mathematics} \textbf{75} (2023), 1711--1743.
+\url{https://doi.org/10.4153/S0008414X2300010X}.
+
+\bibitem{bsgs}
+S.~D.~Galbraith, P.~Wang, and F.~Zhang,
+Computing elliptic curve discrete logarithms with improved
+baby-step giant-step algorithm,
+\emph{Advances in Mathematics of Communications} \textbf{11} (2017),
+453--469. \url{https://doi.org/10.3934/amc.2017038}.
+
+\bibitem{milne}
+J.~S.~Milne, \emph{Elliptic Curves}, second edition,
+World Scientific, 2021.
+\url{https://www.jmilne.org/math/Books/EC2.pdf}.
+
+\bibitem{floor-sum}
+AtCoder Library contributors,
+\emph{Internal mathematical routines}, \texttt{floor\_sum\_unsigned}.
+\url{https://github.com/atcoder/ac-library/blob/master/atcoder/internal_math.hpp}.
+
+\bibitem{sec2}
+Standards for Efficient Cryptography Group,
+\emph{Standards for Efficient Cryptography 2 (SEC 2):
+Recommended Elliptic Curve Domain Parameters}, version 2.0, 2010,
+Section~2.4.1.
+\url{https://www.secg.org/sec2-v2.pdf}.
+\end{thebibliography}
+\end{document}
