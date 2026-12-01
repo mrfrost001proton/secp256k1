@@ -1,0 +1,376 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.02in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={},pdfsubject={},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Fr}{\operatorname{Fr}}
+\title{A closed coefficient for the first Frobenius correction\\
+on an equianharmonic elliptic curve\\[.35em]
+\large Technical note}
+\author{\texttt{mrfrost001@protonmail.com}\and ChatGPT}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For \(p\equiv1\bmod3\), consider the ordinary curve \(y^2=x^3+B\)
+over \(\Z_p\), in the given Weierstrass coordinates. The differential
+equation for the first abscissa correction of the elliptic
+Teichm\"uller lift determines its coefficients except in degrees
+zero and \(p\). We compute the coefficient in degree \(p\) as
+\(-\frac13((4B)^{p-1}-1)/p\bmod p\). The calculation evaluates
+the normalized Frobenius division polynomial at a point of order
+three, recovering a classical product of equianharmonic division
+values. Applying this identity to the Witt coordinate gives the
+correction for every lift of \(B\) and a change-of-model formula.
+\end{abstract}
+
+\section{The coefficient in a fixed model}
+
+Let \(p>3\) be prime with \(p\equiv1\bmod3\). Take
+\(B\in\Z_p^\times\), put \(b=B\bmod p\), and write
+\[
+ E_B\colon y^2=x^3+B,\qquad
+ E_b/\F_p\colon y^2=x^3+b .
+\]
+Choose a primitive cube root of unity \(\omega\in\Z_p\), giving the
+action \([\omega](x,y)=(\omega x,y)\). The ring \(\Z[\omega]\)
+acts on \(E_B\). Use the Frobenius element \(\pi\) characterized by
+\[
+ \pi\bar\pi=p,\qquad v_p(\pi)=1,\qquad
+ [\pi]\bmod p=\Fr_p\quad\text{on }E_b ,
+ \qquad \Fr_p(x,y)=(x^p,y^p).
+\]
+Here the bar on \(\pi\) denotes complex conjugation in the CM ring.
+The reduction is ordinary and has CM by the maximal order
+\(\Z[\omega]\): at a split prime the two degree-\(p\) CM factors of
+\([p]\) have respectively zero and nonzero differential. Frobenius
+commutes with this order and thus lies in it. The displayed condition
+selects its unit multiple. In particular \(E_B\), with its lifted
+Frobenius, is a model of the canonical lift. Write
+\[
+ t=\pi+\bar\pi=p+1-\#E_b(\F_p),\qquad
+ \eta=\frac{\pi}{p}\bmod p=(t\bmod p)^{-1}.
+\]
+The last equality follows from \(\pi/p=1/\bar\pi\).
+
+For a variable point \(R=(X,Y)\), let \(H_\pi(X)=x([\pi]R)\).
+It is rational in \(X\) because it is invariant under negation.
+Its reduction is \(X^p\). Define
+\begin{equation}
+ \Delta_{\pi,B}(X)=\frac{H_\pi(X)-X^p}{p}\bmod p .
+ \label{eq:def}
+\end{equation}
+This expression takes reduction at the generic point of the special
+fibre of the abscissa line, where a polynomial with nonzero
+reduction is invertible. We show below that it belongs to \(\F_p[X]\).
+For a unit \(u\in\Z_p^\times\) put
+\[
+ Q_p(u)=\frac{u^{p-1}-1}{p}\bmod p.
+\]
+It depends on \(u\bmod p^2\).
+
+\begin{theorem}\label{thm:main}
+Put \(h=(p-1)/2\) and \(k=(p-1)/3\). Then
+\begin{equation}
+ \Delta_{\pi,B}(X)=
+ -\frac{Q_p(4B)}{3}\,X^p+
+ \eta\sum_{\substack{0\le j\le h\\j\ne k}}
+          \frac{\binom hj b^{h-j}}{3j+1}\,X^{3j+1}
+ \quad\text{in }\F_p[X].
+ \label{eq:main}
+\end{equation}
+Its degree is \((3p-1)/2\).
+\end{theorem}
+
+The classical elliptic Teichm\"uller lift has first abscissa
+coordinates \((x,F_1(x))\) in length-two Witt notation.
+Voloch and Walker obtained its differential equation
+in the proof of \cite[Proposition~4.2]{vw}. Finotti determined its degree
+and extended the differential formulas to higher coordinates
+\cite{degrees,minimal}. Finotti and Li give the general calculation
+\(F_1=\widehat F_1+c_0+c_1X^p\), where \(\widehat F_1\) is the
+termwise integral of the differential equation, and describe the
+choice \(c_1=0\) in a suitable model
+\cite[\S5, equations (5.1)--(5.5)]{finottili}. Section~3 identifies
+\(\Delta_{\pi,B}\) with \(F_1\) as a polynomial. This technical
+note uses the classical product of equianharmonic division values,
+recorded by Cassels \cite[\S2, p.~378]{cassels} and attributed to
+Eisenstein by Ito \cite[equation (2.1) and the text following
+Theorem~1]{ito}, to express \(c_1\) for the given lift \(B\).
+
+\section{A division polynomial at a flex}
+
+Let \(\Psi_\pi\) be the polynomial
+\[
+ \Psi_\pi(X)=\pi
+ \prod_{\{T,-T\}\subset\ker[\pi]\setminus\{O\}}
+                  (X-x(T)),
+\]
+where the product has one factor for each pair. The polynomial has
+degree \(h\) and lies in \(\Q_p[X]\). Define
+\(\Phi_\pi=\Psi_\pi^2 H_\pi\). In characteristic zero,
+\(x([\pi]R)\) has a double pole at each point of \(\ker[\pi]\).
+The nonzero kernel points have odd order, so \(x-x(T)\) is a
+uniformizer at \(T\). Thus \(\Phi_\pi\) has no finite pole in the
+abscissa line. At the identity use \(z=-x/y\). Since
+\(x=z^{-2}+\cdots\) and \(z([\pi]R)=\pi z+\cdots\), it follows
+that \(\Phi_\pi\) is monic of degree \(p\).
+
+\begin{lemma}\label{lem:flex}
+The normalized division polynomial satisfies
+\[
+ \Psi_\pi(0)^6=(4B)^{p-1}.
+\]
+\end{lemma}
+\begin{proof}
+The general composition law is the division-polynomial chain rule
+\cite[Theorem~3.3]{stange}. We take \(\Psi_2=2y\). Reversing this
+sign reverses both sides below, since \(p\) is odd. With these
+normalizations one has the identity
+of rational functions on \(E_B\)
+\begin{equation}
+ \Psi_\pi(x(2R))\,\Psi_2(R)^p
+     =\Psi_2([\pi]R)\,\Psi_\pi(x(R))^4 .
+ \label{eq:composition}
+\end{equation}
+Indeed, for \(f=[\pi]\) and \(f=[2]\) the corresponding division
+function has divisor \(f^*(O)-(\deg f)(O)\).
+The divisors on the two sides of \eqref{eq:composition} are both
+\([2\pi]^*(O)-4p(O)\). At \(O\) one has
+\(\Psi_\pi\sim\pi z^{-(p-1)},\ \Psi_2\sim-2z^{-3}\) and
+\(z(2R)\sim2z\). Both sides have leading term
+\(-2\pi z^{-(4p-1)}\), proving the equality.
+
+Let \(T_3=(0,\sqrt B)\) over an extension if necessary.
+It is a flex with \(2T_3=-T_3\). Its subgroup is the kernel of
+\(1-\omega\), as both nonidentity points of abscissa zero are fixed
+by \([\omega]\). The endomorphism \([\pi]\) preserves this subgroup
+and acts on it as \(+1\) or \(-1\), since \(p\ne3\).
+In particular \(\Psi_\pi(0)\ne0\). Evaluation of
+\eqref{eq:composition} at \(T_3\) gives
+\[
+ \Psi_\pi(0)(2\sqrt B)^p
+       =(\pm 2\sqrt B)\Psi_\pi(0)^4.
+\]
+Divide by the nonzero factors and square.
+\end{proof}
+
+To compare Lemma~\ref{lem:flex} with the classical product, take
+\(B_0=-1/4\). The coordinates \(x=\wp(z)\), \(2y=\wp'(z)\) give
+\((\wp')^2=4\wp^3-1\). For a primary generator \(\varpi\) of a
+split prime, Cassels records
+\[
+ \prod_{T\in\ker[\varpi]\setminus\{O\}}x(T)=\varpi^{-2}
+ \qquad\text{\cite[\S2, p.~378]{cassels}.}
+\]
+The product over all nonzero points is the square of the product
+over pairs. Thus \(\Psi_\varpi(0)^2=1\) in these coordinates.
+Replacing \(\varpi\) by an associate multiplies the normalized
+polynomial by a sixth root of unity. Passing from \(B_0\) to \(B\)
+over an extension scales each abscissa by \(u^2\), where
+\(u^6=-4B\), so the constant term scales by \(u^{p-1}\).
+This recovers \(\Psi_\pi(0)^6=(4B)^{p-1}\). The flex argument above
+gives a direct algebraic proof in the model used for the reduction
+modulo \(p^2\).
+
+\begin{lemma}\label{lem:poly}
+The function \(\Delta_{\pi,B}\) is a polynomial of degree at most
+\(p+h\). Its constant term vanishes and its coefficient of \(X^p\)
+is \(-Q_p(4B)/3\).
+\end{lemma}
+\begin{proof}
+All nonzero points of \(\ker[\pi]\) specialize to \(O\), since the
+reduction of \([\pi]\) is Frobenius. Their abscissae \(x_i\) have
+strictly negative valuation. Set \(c=\Psi_\pi(0)\), a \(p\)-adic
+unit by Lemma~\ref{lem:flex}. In \(c\prod_i(1-X/x_i)\), every
+nonconstant coefficient is a sum of products of positive valuation,
+times a unit. The coefficients lie in \(\Q_p\), so their valuations
+are at least one. Hence \(\Psi_\pi=c+pD\) with
+\(D\in\Z_p[X]\), \(D(0)=0\), \(\deg D\le h\).
+
+Each zero of the monic polynomial \(\Phi_\pi\) is the abscissa of a
+point mapping to \(T_3\) or \(-T_3\). Indeed, at nonidentity kernel
+points the double poles cancelled above have nonzero leading term.
+Such a preimage reduces to an affine point with zero abscissa,
+because its Frobenius image has zero abscissa. Thus all roots of
+\(\Phi_\pi\) have positive valuation or are zero, and
+\(\Phi_\pi\equiv X^p\bmod p\). Reducing
+\(H_\pi=\Phi_\pi/\Psi_\pi^2\) at the generic point gives
+\(X^p=X^p/c^2\bmod p\), so \(c^2\equiv1\bmod p\).
+Modulo \(p^2\) write
+\[
+ \Phi_\pi=X^p+pW,\qquad \Psi_\pi^2=1+pV,
+ \qquad \deg W<p,\quad\deg V\le h
+\]
+with \(W,V\) understood modulo \(p\). The degree bound on \(V\)
+uses \((c+pD)^2\equiv c^2+2pcD\bmod p^2\).
+In this notation
+\begin{equation}
+ \Delta_{\pi,B}=W-X^pV .
+ \label{eq:WV}
+\end{equation}
+Consequently \([X^p]\Delta_{\pi,B}=-V(0)\).
+The equality \(c^6=(4B)^{p-1}\), reduced through precision two,
+gives \(3V(0)=Q_p(4B)\). Finally \(H_\pi(0)=0\) since
+\([\pi]T_3=\pm T_3\).
+\end{proof}
+
+\section{The differential and the Witt coordinate}
+
+Pullback by \([\pi]\) acts on \(dX/(2Y)\) by the scalar \(\pi\).
+Hence \(H_\pi'(X)=\pi y([\pi]R)/Y\). Differentiate
+\eqref{eq:def} before reducing. In the function field of \(E_b\)
+the ordinate on the right reduces to \(Y^p\), giving
+\begin{equation}
+ \Delta'_{\pi,B}(X)=\eta(X^3+b)^h-X^{p-1}.
+ \label{eq:diff}
+\end{equation}
+The coefficient of \(X^{p-1}\) on the right is zero. To see it
+directly, let \(\chi\) be the quadratic character with \(\chi(0)=0\).
+Counting ordinates gives \(t=-\sum_{x\in\F_p}\chi(x^3+b)\).
+Euler's criterion and the finite-field power sums yield
+\[
+ t\equiv [X^{p-1}](X^3+b)^h
+        =\binom hk b^{h-k}\pmod p ,
+\]
+since \(p-1\) is the only positive multiple of \(p-1\) up to
+\(3h\). Now \(\eta t=1\) in \(\F_p\).
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Integrating the terms of \eqref{eq:diff} with exponents different
+from \(p-1\) gives the displayed sum in \eqref{eq:main}.
+The degree bound \(p+h<2p\) in Lemma~\ref{lem:poly} leaves only
+the constant and \(X^p\) undetermined by differentiation.
+That lemma supplies both. The coefficient of the highest power,
+\(X^{3h+1}=X^{p+h}\), is \(\eta/(3h+1)=-2\eta\ne0\).
+\end{proof}
+
+\begin{proposition}\label{prop:witt}
+In the given Weierstrass coordinates, the polynomial
+\(\Delta_{\pi,B}\) is the classical first correction \(F_1\) in the
+Witt abscissa \((x,F_1(x))\) of the elliptic Teichm\"uller lift.
+\end{proposition}
+\begin{proof}
+Use the Witt ring \(W(\overline{\F}_p)\) and write \([u]\) for
+the multiplicative Teichm\"uller representative of \(u\).
+Take any affine point \(P\) of order \(m\) prime to \(p\) over
+\(\overline{\F}_p\). Its elliptic Teichm\"uller lift \(\tau(P)\)
+is the unique lift annihilated by \(m\), since multiplication by
+\(m\) is invertible on the formal kernel. Write, modulo \(p^2\),
+\[
+ x(\tau(P))=[x(P)]+p[c(P)] .
+\]
+In standard Witt coordinates this element has entries
+\((x(P),c(P)^p)\), as \(p[c]\) has entries \((0,c^p)\).
+Let \(\phi\) be Witt Frobenius. It fixes \(B\in\Z_p\), and
+\([\pi]\tau(P)\) and \(\phi(\tau(P))\) reduce to the same point
+\(\Fr_p(P)\) and are both killed by \(m\). They are therefore
+equal. Taking abscissae and using the \(p\)-th power of the displayed
+expansion gives
+\[
+ x([\pi]\tau(P))\equiv [x(P)^p]+p[c(P)^p],\qquad
+ x(\tau(P))^p\equiv[x(P)^p]\pmod {p^2}.
+\]
+As \(\Psi_\pi^2\) reduces to the unit \(1\), formula
+\eqref{eq:WV} specializes at every such abscissa. It gives
+\(\Delta_{\pi,B}(x(P))=c(P)^p=F_1(x(P))\).
+Prime-to-\(p\) torsion has infinitely many distinct abscissae over
+\(\overline{\F}_p\), and the classical \(F_1\) is polynomial
+\cite{vw,degrees}. Equality on this set proves the assertion.
+\end{proof}
+
+\section{Change of model and the first formal digit}
+
+If \(B'=B+ps\) with \(s\in\Z_p\), the two models have the same
+special fibre. The quotient \(B'/B\) has a sixth root in
+\(1+p\Z_p\), so the change of variables
+\((x,y)\mapsto(u^2x,u^3y)\), \(u^6=B'/B\), identifies the curves
+and their CM actions and reduces to the identity.
+The coefficients in \eqref{eq:main} outside degree \(p\) are
+therefore the same. Expanding one Fermat quotient gives
+\[
+ Q_p(4B')-Q_p(4B)=-\frac{\bar s}{b}\quad\text{in }\F_p
+ \qquad(\bar s=s\bmod p).
+\]
+It follows that
+\begin{equation}
+ \Delta_{\pi,B'}(X)-\Delta_{\pi,B}(X)=\frac{\bar s}{3b}\,X^p .
+ \label{eq:change}
+\end{equation}
+In particular the representative \(B^\flat=[4b]/4\) has the prescribed
+reduction and \(Q_p(4B^\flat)=0\). Formula \eqref{eq:change}
+transports the polynomial to any chosen representative \(B\).
+
+For a rational affine point \(P=(x_0,y_0)\in E_b(\F_p)\) with
+\(y_0\ne0\), let \(\sigma_B(P)\) have abscissa \([x_0]\) and
+ordinate lifting \(y_0\). Hensel's lemma determines that ordinate.
+Suppose \(m\) is a positive integer prime to \(p\) with \([m]P=O\).
+For \(z=-x/y\) at the identity, set
+\[
+ q_{B,m}(P)=\frac{z([m]\sigma_B(P))}{p}\in\Z_p .
+\]
+
+\begin{corollary}
+For every such \(P\) and \(m\),
+\[
+ q_{B,m}(P)\bmod p=-\frac{m}{2y_0}\,\Delta_{\pi,B}(x_0).
+\]
+For \(B'=B+ps\) the change of this first digit equals
+\(-m\bar s x_0/(6b y_0)\) in \(\F_p\).
+\end{corollary}
+\begin{proof}
+Let \(\tau(P)\in E_B(\Q_p)\) be the unique \(m\)-torsion lift,
+and set \(V=\sigma_B(P)-\tau(P)\) in the formal kernel.
+By Proposition~\ref{prop:witt}, using \(P\) rational so that
+\(c(P)^p=c(P)\), one has
+\[
+ \frac{x(\tau(P))-[x_0]}{p}\equiv\Delta_{\pi,B}(x_0)\pmod p .
+\]
+The expansion of \(x(\tau(P)+V)\) in \(z(V)\) has linear term
+\(2y(\tau(P))z(V)\) by the invariant differential. Also
+\(z([m]V)\equiv m z(V)\bmod p^2\). Since \([m]\tau(P)=O\),
+these two facts give the stated sign and factor. Equation
+\eqref{eq:change} and \(x_0^p=x_0\) give the second assertion.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{cassels} J. W. S. Cassels, On cubic trigonometric sums,
+\emph{Actes du Congr\`es international des math\'ematiciens}
+(Nice, 1970), vol.~1, 377--379.
+\href{https://www.mathunion.org/fileadmin/ICM/Proceedings/ICM1970.1/ICM1970.1.ocr.pdf}{IMU proceedings}.
+\bibitem{degrees} L. R. A. Finotti, Degrees of the elliptic
+Teichm\"uller lift, \emph{J. Number Theory} \textbf{95} (2002),
+123--141.
+\href{https://doi.org/10.1006/jnth.2001.2756}{doi:10.1006/jnth.2001.2756}.
+\bibitem{minimal} L. R. A. Finotti, Minimal degree liftings of
+hyperelliptic curves, \emph{J. Math. Sci. Univ. Tokyo} \textbf{11}
+(2004), 1--47, Theorem~2.1.
+\href{https://www.ms.u-tokyo.ac.jp/journal/pdf/jms110101.pdf}{Journal text}.
+\bibitem{finottili} L. R. A. Finotti and D. Li, The discriminant
+in universal formulas for the canonical lifting,
+\emph{Bull. Sci. Math.} \textbf{169} (2021), 102981.
+\href{https://doi.org/10.1016/j.bulsci.2021.102981}{doi:10.1016/j.bulsci.2021.102981}.
+\bibitem{ito} H. Ito, A note on a product formula for the cubic
+Gauss sum, \emph{Acta Arith.} \textbf{152} (2012), 11--21.
+\href{https://doi.org/10.4064/aa152-1-2}{doi:10.4064/aa152-1-2}.
+\bibitem{stange} K. E. Stange, Division polynomials for arbitrary
+isogenies, \emph{Res. Number Theory} \textbf{12} (2026), article 53.
+\href{https://doi.org/10.1007/s40993-026-00741-2}{doi:10.1007/s40993-026-00741-2}.
+\bibitem{vw} J. F. Voloch and J. L. Walker, Euclidean weights of
+codes from elliptic curves over rings, \emph{Trans. Amer. Math. Soc.}
+\textbf{352} (2000), 5063--5076.
+\href{https://doi.org/10.1090/S0002-9947-00-02637-4}{doi:10.1090/S0002-9947-00-02637-4}.
+\end{thebibliography}
+\end{document}

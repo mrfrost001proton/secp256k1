@@ -1,0 +1,379 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=26mm]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbf F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\K}{\mathcal K}
+\title{An explicit decomposition of an ordinary elliptic Kummer kernel}
+\author{\texttt{mrfrost001@protonmail.com}\and ChatGPT}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $E:y^2=P(x)$ be an ordinary elliptic curve over a perfect field
+of characteristic $p>3$, with $P$ monic of degree three and without
+a quadratic term. On polynomials of degree at most $2p-2$, consider
+$L=P\partial_x^2+\tfrac32P'\partial_x+3x$. We give the exact formula
+$L^{(p-1)/2}f=Hf-P^{(p-1)/2}[x^{p-1}]f$, where $H$ is the Hasse
+invariant. Four explicit cyclic seeds identify the nonzero part of
+this operator with four copies of
+$k[\lambda]/(\lambda^{(p-1)/2}-H)$.
+For the $(p-1)$st power of the elliptic addition polynomial, its
+zero-eigenvalue component is exactly the symmetric rank-one tensor
+$H^{-1}(P^{(p-1)/2})^{\otimes3}$. We also determine the dimensions
+of the compatible symmetric tensor spaces and the boundary data
+needed to remove their ambiguity. The decomposition is constructive,
+but its nonzero modules still have degree proportional to $p$.
+\end{abstract}
+
+\section{Scope and classical context}
+
+The ordinary Hasse invariant, the Cartier operator, and Frobenius
+splitting are classical. In particular, the splitting of Frobenius
+push-forwards on ordinary abelian varieties provides a geometric
+context for decompositions in characteristic $p$ \cite{sannai}.
+The elliptic addition polynomial on the Kummer line is also classical;
+its role in two-valued groups and multiplication kernels is discussed
+in \cite{bgr}. Neither construction is introduced here.
+
+The purpose of this note is a specific finite-dimensional calculation:
+an explicit coefficient projector, four monomial-based cyclic seeds,
+and the resulting decomposition of the actual elliptic addition
+kernel. These formulas are proved directly, including the singular
+fibres of the correspondence. They give a compact expression for
+one component and an exact count of the remaining algebraic data.
+The note does not assert historical priority for the general
+splitting theory or for the underlying addition polynomial.
+
+Let $k$ be a perfect field of characteristic $p>3$, and let
+$E:y^2=P(x)=x^3+Ax+B$ be smooth. Set
+\[
+ q=(p-1)/2,\quad N=2p-2=4q,\quad
+ g=P^q,\quad H=[x^{p-1}]g,\quad V=k[x]_{\le N}.
+\]
+Throughout the spectral statements assume $H\ne0$. The finite-field
+evaluation statements use $k=\F_p$. Define
+\[
+ L=P\partial_x^2+\tfrac32P'\partial_x+3x,\qquad \K=F^{p-1},
+\]
+\[
+ \begin{split}
+ F(t;x,z)={}&(x-z)^2t^2-2((x+z)(xz+A)+2B)t\\
+           &+(xz-A)^2-4B(x+z).
+ \end{split}
+\]
+Homogenization in any variable is taken to the declared degree $N$:
+$f_h(X_0,X_1)=X_1^N f(X_0/X_1)$. For the three-variable kernel we
+homogenize separately in all three variables. In this way $V$ is
+identified with $H^0(\mathbf P^1,\mathcal O(N))$ in its usual monomial
+frame.
+The polynomial $F$ is the classical elliptic addition relation on
+the Kummer line: its two roots in $t$, with projective multiplicity,
+are the abscissas of the sum and difference of points with abscissas
+$x,z$. We assume neither an orbit ordering nor an orientation of those
+two points.
+
+\section{The coefficient projector}
+\begin{theorem}\label{projector}
+On $V$ one has the operator identities
+\[
+ \boxed{L^q f=Hf-g[x^{p-1}]f},\qquad
+ E_0f=\frac{g}{H}[x^{p-1}]f,\qquad E_*f=f-E_0f.
+\]
+Thus $E_0^2=E_0$, $LE_0=0$, $E_*^2=E_*$, and $L^q=H$ on
+$E_*V$. The scalar channel is constructed without expanding $L^q$.
+\end{theorem}
+\begin{proof}
+Put $\delta=y\partial_x$. Direct conjugation gives
+$L=y^{-1}\delta^2y$. The classical Cartier--derivation duality on a smooth algebraic group
+gives $\delta^p=H\delta$. Here is the normalization: $dx/y$ pairs to
+one with $\delta$, and its Cartier image is $H^{1/p}dx/y$ because
+$dx/y=P^qdx/y^p$. Thus the restricted $p$th power of the dual invariant
+derivation has scalar $(H^{1/p})^p=H$. This is the standard Hasse
+invariant convention; see \cite{bgs} for the coefficient description.
+Consequently $L^{q+1}=HL$. Its annihilator
+$t(t^q-H)$ is square-free when $H\ne0$, so $L$ is semisimple over a
+splitting field.
+
+We show $\ker L=kg$. If $Lf=0$, then $\delta^2(yf)=0$ and
+$H\delta(yf)=\delta^p(yf)=0$. The kernel of a nonzero derivation of
+the one-variable function field is $k(E)^p$. Write $yf=h^p$.
+It has no finite poles and pole order at most $4p-1$ at $O$; hence
+$h\in\mathcal L(3O)$. Negation makes $h$ odd, since $p$ is odd and
+Frobenius is injective. The odd part of
+$\mathcal L(3O)=\langle1,x,y\rangle$ is $ky$. Thus $f\in kg$.
+Conversely, $yg=y^p$ is killed by $\delta$, so $g\in\ker L$.
+
+The explicit matrix is
+\[
+ Lx^j=(j+2)(j+\tfrac32)x^{j+1}
+       +Aj(j+\tfrac12)x^{j-1}+Bj(j-1)x^{j-2}.
+\]
+The coefficient of $x^{p-1}$ in $Lf$ is zero: its three possible
+sources have indices $p-2,p,p+1$ and vanishing multipliers.
+The functional $c(f)=[x^{p-1}]f/H$ therefore vanishes on every nonzero
+eigenspace and has $c(g)=1$. This identifies $E_0$. On the remaining
+eigenvalues $\lambda^q=H$, proving the first identity. All arguments
+descend to $k$.
+\end{proof}
+
+\section{The scalar component of the Kummer kernel}
+\begin{theorem}\label{kernel}
+As polynomial identities, including all singular fibres of the Kummer
+correspondence,
+\[
+ [x^{p-1}]\K(t,x,z)=g(t)g(z),\qquad
+ (E_0)_x\K=\frac{g(t)g(x)g(z)}H.
+\]
+In particular,
+\[
+ \boxed{\K=\frac{g\otimes g\otimes g}{H}+\K_*},\qquad
+ \K_*\in(E_*V)^{\otimes3}.
+\]
+The coefficient $[t^{p-1}x^{p-1}z^{p-1}]\K$ is $H^2$.
+\end{theorem}
+\begin{proof}
+For any quadratic $ax^2+bx+c$ in characteristic $p$,
+\[
+ [x^{p-1}](ax^2+bx+c)^{p-1}=(b^2-4ac)^q.
+\]
+Indeed the coefficient of $(ac)^j b^{p-1-2j}$ on the left is
+$\binom{2j}{j}$ modulo $p$, and this equals $(-4)^j\binom qj$,
+the coefficient on the right. Direct expansion gives
+$\operatorname{disc}_xF=16P(t)P(z)$. Since $16^q=1$, the first
+identity follows. The preceding projector and symmetry prove the rest.
+For completeness, set $V_1=P(x)F_{xx}-P(z)F_{zz}$. Expansion of the
+displayed quadratic gives
+\[
+ \begin{split}
+ P(x)F_x^2-P(z)F_z^2&=2FV_1,\\
+ P'(x)F_x-P'(z)F_z&=2V_1+2(x-z)F.
+ \end{split}
+\]
+Using $p-1=-1$ and $(p-1)(p-2)=2$ in $k$, differentiation shows that
+$(L_x-L_z)F^{p-1}$ is $F^{p-3}$ times
+\[
+ 4FV_1-FV_1-\tfrac32F\{2V_1+2(x-z)F\}
+                   +3(x-z)F^2=0.
+\]
+Symmetry proves the third intertwining equation. There is no division
+by $F$, $x-z$, a discriminant, or a root derivative.
+\end{proof}
+
+\section{Four explicit cyclic modules}
+\begin{theorem}\label{four}
+Let $\A=k[\lambda]/(\lambda^q-H)$, with $\lambda$ acting as $L$.
+There is an explicit isomorphism
+\[
+ V\simeq k\oplus\A^4.
+\]
+A $k$-basis consists of $g$ and the vectors
+$L^j s_i$, $0\le j<q$, $0\le i<4$, where
+\[
+ s_0=1,\quad s_1=x^q,\quad
+ s_2=x^{p-1}-g/H,\quad s_3=x^{p+q}.
+\]
+Thus
+\[
+ \det(tI-L)=t(t^q-H)^4.
+\]
+Over a splitting field each nonzero mode has dimension four, and the
+zero mode has dimension one.
+\end{theorem}
+\begin{proof}
+The raising coefficient $(j+2)(j+3/2)$ vanishes in $0\le j\le N$
+exactly at $q-1,2q-1,3q,4q$. Consequently
+\[
+ 0\subset V_{q-1}\subset V_{2q-1}\subset V_{3q}\subset V_{4q}
+\]
+is an invariant flag whose successive dimensions are $q,q,q+1,q$.
+Each quotient is cyclic: start at its lowest monomial, and its successive
+images under $L$ have increasing degrees with nonzero leading terms.
+The unique zero eigenvector $g$ has degree $3q$, so the zero mode occurs
+only in the third quotient. Semisimplicity and the annihilator of
+Theorem~\ref{projector} imply that the quotient minimal polynomials are,
+in order, $t^q-H,t^q-H,t(t^q-H),t^q-H$.
+Applying $E_*$ to the four lowest monomials gives exactly the stated
+$s_i$. Their cyclic submodules are independent by the flag, and together
+with $g$ have the required dimension $4q+1$. This also proves the
+determinant formula without using a determinant as a construction oracle.
+\end{proof}
+
+For coordinates $(c,a_0,a_1,a_2,a_3)$ in this basis, the exact action is
+$(0,\lambda a_0,\lambda a_1,\lambda a_2,\lambda a_3)$.
+Multiplication by $\lambda$ sends a coefficient list
+$(a_0,\ldots,a_{q-1})$ to $(Ha_{q-1},a_0,\ldots,a_{q-2})$.
+These are four channels over a degree-$q$ algebra, not four field registers.
+No bounded-rank associative interval merge over $k$ follows from this
+module decomposition.
+
+\section{Intertwining tensors and boundary conditions}
+\begin{proposition}
+The space of symmetric tensors $J\in\operatorname{Sym}^3 V$ satisfying
+$L_tJ=L_xJ=L_zJ$ has dimension $20q+1=10p-9$.
+The subspace whose coefficient of degree $N$ in each argument vanishes
+has dimension $10q+1=5p-4$.
+If instead the homogeneous jets of orders $0,\ldots,q-1$ vanish at
+each of the four reflection branch points in each variable, the subspace
+is exactly $k(g_h\otimes g_h\otimes g_h)$.
+\end{proposition}
+\begin{proof}
+Over a splitting field the intertwining condition retains precisely the
+tensors whose three eigenvalues coincide. The symmetric cube of each
+four-dimensional nonzero eigenspace has dimension $\binom63=20$.
+The zero eigenspace contributes one.
+On each nonzero eigenspace the degree-$N$ coefficient is a nonzero
+functional: a nonzero eigenvector in the last quotient of the flag
+must have degree $N$, by descending the raising recurrence.
+Its kernel has dimension three. The zero eigenvector has degree $3q<N$.
+The claimed boundary dimension is therefore $q\binom53+1$.
+
+For the stronger contact condition, put
+\[
+ g_h(X_0,X_1)=\{X_1(X_0^3+AX_0X_1^2+BX_1^3)\}^q.
+\]
+This has degree $4q=N$ and order $q$ at each of the four distinct branch
+points on $\mathbf P^1$. A degree-$N$ section with these vanishings is a
+scalar multiple of $g_h$. Apply this divisibility separately in all
+three variables. Notice that these are $q$ jets at every branch, not a
+bounded amount of scalar boundary data. One extra scalar fixes their
+remaining ambiguity; Theorem~\ref{kernel} computes the scalar for $\K$.
+\end{proof}
+
+\section{Complete sums and infinitesimal sections}
+All preceding identities homogenize with no division. For
+$X\in\mathbf P^1(\F_p)$ the value $g_h(X)$ is invariant under nonzero
+\emph{constant} rescaling, because its degree is $2(p-1)$.
+For a finite nonbranch point of $E(\F_p)$ it is one; at the four branch
+points it is zero. At a rational nonsplit abscissa it is minus one.
+For arbitrary projective $T,Z$ over $\F_p$,
+\[
+ \boxed{\sum_{X\in\mathbf P^1(\F_p)}\K(T,X,Z)=-g_h(T)g_h(Z).}
+\]
+To prove this, sum powers $x^j$ for $0\le j\le2p-2$ on $\F_p$.
+Only the positive multiples $p-1,2p-2$ survive, with coefficient $-1$;
+the value at infinity cancels the degree-$2p-2$ term. Theorem~\ref{kernel}
+then applies. This is a cheap \emph{complete} sum, not an incomplete
+interval sum. The zero-count sum is $1+g_h(T)g_h(Z)$ in $\F_p$.
+The binary quadratic never vanishes identically. For nonbranch inputs
+this follows from its nonzero discriminant. For branch inputs it follows
+from the addition law: addition by a two-torsion point induces an
+automorphism of the Kummer line, so the two roots coincide in a single
+well-defined projective point. The case where the branch point is $O$
+is the identity automorphism. Thus this field-valued zero-count is
+also the actual integer count $0,1,$ or $2$; because $p>3$, these three
+integers have different residues. Diagonals and infinity require no
+additional convention.
+
+For weighted finite axes the zero channel contracts to
+\[
+ H^{-1}\left(\sum_i w_i g_h(X_i)\right)
+          \left(\sum_j v_j g_h(Y_j)\right)
+          \left(\sum_l u_l g_h(Z_l)\right).
+\]
+This is an actual constant-dimensional merge of this component: add the
+axis sums on concatenation, then multiply the three totals. It is not a
+merge for the entire cardinal kernel, whose $\K_*$ term remains.
+
+True derivatives must retain $g_h$ as a section. In the finite chart let
+$D=2y\partial_x$, the invariant derivation dual to $dx/(2y)$.
+For a formal point $R$ near $O$, put $s=t(R)$ with $t=-x/y$, and
+write $g(Q+s)$ for $g(Q+R)$. The odd parameter $t$ agrees with the
+invariant additive parameter through degree two, so the first two
+Taylor coefficients are $Dg$ and $D^2g/2$. Thus
+\[
+ Dg=-\frac{P'}y g,
+ \quad
+ g(Q+s)=g(Q)\left(1-\frac{P'}y s+
+              \left(\frac{P'^2}P-P''\right)s^2\right)+O(s^3).
+\]
+The divisions here are units on the specified nonbranch chart.
+The polynomial expression $P^q$ evaluates and differentiates at every
+finite point without division. At a nontrivial two-torsion point,
+$y$ is a parameter and $g=y^{p-1}$. At $O$, use $X_0=1$ and
+$t=-x/y$; then $g_h=t^{p-1}(1+O(t))$.
+Thus its homogeneous pullback has order $p-1$ at all four branch points.
+A moving trivialization has its usual degree-$N$ transition factor;
+finite-point rescaling invariance must not be differentiated as a global
+identity.
+
+At a split nonbranch point satisfying $g(Q)=1$, the true derivative is
+\[
+ (Dg)(Q)=-\frac{P'(x(Q))}{y(Q)}.
+\]
+This derivative may be nonzero. A finite-set value identity alone
+does not determine it.
+
+
+\section{Construction costs and limits}
+
+The formulas provide a direct finite algorithm whenever $H\ne0$.
+First compute $g=P^q$ and its coefficient $H$, where $q=(p-1)/2$.
+Construct the four seeds and repeatedly apply the displayed sparse
+matrix of $L$. These Krylov vectors together with $g$ form a basis
+by Theorem~\ref{four}; Gaussian elimination then constructs its inverse.
+Using ordinary dense arithmetic gives $O(p^3)$ field operations for
+this preparation and $O(p^2)$ stored field elements. The sparse
+operator and all Krylov columns alone cost $O(p^2)$ operations.
+Changing coordinates of one dense vector costs $O(p^2)$; applying
+$L$ in the cyclic coordinates costs $O(p)$.
+
+The scalar component is cheaper to describe. Once $H$ is available,
+evaluating $g_h$ at one point requires a fixed number of field
+operations followed by binary exponentiation to $q$, hence
+$O(\log p)$ field operations. If $H$ is not provided, its computation
+must be charged separately. A coefficient formula is not a
+constant-time oracle for a coefficient of a degree-$p$ polynomial;
+structured methods for Hasse--Witt coefficients are studied in
+\cite{bgs}.
+
+For supplied weighted finite axes, the scalar-component contraction
+uses three sums, as displayed above. Every insertion and every
+construction of an axis point is part of the cost. The complete
+projective-line sum can use the proved closed formula, whereas an
+arbitrary incomplete set still requires its own aggregation method.
+
+In particular, four cyclic modules do not mean four field registers:
+each module has dimension $q$. Neither a bounded-dimensional merge
+for the full kernel nor a faster discrete-logarithm algorithm follows
+from this decomposition. True derivatives also require the section
+and its frame. Replacing a section by its finite-set values discards
+the infinitesimal data calculated in the preceding section.
+
+Supersingular curves ($H=0$) are outside the spectral statements;
+the quadratic coefficient identity itself does not require ordinariness.
+
+\begin{thebibliography}{9}
+\bibitem{bgs}
+A. Bostan, P. Gaudry and \'E. Schost,
+\emph{Linear recurrences with polynomial coefficients and computation
+of the Cartier--Manin operator on hyperelliptic curves}.
+Author manuscript.
+\url{https://cs.uwaterloo.ca/~eschost/publications/cartier.pdf}.
+
+\bibitem{sannai}
+A. Sannai and H. Tanaka,
+\emph{A characterization of ordinary abelian varieties by the
+Frobenius push-forward of the structure sheaf},
+arXiv:1411.5294, final version.
+\url{https://arxiv.org/abs/1411.5294}.
+
+\bibitem{bgr}
+V. M. Buchstaber, I. Yu. Gaiur and V. N. Rubtsov,
+\emph{Algebraic $2$-valued group structures on $\mathbb P^1$,
+Kontsevich-type polynomials, and multiplication formulas. I},
+Izvestiya: Mathematics \textbf{90} (2026), 34--69.
+\url{https://doi.org/10.4213/im9691e}.
+\end{thebibliography}
+\end{document}

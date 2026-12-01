@@ -1,0 +1,544 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=26mm]{geometry}
+\usepackage{microtype,booktabs,xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ct}{\mathfrak a}
+\newcommand{\divi}{\operatorname{div}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\HW}{Hasse--Weil}
+\allowdisplaybreaks[2]
+\raggedbottom
+\title{Translated character patterns on elliptic curves\\[3pt]
+\large A contact autocorrelation and exact classification consequences}
+\author{\texttt{mrfrost001@protonmail.com}\and ChatGPT}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For an elliptic curve over a prime field with an odd number of rational
+points, we identify the complete autocorrelation of a quadratic ordinate
+character with the negative Frobenius trace of an explicit elliptic curve.
+The ordinate character also describes the quadratic character of the
+derivative of a subgroup kernel polynomial. For arbitrary distinct
+translations, we count the fibers of the resulting binary words by
+quadratic covers. On an equianharmonic curve a cubic abscissa character
+gives a second family with six symbols. The two covers have genera
+$1+r2^r$ and $1+11r6^{r-1}$, respectively. Their point bounds determine
+the exact minimum number of errors of any function of fixed translated
+symbols for sufficiently small target sets. They also give a lower bound
+for adaptive query trees. For the standard secp256k1 parameters, every
+regular word of 120 binary symbols occurs at least $2^{132}-572$ times.
+The corresponding bound for 46 six-valued symbols likewise exceeds twice
+the target size $2^{256}-\#E(\F_p)$.
+\end{abstract}
+
+\section{The character and its antecedents}
+
+Let $p>3$ be prime, let $E/\F_p$ be the nonsingular curve
+$y^2=x^3+Ax+B$, and let $O$ denote its identity. Write $\chi$ for the
+quadratic character of $\F_p$, extended by $\chi(0)=0$. On a group of odd
+order, $P/2$ denotes its unique half \emph{in that group}. The basic
+observable in the paper is $\chi(y(P/2))$ for $P\ne O$. It has a geometric
+interpretation as the quadratic character of a derivative along the
+invariant vector field, up to a constant sign. We give that interpretation
+in Section~\ref{sec:contact}.
+
+Our two counting questions have different domains. A single translated
+pair can be summed over the entire rational group. For that sum we give a
+cubic equation whose Frobenius trace determines the answer, including the
+exceptional sign at the pole. For several translations the object to count
+is the set of inputs yielding a specified word of signs or pairs of
+characters. Counting all such words controls how accurately a rule based
+on the symbols can recognize an arbitrary small target set.
+
+Over the affine line, Peralta estimated the frequency of every prescribed
+word of quadratic characters at distinct translations~\cite{Peralta}. On
+elliptic curves, Chen studied the
+well-distribution and higher-order correlation of elliptic Legendre
+sequences~\cite{Chen}. M\'erai treated multiplicative-character sequences
+on cyclic elliptic groups and estimated their well-distribution and
+correlation measures~\cite[Theorems 1 and 2]{Merai}. Products of translated
+rational functions and tests that they are not powers are established
+tools in these estimates. The earlier quadratic-cover calculation for two
+translated Prym sections already gives a degree-four cover of genus
+nine~\cite{EarlierPrym}. Here the comparison objects are an individual
+elliptic trace and complete fibers of two specified symbol maps, including
+their rational exceptional points. Our use of Kummer covers,
+Riemann--Hurwitz, and \HW{} is classical. We make no claim of historical
+priority for the resulting specializations.
+
+\section{The subgroup contact}\label{sec:contact}
+
+In this section $\Gamma\subseteq E(\F_p)$ is a specified subgroup of odd
+order $n>1$, with $p\nmid n$. It can be a proper subgroup. Define
+\[
+ K(X)=\prod_{\{T,-T\}\subset\Gamma\setminus\{O\}}(X-x(T)),
+ \qquad \ct(T)=2y(T)K'(x(T))\quad(T\in\Gamma\setminus\{O\}).
+\]
+All the abscissas in the product are distinct, and $y(T)\ne0$ at every
+root, so $\ct(T)\in\F_p^\times$. The linear coefficient of $K(x)$ at its
+simple zero $T$, in a parameter with initial differential $dx/(2y)$, is
+$\ct(T)$. We call it the \emph{contact}.
+
+Use the division function $\Psi_c$ normalized to have leading term
+$c\,t^{1-c^2}$ at $O$ for $t=-x/y$ and $p\nmid c$. In the convention
+with the usual division polynomial $\psi_2=2y$, this is
+$\Psi_c=(-1)^{c-1}\psi_c$, in particular $\Psi_2=-2y$. The next
+proposition records the normalization needed in the counting results.
+The rational-function identity in its proof is a specialization of the
+isogeny chain rule~\cite[Theorem 3.3]{Stange}. Finite-field normalizations
+of elliptic divisibility sequences also appear in
+\cite[Theorem 6]{LauterStange}. We calculate the local leading terms to
+fix the signs independently of conventions.
+
+\begin{proposition}\label{prop:contact}
+If $c\ge1$, $\gcd(c,pn)=1$, and $R\in\Gamma\setminus\{O\}$, then
+\begin{equation}\label{eq:transport}
+ \ct([c]R)\Psi_c(R)^n=\ct(R)^{c^2}.
+\end{equation}
+In particular, for $Q\ne O$ in $\Gamma$,
+\begin{equation}\label{eq:half}
+ \chi(\ct(Q))=\chi(-2y(Q/2)).
+\end{equation}
+If also $\gcd(n,p-1)=1$ and $d(p-1)\equiv1\pmod n$, then
+\begin{equation}\label{eq:full}
+ \ct(Q)=\Psi_{p-1}([d]Q)^{-n}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Put $\mathcal K=K\circ x$ and let $\phi:E\to E'=E/\Gamma$ be the
+separable quotient with invariant differential normalized by
+$\phi^*\omega_{E'}=\omega_E$. Its kernel consists of the specified
+points, so
+\[
+ \divi\mathcal K=\phi^*[O']-n[O],\qquad
+ \divi\Psi_{c,E}=[c]^*[O]-c^2[O].
+\]
+The first equality also follows by counting the two simple zeros of
+each $x-x(T)$ and its pole of order two. Pulling back these divisors
+in the two orders around $\phi[c]=[c]\phi$ shows that
+\begin{equation}\label{eq:chain}
+ (\mathcal K\circ[c])\Psi_{c,E}^n
+     =(\Psi_{c,E'}\circ\phi)\mathcal K^{c^2}
+\end{equation}
+up to a nonzero constant. The leading term of $\mathcal K$ is $t^{1-n}$.
+Since $[c]$ has tangent $c$, the leading coefficient on the left is
+$c^{1-n}c^n=c$. The normalized $\phi$ has tangent one, so the coefficient
+on the right is also $c$. This proves~\eqref{eq:chain} exactly.
+
+Translate $t$ to a parameter $z$ at $R$. At $R$ the first terms of
+$\mathcal K$ and $\mathcal K\circ[c]$ are $\ct(R)z$ and
+$c\ct([c]R)z$. Since $\phi(R)=O'$, the leading term of
+$\Psi_{c,E'}\circ\phi$ there is $c z^{1-c^2}$. The factor
+$\Psi_{c,E}(R)$ is nonzero because $[c]R\ne O$. Comparing the linear
+terms in~\eqref{eq:chain} proves~\eqref{eq:transport}.
+Taking $c=2$ and applying $\chi$ proves~\eqref{eq:half}, as $n$ is odd.
+For $c=p-1$, set $R=[d]Q$. Then $[c]R=Q$, and $\ct(R)^{c^2}=1$ in
+$\F_p^\times$. This proves~\eqref{eq:full}.
+\end{proof}
+
+\paragraph{Cost of evaluating a contact.}
+The input is a point known to lie in $\Gamma$, together with $p,n,A,B$.
+Take $d$ in $[1,n-1]$ using the extended Euclidean algorithm. Computing
+$[d]Q$ uses $O(\log n)$ group operations. A division-polynomial evaluation
+at index $c$ uses $O(\log(c+1))$ base-field operations after sharing the
+usual doubling recurrences~\cite{Sutherland}. In detail, at a finite
+point $y\ne0$, one has the standard seeds $\psi_0,\ldots,\psi_4$ of
+bounded degree, and
+\begin{align*}
+ \psi_{2s+1}&=\psi_{s+2}\psi_s^3-\psi_{s-1}\psi_{s+1}^3,\\
+ \psi_{2s}&=\frac{\psi_s}{2y}
+ (\psi_{s+2}\psi_{s-1}^2-\psi_{s-2}\psi_{s+1}^2).
+\end{align*}
+One inverse of $2y$ suffices for those recurrences. Each child index
+differs from half its parent by at most $5/2$. Consequently all indices
+at depth $j$ lie within five of $c/2^j$. Keeping one value per index
+uses bounded work per level and $O(\log(c+1))$ stored field elements.
+The final exponent in~\eqref{eq:full} may be reduced modulo $p-1$ and
+costs $O(\log p)$ field multiplications. Group additions require their
+own field work and inversions according to the chosen coordinates.
+These operation counts use $O(\log p)$-bit field elements. Writing down
+the dense $K$ would already require $(n-1)/2+1$ coefficient positions.
+Formula~\eqref{eq:full} uses neither this representation nor equations
+for $E'$ or $\phi$ at evaluation time. It asserts equality of values on
+$\Gamma\setminus\{O\}$. Transverse derivatives require the original
+geometric functions.
+
+\section{The elliptic curve giving a pair correlation}\label{sec:pair}
+
+Assume now that $\Gamma=E(\F_p)$ has odd order $n$. Define
+$\sigma(P)=\chi(-2y(P/2))$ for $P\ne O$. This definition applies even
+independently of the subgroup-contact interpretation. For $G\ne O$, put
+$H=G/2=(h,k)$ and
+\[
+ S_G=\sum_{P\in E(\F_p)\setminus\{O,-G\}}\sigma(P)\sigma(P+G).
+\]
+A global change of sign in $\sigma$ leaves this sum unchanged.
+
+\begin{theorem}\label{thm:trace}
+The cubic
+\begin{equation}\label{eq:comp}
+ E_H^\dagger:\quad Y^2=X^3-(3h^2+A)X^2+3hk^2X-k^4
+\end{equation}
+defines an elliptic curve over $\F_p$. Its rational point count gives
+\[
+ S_G=\#E_H^\dagger(\F_p)-(p+1),\qquad |S_G|\le2\sqrt p.
+\]
+\end{theorem}
+
+\begin{proof}
+Take $U=P/2$ and $V=(P+G)/2$. The group identities $V-U=H$ and
+$V+U=P+H$ hold for every summand. If $x(U)\ne x(V)$, the two secant
+formulas give
+\[
+ h-x(P+H)=\frac{4y(U)y(V)}{(x(U)-x(V))^2}.
+\]
+The quadratic character of this expression is $\sigma(P)\sigma(P+G)$.
+If $x(U)=x(V)$, the equality $V=U$ would imply $G=O$. Thus $V=-U$,
+which occurs exactly at $P=-H$. The summand there is $\chi(-1)$.
+
+Put $u=h-x$ and $F(u)=(h-u)^3+A(h-u)+B$. Translation by $H$ makes
+$P+H$ run through $E(\F_p)$ except $\pm H$. Those two omitted points
+have $u=0$ and contribute zero when weighted by $\chi(u)$. The point
+$P+H=O$ contributes the exceptional sign just computed. Each finite $u$
+has $1+\chi(F(u))$ corresponding points. Hence
+\begin{equation}\label{eq:sum}
+ S_G=\chi(-1)+\sum_{u\in\F_p}(1+\chi(F(u)))\chi(u)
+     =\chi(-1)+\sum_{u\in\F_p}\chi(uF(u)).
+\end{equation}
+The cubic $F$ has distinct roots, and $F(0)=k^2\ne0$ by oddness of the
+group order. The smooth projective model of $W^2=uF(u)$ has genus one
+and the rational point $(0,0)$. Its affine point count is
+$p+\sum_u\chi(uF(u))$. Its leading quartic coefficient is $-1$, so
+its points over infinity correspond to $v^2=-1$ and number
+$1+\chi(-1)$. Thus~\eqref{eq:sum} is its total point count minus $p+1$.
+The substitution $X=k^2/u$, $Y=k^2 W/u^2$ gives~\eqref{eq:comp}.
+This birational change yields the same smooth projective curve. Indeed
+the three nonzero simple roots of $F$ give the three distinct roots of
+the cubic in~\eqref{eq:comp} after inversion and scaling. Hasse's bound
+for elliptic curves gives the inequality.
+\end{proof}
+
+The sign in Theorem~\ref{thm:trace} is the negative of the conventional
+Frobenius trace. Its geometry also appears on the genus-two curve
+$w^2=F(z^2)$. The six roots are distinct, and the same leading coefficient
+$-1$ gives $1+\chi(-1)$ points over infinity. Counting the
+$1+\chi(u)$ preimages under $z\mapsto z^2=u$ in its affine point count
+gives
+\[
+ \#\{w^2=F(z^2)\}_{\mathrm{proj}}(\F_p)
+     =\#E(\F_p)+\#E_H^\dagger(\F_p)-(p+1).
+\]
+The point-count proof uses the displayed models over $\F_p$, including
+their twists at infinity.
+
+\begin{corollary}\label{cor:half}
+Suppose $G$ generates $E(\F_p)$ and put $m=(n-1)/2$. On $[j]G$ for
+$1\le j<n$, define $e_j=1$ for $j\le m$ and $e_j=-1$ otherwise. Both
+sequences $\sigma([j]G)$ and $-\sigma([j]G)$ disagree with $(e_j)$ in
+at least $(n-4-2\sqrt p)/4$ positions.
+\end{corollary}
+\begin{proof}
+There are $n-2$ adjacent pairs in this linear list. If $T$ of them
+change sign for $\sigma$, then $S_G=n-2-2T$. The target has one sign
+change. Altering one entry can alter the number of changes by at most
+two. The number of disagreements is therefore at least
+$(T-1)/2=(n-4-S_G)/4$. The same identity for $T$ holds after negating
+all signs. Now apply Theorem~\ref{thm:trace}.
+\end{proof}
+
+\section{Complete fibers of translated character words}\label{sec:fibers}
+
+Continue to assume that $E(\F_p)$ has odd order $n$. Fix $r\ge1$
+distinct $T_1,\ldots,T_r\in E(\F_p)$ and put
+$\cE=\{-T_1,\ldots,-T_r\}$. A point outside $\cE$ is called regular
+for these translations. For a finite point $Q$ set
+\[
+ e(Q)=\chi(y(Q/2)).
+\]
+In the mixed case we additionally assume
+\begin{equation}\label{eq:mixedhyp}
+ A=0,\qquad B\ne0,\qquad p\equiv1\pmod3,
+ \qquad \gcd(n,6)=1.
+\end{equation}
+Write $\mu_3\subset\F_p^\times$ for the cube roots of unity and set
+\[
+ z(Q)=x(Q/2)^{(p-1)/3},\qquad f(Q)=(z(Q),e(Q)).
+\]
+Use $e(O)=0$ and $f(O)=(0,0)$. For the regular inputs the observed
+word is $(e(Q+T_i))_{i=1}^r$ in the binary case or
+$(f(Q+T_i))_{i=1}^r$ in the mixed case. The regular alphabets have
+size $b=2$ and $b=6$, respectively, as follows also from the divisors
+below. For a specified word in its regular alphabet let $N_w$ be the
+number of regular inputs producing it. Let $s=\ceil{\sqrt p}$.
+
+\begin{theorem}\label{thm:fibers}
+For each regular word there is a smooth projective geometrically
+connected curve $C_w$ over $\F_p$ with a degree-$D$ map to $E$.
+Its degree, genus $g$, and a bound on the number $B_w$ of rational
+points above the exceptional base points are as follows.
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Symbols & $D$ & $g$ & Bound on $B_w$\\
+\midrule
+Quadratic ordinate & $2^r$ & $1+r2^r$ & $rD/2$\\
+Cubic abscissa and quadratic ordinate & $6^r$ & $1+11r6^{r-1}$ & $rD/6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In either row,
+\begin{equation}\label{eq:countfiber}
+ \#C_w(\F_p)=D N_w+B_w,\qquad
+ N_w\ \ge\ \nu_b(r):=
+ \ceil{\frac{p+1-2g s-rD/b}{D}}.
+\end{equation}
+The bound is uniform over the chosen distinct translations and the
+word. A negative numerical lower bound may be replaced by zero.
+\end{theorem}
+
+\begin{proof}
+Change variables on rational points to $R=Q/2$ and set $U_i=T_i/2$.
+This is a bijection of $E(\F_p)$. The functions defining the cover
+are rational functions in $R$ itself, namely $y(R+U_i)$ and, in the
+mixed case, $x(R+U_i)$. Thus the exceptional base points in the
+$R$-variable are $-U_i$. No rational map choosing a geometric half is
+needed.
+
+For a specified sign $e_i$ choose $c_i\in\F_p^\times$ with
+$\chi(c_i)=e_i^{-1}$. The square-root equations are
+\begin{equation}\label{eq:quadraticcover}
+ v_i^2=c_i y(R+U_i)\qquad(1\le i\le r).
+\end{equation}
+In the mixed case prescribe also $z_i\in\mu_3$ and choose
+$d_i\in\F_p^\times$ with $d_i^{(p-1)/3}=z_i^{-1}$. This is possible
+by cyclicity of $\F_p^\times$. Adjoin the equations
+\begin{equation}\label{eq:cubiccover}
+ u_i^3=d_i x(R+U_i)\qquad(1\le i\le r).
+\end{equation}
+Take the normalization of $E$ in the resulting extension of its
+function field. We verify its geometric connectedness, degree and
+ramification over an algebraic closure $\overline{\F}_p$. All twists
+by the nonzero constants become isomorphic over that field.
+
+\emph{The quadratic family.} The divisor of $y$ has one simple zero
+at each of the three nonidentity geometric two-torsion points and a
+pole of order three at $O$. Its odd valuations are exactly on $E[2]$.
+Two translates $-U_i+E[2]$ and $-U_j+E[2]$ could intersect only if
+$U_i-U_j$ were rational two-torsion. Oddness of $n$ and distinctness
+of the $U_i$ exclude this. In any nonempty product of the translated
+functions, a branch point belonging to one selected factor gives an
+odd valuation. Thus their classes modulo squares are independent.
+Kummer theory gives a geometrically connected cover of degree $2^r$.
+At each of the $4r$ geometric branch points exactly one quadratic
+radical ramifies, with index two. All others are unramified there.
+Tame Riemann--Hurwitz over a genus-one base gives
+\[
+ 2g-2=4rD(1-1/2)=2rD.
+\]
+The only rational branch point in each translated block is its pole
+$-U_i$. At that point there are $D/2$ geometric points upstairs,
+hence at most $D/2$ rational ones.
+
+\emph{The mixed family.} Before translation, $x$ has two simple zeros
+$(0,\pm\sqrt B)$ and a pole of order two at $O$. The horizontal tangent at
+each zero meets $y^2=x^3+B$ there with multiplicity three, so both
+points have group order three. The branch block before translation lies in
+$E[6]$ and consists of these two points, the three nonidentity points
+of $E[2]$, and $O$. Distinct translated blocks are disjoint because
+$E(\F_p)\cap E[6]=\{O\}$. In particular no regular rational input
+has a zero ordinate or abscissa in its mixed symbol.
+
+An exponent vector in $\{0,1,2\}^r$ with a nonzero entry gives a
+nonmultiple-of-three valuation of the corresponding product of
+translated $x$'s at a simple zero of that factor. The cube classes are
+therefore independent. The resulting extension has degree $3^r$.
+Its degree is coprime to that of the multiquadratic extension, so their
+compositum has degree $6^r$, also over $\overline{\F}_p$. This proves
+geometric connectedness for all twists. The cover is Galois over the
+algebraic closure. In each block the inertia indices are three at the
+two $x$-zeros, two at the three $y$-zeros, and six at the common pole.
+Indeed at the pole the square and cube radicals have indices two and
+three. Their compositum has ramification index divisible by both, and
+all other radicals are unramified there. Every index is prime to $p$.
+Thus~\cite{StacksRH}
+\[
+ 2g-2=rD\bigl(2(1-1/3)+3(1-1/2)+(1-1/6)\bigr)
+       =\tfrac{11}{3}rD.
+\]
+Only the pole of each block is rational. The number of rational points
+above it is at most the geometric fiber size $D/6$.
+
+\emph{Counting rational points.} Away from the branch set all right
+sides in the radical equations are nonzero. Above a regular rational
+base point, each required square has two distinct rational roots if
+the prescribed sign is correct, and none otherwise. Each required cube
+has three distinct rational roots if its cubic symbol is correct,
+since $\mu_3\subset\F_p$ in the mixed case. The fiber therefore has
+$D$ rational points for a matching word and none for other words.
+The remaining rational points lie above the rational poles, whose
+contribution $B_w$ was bounded in each case. This gives the point-count
+identity in~\eqref{eq:countfiber}. The projective normalization over
+the perfect field $\F_p$ is smooth. Applying the classical lower bound
+$\#C_w(\F_p)\ge p+1-2g\sqrt p$~\cite{KWZ} proves the assertion.
+\end{proof}
+
+\paragraph{Cost of observing a word.}
+Given the $T_i$, their halves can be prepared using $O(r\log n)$ group
+operations and $r$ stored points. A query then uses one halving of $Q$
+($O(\log n)$ group operations), $r$ point additions, and
+$O(r\log p)$ base-field operations for the character powers. Exceptional
+points are detected by the group identity. The count in
+Theorem~\ref{thm:fibers} does not require the preparation or point
+counting of a degree-$D$ cover. An explicit table of all regular words
+would have $D$ entries. Equation~\eqref{eq:countfiber} supplies bounds
+without constructing that table or evaluating a classifier.
+
+\section{Minimum errors for a small target set}\label{sec:errors}
+
+Let $I\subseteq E(\F_p)$ have $L$ elements. Measure error by the
+number of inputs on which a Boolean output differs from $1_I$. A
+classifier using fixed translations assigns one bit to each word.
+The target set can be arbitrary. In particular nothing about its
+interval structure is used in the next theorem.
+
+\begin{theorem}\label{thm:error}
+Suppose every regular word for $T_1,\ldots,T_r$ has more than $2L$
+preimages. The exact minimum error over all Boolean functions of the
+word is
+\begin{equation}\label{eq:minerror}
+ L-|I\cap\cE|,\qquad \cE=\{-T_1,\ldots,-T_r\}.
+\end{equation}
+Every optimal function outputs zero on all regular words.
+\end{theorem}
+\begin{proof}
+Each regular fiber has at most $L$ inputs in $I$, which is a strict
+minority. Output zero is its unique error-minimizing choice. If an
+exceptional symbol occurs in position $i$, the input is exactly $-T_i$.
+These words can therefore be labeled individually and correctly. The
+remaining errors are precisely the inputs in $I\setminus\cE$.
+\end{proof}
+
+The optimum in~\eqref{eq:minerror} is over all functions, allowing the
+correct labels of the exceptional points. It does not assert an efficient
+procedure for learning those labels. For $r$ consecutive translations
+$T_i=(i-1)G$ and $I=\{O,G,\ldots,[L-1]G\}$ in a cyclic group of order
+$n$ generated by $G$, the intersection $I\cap\cE$ is $\{O\}$ whenever
+$1\le L\le n-r$. In that case the optimal error is $L-1$.
+
+\begin{corollary}\label{cor:adaptive}
+A deterministic tree may choose its next translation using public data
+and previous symbol answers. Suppose its depth is at most $r$ and the
+strict fiber bound $N_w>2L$ holds for every set of at most $r$ distinct
+translations, including the empty set if the tree can stop immediately.
+Then its error is at least
+\[
+ \max\{0,L-B_r\},\qquad B_r=1+b+\cdots+b^{r-1}
+                          =\frac{b^r-1}{b-1}.
+\]
+\end{corollary}
+\begin{proof}
+A reachable path with regular answers fixes its translations and their
+answers. Every input satisfying those word constraints follows the
+same path by induction on its length. Repeated translations impose
+only the previously recorded constraints. Hence each regular leaf has
+more than $2L$ inputs and an optimal leaf labeling assigns it zero.
+There are at most $b^j$ nodes at depth $j$ reached without an earlier
+exceptional answer. At each internal node at most one input produces
+a first exception, the negative of that node's translation. There are
+at most $B_r$ such inputs over the whole tree. Thus at least $L-B_r$
+target inputs reach regular leaves. Arbitrary leaf labeling cannot
+improve on the optimal choice. The error is also nonnegative.
+\end{proof}
+
+This model charges one queried symbol at each node. A translation
+chosen by inspecting additional input coordinates, or a rule that
+receives the full contact in~\eqref{eq:full}, has a different input.
+
+\section{A fixed integer example}\label{sec:public}
+
+Use the standard secp256k1 curve $y^2=x^3+7$ over
+$p=2^{256}-2^{32}-977$. Its standard base point generates the full
+rational group of prime order $n$ and cofactor one~\cite[\S2.4.1]{SEC2}.
+Set $I=\{O,G,\ldots,[L-1]G\}$ for
+\[
+ L=2^{256}-n=432420386565659656852420866394968145599.
+\]
+Here $p\equiv7\pmod{12}$, $\gcd(n,6(p-1))=1$ and
+$s=\ceil{\sqrt p}=2^{128}$. The two pre-rounding lower bounds in
+Theorem~\ref{thm:fibers} simplify to
+\begin{align*}
+ q_2(r)&=(p+1-2s)2^{-r}-2rs-r/2,\\
+ q_6(r)&=(p+1-2s)6^{-r}-11rs/3-r/6.
+\end{align*}
+Since $p+1-2s>0$, both decrease with $r$. Substitution at the two
+endpoints gives the integer lower bounds
+\begin{align*}
+ \nu_2(120)&=2^{132}-572,\\
+ \nu_6(46)&=128267001150907229566725820219403013268921.
+\end{align*}
+They exceed $2L$, and
+\[
+ 2^{120}-1<L,\qquad (6^{46}-1)/5<L.
+\]
+Thus arbitrary fixed choices of up to 120 signs, or 46 mixed symbols,
+obey Theorem~\ref{thm:error}. Even a depth-limited adaptive tree in
+either range incurs errors on $I$ by Corollary~\ref{cor:adaptive}.
+The raw bounds at depths 121 and 47, respectively, are negative, which
+identifies the end of this numerical certificate. The exact integer
+substitutions can be reproduced with the accompanying
+\href{./verify_public_constants.py}{\texttt{verify\_public\_constants.py}}.
+Only public field and group parameters enter these computations.
+
+\begin{thebibliography}{10}
+\bibitem{Peralta} R. Peralta, \emph{On the distribution of quadratic
+residues and nonresidues modulo a prime number}, Math. Comp.
+\textbf{58} (1992), 433--440.
+\url{https://doi.org/10.1090/S0025-5718-1992-1106978-9}.
+\bibitem{Chen} Z. Chen, \emph{Elliptic curve analogue of Legendre
+sequences}, Monatsh. Math. \textbf{154} (2008), 1--10.
+\url{https://doi.org/10.1007/s00605-008-0520-x}.
+\bibitem{Merai} L. M\'erai, \emph{Construction of pseudorandom binary
+sequences over elliptic curves using multiplicative characters}, Publ.
+Math. Debrecen \textbf{80} (2012), 199--213.
+\url{https://doi.org/10.5486/PMD.2012.5057}.
+\bibitem{EarlierPrym} The present authors, \emph{Odd-order character bounds
+for two canonical Prym sections}, earlier manuscript, lemma on the
+simultaneous double cover.
+\bibitem{Stange} K. E. Stange, \emph{Division polynomials for arbitrary
+isogenies}, Res. Number Theory \textbf{12} (2026), article 53.
+\url{https://doi.org/10.1007/s40993-026-00741-2}.
+\bibitem{LauterStange} K. E. Lauter and K. E. Stange, \emph{The elliptic
+curve discrete logarithm problem and equivalent hard problems for elliptic
+divisibility sequences}, in \emph{Selected Areas in Cryptography}, LNCS
+5381, Springer, 2009, 309--327. \url{https://arxiv.org/abs/0803.0728}.
+\bibitem{Sutherland} A. V. Sutherland, \emph{Isogeny kernels and division
+polynomials}, MIT 18.783, Lecture 5, 2023.
+\url{https://math.mit.edu/classes/18.783/2023/LectureNotes5.pdf}.
+\bibitem{StacksRH} The Stacks Project Authors, \emph{Riemann--Hurwitz},
+Tag 0C1B. \url{https://stacks.math.columbia.edu/tag/0C1B}.
+\bibitem{KWZ} A. Kresch, J. L. Wetherell and M. E. Zieve, \emph{Curves
+of every genus with many points, I: Abelian and toric families},
+J. Algebra \textbf{250} (2002), 353--370.
+\url{https://websites.umich.edu/zieve/papers/kwz.html}.
+\bibitem{SEC2} Standards for Efficient Cryptography Group, \emph{SEC 2:
+Recommended Elliptic Curve Domain Parameters}, version 2.0, 2010.
+\url{https://www.secg.org/sec2-v2.pdf}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,379 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.02in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={},pdfsubject={},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\Kum}{\mathcal K}
+\newcommand{\ord}{\operatorname{ord}}
+\title{Exact and finite-precision separation for a\\
+Teichm\"uller section of an elliptic curve}
+\author{\texttt{mrfrost001@protonmail.com}\and ChatGPT}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+On \(y^2=x^3+B\), lift the abscissa of a rational point over
+\(\F_p\) to its Teichm\"uller representative and lift its ordinate by
+Hensel's lemma. Multiplication by the order \(n\) of a prime-order
+subgroup sends the resulting section into the formal group.
+We show that its formal parameter separates all points of the subgroup
+when \(n>5\), \(n\equiv1\bmod 3\), and \(n\nmid 6Bp(p-1)\).
+The proof compares ramification at the primes above \(n\) with the
+degree of two quadratic extensions. For \(B=7\) and a subgroup
+stable under the cubic automorphism, we give an explicit upper bound
+for the finite contact between two adjacent, signed section values.
+The bound uses the degree of a complex-multiplication kernel and an
+explicit height estimate on its torsion abscissae.
+\end{abstract}
+
+\section{The section and its formal parameter}
+
+Let \(B\) be a nonzero integer, let \(p>3\) be a prime with \(p\nmid B\),
+and write \(E_B\) for the curve \(y^2=x^3+B\) and its good reduction
+at \(p\). Let \(G\in E_B(\F_p)\) generate a subgroup \(\Gamma\)
+of prime order \(n\). Throughout we assume
+\begin{equation}
+ n>5,\qquad n\ne p,\qquad n\equiv1\pmod3,\qquad
+ n\nmid 6B(p-1).
+ \label{eq:hyp}
+\end{equation}
+The formal parameter at the identity \(O\) is \(t=-x/y\), with
+\(t(O)=0\), and \(v_p(p)=1\), \(v_p(0)=+\infty\).
+
+For \(P=(x_0,y_0)\in\Gamma\setminus\{O\}\), let \(\xi_P\in\Z_p\)
+be the unique lift of \(x_0\) satisfying \(\xi_P^p=\xi_P\). A point
+of ordinate zero has order two. A point of abscissa zero is a flex,
+as its horizontal tangent meets the cubic with multiplicity three.
+Thus \(x_0y_0\ne0\), \(\xi_P\in\mu_{p-1}\), and Hensel's lemma gives
+a unique \(\eta_P\in\Z_p\) reducing to \(y_0\) with
+\(\eta_P^2=\xi_P^3+B\). Define
+\[
+ \sigma(P)=(\xi_P,\eta_P),\qquad \sigma(O)=O,\qquad
+ q(P)=p^{-1}t\bigl([n]\sigma(P)\bigr).
+\]
+Here \([n]\sigma(P)\) lies in the kernel of reduction, on which
+\(t\) is a bijection onto \(p\Z_p\). The choice of ordinate gives
+\(\sigma(-P)=-\sigma(P)\), and \(q(-P)=-q(P)\).
+We also use the torsion section \(\tau\). Each \(P\in\Gamma\) has a
+unique \(n\)-torsion lift \(\tau(P)\in E_B(\Q_p)\). Indeed,
+multiplication by \(n\) is an automorphism on the formal kernel, so
+any lift of \(P\) has a unique formal translate annihilated by \(n\).
+Uniqueness gives additivity of \(\tau\).
+
+Set
+\[
+ A_G(P)=q(P)+q(P+G),\qquad C=-G/2,
+\]
+where division by two takes place in \(\Gamma\). An exact zero and a
+zero modulo a power of \(p\) give different information. Section~2
+determines the exact zero. Sections~3 and~4 bound the largest finite
+order of vanishing when \(B=7\).
+
+The qualitative approximation of Teichm\"uller points by subvarieties
+was studied by Buium \cite{buium}. A general separation theorem for
+prime-to-\(p\) torsion on semi-abelian varieties appears in
+Scanlon \cite[Theorem~0.3]{scanlon}. In our setting the abscissae are
+roots of unity and the comparison point is elliptic torsion. This
+permits an explicit equation for contact and a bound in terms of \(p\)
+and \(n\).
+
+\section{Separation at infinite precision}
+
+Put \(\omega^2+\omega+1=0\) and \(K=\Q(\omega)\). Its ring of
+integers \(\cO_K=\Z[\omega]\) acts on \(E_B\), with
+\([\omega](x,y)=(\omega x,y)\). On the invariant differential
+\(dx/(2y)\), pullback by \([a]\) is multiplication by \(a\).
+The norm of \(a\) equals the degree of \([a]\), since the dual acts by
+\(\bar a\) and \([a][\bar a]=[a\bar a]\).
+
+\begin{lemma}\label{lem:ram}
+Let \(L/K\) be a number field in which every place above \(n\) has
+ramification index at most four over \(K\). Then \(E_B[n](L)=\{O\}\).
+\end{lemma}
+\begin{proof}
+The prime \(n\) splits in the Eisenstein integers, a principal ideal
+domain. Choose \(\alpha\) of norm \(n\), and let
+\(\lambda=(\alpha)\). At \(\lambda\) the curve has good reduction by
+\eqref{eq:hyp}. The CM isogeny \([\alpha]\) extends to the good
+model and has degree \(n\) on the special fibre. Its differential is
+zero there, so this prime-degree isogeny is purely inseparable.
+Consequently every \(\alpha\)-division point specializes to \(O\).
+In the formal group at \(\lambda\) write
+\[
+ [\alpha](T)=\alpha T+\sum_{j\ge2}c_jT^j .
+\]
+The reduction pulls back a uniformizer at \(O\) to one of order \(n\).
+Thus the coefficients \(c_j\) are integral,
+\(c_j\in\lambda\) for \(2\le j<n\), and \(c_n\) is a unit.
+If \(u\ne0\) is the parameter of an \(\alpha\)-division point, set
+\(s=v_\lambda(u)>0\) with \(v_\lambda(\alpha)=1\).
+The intermediate terms have valuation strictly greater than \(1+s\)
+and the terms of degree greater than \(n\) have valuation strictly
+greater than \(ns\). Cancellation forces \(1+s=ns\). The field
+of definition of \(u\) therefore has ramification index divisible
+by \(n-1\). This is the first formal division layer appearing in
+Lubin--Tate theory \cite[\S2]{lt}.
+
+The conjugate argument applies to \(\bar\alpha\) at
+\(\bar\lambda\). If \(T\in E_B[n](L)\) were nonzero,
+at least one of \([\alpha]T\) and \([\bar\alpha]T\) would be
+nonzero, since the ideals \((\alpha)\) and \((\bar\alpha)\) are
+coprime. These points are killed by \(\bar\alpha\) and \(\alpha\),
+respectively. Both possibilities contradict \(n-1>4\).
+\end{proof}
+
+\begin{theorem}\label{thm:inject}
+The map \(q\colon\Gamma\to\Z_p\) is injective. For \(P,Q\in\Gamma\),
+\(q(P)+q(Q)=0\) holds exactly when \(Q=-P\). In particular,
+\(A_G(P)=0\) holds exactly when \(P=C\).
+\end{theorem}
+\begin{proof}
+Work inside an algebraic closure of \(\Q_p\), and set
+\(F=\Q(\mu_{3(p-1)})\), so \(K\subset F\). The points
+\(\sigma(P),\sigma(Q)\) lie in the same number field \(L\) obtained
+by adjoining their two ordinates to \(F\), omitting the ordinate of
+\(O\) as needed. Its degree over \(F\) is at most four. The cyclotomic
+extension \(F/K\) is unramified at \(n\) by \eqref{eq:hyp}.
+Lemma~\ref{lem:ram} applies. If \(q(P)=q(Q)\), injectivity of \(t\)
+on the formal kernel gives \([n]\sigma(P)=[n]\sigma(Q)\).
+Their difference before multiplication is \(L\)-rational \(n\)-torsion,
+so \(\sigma(P)=\sigma(Q)\). Reduction gives \(P=Q\). Oddness of \(q\)
+gives the equivalence for a sum, and \(P+G=-P\) has the unique
+solution \(C\).
+\end{proof}
+
+\section{A polynomial measuring finite contact}
+
+For the rest of the paper take \(B=7\) and \(p\equiv1\bmod3\).
+Choose an embedding \(K\hookrightarrow\Q_p\). Assume that \(\Gamma\)
+is stable under \([\omega]\) on the special fibre. This holds in
+particular when \(\Gamma=E_7(\F_p)\). The resulting ring map
+\(\cO_K\to\operatorname{End}(\Gamma)=\F_n\) is surjective, since the
+integers already act surjectively. Its kernel is generated by an
+element \(\alpha\) of norm \(n\). By torsion-lift uniqueness,
+\([\alpha]\tau(S)=O\) for all \(S\in\Gamma\). Consequently, for
+\(S\ne O\), \(U=x(\tau(S))\) is a root of a polynomial over \(K\)
+of degree \((n-1)/2\). Indeed, the nonzero \(\alpha\)-division points
+form \((n-1)/2\) unordered pairs \(\{T,-T\}\), and the monic product
+of their distinct abscissa factors is Galois invariant over \(K\).
+
+Define
+\[
+ \Kum(a,d,X)=(a-d)^2X^2-2\{ad(a+d)+14\}X
+                   +a^2d^2-28(a+d).
+\]
+For \(P\ne C\) put \(Q=P+G\), \(S=P+Q\), and \(U=x(\tau(S))\).
+Then \(S\ne O\). If \(P,Q\ne O\), put \(Z_P=\Kum(\xi_P,\xi_Q,U)\).
+If one of \(P,Q\) is \(O\), let \(R\) denote the other and put
+\(Z_P=U-\xi_R\).
+
+\begin{proposition}\label{prop:contact}
+For every \(P\ne C\) the algebraic number \(Z_P\) is nonzero and
+\begin{equation}
+ v_p(Z_P)=1+v_p(A_G(P)).
+ \label{eq:contact}
+\end{equation}
+\end{proposition}
+\begin{proof}
+First suppose \(P,Q\ne O\), and write \(a=\xi_P,d=\xi_Q\).
+The difference \(a-d\) is a unit since \(Q\ne P\) and
+\(Q\ne -P\). With \(R_1=\sigma(P)\), \(R_2=\sigma(Q)\), the two
+abscissae \(x(R_1+R_2)\) and \(x(R_1-R_2)\) have numerators
+\(ad(a+d)+14\mp2\eta_P\eta_Q\) over the common denominator
+\((a-d)^2\). Their sum and product yield
+\[
+ \Kum(a,d,X)=(a-d)^2
+   \bigl(X-x(R_1+R_2)\bigr)\bigl(X-x(R_1-R_2)\bigr).
+\]
+The second factor at \(X=U\) is a unit. Its reduction could vanish
+only if \(S=\pm(P-Q)\), forcing \(2P=O\) or \(2Q=O\).
+
+Let \(V=\sigma(P)+\sigma(Q)-\tau(S)\), which reduces to \(O\).
+Translation preserves the invariant differential. At the integral
+point \(\tau(S)\), the expansion in the formal parameter of the
+translate therefore reads
+\[
+ x\bigl(\tau(S)+V\bigr)=U+2y(\tau(S))\,t(V)+O(t(V)^2)
+\]
+with integral coefficients. The coefficient \(2y(\tau(S))\) is a
+unit. This gives \(v_p(Z_P)=v_p(t(V))\). At an endpoint the same
+expansion with \(S=R\) gives the same conclusion directly.
+
+Write \(w=t([n]\sigma(P)),\ z=t([n]\sigma(Q))\).
+The formal addition law satisfies
+\(F_E(w,z)=(w+z)W(w,z)\) for an integral series with
+\(W(0,0)=1\), because the formal inverse is \(-w\) and the
+linear part of \(F_E\) is \(w+z\). Hence \(W(w,z)\) is a unit.
+Multiplication by \(n\) also preserves the valuation of a formal
+parameter, its linear coefficient being the \(p\)-adic unit \(n\).
+As \(F_E(w,z)=t([n]V)\) and \(w+z=pA_G(P)\), equation
+\eqref{eq:contact} follows. Theorem~\ref{thm:inject} gives
+\(A_G(P)\ne0\).
+\end{proof}
+
+There is also a local comparison if one uses the smaller isogeny
+\([\alpha]\) in the definition of the section value. Write
+\(q_\alpha(P)=p^{-1}t([\alpha]\sigma(P))\) and \(\beta=\bar\alpha\).
+Since \(p\nmid n\), \(\beta\) is a \(p\)-adic unit.
+
+\begin{proposition}\label{prop:six}
+For any \(P,Q\in\Gamma\) there is a unit \(u_{P,Q}\in\Z_p^\times\)
+such that \(u_{P,Q}\equiv\beta\bmod p^6\) and
+\[
+ q(P)+q(Q)=u_{P,Q}\bigl(q_\alpha(P)+q_\alpha(Q)\bigr).
+\]
+\end{proposition}
+\begin{proof}
+The formal series \([\beta](T)\) commutes with both
+\([\omega](T)=\omega T\) and \([-1](T)=-T\). Accordingly
+\([\beta](T)=\beta T+\sum_{r\ge1} b_rT^{6r+1}\) with integral
+coefficients. Substitute \(w=t([\alpha]\sigma(P))\) and
+\(z=t([\alpha]\sigma(Q))\), both in \(p\Z_p\).
+For \(j=6r+1\), the polynomial \((w^j+z^j)/(w+z)\) is homogeneous
+of degree \(6r\). Thus the sum \([\beta](w)+[\beta](z)\) factors as
+\(w+z\) times a unit congruent to \(\beta\) modulo \(p^6\).
+The polynomial factorization includes \(w+z=0\).
+Divide by \(p\) and use \([\beta][\alpha]=[n]\).
+\end{proof}
+
+\section{Heights and an explicit precision}
+
+Write \(h\) for the absolute logarithmic Weil height and
+\(\varphi\) for Euler's totient. We include the height estimate
+with constants. General methods for bounding the difference between
+naive and canonical elliptic heights are developed in
+Cremona--Prickett--Siksek \cite{cps}.
+
+\begin{lemma}\label{lem:height}
+For every nonzero torsion point \(T\) of odd order on \(E_7\) over
+\(\overline{\Q}\), one has \(h(x(T))\le\frac13\log 34692\).
+\end{lemma}
+\begin{proof}
+The duplication map on the abscissa line is represented by
+\(F=X^4-56XY^3,\ J=4X^3Y+28Y^4\). Direct polynomial identities give
+\begin{align*}
+ 9X^7      &=(9X^3+56Y^3)F+112XY^2J,\\
+ 1764Y^7   &=4X^2YF+(63Y^3-X^3)J .
+\end{align*}
+At a place \(v\) write \(M=\max(|X|_v,|Y|_v)\) and
+\(N=\max(|F|_v,|J|_v)\). At finite places the identities give
+\(N\ge |1764|_v M^4\), using \(9\mid1764\) if \(|X|_v=M\).
+At archimedean places they give \(N\ge(9/177)M^4\) if
+\(|X|_v=M\) and \(N\ge(1764/68)M^4\) if \(|Y|_v=M\).
+Taking the normalized sum over places proves
+\[
+ h(x(2T))\ge4h(x(T))-\log(1764\cdot59/3)
+              =4h(x(T))-\log34692 .
+\]
+The nonzero odd-order point \(T\) has a periodic doubling orbit.
+Iterating the inequality around one period gives the result.
+\end{proof}
+
+\begin{theorem}\label{thm:bound}
+Under \eqref{eq:hyp}, assume in addition \(B=7\),
+\(p\equiv1\bmod3\) and \([\omega]\Gamma=\Gamma\). For all
+\(P\in\Gamma\setminus\{C\}\),
+\begin{equation}
+ 1+v_p(A_G(P))
+ \ \le\
+ \frac{\varphi(p-1)(n-1)}{2\log p}
+ \left(\log93+\frac23\log34692\right).
+ \label{eq:bound}
+\end{equation}
+In particular the ceiling of the right-hand side is a sufficient
+precision, in base-\(p\) digits, to retain just \(C\) among the zeros
+of \(A_G\).
+\end{theorem}
+\begin{proof}
+The cyclotomic field \(F_0=\Q(\mu_{p-1})\) contains \(K\).
+The kernel polynomial of Section~3 gives
+\([F_0(U):\Q]\le\varphi(p-1)(n-1)/2\), and \(Z_P\in F_0(U)\).
+The selected embedding of this field is contained in \(\Q_p\).
+At a complex embedding, \(|a|=|d|=1\) for the two Teichm\"uller
+abscissae, so
+\[
+ |\Kum(a,d,U)|\le 4|U|^2+32|U|+57\le 93\max(1,|U|)^2 .
+\]
+At a nonarchimedean place the same last bound holds with constant
+one. Thus \(h(Z_P)\le\log93+2h(U)\). At an endpoint one has the
+smaller bound \(h(U-\xi_R)\le\log2+h(U)\).
+Lemma~\ref{lem:height} bounds \(h(U)\).
+Since \(Z_P\ne0\), the contribution of the chosen place to the
+height of \(1/Z_P\) gives
+\[
+ v_p(Z_P)\log p\le [F_0(U):\Q]\,h(1/Z_P)
+                  =[F_0(U):\Q]\,h(Z_P).
+\]
+Now use Proposition~\ref{prop:contact}. For any positive integer
+\(H\) at least the right-hand side of \eqref{eq:bound},
+every noncentral value has valuation strictly less than \(H\).
+\end{proof}
+
+For the standard secp256k1 parameters, the model has \(B=7\) and
+the full rational group has prime order \(n\). In the notation of
+\cite[\S2.4.1]{sec2} the prime and group order are
+\begin{align*}
+ p&=2^{256}-2^{32}-977,\\
+ n&=2^{256}-432420386565659656852420866394968145599 .
+\end{align*}
+These parameters satisfy \eqref{eq:hyp} and \(42\mid p-1\). Hence
+\(\varphi(p-1)\le 2(p-1)/7\). The integer inequalities
+\(p>2^{255}\) and \(93^3\,34692^2<2^{50}\) simplify
+\eqref{eq:bound} to
+\[
+ 1+v_p(A_G(P))<\frac{10(p-1)(n-1)}{1071}\qquad(P\ne C).
+\]
+A sufficient precision is therefore
+\[
+ H=\left\lceil\frac{10(p-1)(n-1)}{1071}\right\rceil,\qquad
+ 2^{505}<H<2^{506}.
+\]
+This counts base-\(p\) digits. An explicit unrestricted residue at
+that precision takes about \(H\log_2 p\) bits. With a point \(P\)
+already specified, the zero condition at that precision reduces to
+the group equality \(2P+G=O\). The least sufficient precision and
+the occurrence of that point in a prescribed index interval are
+separate questions. The bound does not establish that three or four
+digits suffice, and it supplies no new method for locating the point
+within an arbitrary interval.
+
+The accompanying \texttt{verify\_public\_constants.py} checks the
+fixed integer inequalities and the ceiling defining $H$. It performs
+no curve operations and is not a new primality or group-order
+certificate. The general assertions follow from the proofs above;
+historical numerical experiments are not part of their evidence.
+
+\begin{thebibliography}{9}
+\bibitem{buium} A. Buium, An approximation property for
+Teichm\"uller points, \emph{Math. Res. Lett.} \textbf{3} (1996),
+453--457.
+\bibitem{cps} J. E. Cremona, M. Prickett and S. Siksek,
+Height difference bounds for elliptic curves over number fields,
+\emph{J. Number Theory} \textbf{116} (2006), 42--68.
+\href{https://doi.org/10.1016/j.jnt.2005.03.001}{doi:10.1016/j.jnt.2005.03.001}.
+\bibitem{lt} J. Lubin and J. Tate, Formal complex multiplication in
+local fields, \emph{Ann. of Math.} (2) \textbf{81} (1965), 380--387.
+\href{https://doi.org/10.2307/1970622}{doi:10.2307/1970622}.
+\bibitem{scanlon} T. Scanlon, \(p\)-adic distance from torsion points of
+semi-abelian varieties, \emph{J. Reine Angew. Math.} \textbf{499}
+(1998), 225--236.
+\href{https://math.berkeley.edu/~scanlon/papers/tv21j.pdf}{Author's text}.
+\bibitem{sec2} Standards for Efficient Cryptography Group,
+\emph{Standards for Efficient Cryptography 2 (SEC~2): Recommended
+Elliptic Curve Domain Parameters}, version 2.0, \S2.4.1.
+\url{https://www.secg.org/sec2-v2.pdf}.
+\end{thebibliography}
+\end{document}
