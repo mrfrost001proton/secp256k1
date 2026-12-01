@@ -1,0 +1,643 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\hypersetup{pdftitle={},pdfauthor={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\divi}{\operatorname{div}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\D}{\mathcal D}
+
+\title{Compressed Riemann--Roch Tests and Differential Incidence\protect\\
+for Finite-Order Elliptic Difference Equations}
+\author{\texttt{mrfrost001@protonmail.com}\and ChatGPT}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct explicit finite-dimensional tests for a family of elliptic
+difference equations with translation of prime order. A constrained solution
+exists precisely on an initial segment of multiples of three of the translating
+point. Its solution space is the kernel of an explicitly evaluable
+$(m+3)\times m$ matrix in a standard Riemann--Roch basis. The coefficient of
+the transported equation has a rational straight-line program of length
+$O(\log m)$, although constructing the change-of-divisor function itself is
+unnecessary. Its logarithmic derivative gives a rank-two differential system
+of polynomial degree at most ten and a 22-dimensional polynomial-coefficient
+recurrence. Inside the prescribed Riemann--Roch space, the original equation
+is also equivalent to a homogeneous quadratic differential identity. The
+coefficients of this identity can be constructed without computing the scalar
+norm normalization. Finally, all source differential systems have an explicit
+rational fundamental matrix in positive characteristic, whereas their
+constrained kernels vary. We give self-contained divisor proofs, a direct
+$O(n\log m+\log|K|)$ normalization procedure, and separate the costs of
+coefficient preparation, expanded data, and kernel computation.
+\end{abstract}
+
+\section{Setting and contribution}
+
+Let $K$ be a finite field of characteristic $p>3$, and put $M=|K|$.
+Let
+\[
+ E/K:\quad y^2=Y(x)=x^3+a x+b,
+ \qquad 4a^3+27b^2\ne0,
+\]
+with origin $O$. Suppose that $G\in E(K)$ has prime order $n\ge17$,
+that $n\ne p$, and that
+\begin{equation}\label{eq:coprime}
+ \gcd(n,M-1)=1.
+\end{equation}
+Suppose also that $T,S\in E[3](K)$ are independent over $\F_3$.
+These points and the group order are supplied data. Write
+\[
+ \Gamma=\langle G\rangle,\qquad H=T+S,\qquad B=-H,
+ \qquad F=K(E).
+\]
+Distinct points of $E[3]$ give distinct $\Gamma$-cosets. In particular,
+$S+\Gamma$ avoids the cosets tagged by
+$0,\pm T,\pm B$. Translation acts by
+\[
+ (\tau f)(P)=f(P+G),\qquad \tau[P]=[P-G],\qquad
+ \Nm(f)=\prod_{j=0}^{n-1}\tau^j f.
+\]
+For a divisor $D$, write
+$L(D)=\{f\in F:\divi(f)+D\ge0\}\cup\{0\}$.
+All statements about divisors can be checked over an algebraic closure.
+
+Fix an integer $m$ such that
+\begin{equation}\label{eq:mrange}
+ 3\mid m,\qquad 3\le m\le n-4,\qquad m+3<p.
+\end{equation}
+The query is a point $R\in\Gamma$ given by coordinates. A label $R=[q]G$
+will appear in proofs, but is not part of any construction's input.
+
+The minimum-pole-degree problem for the underlying normalized family is
+treated in the companion manuscript \cite{MinimumDegrees}. The present
+construction fixes a particular polar strip, replaces it with a standard
+Riemann--Roch space, and makes the transported coefficient explicit. It then
+gives an exact differential incidence criterion whose coefficients require
+no scalar norm computation. These are constructions for the specified
+family. Their ingredients are classical: the elliptic divisor criterion and
+Riemann--Roch \cite{Milne}, Miller straight-line programs \cite{Miller}, and
+selected-term algorithms for polynomial-coefficient recurrences \cite{BGS}.
+For comparison, Combot's rational-solution algorithms \cite{Combot} assume
+a number field and an infinite-order translation. No claim of worldwide
+priority for the ingredients is made.
+
+Arithmetic costs below count operations in $K$, with inversions included.
+The displayed $O(\log M)$ terms also cover implementing a constant number
+of final inversions and scalar powers by powering. Public integer arithmetic,
+including an inverse of $n$ modulo $M-1$, has polynomial cost in the bit
+lengths of $n$ and $M$. A rational straight-line program allows division by
+nonzero rational functions; its length is distinct from the size of an
+expanded numerator or denominator.
+
+\section{An explicit normalized coefficient}
+
+For $X,Z\in E(K)$ let $\ell_{X,Z}$ be a Miller line quotient with
+\begin{equation}\label{eq:line}
+ \divi(\ell_{X,Z})=[X]+[Z]-[X+Z]-[O].
+\end{equation}
+For $Z=-X\ne O$ use a vertical line, and if one input is $O$ use $1$.
+Otherwise divide the chord or tangent by the vertical line through $X+Z$.
+Arbitrary nonzero scalar choices are permitted. Function values at removable
+singularities mean the values after cancellation. These are bounded-degree
+rational functions with explicit point-coordinate formulas.
+
+Define the raw coefficient
+\begin{equation}\label{eq:rawsource}
+ a_R=\frac{\ell_{B,R}}{\ell_{T,R}}.
+\end{equation}
+For $R=O$ this is $1$. Its divisor is
+\begin{equation}\label{eq:sourcediv}
+ \divi(a_R)=[T+R]+[B]-[T]-[B+R].
+\end{equation}
+The cyclic norm of this divisor is zero, so $\Nm(a_R)$ is a nonzero
+constant. Every raw line or vertical factor in \eqref{eq:rawsource} is
+a unit on $S+\Gamma$: its zero and pole tags belong to
+$\{0,\pm T,\pm B\}$. Thus the following product has no exceptional
+evaluation sites:
+\begin{equation}\label{eq:bnormalization}
+ N_R=\prod_{j=0}^{n-1}a_R(S+jG),\qquad
+ en\equiv1\pmod{M-1},\qquad b_R=\frac{a_R}{N_R^e}.
+\end{equation}
+Here $e$ can be chosen between $0$ and $M-2$.
+
+\begin{lemma}\label{lem:source}
+The construction gives $b_O=1$, $\Nm(b_R)=1$, and
+$\divi(b_R)=\divi(a_R)$. It is independent of the scalar choices in
+the Miller functions. It requires $O(n+\log M)$ field operations by
+explicit orbit products, after the supplied point data.
+\end{lemma}
+\begin{proof}
+The constant norm is $N_R$, and $(N_R^e)^n=N_R$ by
+\eqref{eq:coprime}. If $a_R$ is replaced by $c a_R$, its norm is
+multiplied by $c^n$, and normalization cancels $c$. The $n$ points can
+be generated consecutively. Evaluating a constant-size rational program
+at each point costs $O(n)$ field operations, and the final scalar power
+costs $O(\log M)$. Projective generation and batch normalization, or
+numerator--denominator accumulation, also avoid paying for a separate
+powering-based inversion at every site.
+\end{proof}
+
+\section{The polar strip and its exact kernel}
+
+Put $k=m-1$ and define
+\begin{equation}\label{eq:divisors}
+ A=[m(m+1)/2]G,\qquad
+ D_m=\sum_{j=1}^{m}[T+jG],\qquad D'_m=k[O]+[A].
+\end{equation}
+The point $A$ is neither $O$ nor $G$. Indeed, modulo the prime $n$,
+$m(m+1)/2=0$ would require $m=0,-1$, while
+$m(m+1)/2=1$ would require $m=1,-2$. The range
+\eqref{eq:mrange} excludes all four cases. Because $3\mid m$, the
+Abel sums of $D_m$ and $D'_m$ are both $A$. The elliptic divisor
+criterion therefore supplies $g_m\in F^\times$ with
+\begin{equation}\label{eq:gdiv}
+ \divi(g_m)=D_m-D'_m.
+\end{equation}
+This is an existence statement. The construction below will produce its
+coboundary without producing $g_m$.
+
+\begin{theorem}\label{thm:strip}
+Let
+\[
+ V_{m,R}=\{f\in L(D_m):\tau f=b_R f\}.
+\]
+For $R=[q]G$, $0\le q<n$,
+\[
+ \dim_K V_{m,R}=
+ \begin{cases}
+ 1,&q\in\{0,3,6,\ldots,m\},\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+\end{theorem}
+\begin{proof}
+A divisor solution of $(\tau-1)J=\divi(b_R)$ is
+\[
+ J_q=\sum_{j=1}^{q}\bigl([B+jG]-[T+jG]\bigr).
+\]
+Every other divisor solution differs by an integer multiple of a complete
+translation orbit on each geometric orbit. If it is the divisor of an
+element of $L(D_m)$, every such additional coefficient is nonnegative.
+On the $B$ orbit there is an index outside the first $q$ sites, on the
+$T$ orbit the index zero is outside both strips, and on every other orbit
+no pole is allowed. Since $\deg J_q=0$, the total additional degree is
+$n$ times a sum of nonnegative integers. It must be zero. Thus the only
+possible divisor is $J_q$.
+
+If $q>m$, its pole at $T+(m+1)G$ is forbidden. If $q\le m$, its Abel
+sum is $q(B-T)$, which vanishes exactly when $3\mid q$. In that case
+the elliptic divisor criterion gives an $f\in F^\times$ with this
+divisor; a Miller construction over $K$ is one explicit existence proof.
+The quotient $(\tau f/f)/b_R$ is a scalar with $n$th power one.
+Condition \eqref{eq:coprime} makes that scalar one. Functions with
+the same divisor differ by a scalar, proving the dimension statement.
+The case $q=0$ gives the constants.
+\end{proof}
+
+\begin{corollary}\label{cor:interval}
+If $m=3h$ and $I_h=\{[j]G:-h\le j\le h\}$, then, for $Q\in\Gamma$,
+\[
+ Q\in I_h\quad\Longleftrightarrow\quad
+ V_{m,3Q}\ne0\ \text{or}\ V_{m,-3Q}\ne0.
+\]
+\end{corollary}
+\begin{proof}
+The accepting one-sided set is $\{[3j]G:0\le j\le h\}$, and
+multiplication by three is bijective on $\Gamma$.
+\end{proof}
+
+\section{A short public coboundary and an explicit matrix}
+
+Set
+\[
+ U=T+mG,\qquad V=A-G,\qquad W=T+A+kG,\qquad Z=-kG.
+\]
+Let $F_{k,-G}$ be a Miller function with
+\[
+ \divi(F_{k,-G})=k[-G]-[Z]-(k-1)[O],
+\]
+constructed by binary doubling and addition. Define
+\begin{equation}\label{eq:rho}
+ \rho_m=
+ \frac{\ell_{T,A}}
+ {F_{k,-G}\ell_{U,V}\ell_{W,Z}}.
+\end{equation}
+
+\begin{proposition}\label{prop:rho}
+The function $\rho_m$ has a rational straight-line program of length
+$O(\log m)$ and
+\[
+ \divi(\rho_m)=[T]+k[O]+[A]-[U]-k[-G]-[V]
+              =(\tau-1)(D_m-D'_m).
+\]
+If
+\[
+ N_m=\prod_{j=0}^{n-1}\rho_m(S+jG),\qquad
+ \gamma_m=\rho_m/N_m^e,
+\]
+then $\gamma_m=\tau g_m/g_m$. This normalized coefficient can be
+constructed in $O(n\log m+\log M)$ field operations.
+\end{proposition}
+\begin{proof}
+Add the four divisors in \eqref{eq:rho}, using $U+V=W$ and
+$W+Z=T+A$. This gives the asserted divisor. Therefore $\rho_m$
+differs from $\tau g_m/g_m$ by a scalar. Every raw Miller line and
+vertical factor has tags in $\{0,T,-T\}$, so it is a unit on
+$S+\Gamma$. Its complete norm can be evaluated on that orbit.
+The ratio of $\gamma_m$ and $\tau g_m/g_m$ has zero divisor and
+norm one, hence is a scalar $c$ with $c^n=1$. It is one by
+\eqref{eq:coprime}.
+
+All public point multiples in \eqref{eq:rho} require $O(\log m)$
+group operations, and the binary Miller program has the same length
+\cite{Miller}. Direct evaluation of this program at the $n$ orbit
+points costs $O(n\log m)$. Accumulate numerator and denominator
+products, then perform the final inversion and scalar power. This proves
+the displayed conservative bound without a compact complete-norm oracle.
+\end{proof}
+
+Put
+\begin{equation}\label{eq:operator}
+ C=C_{m,R}=\gamma_m b_R,
+ \qquad \Delta_{m,R}(u)=\tau u-Cu.
+\end{equation}
+Its divisor, with cancellation understood, is
+\begin{equation}\label{eq:Cdiv}
+ \divi(C)=k[O]+[A]+[T+R]+[B]
+             -[U]-k[-G]-[V]-[B+R].
+\end{equation}
+Both terms of $\Delta_{m,R}(u)$, for $u\in L(D'_m)$, have poles
+bounded by
+\begin{equation}\label{eq:Fbound}
+ F_{m,R}=k[-G]+[V]+[U]+[B+R],\qquad \deg F_{m,R}=m+2.
+\end{equation}
+Indeed, the zeros $k[O]+[A]$ in the formal expression
+\eqref{eq:Cdiv} cancel the permitted poles of $u$.
+
+\begin{theorem}\label{thm:matrix}
+The map $\Delta_{m,R}:L(D'_m)\longrightarrow L(F_{m,R})$ has
+the kernel dimension in Theorem~\ref{thm:strip}. An exact matrix for
+this kernel has $m$ columns and $m+3$ rows. A basis of its domain is
+\begin{equation}\label{eq:basis}
+ \{1,x^i:1\le i\le\lfloor k/2\rfloor\}
+ \ \cup\ 
+ \{yx^j:0\le j\le\lfloor(k-3)/2\rfloor\}
+ \ \cup\ \{z_A\},
+ \qquad z_A=\frac{y+y(A)}{x-x(A)},
+\end{equation}
+where a range with negative upper endpoint is empty. If the basis is
+$e_1,\ldots,e_m$, the matrix entries are
+\begin{equation}\label{eq:matrix}
+ \mathcal M_{j,i}=e_i(S+(j+1)G)-C(S+jG)e_i(S+jG),
+ \quad 0\le j\le m+2.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Multiplication by $g_m$ is an isomorphism $L(D_m)\to L(D'_m)$
+and transports $\tau f=b_Rf$ to $\tau u=Cu$. The monomials in
+\eqref{eq:basis} form the usual $k$-element basis of $L(k[O])$.
+Since $A$ has odd order, $y(A)\ne0$; the function $z_A$ has a
+simple pole at $A$ and at $O$, and a removable singularity at $-A$.
+It supplies the remaining independent element. Riemann--Roch gives
+$\dim L(D'_m)=m$.
+
+The $m+3$ points $S+jG$ are distinct because $m+3<n$. None is a
+pole of \eqref{eq:Fbound}. A nonzero rational function of polar degree
+at most $m+2$ cannot vanish at all $m+3$ points. Thus evaluation
+detects the zero function in the image of $\Delta_{m,R}$, proving
+the matrix assertion. Coincident points in the formal divisor
+$F_{m,R}$ increase multiplicities and do not affect the argument.
+\end{proof}
+
+The construction includes $R=O$, where the transported kernel is
+$K g_m$, and $R=mG$, where terms in \eqref{eq:Cdiv} cancel.
+The matrix is explicit, but its $m(m+3)$ entries are not free output.
+A direct tabulation followed by linear algebra is a fully specified finite
+procedure; the short description of $C$ does not itself compute its nullity.
+
+There is an equivalent local matrix. Let $t=x-x(S)$ and take the
+formal branch $P(t)$ through $S$. Its columns are
+\[
+ e_i(P(t)+G)-C(P(t))e_i(P(t))\pmod{t^{m+3}}.
+\]
+A zero of order at least $m+3$ exceeds the polar degree bound in
+\eqref{eq:Fbound}, so the constant-coefficient relations among these
+columns are exactly the same kernel.
+
+\section{A bounded differential description of the source}
+
+The invariant derivation and its dual differential are
+\[
+ \D x=2y,\qquad \D y=Y'(x),\qquad \omega=\frac{dx}{2y}.
+\]
+Translation preserves $\omega$, so $\D$ commutes with $\tau$.
+Define
+\[
+ L=\frac{\D C}{C}.
+\]
+There are at most eight points in the support of \eqref{eq:Cdiv}.
+The differential $L\omega=dC/C$ has only simple poles there, with
+residues given by the divisor multiplicities modulo $p$.
+Characteristic $p$ can remove such a pole, but cannot add one.
+
+\begin{proposition}\label{prop:ode}
+One can construct polynomials $v,a_0,b_0\in K[x]$ such that
+\begin{equation}\label{eq:L}
+ L=\frac{a_0+yb_0}{v},\qquad
+ \deg v\le7,\quad \deg a_0\le7,\quad \deg b_0\le6,
+\end{equation}
+and $v(x(S))Y(x(S))\ne0$. Their construction requires only
+$O(\log m)$ field operations after the supplied points, and does
+not require $N_R$ or $N_m$. For $w=(C,yC)^{\mathsf t}$,
+\begin{equation}\label{eq:ode}
+ 2vY\frac{dw}{dx}=
+ \begin{pmatrix}
+ b_0Y&a_0\\
+ a_0Y&b_0Y+Y'v
+ \end{pmatrix}w.
+\end{equation}
+Every polynomial in this system has degree at most ten.
+\end{proposition}
+\begin{proof}
+Let $v$ be the product of $x-x(X)$ over the finite points in the
+support of \eqref{eq:Cdiv}. Equal abscissas are retained with their
+multiplicity in this product. One can instead retain all seven named
+finite points; this gives the same upper bounds and avoids testing
+divisor cancellations. Multiplication by $v$ cancels every finite pole
+of $L$. If $d=\deg v$, then $vL\in L((2d+1)[O])$. The standard
+monomial basis gives $\deg a_0\le d$ and $\deg b_0\le d-1$.
+All support tags and their negatives avoid $S+\Gamma$, hence $v$
+is a unit there. Also $y(S)\ne0$ because $S$ has order three.
+
+The raw function $C_0=\rho_m a_R$ has the same logarithmic
+derivative as $C$. Differentiate its actual rational program, using
+the product, quotient, and chain rules. At a constant number of points
+$S+jG$, all raw factors are units, and each value of $L$ costs
+$O(\log m)$ operations. Interpolate $vL$ in the above
+Riemann--Roch basis from $2d+2\le16$ samples. This is a
+constant-size injective evaluation system: a nonzero element of
+$L((2d+1)[O])$ has at most $2d+1$ zeros. The assumption $n\ge17$
+provides the requisite distinct samples. Scalar normalizations have
+disappeared from every step.
+
+Finally, $C'=LC/(2y)$ and $y'=Y'/(2y)$ give
+\eqref{eq:ode} by direct differentiation. The degree bound follows
+from $\deg Y=3$ and \eqref{eq:L}.
+\end{proof}
+
+Expand \eqref{eq:ode} at $x(S)$ as
+$d(t)w'(t)=\mathcal A(t)w(t)$, with degrees at most ten.
+Write $d(t)=\sum d_i t^i$ and $\mathcal A(t)=\sum\mathcal A_i t^i$.
+Since $d_0\ne0$, its coefficients obey
+\begin{equation}\label{eq:recurrence}
+ d_0(j+1)w_{j+1}
+ =\sum_{i=0}^{10}\mathcal A_i w_{j-i}
+  -\sum_{i=1}^{10}d_i(j-i+1)w_{j-i+1},
+\end{equation}
+with negative-index vectors zero. Thus
+$U_j=(w_j,w_{j-1},\ldots,w_{j-10})$ is a 22-dimensional state
+with a degree-one polynomial transition matrix divided by
+$d_0(j+1)$.
+
+\begin{corollary}\label{cor:selected}
+After constructing the differential coefficients and the initial value
+$w_0=(C(S),y(S)C(S))^{\mathsf t}$, a selected coefficient $w_r$,
+$0\le r<p$, is computable in $\widetilde O(\sqrt{r+1})$
+field operations and storage, plus a final inversion. The same statement
+applies to $C_0$ with its directly evaluable initial value.
+\end{corollary}
+\begin{proof}
+Apply the polynomial-matrix product method of Bostan, Gaudry, and
+Schost \cite{BGS} to \eqref{eq:recurrence}, and divide by
+$d_0^r r!$. For completeness, form blocks of length
+$s=\lceil\sqrt{r+1}\rceil$ by a polynomial matrix product tree,
+evaluate at block starts, and multiply the evaluated matrices in order.
+The dimension is fixed, each block polynomial has degree $O(s)$,
+and ordinary multipoint evaluation gives the stated soft bound.
+The final partial block is handled directly. All required integers and
+the factorial denominator are units because $r<p$.
+\end{proof}
+
+The differential equation and one initial value determine the jet only
+through indices less than $p$ by this argument. They do determine the
+$m+3$ coefficients used above, by \eqref{eq:mrange}. No global
+uniqueness of rational solutions from one value is being assumed in
+positive characteristic.
+
+\section{Exact differential incidence without normalization}
+
+\begin{lemma}\label{lem:ratio}
+Let $F_0$ be an effective divisor and let $f,g$ be nonzero elements
+of $L(F_0)$. The polar degree of $f/g$ is at most $\deg F_0$.
+If $\deg F_0<p$ and $\D(f/g)=0$, then $f/g\in K^\times$.
+\end{lemma}
+\begin{proof}
+The divisor $E_g=\divi(g)+F_0$ is effective of degree $\deg F_0$,
+and $\ord(f/g)\ge-E_g$ pointwise. This proves the polar bound.
+If $\D(f/g)=0$, then $d(f/g)/(f/g)=0$ because $\omega$ is a
+basis of the rational differentials. At every geometric point, its
+residue is the order of $f/g$ modulo $p$. Each nonzero pole
+multiplicity must therefore be at least $p$. The polar bound excludes
+all poles. A rational function without poles on a complete geometrically
+integral curve is constant, and its constant belongs to $K$.
+\end{proof}
+
+\begin{theorem}\label{thm:incidence}
+For $0\ne u\in L(D'_m)$ define
+\begin{equation}\label{eq:W}
+ \mathcal W_{m,R}(u)
+ =\tau(\D u)u-(\tau u)\D u-L(\tau u)u.
+\end{equation}
+Then
+\[
+ \tau u=Cu\quad\Longleftrightarrow\quad
+ \mathcal W_{m,R}(u)=0
+\]
+as rational-function identities. Consequently the nonzero solutions
+of this homogeneous quadratic identity, expressed in the basis
+\eqref{eq:basis}, exist exactly on the accepting set of
+Theorem~\ref{thm:strip}. The coefficient data $L$ and the basis
+rule can be prepared without computing either scalar norm in
+\eqref{eq:bnormalization} or Proposition~\ref{prop:rho}.
+\end{theorem}
+\begin{proof}
+For nonzero $u$, the equation $\mathcal W_{m,R}(u)=0$ is equivalent
+in the function field to
+\[
+ \D\log\left(\frac{\tau u}{Cu}\right)=0.
+\]
+Both $\tau u$ and $Cu$ lie in $L(F_{m,R})$. Its degree is
+$m+2<p$, so Lemma~\ref{lem:ratio} gives a scalar $c\in K^\times$
+with $\tau u=cCu$. Taking cyclic norms and using $\Nm(C)=1$
+gives $c^n=1$. Condition \eqref{eq:coprime} gives $c=1$.
+The reverse implication follows by differentiation and commutation of
+$\D$ with $\tau$.
+
+The expression \eqref{eq:W} uses only $L$, and
+$L=\D(\rho_m a_R)/(\rho_m a_R)$. Its normalization-free
+construction was proved in Proposition~\ref{prop:ode}. In the
+argument, the normalized coefficient is a well-defined mathematical
+object; constructing its scalar is unnecessary for constructing the
+quadratic identity.
+\end{proof}
+
+This is a homogeneous quadratic incidence condition on $m$ coefficients,
+not an unconstrained linear equation in their pairwise products. The
+zero vector must be excluded. There is also a finite exact way to check
+the rational identity. A valid common pole divisor for
+\eqref{eq:W} is
+\[
+ H_{m,R}=(k+1)([O]+[-G])+2([A]+[V])
+          +[T+R]+[B]+[U]+[B+R],
+ \qquad \deg H_{m,R}=2m+8.
+\]
+Derivation raises each actual pole order by at most one, which proves
+the bound term by term. The point $S$ is outside this support.
+Vanishing through order $2m+8$ in the local parameter $x-x(S)$
+therefore detects the identity. These jet coefficients are defined by
+ordinary formal substitution into the rational functions; this statement
+does not extend the differential recurrence past its characteristic
+range. Alternatively, $2m+9$ distinct regular evaluation points suffice
+whenever that many are supplied.
+
+The small-degree assumption is necessary for the implication used in
+the proof. With $C=1$ and $u=x^p$, one has $\D u=0$ but
+$\tau u\ne u$. Otherwise $x$ would be invariant under translation
+by $G$, and its nonconstant degree-two map would factor through the
+degree-$n$ quotient, which is impossible for $n>2$. This example
+also has cyclic norm one for $(\tau u)/u$; normalization alone does
+not replace the degree bound.
+
+\section{The unmarked source connection is always trivial}
+
+The matrix in \eqref{eq:ode}, after division by $2vY$, will be
+denoted $A_L$. It depends only on $L$, and hence is the same for
+$C$ and $C_0=\rho_m a_R$. Write uniquely
+$C_0=r(x)+ys(x)$ with $r,s\in K(x)$, and define
+\[
+ H_0=\begin{pmatrix}r&s\\Ys&r\end{pmatrix},
+ \qquad A_* =\begin{pmatrix}0&0\\0&Y'/(2Y)\end{pmatrix}.
+\]
+
+\begin{proposition}\label{prop:gauge}
+The matrix $H_0$ is invertible over $K(x)$ and
+\[
+ A_LH_0=H_0'+H_0A_*.
+\]
+In characteristic $p$, the rational matrix
+\[
+ J_0=H_0\begin{pmatrix}1&0\\0&Y^{(p+1)/2}\end{pmatrix}
+\]
+is a fundamental matrix: $J_0'=A_LJ_0$. It has a rational
+straight-line description of length $O(\log m+\log p)$.
+\end{proposition}
+\begin{proof}
+The determinant of $H_0$ is $r^2-Ys^2=C_0\sigma(C_0)\ne0$,
+where $\sigma(y)=-y$. Multiplication by $H_0$ sends
+$(1,y)^{\mathsf t}$ to $(C_0,yC_0)^{\mathsf t}$ and
+$(1,-y)^{\mathsf t}$ to $(\sigma(C_0),-y\sigma(C_0))^{\mathsf t}$.
+Differentiating these two independent columns proves the gauge identity.
+In characteristic $p$, $(Y^{(p+1)/2})'/Y^{(p+1)/2}=Y'/(2Y)$,
+which proves the fundamental-matrix assertion.
+
+Replay the rational program for $C_0$ in the pair algebra
+$K(x)[y]/(y^2-Y)$. Each multiplication or inversion requires a
+constant number of rational operations on pairs; in particular
+$(r+ys)^{-1}=(r-ys)/(r^2-Ys^2)$. This constructs $H_0$ without
+expanding high-degree polynomials. Binary powering constructs the
+remaining factor in $O(\log p)$ operations.
+\end{proof}
+
+In particular the connection $\partial_x-A_L$ has zero
+$p$-curvature: conjugation by $J_0$ gives $\partial_x$, and
+$\partial_x^p=0$ on $K(x)$. The latter iterate is a derivation in
+characteristic $p$ and kills $K$ and $x$. This agrees with the
+standard gauge-invariant definition \cite{Katz}.
+Nevertheless the constrained kernels at $R=O$ and $R=G$ have
+different dimensions by Theorem~\ref{thm:strip}. Thus the gauge
+class of the source connection alone does not determine the kernel.
+The prescribed Riemann--Roch space is essential additional data.
+
+\section{Construction costs and scope}
+
+The linear and quadratic formulations have different preparation costs.
+An explicit normalized coefficient $C$ can be obtained by evaluating
+the single raw program $C_0=\rho_m a_R$ on $S+\Gamma$ and
+normalizing its constant norm. This costs
+$O(n\log m+\log M)$ field operations and produces an
+$O(\log m)$ evaluation program. It uses no compact norm
+constructor and no scalar label of $R$.
+
+The differential coefficients $a_0,b_0,v$, by contrast, are constructed
+from the raw program in $O(\log m)$ field operations. Their
+normalization-free incidence criterion is exact, but retains $m$
+unknown coefficients. Expanding the linear matrix, the quadratic
+conditions, or a full jet charges the corresponding output. The
+selected-coefficient bound of Corollary~\ref{cor:selected} is a
+component algorithm with its initial value and preparation included;
+it is not a bound for the complete kernel problem.
+
+These results isolate a concrete structured family in which a short
+coefficient program, a bounded differential system, and an exact
+finite-dimensional incidence problem coexist. The proofs establish
+their equivalence and construction costs. They do not give a general
+circuit lower bound, a fast nullity algorithm, or a new algorithm for
+arbitrary elliptic difference equations. No numerical experiment is
+needed for the theorems stated here.
+
+\begin{thebibliography}{9}
+\bibitem{MinimumDegrees}
+mrfrost001@protonmail.com and ChatGPT,
+\emph{Minimum Degrees of Rational Gauges for Finite-Order Elliptic
+Difference Equations}, companion manuscript.
+
+\bibitem{Milne}
+J. S. Milne, \emph{Elliptic Curves}, BookSurge, 2006,
+Chapter I, Section 4.
+\url{https://www.jmilne.org/math/Books/ectext6.pdf}.
+
+\bibitem{Miller}
+V. S. Miller, \emph{Short Programs for Functions on Curves},
+1986 manuscript.
+\url{https://crypto.stanford.edu/miller/miller.pdf}.
+
+\bibitem{BGS}
+A. Bostan, P. Gaudry, and \`E. Schost,
+Linear recurrences with polynomial coefficients and application to
+integer factorization and Cartier--Manin operator,
+\emph{SIAM Journal on Computing} \textbf{36} (2007), 1777--1806.
+\url{https://doi.org/10.1137/S0097539704443793}.
+\url{https://specfun.inria.fr/bostan/publications/BoGaSc07.pdf}.
+
+\bibitem{Combot}
+T. Combot, \emph{Hyperexponential Solutions of Elliptic Difference
+Equations}, arXiv:2205.00041, 2022.
+\url{https://arxiv.org/abs/2205.00041}.
+
+\bibitem{Katz}
+N. M. Katz, Nilpotent connections and the monodromy theorem:
+applications of a result of Turrittin,
+\emph{Publications Math\'ematiques de l'IH\'ES} \textbf{39}
+(1970), 175--232.
+\url{https://www.numdam.org/item/PMIHES_1970__39__175_0/}.
+\end{thebibliography}
+\end{document}

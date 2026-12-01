@@ -1,0 +1,448 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Supp}{Supp}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\barK}{\overline{k}}
+\newcommand{\ord}{\operatorname{ord}}
+\title{Exact Pole Minima for Cyclic Second Primitives\protect\\
+of an Elliptic Cauchy Kernel}
+\author{\texttt{mrfrost001@protonmail.com}\and ChatGPT}
+\date{}
+\hypersetup{pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let translation by a point of odd order $n$, prime to the characteristic
+$p>3$, act on the function field of an elliptic curve in short
+Weierstrass form. For $Q=\pm[q]G$, with $1\le q<\min(p,n/2)$,
+we study rational solutions of
+$(\tau+\tau^{-1}-2)u=y/(x(Q)-x)$.
+Their residues on the cyclic orbit have a forced triangular profile.
+The global residue theorem then determines the exact minimum number
+of geometric poles, and the same minimum polar degree: it is $n-z$,
+where $z\in\{0,1,2\}$ is given by an explicit congruence.
+A cyclic Green sum defined directly from the coordinates of $Q$
+attains this minimum with only simple poles. Two residues of any
+solution recover the absolute cyclic index when $(n-1)/2<p$.
+The explicit construction has linear cost in $n$; the residue identity
+does not supply a faster constructor or a general arithmetic-circuit
+lower bound.
+\end{abstract}
+
+\section{The equation and its exact pole minimum}
+
+Let $k$ be a field of characteristic $p>3$, and let
+\[
+ E:\quad y^2=x^3+Ax+B,\qquad 4A^3+27B^2\ne0,
+ \qquad \omega=\frac{dx}{2y}.
+\]
+The differential $\omega$ is regular, nowhere zero, and invariant
+under translation. Let $G\in E(k)$ have odd order $n\ge3$, with
+$p\nmid n$. On $k(E)$ put
+\[
+ (\tau v)(P)=v(P+G),\qquad L=\tau+\tau^{-1}-2.
+\]
+Choose an integer
+\begin{equation}\label{eq:qrange}
+ 1\le q<\min(p,n/2),\qquad Q=\pm[q]G,
+\end{equation}
+and define
+\begin{equation}\label{eq:kernel}
+ f_Q(P)=\frac{y(P)}{x(Q)-x(P)}.
+\end{equation}
+This is a rational function on $E$. In particular, its definition
+at an exceptional affine expression is the corresponding rational
+germ. Since $x(-Q)=x(Q)$, it depends only on the unordered pair
+$\{Q,-Q\}$.
+
+For $0\le j<n$, define the integers
+\begin{equation}\label{eq:tent}
+ d_j=\min(j,n-j),\qquad w_j=\max(q-d_j,0).
+\end{equation}
+Whenever they appear in field expressions, integers are mapped to
+the prime subfield $\F_p\subset k$. Set
+\begin{equation}\label{eq:z}
+ z=\#\left\{j\in\Z/n\Z:\ w_j=\frac{q^2}{n}\text{ in }\F_p\right\}.
+\end{equation}
+
+For a rational function $u$ on $E_{\barK}$, let $s(u)$ denote the
+number of distinct geometric poles, and let
+\[
+ \deg (u)_\infty=\sum_{P\in E(\barK)}\max\{-\ord_P(u),0\}
+\]
+denote its polar degree. These quantities need not be equal for an
+arbitrary function.
+
+\begin{theorem}[Exact support and degree]\label{thm:main}
+Under the preceding hypotheses, the equation
+\begin{equation}\label{eq:primitive}
+ Lu=f_Q
+\end{equation}
+has a solution in $k(E)$. For every solution in $\barK(E)$, there
+is a constant $c\in\barK$ such that
+\begin{equation}\label{eq:profile}
+ b_j:=\Res_{P=[j]G}(u\omega)=c-\frac{w_j}{2}
+ \qquad(j\in\Z/n\Z).
+\end{equation}
+The exact minima are
+\begin{equation}\label{eq:minimum}
+ \min_{Lu=f_Q}s(u)=\min_{Lu=f_Q}\deg(u)_\infty=n-z.
+\end{equation}
+Both minima are the same whether solutions are required to lie in
+$k(E)$ or are allowed in $\barK(E)$.
+
+An attaining solution, with only simple poles on
+$\Gamma=\langle G\rangle$, is
+\begin{equation}\label{eq:green}
+ U_Q(P)=\sum_{r=0}^{n-1}\frac{r(n-r)}{2n}\,f_Q(P+[r]G).
+\end{equation}
+Its residues are
+\begin{equation}\label{eq:normalizedprofile}
+ \Res_{[j]G}(U_Q\omega)=\frac{q^2}{2n}-\frac{w_j}{2}.
+\end{equation}
+Finally, $z\in\{0,1,2\}$, with the following explicit alternatives:
+\begin{equation}\label{eq:cases}
+ z=
+ \begin{cases}
+ 1,&q^2/n=q\text{ in }\F_p,\\
+ 2,&q^2/n\in\{1,\ldots,q-1\}\subset\F_p,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\end{equation}
+In particular, every solution has at least $n-2$ geometric poles.
+\end{theorem}
+
+The assertion concerns the full class of rational solutions,
+including those with higher-order poles or additional translation
+orbits. It is an exact geometric support calculation, without a
+restriction to a chosen partial-fraction representation.
+
+The underlying finite cyclic summability criterion is classical
+additive Hilbert~90; Arreche and Babbitt recall this torsion case
+before developing their non-torsion theory
+\cite[Introduction]{AB}. The quadratic Green kernel for a cycle is
+also classical; see, for example, Ellis \cite[Section~3]{Ellis},
+with a different normalization of the Laplacian. The contribution
+here is the exact pole classification for \eqref{eq:kernel},
+obtained by combining its cyclic residue profile with the global
+residue theorem. We prove the necessary identities directly.
+
+\section{Cyclic inversion and the coordinate construction}
+
+\begin{lemma}[Cyclic second differences]\label{lem:cycle}
+Let $a_j$ be an $n$-periodic sequence over a field in which $n$ is
+invertible. If
+$a_{j+1}+a_{j-1}-2a_j=0$ for every $j$, then $a_j$ is constant.
+For
+\[
+ g_r=\frac{r(n-r)}{2n},\qquad 0\le r<n,
+\]
+extended periodically, one has
+\begin{equation}\label{eq:lg}
+ g_{r+1}+g_{r-1}-2g_r=\delta_{r,0}-\frac1n.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The first differences $a_{j+1}-a_j$ are constant. Their sum over
+one period is zero, so their common value is zero because $n$ is
+invertible. For $r\ne0$, substitution into the quadratic expression
+for $g_r$ gives $-1/n$, including the indices adjacent to the
+period boundary. At $r=0$, the left side is
+$2g_1=(n-1)/n$, proving \eqref{eq:lg}.
+\end{proof}
+
+\begin{lemma}[Kernel residues and trace]\label{lem:trace}
+The only poles of $f_Q\omega$ are simple poles at $O,Q,-Q$, with
+residues $1,-1/2,-1/2$, respectively. Moreover,
+\begin{equation}\label{eq:tracezero}
+ \Tr(f_Q):=\sum_{r=0}^{n-1}\tau^r f_Q=0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Since $Q$ is nonzero and belongs to an odd-order subgroup,
+$Q\ne-Q$ and $y(Q)\ne0$. At either point with abscissa $x(Q)$,
+$x-x(Q)$ is a local parameter and
+\[
+ f_Q\omega=-\frac{dx}{2(x-x(Q))},
+\]
+which gives residue $-1/2$. At $O$, take $t=-x/y$. The expansions
+$x=t^{-2}+O(t^2)$, $y=-t^{-3}+O(t)$ and
+$\omega=(1+O(t^4))\,dt$ give residue $1$. There are no other
+poles.
+
+All three poles lie in $\Gamma$. In the cyclic trace, each point
+of $\Gamma$ receives the sum of these residues, namely zero.
+Every summand has at most a simple pole, and $\omega$ is nowhere
+zero, so all poles cancel. Thus $\Tr(f_Q)$ is constant. The
+function $f_Q$ is odd under $P\mapsto-P$, and reindexing the
+cyclic sum shows that its trace is odd as well. Since the
+characteristic is not two, the constant is zero.
+\end{proof}
+
+Applying $L$ to \eqref{eq:green}, reindexing, and using
+\eqref{eq:lg} gives
+\[
+ LU_Q=f_Q-\frac1n\Tr(f_Q)=f_Q.
+\]
+Every translated summand has at most simple poles on $\Gamma$.
+Consequently $U_Q$ has the same property. The formula uses only
+$G,Q,n$ and the curve coefficients: the integer $q$ is not an
+input to this construction.
+
+\section{The triangular profile and the sharp minimum}
+
+\begin{lemma}[Residues of every solution]\label{lem:residues}
+For any solution of \eqref{eq:primitive}, its residues on
+$\Gamma$ have the form \eqref{eq:profile}. On every other
+translation orbit, the residue of $u\omega$ is constant along
+that orbit.
+\end{lemma}
+\begin{proof}
+Translation preserves $\omega$, so taking residues in
+\eqref{eq:primitive} gives
+\begin{equation}\label{eq:resrecurrence}
+ b_{j+1}+b_{j-1}-2b_j
+ =\delta_{j,0}-\tfrac12\delta_{j,q}-\tfrac12\delta_{j,-q}.
+\end{equation}
+The integer sequence in \eqref{eq:tent} satisfies
+\[
+ w_{j+1}+w_{j-1}-2w_j
+ =-2\delta_{j,0}+\delta_{j,q}+\delta_{j,-q}.
+\]
+This follows by taking second differences on the two linear sides
+of the triangle and at its peak and endpoints. The range
+$q<n/2$ keeps the two endpoints distinct. Thus $b_j+w_j/2$ has
+zero cyclic second difference, and Lemma~\ref{lem:cycle} makes
+it constant.
+
+On an orbit disjoint from $\Gamma$, the right side of the residue
+recurrence is zero. Every orbit under translation by $G$ has
+exactly $n$ points: if $P+[r]G=P$, then $[r]G=O$.
+Lemma~\ref{lem:cycle} therefore applies to each such orbit.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Existence and the profile have been proved. The sum of the
+triangular entries is the integer identity
+\begin{equation}\label{eq:tentsum}
+ \sum_{j=0}^{n-1}w_j=q+2\sum_{a=1}^{q-1}a=q^2.
+\end{equation}
+Hence the sum of the residues of any solution on $\Gamma$ is
+\begin{equation}\label{eq:orbitsum}
+ \sum_{j=0}^{n-1}b_j=nc-\frac{q^2}{2}.
+\end{equation}
+
+First suppose $c\ne q^2/(2n)$. The right side of
+\eqref{eq:orbitsum} is nonzero. The global residue theorem on
+the smooth projective curve $E_{\barK}$ forces a nonzero residue
+outside $\Gamma$. By Lemma~\ref{lem:residues}, that residue is
+constant on an entire $n$-point orbit. Thus $u$ has at least $n$
+distinct geometric poles. This argument permits poles of any
+order; a nonzero residue always forces a pole.
+
+Now suppose $c=q^2/(2n)$. Formula \eqref{eq:profile} forces
+nonzero residues at exactly $n-z$ points of $\Gamma$. Therefore
+$s(u)\ge n-z$ in this case as well. Since $z\ge0$, both cases
+prove the lower bound in \eqref{eq:minimum} for every solution.
+
+The solution $U_Q$ has at most simple poles, all on $\Gamma$.
+Its residues have the form \eqref{eq:profile}, and the global
+residue theorem fixes its constant to be $q^2/(2n)$ by
+\eqref{eq:orbitsum}. A possible simple pole is removable exactly
+when its residue against the nowhere-vanishing differential
+$\omega$ is zero. Consequently $U_Q$ has exactly $n-z$ poles,
+all simple. This proves attainment over $k$, and proves the same
+minimum for polar degree because $\deg(u)_\infty\ge s(u)$ for
+every $u$.
+
+Finally, $q^2/n$ is nonzero in $\F_p$. Since $q<p$, the values
+$1,\ldots,q$ are distinct in that field. In the triangular
+sequence, the value $q$ occurs once, each value
+$1,\ldots,q-1$ occurs twice, and all other entries are zero.
+This proves \eqref{eq:cases} and completes the proof.
+\end{proof}
+
+\begin{remark}
+The hypotheses on characteristic have separate roles. The
+invertibility of $n$ eliminates nonconstant periodic solutions
+of the homogeneous residue recurrence. The bound $q<p$ prevents
+the triangular levels from colliding after reduction and ensures
+that $q^2$ is nonzero. The conclusions above are not asserted
+after either hypothesis is removed.
+\end{remark}
+
+\section{What two residues determine}
+
+Put $m=(n-1)/2$. The peak and the opposite cyclic position satisfy
+$w_0=q$ and $w_m=0$. Thus the additive constant in the residue
+profile can be removed with two fixed locations.
+
+\begin{corollary}[Absolute index from two residues]\label{cor:readout}
+Assume $m<p$. For every nonzero $Q\in\langle G\rangle$, write
+$Q=\pm[q]G$ with $1\le q\le m$. If $u$ is any rational solution
+of \eqref{eq:primitive}, then
+\begin{equation}\label{eq:readout}
+ q=2\bigl(\Res_{[m]G}(u\omega)-\Res_O(u\omega)\bigr)
+ \quad\text{in }\F_p.
+\end{equation}
+The right side determines the integer $q$ uniquely in
+$\{1,\ldots,m\}$. Comparing $[q]G$ with $Q$ determines the sign.
+\end{corollary}
+\begin{proof}
+Substitution into \eqref{eq:profile} gives
+$b_m=c$ and $b_0=c-q/2$. Since $m<p$, distinct integers in the
+stated range have distinct images in $\F_p$. The points $[q]G$
+and $-[q]G$ are distinct because $n$ is odd and $q\ne0$.
+\end{proof}
+
+The result applies even if $u$ has additional pole orbits or
+higher-order poles. Computing the two residues is part of the
+required algorithm. An arbitrary circuit for a rational function
+does not, without further analysis of cancellations and local
+precision, supply inexpensive residue extraction.
+
+There is also an interval-specific combination. For $1\le H\le m$,
+with subscripts taken modulo $n$, set
+\[
+ J_H(Q)=H b_{H+1}-(H+1)b_H+b_0.
+\]
+The same profile gives
+\begin{equation}\label{eq:interval}
+ J_H(\pm[q]G)=
+ \begin{cases}
+ -q/2,&1\le q\le H,\\
+ 0,&H<q\le m.
+ \end{cases}
+\end{equation}
+Indeed, for $q\le H$ the entries $w_H,w_{H+1}$ vanish; for
+$q>H$ they are $q-H,q-H-1$, which cancel the term $w_0=q$ in
+the displayed combination. When $H=m$, the index $H+1$ is
+$-m$ modulo $n$ and its triangular value is again zero.
+The origin can be recognized separately and assigned index zero.
+
+\section{Endpoint summation and its construction cost}
+
+For any rational function $u$ and any positive integer $H$, an
+elementary weighted telescoping identity is
+\begin{equation}\label{eq:telescope}
+ \sum_{r=1}^{H}r\,(Lu)(P+[r]G)
+ =H u(P+[H+1]G)-(H+1)u(P+[H]G)+u(P).
+\end{equation}
+Expanding the left side cancels every interior coefficient and
+leaves the three displayed endpoint coefficients. This identity
+is an equality of rational functions, so it remains valid at
+poles as an equality of Laurent expansions.
+
+If the function $u$ is already supplied with a bounded-cost
+evaluator, the two nontrivial endpoint translations take
+$O(\log H)$ group operations by binary scalar multiplication.
+For example, $u(P)=x(P-T)$ for a fixed point $T$ gives such an
+endpoint construction on regular charts. This is the classical
+telescoping mechanism and is not an assertion that the specific
+kernel \eqref{eq:kernel} has an inexpensive second primitive.
+
+For that kernel, \eqref{eq:green} gives a concrete but larger
+construction. Its $n$ public coefficients can be generated with
+constant storage: $g_0=0$ and
+\[
+ g_{r+1}-g_r=\frac{n-2r-1}{2n}.
+\]
+The translates $P+[r]G$ can likewise be streamed. At a point
+where all summands are regular, direct evaluation therefore uses
+$O(n)$ translations, $O(n)$ field additions and multiplications,
+and at most $O(n)$ field inversions. It retains a constant number of field elements
+and points, in addition to an $O(\log n)$-bit counter. The direct
+loop processes $n$ terms; it provides no sublinear bound in $n$.
+For a finite field, inversion and point arithmetic must also be
+converted to the chosen bit-operation cost model.
+
+If an explicit rational expression is emitted, its $n$ summands
+and their construction must be counted. If instead a local value
+is required at a pole, the corresponding Laurent coefficient
+must be computed. For the translated simple-pole summands in
+\eqref{eq:green}, the residues can be obtained from their known
+local principal parts while traversing the orbit, again with
+$O(n)$ work and constant streaming storage. In particular, at a
+fixed point $P=[j]G$ the residue contribution of the $r$th
+summand is $g_r$, $-g_r/2$, or zero according as
+$P+[r]G$ is $O$, one of $Q,-Q$, or neither. This description uses
+point comparisons and does not assume the unknown index $q$.
+
+Corollary~\ref{cor:readout} thus separates two tasks: constructing
+a suitable primitive from point input, and extracting its two
+residues. An improvement must bound both tasks, as well as
+preparation, representation conversion, and the final
+$O(\log n)$ group work for sign verification. The pole minimum
+does not itself bound the size of an unrestricted arithmetic
+circuit.
+
+\section{Invariant pole carriers do not supply the residue profile}
+
+One elementary example explains the last distinction. Suppose
+$k=\F_p$ and let $\pi:E\to E$ be Frobenius. The homomorphism
+$\phi=\pi-[1]$ is separable, with kernel $E(\F_p)$. For every
+$R\in E(\F_p)$ and every formal point $T$ at $O$,
+\begin{equation}\label{eq:frobenius}
+ \phi(R+T)=\phi(T).
+\end{equation}
+Thus all local expressions pulled back solely through $\phi$
+are identical at rational anchors when the local parameters are
+transported by translation. The rational map can have a large
+kernel, while exponentiation and the group law evaluate it on
+regular charts with $O(\log p)$ field operations.
+
+More concretely, with $t=-x/y$, the local expansion is
+$t(\phi(T))=-t(T)+O(t(T)^p)$. The rational function
+\[
+ C(P)=\frac{1}{t(\phi(P))}
+\]
+has residue $-1$ against $\omega$ at each rational kernel point
+and is invariant under translation by any such point. It may
+also have poles outside this kernel. Its residues on $\Gamma$
+are constant, so it cannot by itself have the profile
+\eqref{eq:profile}. If $R_Q$ is regular on $\Gamma$, then a
+product $R_Q C$ has residue $-R_Q([j]G)$ there. To be a second
+primitive, this product would necessarily satisfy
+\[
+ -R_Q([j]G)=c-\frac{w_j}{2}.
+\]
+The nonconstant coefficient is additional information that the
+invariant carrier does not provide. This observation excludes
+only constructions depending on those invariant pullbacks alone;
+it makes no claim about arbitrary coordinate formulas.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+
+\bibitem{AB}
+C.~E.~Arreche and M.~W.~Babbitt,
+\emph{Panorbital residues and elliptic summability},
+\href{https://arxiv.org/abs/2508.18247}{arXiv:2508.18247}.
+
+\bibitem{Ellis}
+R.~B.~Ellis,
+\emph{Discrete Green's functions for products of regular graphs},
+\href{https://arxiv.org/abs/math/0309080}{arXiv:math/0309080}.
+
+\end{thebibliography}
+\endgroup
+\end{document}
