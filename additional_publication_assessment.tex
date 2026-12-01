@@ -1,0 +1,356 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,booktabs,array}
+\usepackage[margin=25mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cO}{\mathcal O}
+\title{Additional publication assessment\\and mathematical scope corrections}
+\author{\texttt{mrfrost001@protonmail.com}\and ChatGPT}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The supplied archive adds a substantial collection of Markdown research
+records to previously reviewed TEX sources. The incremental review selects
+\textbf{no additional research manuscript or standalone technical note}
+beyond the 24 texts already delivered. The new files chiefly supply
+historical versions, conditional reader constructions, computational
+reports, resource catalogues and restatements of earlier material.
+Several broad claims in the historical summaries require correction.
+This document records the selection decision, its actual review scope,
+and the most consequential corrections. It is an editorial assessment,
+not a claim of a new discrete logarithm algorithm or a new impossibility
+theorem.
+\end{abstract}
+
+\section{Inventory and limits of the review}
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Measure & Count\\
+\midrule
+Files in the supplied archive & 12,996\\
+Markdown files & 12,184\\
+TEX files & 812\\
+Distinct file contents & 9,452\\
+Repeated copies beyond the first copy & 3,544\\
+Distinct TEX contents already reviewed & 555\\
+Additional distinct Markdown contents & 8,897\\
+Previously delivered publication texts used as baseline & 24\\
+Additional manuscripts selected in this review & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Every archive member was read for integrity and content identification.
+All 555 distinct TEX payloads match earlier source contents exactly.
+The 8,897 additional Markdown contents underwent a complete automated
+text and duplicate screen, followed by subject reviews of mathematical
+claims, representative templates, version differences and important
+source passages. Geometry, reader constructions and complexity material
+were reviewed separately; large compendia were checked against their
+source narratives and the earlier manuscripts.
+
+The review is \emph{not} a line-by-line proof verification of all 8,897
+Markdown texts. Full-byte screening, catalogue inspection, excerpt reading
+and complete reading of selected source notes are different kinds of
+coverage and were recorded separately. An equation extracted into an
+atlas is not, by itself, a theorem with verified hypotheses and proof.
+No historical program was executed, and no new curve experiment, fitted
+model, native reader query or cryptanalytic benchmark was performed.
+Reported experimental figures remain inherited claims unless accompanied
+by independently checked evidence.
+
+\newpage
+\section{Disposition of the main candidate families}
+
+\paragraph{M19, local clocks and gauge transport.}
+The reviewed notes contain useful descriptions of affine clocks,
+candidate domains, anchoring and transport. A relation of the form
+\(z_C(P)=a_C r(P)+\delta_C\) is conditional on the existence and public
+evaluation of the specified coordinate and its consistent parameters.
+Solving the resulting equations does not supply that coordinate.
+Some historical success labels are contradicted by later reports of
+missed true residues or failure on fresh inputs. This material overlaps
+the earlier reader-contract and canonical-reader correction texts;
+no additional universally correct evaluator or independent theorem was
+established by the passages reviewed here.
+
+\paragraph{XFD49, carries, CRT and digit descent.}
+The arithmetic connecting exact residues, carries and a final scalar
+is useful. Its correctness does not establish that the required residues
+can be obtained from an arbitrary public point. A list containing the
+truth must remain certified through every intersection and every level.
+A final check \([\widehat k]G=Q\) can reject a wrong candidate; it cannot
+restore a true candidate discarded earlier. Conditional reconstruction,
+finite tables and bounds on the number of remaining hypotheses do not
+constitute an additional reader construction. The earlier texts already
+cover the relevant contracts and canonical-wrap corrections.
+
+\paragraph{Stars, pole constraints and affine gain graphs.}
+The core elimination step is ordinary exact linear algebra. Over a
+field, if the rows of \(L\) form a basis of the left nullspace of \(A\),
+then
+\[
+ A\delta+C\gamma=s\text{ is solvable in }\delta
+ \quad\Longleftrightarrow\quad LC\gamma=Ls.
+\]
+Indeed, \(\ker L=\operatorname{im}A\) by inclusion and dimension.
+This is a valuable compatibility test for the chosen equations, but it
+does not prove that the columns of \(C\), the labels of the edges or the
+target interpretation are correct on every point. Affine cycle
+constraints are also instances of established gain-graph ideas
+\cite{zaslavsky}. The archive's finite rank and fit reports do not
+replace a complete geometric construction and a proof of its scope.
+
+\paragraph{Flynn, Kummer, theta and section defects.}
+The Kummer addition machinery and its biquadratic forms have classical
+antecedents in Flynn's work \cite{flynn}. The official theta-library
+documentation likewise describes projective and affine arithmetic,
+including the unordered pair obtained by addition on a Kummer quotient
+\cite{thetav}. Applying these formulas, or defining cross-minors to
+measure a defect, is not alone an additional theorem. A proposed
+non-homomorphic section still needs a proved relation between its defect
+and the desired canonical scalar digit. No such additional complete
+result was selected from the reviewed material.
+
+\paragraph{Complexity, rank and finite obstructions.}
+An exact inconsistency certificate can exclude every candidate in a
+precisely fixed linear family. A sampled null result has a narrower
+statistical meaning. Neither warrants a conclusion about all public
+functions of a point. The additional passages reviewed here consist of
+elementary or conditional reductions, finite reports, and material
+already represented in the earlier operator and reader papers. They
+do not establish a new unrestricted lower bound.
+
+\section{Corrections needed before reusing historical statements}
+
+The following arguments are included because they affect the validity
+of prospective manuscripts. They are elementary checks and scope
+repairs, not claims of mathematical novelty. The archive itself contains
+later corrections to several of the earlier assertions; those
+corrections must be reconciled with the older summaries.
+
+\subsection{Information in a point is different from efficient extraction}
+
+Let \(G\) have order \(n\), let \(K\) take values in
+\(\{0,\ldots,n-1\}\), and put \(Q=[K]G\). The map from the canonical
+scalar to its group element is a bijection. Consequently, for any
+deterministic digit \(D=d(K)\),
+\[
+ H(D\mid Q)=0,\qquad I(Q;D)=H(D).
+\]
+This follows directly from conditional entropy and the mutual-information
+identity \cite{shannon}: conditioning on \(Q\) fixes \(K\), hence fixes
+\(D\). If \(D\) is nonconstant under the chosen distribution, this
+mutual information is positive.
+
+For a selected feature \(F(Q)\), the data-processing inequality gives
+\(I(F(Q);D)\leq I(Q;D)\), not \(I(F(Q);D)=0\) for every possible
+feature. A null result for a measured family of features may be valuable
+evidence about that family. It cannot be promoted to zero information
+in the complete public point. Computational difficulty does not alter
+these information-theoretic equalities.
+
+\subsection{Coprimality obstructs homomorphisms, not arbitrary readers}
+
+If \(\gcd(n,M)=1\), every group homomorphism
+\(f:\Z/n\Z\to\Z/M\Z\) is zero: writing \(a=f(1)\), one has
+\(na=0\), and multiplication by \(n\) is invertible modulo \(M\).
+Likewise, a globally constant increment
+\(f(P+G)-f(P)=a\) must satisfy \(na=0\) after one complete orbit.
+
+The canonical function
+\[
+ U_M([k]G)=k\bmod M,\qquad 0\leq k<n,
+\]
+nevertheless exists as a well-defined set function. Its increment has
+a wrap correction. Exhaustive enumeration gives a finite public
+evaluation procedure, although not an efficient one for a large group.
+Thus statements forbidding \emph{all} public readers by coprimality are
+false. An efficient reader requires a separate construction and cost
+analysis.
+
+Shoup's lower bound concerns generic algorithms and their specified
+access model \cite{shoup}. It is not a lower bound for every algorithm
+using the coordinate representation of a particular curve. Similarly,
+the Pila--Wilkie theorem concerns rational-point counts on definable
+real sets \cite{pilawilkie}; citing it does not supply an unconditional
+nonexistence theorem for arbitrary finite-group readers. The necessary
+reduction and hypotheses would have to be proved.
+
+\subsection{Canonical wraps and the identity point must be included}
+
+For integers \(a,b\), write
+\(ak+b=k'+nw\), where \(0\leq k'<n\) and
+\(w=\lfloor(ak+b)/n\rfloor\). The exact identity is
+\[
+ U_M([a]P+[b]G)
+ \equiv a\,U_M(P)+b-nw\pmod M,
+ \qquad P=[k]G.
+\]
+Dropping \(nw\) is justified only under an explicit condition making it
+zero modulo \(M\). A scalar action on auxiliary torsion does not replace
+this canonical representative calculation.
+
+In particular,
+\[
+ U_M(-P)=
+ \begin{cases}
+ n-U_M(P)\pmod M,&P\ne\cO,\\
+ 0,&P=\cO.
+ \end{cases}
+\]
+Equivalently, on the whole group,
+\(U_M(-P)+U_M(P)\equiv n(1-\mathbf1_{P=\cO})\pmod M\).
+When 2 is invertible, a reflection-odd coordinate has value zero at
+\(\cO\). It therefore cannot equal
+\(a(U_M(P)-n/2)\) on the whole group if \(an\ne0\pmod M\).
+The remedy is a correctly stated exceptional branch or domain
+restriction. An identity valid away from \(\cO\) must not be used as a
+global anchor law.
+
+\subsection{An unanchored affine component need not have a free gauge}
+
+Over a field, compose edge equations \(\delta_j=A_e\delta_i+E_e\),
+with nonzero gains \(A_e\), around a cycle. The result is
+\[
+ (1-A)\delta_i=E.
+\]
+If \(A\ne1\), the cycle fixes \(\delta_i=E/(1-A)\).
+If \(A=1\), consistency requires \(E=0\); that cycle then leaves the
+gauge free. For a connected, consistent component with all cycle gains
+equal to one, choosing one vertex value propagates all other values,
+leaving one free field parameter unless an anchor fixes it. Multiple
+cycle constraints must still agree. Over a ring such as \(\Z/49\Z\),
+\(A\ne1\) alone is insufficient: \(1-A\) must be a unit for a unique
+solution by division. This distinction matters when transferring M19
+arguments to other moduli.
+
+\subsection{Prime-cycle arguments do not apply to every cyclic action}
+
+For a cycle of prime length \(n\), suppose
+\(z(P+G)=T(z(P))\) for one fixed deterministic map \(T\).
+A collision at two different positions propagates to all translates;
+the nonzero difference between those positions generates \(\Z/n\Z\).
+Hence \(z\) is constant or injective.
+
+For a multiplicative action \(k\mapsto\mu k\) with \(\mu\) primitive
+modulo a prime \(n>3\), the nonzero orbit instead has length
+\(n-1\). There is a nonconstant two-state factor:
+\[
+ z([k]G)=\left(\frac{k}{n}\right),\qquad
+ z([\mu]P)=-z(P),\qquad k\ne0.
+\]
+Here the symbol is the quadratic character modulo \(n\), and a primitive
+element is a nonsquare. This is an abstract counterexample to the
+misapplied prime-cycle argument; it does not assert an efficient
+evaluation algorithm from \(P\).
+
+\subsection{Geometric and field claims need separate consistency checks}
+
+Four simple checks expose additional problems in historical summaries.
+
+First, in a common algebraic closure,
+\(\F_{p^a}\subseteq\F_{p^b}\) if and only if \(a\mid b\).
+A chain containing \(\F_{p^2}\subseteq\F_{p^3}\), or
+\(\F_{p^{12}}\subseteq\F_{p^{42}}\), cannot be a tower of finite-field
+inclusions. Embeddings into a suitable common extension must be stated
+instead.
+
+Second, suppose an ordinary \(j=0\) elliptic curve in characteristic
+different from 2 and 3 has geometric endomorphism ring \(\Z[\omega]\),
+and its cubic automorphism \((x,y)\mapsto(\beta x,y)\) is defined over
+\(\F_p\). Then
+\[
+ \Z[\omega]\subseteq\operatorname{End}_{\F_p}(E)
+ \subseteq\operatorname{End}_{\overline{\F}_p}(E)=\Z[\omega].
+\]
+Both inclusions force equality. Identifying the rational endomorphism
+ring with a proper order \(\Z[\pi]\) generated by Frobenius is therefore
+incompatible with these hypotheses.
+
+Third, multiplication by 2 on a positive-dimensional abelian variety
+in odd characteristic is not automatically injective: its geometric
+kernel contains the nontrivial two-torsion. Doubling a section preserves
+its information only after injectivity on the actual image, or an
+equivalent restricted-domain statement, has been proved. Invertibility
+of 2 in the base field is a different assertion.
+
+Fourth, a claimed universal degree dichotomy for
+\(\Q(\zeta_3,\sqrt[3]{7b},\sqrt{7b})\) needs exceptions. With
+\(b=7^5\), both radicals are rational because \(7b=7^6\), so the
+degree is 2, not 6. With \(b=49\), the cube root is rational and the
+field is \(\Q(\zeta_3,\sqrt7)\), of degree 4, not 12. These fixed
+substitutions already refute the unrestricted assertion. They do not
+replace a theorem identifying the actual splitting field of a Jacobian.
+
+\section{What remains useful, and what is missing}
+
+The useful outcome of this attachment is a better evidence trail and a
+list of corrections to apply before reusing old reader claims. The
+conditional carry identities, exact linear consistency tests,
+representation contracts and finite-family counterexamples can support
+the existing manuscripts when their hypotheses and provenance are
+retained. They are not repackaged here as new papers.
+
+For the specific additional candidates considered, the remaining gap is
+one or more of the following: a completely specified public evaluator;
+a proof valid on its stated domain, including poles, wraps and the
+identity point; certified preservation of the true residue through the
+full procedure; an end-to-end cost bound including preparation and
+extraction; or independently reproducible evidence for an empirical
+claim. A negative result can be publishable if it rigorously excludes an
+interesting, precisely defined class. It need not improve on Shor's
+algorithm. No additional candidate in this review met the requested
+combination of new or independent importance, sufficient evidence and
+limited overlap with the 24 earlier texts.
+
+This is an incremental selection decision. It does not certify that
+every assertion in the historical archive is correct, establish
+exhaustive worldwide priority, or guarantee journal acceptance. The
+earlier publication selections remain separate and are not reassessed
+or withdrawn by this report.
+
+\begin{thebibliography}{9}
+\bibitem{flynn}
+E.~V. Flynn, \emph{The group law on the Jacobian of a curve of genus 2},
+J. reine angew. Math. \textbf{439} (1993), 45--69.
+\url{https://people.maths.ox.ac.uk/flynn/arts/art5.pdf}.
+
+\bibitem{thetav}
+The thetAV project, \emph{Setting: arithmetic with theta coordinates},
+official mathematical documentation.
+\url{https://thetav.readthedocs.io/en/latest/math/arithmetic.html}.
+
+\bibitem{zaslavsky}
+T. Zaslavsky, \emph{Biased graphs. I. Bias, balance, and gains},
+J. Combin. Theory Ser. B \textbf{47} (1989), 32--52.
+\url{https://doi.org/10.1016/0095-8956(89)90063-4}.
+
+\bibitem{shannon}
+C.~E. Shannon, \emph{A mathematical theory of communication},
+Bell System Technical Journal \textbf{27} (1948), 379--423, 623--656.
+\url{https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf}.
+
+\bibitem{shoup}
+V. Shoup, \emph{Lower bounds for discrete logarithms and related problems},
+EUROCRYPT 1997, 256--266; revised author version.
+\url{https://www.shoup.net/papers/dlbounds1.pdf}.
+
+\bibitem{pilawilkie}
+J. Pila and A.~J. Wilkie, \emph{The rational points of a definable set},
+Duke Math. J. \textbf{133} (2006), 591--616.
+\url{https://doi.org/10.1215/S0012-7094-06-13336-7}.
+\end{thebibliography}
+\end{document}
