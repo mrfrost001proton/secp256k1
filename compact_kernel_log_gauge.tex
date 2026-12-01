@@ -1,0 +1,516 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\hypersetup{pdftitle={},pdfauthor={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\urlstyle{same}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\Fpc}{\mathbb F_{p^3}}
+\newcommand{\Ga}{\mathbb G_a}
+\newcommand{\divisor}{\operatorname{div}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\ord}{\operatorname{ord}}
+
+\title{A Compact Kernel-Logarithmic Gauge\protect\\
+for an Elliptic Translation Cocycle}
+\author{\texttt{mrfrost001@protonmail.com}\and ChatGPT}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+On a $j=0$ elliptic curve over a prime field with odd prime group order
+$n\ne p$, we give an explicit rational gauge for the translation cocycle
+$-y(G)/(2y(P)y(P+G))$. The gauge is a weighted sum of three logarithmic
+derivatives of the full rational-kernel polynomial, shifted by the
+nonzero points of order two. A residue calculation proves the gauge
+equation, descent to the prime field, and the exact pole count of this
+chosen function. Under a supplied exact identity
+$\pi-1=[A]+[B]\phi$, with $|A|,|B|<n$, the classical additive extension
+of the elliptic curve evaluates the required kernel logarithms through
+two scalar chains and one addition. We prove that every denominator is
+nonzero at every nonidentity rational input after the two-torsion shift.
+The origin is handled separately by the exact value zero. Including
+arithmetic in a fixed cubic field, preparation of the coefficients,
+and final inversion, the resulting evaluation has logarithmic field
+cost. The construction is an explicit specialization of classical zeta
+and kernel-function methods; it supplies neither a minimum-pole gauge
+claim nor an inversion algorithm for the unknown scalar of an input
+point.
+\end{abstract}
+
+\section{Hypotheses and the function to be evaluated}
+
+Let $p>3$ be prime, let $b\in\Fp^\times$, and consider
+\begin{equation}\label{eq:curve}
+ E/\Fp:\quad y^2=x^3+b.
+\end{equation}
+Assume
+\begin{equation}\label{eq:order}
+ \Gamma=E(\Fp)=\langle G\rangle,\qquad
+ n=\#E(\Fp)\text{ is an odd prime},\qquad n\ne p.
+\end{equation}
+Write $G=(g,d)$; then $d\ne0$. Let $\pi$ be the $p$-power Frobenius and
+put $\alpha=\pi-1$. This is a separable isogeny of degree $n$ and kernel
+$\Gamma$. Its differential is $-1$; the kernel and degree facts follow
+also from the usual proof of the point-counting formula
+\cite[Theorem 7.3]{Sutherland}.
+
+Fix $\zeta\in\Fp$ with $\zeta^2+\zeta+1=0$, and put
+$\phi(x,y)=(\zeta x,y)$. For the evaluation theorem we require the exact
+endomorphism identity
+\begin{equation}\label{eq:cm}
+ \alpha=[A]+[B]\phi,\qquad A,B\in\mathbb Z,
+ \qquad |A|,|B|<n.
+\end{equation}
+The identity in \eqref{eq:cm}, including the choice of $\zeta$, is
+supplied mathematical data. Its verification and the certification of
+\eqref{eq:order} are outside the evaluation algorithm. A numerical
+norm equality alone is not a substitute for this endomorphism identity.
+The rational gauge formula and its residue proof do not require
+\eqref{eq:cm}; that hypothesis supplies the short evaluator.
+
+Use the invariant differential and its dual vector field
+\begin{equation}\label{eq:invariant}
+ \omega=\frac{dx}{2y},\qquad
+ V=2y\frac{\partial}{\partial x}+3x^2\frac{\partial}{\partial y}.
+\end{equation}
+The differential is regular and nowhere zero. Write $\tau f(P)=f(P+G)$
+and define the rational function
+\begin{equation}\label{eq:kappa}
+ \kappa(P)=-\frac{d}{2y(P)y(P+G)}.
+\end{equation}
+Its regular values at $O$ and $-G$ are zero.
+
+Let $\mathcal T=E[2]\setminus\{O\}$. If $T=(a_T,0)\in\mathcal T$, put
+\begin{equation}\label{eq:weights}
+ r_T=\frac{(g-a_T)^2}{18a_T^4}.
+\end{equation}
+The field elements $a_T$ and $g-a_T$ are nonzero: $b\ne0$, and equality
+$g=a_T$ would force $d=0$. Define the monic kernel polynomial
+\begin{equation}\label{eq:kernel}
+ K(X)=\prod_{j=1}^{(n-1)/2}(X-x([j]G)),
+ \qquad \lambda(P)=\frac{V(K(x(P)))}{K(x(P))}.
+\end{equation}
+The product specifies the function; it is not expanded by the evaluator.
+Our gauge is
+\begin{equation}\label{eq:gamma}
+ \boxed{\displaystyle
+ \gamma(P)=\frac1n\sum_{T\in\mathcal T}r_T\lambda(P-T).}
+\end{equation}
+Integers in field formulas are reduced modulo $p$; division by $n$ is
+valid by \eqref{eq:order}.
+
+The classical background is explicit. Voloch gives the characteristic-$p$
+zeta addition formula and the associated universal vectorial extension
+\cite[Proposition 2 and Section 4]{Voloch}. Kernel functions and their
+normalizations for isogenies belong to the division-function theory
+reviewed and extended by Stange \cite[Sections 1--3]{Stange}. The
+contribution here is the specified three-shift gauge together with a
+complete denominator and cost analysis on its rational input set.
+
+\section{Residues, descent, and the gauge equation}
+
+\begin{lemma}\label{lem:kappares}
+The only poles of $\kappa\omega$ are simple poles at $T$ and $T-G$,
+for $T\in\mathcal T$, with residues
+\begin{equation}\label{eq:kappares}
+ \res_T(\kappa\omega)=r_T,
+ \qquad \res_{T-G}(\kappa\omega)=-r_T.
+\end{equation}
+These six points are distinct.
+\end{lemma}
+
+\begin{proof}
+The two-torsion addition formulas on \eqref{eq:curve} are
+\begin{equation}\label{eq:twotranslate}
+ x(P+T)=a_T+\frac{3a_T^2}{x(P)-a_T},\qquad
+ y(P+T)=-\frac{3a_T^2y(P)}{(x(P)-a_T)^2}.
+\end{equation}
+They follow by inserting the chord slope $y(P)/(x(P)-a_T)$ in the
+Weierstrass addition law and using $a_T^3=-b$.
+Choose a local parameter $u$ at $T$ whose tangent is normalized by
+$\omega$. Then
+$y(P)=3a_T^2u+O(u^2)$ and
+$y(T+G)=-3a_T^2d/(g-a_T)^2$. Substitution in
+\eqref{eq:kappa} gives the first residue in \eqref{eq:kappares}.
+At $T-G$, use the translated parameter and
+$y(T-G)=-y(T+G)$ to obtain the negative residue.
+All these residues are nonzero. The only other potential exceptions
+are $O,-G$, where the poles of an ordinate appear in the denominator
+and give zeros of $\kappa$ instead. Finally
+$\Gamma\cap E[2]=\{O\}$, so neither the three two-torsion tags nor
+their two indicated translates can coincide.
+\end{proof}
+
+\begin{theorem}[Explicit rational gauge]\label{thm:gauge}
+The function $\gamma$ in \eqref{eq:gamma} belongs to $\Fp(E)$, is odd
+under negation, and is regular at every point of $\Gamma$. It satisfies
+\begin{equation}\label{eq:gauge}
+ \gamma(P+G)-\gamma(P)=\kappa(P)-c,
+ \qquad c=-\gamma(G)\in\Fp,
+ \qquad \gamma(O)=0.
+\end{equation}
+In particular,
+\begin{equation}\label{eq:trace}
+ \sum_{j=0}^{n-1}\kappa(P+jG)=nc
+\end{equation}
+as an identity of rational functions.
+\end{theorem}
+
+\begin{proof}
+The divisor of the kernel function is
+\begin{equation}\label{eq:kerneldiv}
+ \divisor(K(x(P)))=
+ \sum_{R\in\Gamma\setminus\{O\}}[R]-(n-1)[O].
+\end{equation}
+Thus $\lambda\omega=d\log K(x(P))$ has simple principal parts with
+residue $1$ at every nonzero $R\in\Gamma$, and residue $1-n$ at $O$;
+a zero residue here removes that pole. For
+$\ell_T(P)=\lambda(P-T)$, translation gives residues $1$ at
+$T+R$ with $R\ne O$, and $1-n$ at $T$. Consequently
+\begin{equation}\label{eq:deltalambda}
+ \res_T((\tau\ell_T-\ell_T)\omega)=n,
+ \qquad
+ \res_{T-G}((\tau\ell_T-\ell_T)\omega)=-n,
+\end{equation}
+and all its other residues vanish. These differentials have only
+simple poles. Lemma~\ref{lem:kappares} and the weights
+\eqref{eq:gamma} show that
+$(\tau\gamma-\gamma-\kappa)\omega$ has no poles. Since $\omega$ is
+nowhere zero, its coefficient is a constant, say $-c$.
+
+Frobenius permutes $\mathcal T$ and its weights, while $K\in\Fp[X]$;
+therefore $\gamma$ descends to $\Fp(E)$. The kernel function is even
+and its invariant derivative is odd. Since $T=-T$, each shifted
+$\ell_T$ is odd, and so is $\gamma$.
+Every coset $T+\Gamma$ is disjoint from $\Gamma$, proving regularity
+there. At $P=O$, the argument $-T=T$ is finite, $K(x(T))\ne0$, and
+\[
+ \lambda(T)=\frac{2y(T)K'(a_T)}{K(a_T)}=0.
+\]
+It follows that $\gamma(O)=0$. Evaluating the constant difference at
+$O$, where $\kappa(O)=0$, yields $c=-\gamma(G)$. Finally, summing
+\eqref{eq:gauge} over a complete orbit telescopes and gives
+\eqref{eq:trace}.
+\end{proof}
+
+\begin{proposition}[Pole count of the chosen gauge]\label{prop:poles}
+For each $T\in\mathcal T$, the residues of $\gamma\omega$ on
+$T+\Gamma$ are
+\begin{equation}\label{eq:gammarestable}
+ \frac{r_T}{n}\quad\text{at }T+R\ (R\ne O),
+ \qquad \frac{(1-n)r_T}{n}\quad\text{at }T.
+\end{equation}
+There are no other poles. Hence the number of geometric poles, all
+simple, is $3n$ if $n\ne1$ in the ground field, and $3(n-1)$ if
+$n=1$ in the ground field.
+\end{proposition}
+
+\begin{proof}
+The three cosets $T+\Gamma$ are disjoint, so no pole can cancel between
+different summands of \eqref{eq:gamma}. Formula
+\eqref{eq:gammarestable} follows from \eqref{eq:kerneldiv}.
+Every $r_T/n$ is nonzero, and the coefficient at the distinguished
+point vanishes exactly when $n=1$ in the field.
+\end{proof}
+
+This residue count describes the chosen gauge and does not assert
+minimality among solutions of \eqref{eq:gauge}. In the prime-order
+point-count setting \eqref{eq:order}, the exceptional field equality
+$n=1$ cannot occur: Hasse's bound gives $1<n<2p+1$, so it would force
+$n=p+1$, which is even. The exceptional count is included to make the
+residue formula, and its behavior in characteristic $p$, explicit.
+
+\section{The classical extension and the full-kernel logarithm}
+
+For ordinary affine points define the symmetric chord cocycle
+\begin{equation}\label{eq:C}
+ C(P,Q)=\frac{y(P)-y(Q)}{x(P)-x(Q)}.
+\end{equation}
+At $P=Q$ with $y(P)\ne0$, its tangent value is
+$3x(P)^2/(2y(P))$. The classical additive extension has rational chart
+\begin{equation}\label{eq:extension}
+ (P,z)+(Q,w)=(P+Q,z+w+C(P,Q)),
+ \qquad 0\longrightarrow\Ga\longrightarrow E^\natural
+                   \longrightarrow E\longrightarrow0.
+\end{equation}
+Here $z$ is a fibre coordinate, not a global rational zeta function on
+$E$. The chart is completed at the origin using the principal part
+$1/t$, where $t=-x/y$ and $\omega=(1+O(t))dt$; equivalently
+$z-1/t$ is a regular fibre coordinate there. This fixes the
+normalization. Inversion is $(P,z)\mapsto(-P,-z)$.
+The addition formula and extension are classical
+\cite[Proposition 2 and Section 4]{Voloch}. The local sign can also be
+read directly from $C(P,Q)=-1/t(P)+O(t(P))$ as $P\to O$.
+
+Multiplication and the automorphism $\phi$ lift in this chart as
+\begin{align}
+ [m](P,z)&=([m]P,mz+c_m(P)),\label{eq:cmult}\\
+ \widetilde\phi(P,z)&=(\phi P,\zeta^2z).\label{eq:philift}
+\end{align}
+For positive indices the corrections obey
+\begin{equation}\label{eq:recurrence}
+ c_1=0,\qquad
+ c_{r+s}(P)=c_r(P)+c_s(P)+C([r]P,[s]P),
+ \qquad c_{-m}=-c_m.
+\end{equation}
+These are rational identities; a particular chart must be checked
+before their evaluation. Formula \eqref{eq:philift} follows because
+$C(\phi P,\phi Q)=\zeta^2 C(P,Q)$.
+
+Using the expression \eqref{eq:cm} to lift $\alpha$, write
+\begin{equation}\label{eq:alphalift}
+ \widetilde\alpha(P,z)=(\alpha P,a_\alpha z+c_\alpha(P)).
+\end{equation}
+Its correction is the rational function
+\begin{equation}\label{eq:circuit}
+ c_\alpha(P)=c_A(P)+c_B(\phi P)
+              +C([A]P,[B]\phi P).
+\end{equation}
+The fibre coefficient is $a_\alpha=A+B\zeta^2$.
+The dual of $\phi$ is $\phi^2$, so the degree and differential of the
+supplied identity give
+\begin{equation}\label{eq:coefficients}
+ A^2-AB+B^2=n,\qquad A+B\zeta=-1,
+ \qquad A+B\zeta^2=-n\quad\text{in }\Fp.
+\end{equation}
+Indeed the first equality follows from $\widehat\alpha\alpha=[n]$,
+and multiplying the last two factors gives the first modulo $p$.
+In particular $A,B$ are both nonzero, since $n$ is prime.
+
+\begin{lemma}[Local correction coefficients]\label{lem:local}
+Suppose a separable isogeny $\beta$ lifts linearly on the additive
+fibres as $(P,z)\mapsto(\beta P,a_\beta z+c_\beta(P))$, and let
+$d_\beta\ne0$ be its differential relative to $\omega$.
+Then $c_\beta$ has at most simple poles, all in
+$\ker\beta\cup\{O\}$. The residues of $c_\beta\omega$ are
+$d_\beta^{-1}$ at each nonzero kernel point and
+$d_\beta^{-1}-a_\beta$ at $O$.
+\end{lemma}
+
+\begin{proof}
+Away from the origin and its inverse image, both fibre charts in the
+lift are regular, so the correction is regular. At a nonzero kernel
+point, the input fibre coordinate is regular and the output coordinate
+has principal part $1/t(\beta P)$. The translated local parameter
+satisfies $t(\beta P)=d_\beta u+O(u^2)$, giving residue
+$d_\beta^{-1}$. At $O$, subtract the principal part
+$a_\beta/t(P)$ of the input term, giving the second residue. These
+expansions have no terms of order below $-1$.
+\end{proof}
+
+\begin{theorem}[Full-kernel identity]\label{thm:kernel}
+With the specified normalized lift,
+\begin{equation}\label{eq:kernelidentity}
+ \boxed{\displaystyle
+ \lambda(P)=\sum_{R\in\Gamma\setminus\{O\}}C(P,R)
+            =-c_\alpha(P).}
+\end{equation}
+Consequently the gauge admits the representation
+\begin{equation}\label{eq:fastgamma}
+ \boxed{\displaystyle
+ \gamma(P)=-\frac1n\sum_{T\in\mathcal T}r_Tc_\alpha(P-T).}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Pairing $R$ with $-R$ in the sum gives
+\[
+ C(P,R)+C(P,-R)=\frac{2y(P)}{x(P)-x(R)},
+\]
+which proves the first equality by logarithmic differentiation of
+\eqref{eq:kernel}.
+For $\alpha$, the differential is $-1$ and the fibre coefficient is
+$-n$ by \eqref{eq:coefficients}. Lemma~\ref{lem:local} gives residues
+$-1$ at nonzero points of $\Gamma$ and $n-1$ at $O$ for
+$c_\alpha\omega$. They are the negatives of the residues of
+$\lambda\omega$. Thus $\lambda+c_\alpha$ is a rational function with
+no poles and is constant.
+The function $\lambda$ is odd. The lift of $\alpha$, being a group
+homomorphism, commutes with inversion in \eqref{eq:extension}; hence
+$c_\alpha(-P)=-c_\alpha(P)$. The constant is odd and $p\ne2$, so it
+is zero. Substitution proves \eqref{eq:fastgamma}.
+\end{proof}
+
+\section{Denominators on every rational input}
+
+The expression \eqref{eq:circuit} need not be an ordinary affine
+evaluation chart on all of $E$. The points needed in
+\eqref{eq:fastgamma} have a useful exact order which resolves this issue.
+
+\begin{lemma}\label{lem:orders}
+If $P\in\Gamma\setminus\{O\}$ and $T\in\mathcal T$, then
+$R=P-T$ has order $2n$. For every integer $k$ with $0<|k|<n$,
+$[k]R$ is neither $O$ nor a point of order two. The same assertions
+hold for $\phi R$.
+\end{lemma}
+
+\begin{proof}
+The point $P$ has order $n$ and $T$ has order two. If $[k](P-T)=O$,
+then $[k]P=[k]T$ lies in $\Gamma\cap E[2]=\{O\}$; therefore both $n$
+and $2$ divide $k$. This proves the order assertion. In a cyclic group
+of order $2n$, the only nonidentity point of order two is its $n$th
+multiple, proving the rest. The automorphism $\phi$ preserves orders.
+\end{proof}
+
+Use the left-to-right binary chain for each of $|A|,|B|$. Starting
+with the pair $(R,0)$ representing $([1]R,c_1(R))$, a doubling step
+uses
+\[
+ ([k]R,c_k(R))\longmapsto
+ ([2k]R,2c_k(R)+C([k]R,[k]R)).
+\]
+If the next bit is one, add $(R,0)$ with the chord law
+\eqref{eq:extension}. All positive indices reached are at most the
+target index and hence less than $n$. Tangent denominators $2y([k]R)$
+are therefore nonzero. In an addition following a doubling, the
+points $[2k]R$ and $R$ are neither equal nor opposite: the integers
+$2k-1$ and $2k+1$ are nonzero and of absolute value less than $2n$.
+Thus the chord denominator is nonzero as well. Apply the same proof
+to the chain on $\phi R$. Negative target indices are handled by
+negating the final point and correction.
+
+\begin{lemma}[The final addition]\label{lem:final}
+For $R=P-T$ as above, put $U=[A]R$ and $W=[B]\phi R$. Then $U,W$ are
+affine points with $x(U)\ne x(W)$.
+\end{lemma}
+
+\begin{proof}
+The coefficients $A,B$ are nonzero and of absolute value less than
+$n$, so Lemma~\ref{lem:orders} makes both points affine. By the exact
+endomorphism identity,
+\[
+ U+W=\alpha R=-\alpha T.
+\]
+This is a nonzero two-torsion point: if $\alpha T=O$, the nonzero
+two-torsion point $T$ would lie in $\ker\alpha=\Gamma$.
+It follows that $U\ne-W$. If $U=W$, then
+$2U=-\alpha T$; but $[n](2U)=O$ because $R$ has order $2n$.
+This would be a nonzero point in $E[n]\cap E[2]$, which is impossible.
+On a short Weierstrass curve equal abscissae mean equal or opposite
+points, so the stated denominator is nonzero.
+\end{proof}
+
+These arguments certify every division in the scalar-chain realization
+of \eqref{eq:circuit}. The initial shift $R=P-T=P+T$ may be computed
+by \eqref{eq:twotranslate}; its denominator is nonzero since
+$P\notin E[2]$. At $P=O$ no scalar-chain evaluation on the order-two
+point is needed: Theorem~\ref{thm:gauge} supplies $\gamma(O)=0$ directly.
+
+\section{Complete arithmetic cost and the scalar interface}
+
+\begin{theorem}[Charged evaluation]\label{thm:cost}
+Given the certified data \eqref{eq:curve}--\eqref{eq:cm}, the function
+$\gamma(P)$ can be evaluated for every $P\in E(\Fp)$ with
+$O(\log n)$ operations in a fixed cubic extension, counting inversion
+as a field operation. The coefficients and binary chains require
+$O(\log n)$ preparation in the same model. Alternatively, both
+preparation and an evaluation can be implemented with
+$O(\log n+\log p)=O(\log n)$ additions and multiplications in $\Fp$,
+including final inversion by powering. Storage may be bounded by
+$O(\log n)$ field elements and public indices.
+\end{theorem}
+
+\begin{proof}
+The odd order of $E(\Fp)$ implies that $X^3+b$ has no root in $\Fp$;
+therefore it is irreducible. Work in the explicitly presented field
+\[
+ L=\Fp[a]/(a^3+b)\cong\Fpc.
+\]
+Its three two-torsion points are $(a,0),(\zeta a,0),(\zeta^2a,0)$.
+Multiplication in the basis $1,a,a^2$ uses a bounded number of base
+field operations, reducing by $a^3=-b$. There is no root search or
+table of subgroup points.
+
+The three weights \eqref{eq:weights} use a constant number of
+operations and inversions in $L$, including the inverse of $n$.
+Reading the binary representations of $|A|$ and $|B|$ supplies chains
+of length $O(\log n)$. The point $P=O$ returns zero. Otherwise compute
+the three shifts, apply the two chains and final addition of
+\eqref{eq:circuit} to each, and combine their corrections with the
+weights. Lemmas~\ref{lem:orders} and \ref{lem:final} prove all denominators
+in the arithmetic formulas are units. Each chain step uses a bounded
+number of field operations, so the total is $O(\log n)$.
+
+For the multiplication-only bound, represent every intermediate
+quantity as a pair $(u,v)$ with value $u/v$ and $v\ne0$. Addition and
+multiplication of pairs require a bounded number of operations;
+inversion swaps the components. When a value is inverted, the unit
+proof ensures its numerator is also nonzero. Thus replacing all
+division gates in the already certified program has only constant
+overhead per gate and leaves one nonzero denominator in each final
+output. Its inverse in $L$ is computed by powering to $p^3-2$, using
+$O(\log p)$ multiplications. The constant number of prepared weights
+can be computed in the same way. This gives
+$O(\log n+\log p)$ base field operations, since $[L:\Fp]=3$.
+Hasse's bound $n\geq(\sqrt p-1)^2$ gives $p\leq4n$, so
+$\log p=O(\log n)$ \cite[Theorem 7.3]{Sutherland}.
+
+The result lies in $\Fp$ by descent in Theorem~\ref{thm:gauge}; after
+the final division its two nonconstant basis coefficients are zero.
+The coefficients, chain indices and intermediate values require at
+most linear storage in the chain length. The fixed constant
+$c=-\gamma(G)$ can be prepared by one additional evaluation with the
+same bound.
+\end{proof}
+
+The bound charges the complete cubic-field representation and its
+arithmetic. It is a scalar-field operation bound; if one base field
+operation has bit cost $C_p$, the corresponding online bit cost is
+$O(C_p\log n)$, in addition to processing $O(\log n)$-bit public
+integers. Obtaining the exact group order or the endomorphism identity
+is not included in that bound.
+
+The construction yields a known rational gauge and its invariant
+constant. For a known integer $j\geq0$, telescoping gives
+\begin{equation}\label{eq:scalar}
+ \gamma([j]G)=\sum_{i=0}^{j-1}\kappa([i]G)-jc.
+\end{equation}
+When a point $P=[j]G$ is supplied without $j$, the evaluator returns
+$\gamma(P)$ from its coordinates, but \eqref{eq:scalar} still contains
+the unknown partial sum. No procedure for inverting the map
+$P\mapsto\gamma(P)$, evaluating an arbitrary marked interval, or
+recovering that unknown integer follows from the proof. The result
+establishes a concrete short realization of this full-kernel gauge;
+the inference problem for any proposed scalar use is a separate task.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+
+\bibitem{Stange}
+K.~E.~Stange,
+\emph{Division polynomials for arbitrary isogenies},
+Research in Number Theory \textbf{12}, article 53 (2026).
+\url{https://doi.org/10.1007/s40993-026-00741-2}.
+
+\bibitem{Sutherland}
+A.~V.~Sutherland,
+\emph{18.783 Elliptic Curves, Lecture 7: Point counting},
+Massachusetts Institute of Technology (2022), Theorem 7.3.
+\url{https://math.mit.edu/classes/18.783/2022/LectureNotes7.pdf}.
+
+\bibitem{Voloch}
+J.~F.~Voloch,
+\emph{An analogue of the Weierstrass zeta-function in characteristic $p$},
+Acta Arithmetica \textbf{79} (1997), 1--6.
+\url{https://www.math.canterbury.ac.nz/~f.voloch/Pdfs/zeta3.pdf}.
+
+\end{thebibliography}
+\endgroup
+\end{document}

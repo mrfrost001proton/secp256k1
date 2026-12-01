@@ -1,0 +1,289 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=25mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\F}{\mathbf F}
+\title{Exact matrix ranks of additive cocycles\\on finite cyclic groups}
+\author{\texttt{mrfrost001@protonmail.com}\and ChatGPT}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $c$ be a normalized additive two-cocycle on a cyclic group of order
+$N$, with values in an arbitrary field $K$ and trivial group action.
+Its complete value matrix is determined by the generator column
+$a_i=c(i,1)$. We identify its nonidentity block, after invertible row and
+column changes, with multiplication by
+$A(T)=\sum_{i=0}^{N-1}a_iT^i$ on the augmentation ideal. Consequently
+its rank is $N-1-\deg\gcd(A,1+T+\cdots+T^{N-1})$, including in
+characteristics dividing $N$. For $N$ a power of the characteristic,
+the rank is controlled by one order of vanishing at $T=1$; a cocycle
+has nonzero cohomology class if and only if its matrix has rank $N-1$.
+In this characteristic-power case, every rank from zero to $N-1$ occurs.
+The formula gives exact restrictions
+on separated representations of cocycles. It concerns a specified
+matrix representation and does not imply a lower bound for arbitrary
+arithmetic circuits.
+\end{abstract}
+
+\section{Setting and relation to existing methods}
+
+Write $C_N=\mathbf Z/N\mathbf Z$ additively, with representatives
+$0,\ldots,N-1$, where $N\geq2$. All arguments of a function on $C_N$
+are reduced modulo $N$. A normalized additive two-cocycle for the trivial
+action on $K$ is a function $c:C_N\times C_N\longrightarrow K$ such that
+\begin{align}
+ c(i,j)+c(i+j,k)&=c(j,k)+c(i,j+k),\label{eq:cocycle}\\
+ c(0,j)&=c(i,0)=0.\label{eq:normal}
+\end{align}
+Its value matrix is $M_c=(c(i,j))_{0\leq i,j<N}$.
+Our coboundary convention is
+\[
+ (\delta f)(i,j)=f(i)+f(j)-f(i+j),\qquad f(0)=0.
+\]
+
+Polynomial descriptions of finite-field cocycles and coboundaries are
+established tools; Farmer and Horadam give a detailed treatment for
+elementary abelian groups~\cite{FarmerHoradam}. Multiplication in a
+polynomial quotient, and its rank computation by a polynomial greatest
+common divisor, are likewise classical. The calculation here is the
+explicit conversion of an additive cocycle value matrix into that
+operator, followed by its consequences for cyclic groups in modular
+characteristic. The full proof is elementary and does not require a
+classification of cocyclic Hadamard matrices or a choice of roots of unity.
+No assertion of priority for the general polynomial-quotient method is made.
+
+\section{The generator column and the exact rank formula}
+
+Put
+\[
+ a_i=c(i,1),\qquad
+ A(T)=\sum_{i=0}^{N-1}a_iT^i,\qquad
+ S_N(T)=1+T+\cdots+T^{N-1}.
+\]
+Normalization gives $a_0=0$. We use the monic greatest common divisor,
+with $\gcd(0,S_N)=S_N$.
+
+\begin{theorem}[Exact rank]\label{th:rank}
+For every field $K$, every $N\geq2$, and every normalized cocycle as above,
+\begin{equation}\label{eq:rank}
+ \rank_K M_c=N-1-\deg\gcd(A,S_N).
+\end{equation}
+This formula remains valid when $T^N-1$ has repeated roots.
+\end{theorem}
+
+\begin{proof}
+Apply~\eqref{eq:cocycle} to $(i,j-1,1)$. For $1\leq j<N$,
+\begin{equation}\label{eq:col-difference}
+ c(i,j)-c(i,j-1)=a_{i+j-1}-a_{j-1}.
+\end{equation}
+The identity row and column of $M_c$ vanish. On its $(N-1)$-square
+nonidentity block, subtract each original preceding column from the next
+one, leaving the first column unchanged. This is an invertible operation:
+it may be performed from right to left, or simultaneously by multiplication
+by a unit triangular matrix. The resulting block has entries
+\[
+ D_{ij}=a_{i+j-1}-a_{j-1},\qquad 1\leq i,j<N.
+\]
+
+Consider
+\[
+ R=K[T]/(T^N-1),\qquad I=(T-1)R.
+\]
+The ideal $I$ is the kernel of evaluation at $T=1$, and has dimension
+$N-1$. The vectors $T^{-i}-1$, for $1\leq i<N$, form a basis of $I$:
+the exponents $-i$ run through all nonzero residues, so independence
+follows by inspecting those coefficients. Projection to the first $N-1$
+coefficients, indexed by $0,\ldots,N-2$, is an isomorphism $I\to K^{N-1}$,
+because the last coefficient is the negative of their sum.
+The coefficient of $T^{j-1}$ in $(T^{-i}-1)A(T)$ is exactly $D_{ij}$.
+Thus $D$, up to transposition and the indicated basis choices, represents
+multiplication by $A$ on $I$.
+
+There is a $K[T]$-module isomorphism
+\begin{equation}\label{eq:ideal}
+ K[T]/(S_N)\longrightarrow I,\qquad
+ h\longmapsto (T-1)h\pmod {T^N-1}.
+\end{equation}
+It is onto by definition. It is injective because
+$(T-1)S_N\mid(T-1)h$ in the polynomial ring if and only if $S_N\mid h$.
+Under~\eqref{eq:ideal}, our operator is multiplication by $A$ modulo $S_N$.
+
+For completeness, write $g=\gcd(A,S_N)$, $A=gA_1$, and $S_N=gS_1$.
+Then $Ah\equiv0\pmod {S_N}$ if and only if $S_1\mid h$, since
+$\gcd(A_1,S_1)=1$. The kernel has dimension $\deg g$, inside a space of
+dimension $N-1$. This proves~\eqref{eq:rank}, including $A=0$.
+\end{proof}
+
+\begin{lemma}[All generator columns occur]\label{lem:column}
+Every sequence $a_0,\ldots,a_{N-1}$ in $K$ with $a_0=0$ is the generator
+column of exactly one normalized cocycle. Its values are
+\begin{equation}\label{eq:reconstruct}
+ c_a(i,j)=\sum_{t=0}^{j-1}\bigl(a_{i+t}-a_t\bigr),
+ \qquad 0\leq i,j<N.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Extend the sequence periodically to all integers, and let $F(0)=0$ and
+$F(t+1)-F(t)=a_t$. Then $F(t+N)=F(t)+s$, where $s=\sum_i a_i$.
+For integer representatives the right side of~\eqref{eq:reconstruct} is
+$F(i+j)-F(i)-F(j)$. Changing either representative by $N$ leaves this
+expression unchanged. Its two-cocycle identity follows by cancelling
+the four prefix sums on each side. It is normalized, and its column
+at $j=1$ is $a_i-a_0=a_i$. Conversely, repeated use of
+\eqref{eq:col-difference} and $c(i,0)=0$ forces~\eqref{eq:reconstruct}.
+\end{proof}
+
+\section{Characteristic-power cycles and cohomology}
+
+Suppose now that $K$ has characteristic $p>0$ and $N=p^r$, with $r\geq1$.
+Then $T^N-1=(T-1)^N$ and $S_N=(T-1)^{N-1}$.
+For a nonzero polynomial let $v=\ord_{T=1}A$; set $v=+\infty$ when $A=0$.
+
+\begin{corollary}[Complete rank classification]\label{cor:local}
+In this setting,
+\[
+ \rank_K M_c=\max\{0,N-1-v\}.
+\]
+Every integer rank between zero and $N-1$ is realized by a normalized
+two-cocycle on $C_N$.
+\end{corollary}
+
+\begin{proof}
+The formula follows from Theorem~\ref{th:rank}. The zero column gives
+rank zero. For any $0\leq v\leq N-2$, choose
+$A(T)=T(T-1)^v$. Its degree is at most $N-1$, its constant coefficient
+is zero, and its order at $1$ is $v$. Lemma~\ref{lem:column} constructs
+the required cocycle, of rank $N-1-v$.
+\end{proof}
+
+\begin{proposition}[The class coordinate]\label{prop:class}
+If the characteristic of $K$ divides $N$, the map
+\[
+ c\longmapsto s(c)=\sum_{i=0}^{N-1}c(i,1)
+\]
+induces an isomorphism from normalized two-cocycles modulo normalized
+coboundaries to the additive group of $K$.
+\end{proposition}
+
+\begin{proof}
+For $c=\delta f$, the sum of its generator column is
+\[
+ \sum_i\bigl(f(i)+f(1)-f(i+1)\bigr)=Nf(1)=0.
+\]
+Conversely, if $\sum_i a_i=0$, define $f(0)=0$ and
+$f(i+1)=f(i)-a_i$. The recurrence is consistent around the cycle and
+gives $f(1)=0$. Consequently $(\delta f)(i,1)=a_i$.
+Lemma~\ref{lem:column} implies $c=\delta f$ on every pair.
+Finally, the carry cocycle
+\[
+ \kappa_N(i,j)=\left\lfloor\frac{i+j}{N}\right\rfloor\in K
+ \quad(0\leq i,j<N)
+\]
+has generator column zero except for $a_{N-1}=1$, and hence has class
+coordinate one. Multiplying it by an arbitrary element of $K$ proves
+surjectivity.
+\end{proof}
+
+\begin{corollary}[Rank detects a nonzero class]\label{cor:nontrivial}
+For $N=p^r$ in characteristic $p$, the following are equivalent:
+\begin{enumerate}
+ \item $c$ represents a nonzero class in $H^2(C_N,K)$;
+ \item $A(1)\ne0$;
+ \item $\rank_K M_c=N-1$.
+\end{enumerate}
+In particular every representative of every nonzero class has the same
+maximal possible rank. A split cocycle has rank at most $N-2$.
+\end{corollary}
+
+\begin{proof}
+The first equivalence is Proposition~\ref{prop:class}. The second follows
+from Corollary~\ref{cor:local}: $A(1)\ne0$ is exactly $v=0$.
+\end{proof}
+
+The characteristic-power hypothesis in Corollary~\ref{cor:nontrivial}
+cannot be dropped from the proof: for a general cyclic order, $S_N$ can
+have other irreducible factors. The exact statement in all cases is
+Theorem~\ref{th:rank}.
+
+\section{Separated formulas and their precise limitation}
+
+The separation rank of a pair function $c:C_N\times C_N\to K$ is the
+smallest integer $s$ for which
+\begin{equation}\label{eq:separated}
+ c(i,j)=\sum_{\ell=1}^s u_\ell(i)v_\ell(j)
+\end{equation}
+with arbitrary $K$-valued one-variable functions. On a finite domain this
+is exactly the ordinary matrix rank: a separated summand is an outer
+product, and a rank factorization of the matrix gives the converse.
+
+\begin{corollary}
+A normalized two-cocycle of nonzero class on $C_{p^r}$ in characteristic
+$p$ requires exactly $p^r-1$ separated terms. In particular any proposed
+normalized cocycle with fewer separated terms is split.
+\end{corollary}
+
+Here is a representation-specific application without any hidden group
+label assumption. Let $h:C_N\to\{0,\ldots,N-1\}$ and
+$e:C_N\to\{0,1\}$ be specified integer-valued functions. For $N\geq2$,
+\[
+ \left\lfloor\frac{h(i)+1+e(j)}{N}\right\rfloor
+ =\mathbf1_{h(i)=N-1}+\mathbf1_{h(i)=N-2}e(j).
+\]
+Therefore every function of the form
+\[
+ A(i)+B(i)e(j)+C(j)+e(i)D(j)
+\]
+has separation rank at most four, over any coefficient field. If such a
+function is a two-cocycle, it is constant on both identity axes.
+Subtracting that constant normalizes it and can be absorbed into the
+$A(i)$ term. For $N=p^r>5$, the normalized cocycle must be split.
+This conclusion follows from the entire formula, rather than from
+sampling its rare equality events.
+
+\begin{remark}[Separation rank is not circuit size]
+If two pair functions have separation ranks $s$ and $t$, their sum has
+rank at most $s+t$ and their pointwise product has rank at most $st$.
+Repeated multiplication can therefore create a large separation rank in
+a short circuit. The results above do not rule out such a circuit, nor
+do they imply a lower bound for every algorithm computing a cocycle.
+\end{remark}
+
+\section{Effective data and scope}
+
+Formula~\eqref{eq:rank} gives an exact rank computation from the $N$
+entries of the generator column, followed by a polynomial gcd; the full
+$N$-by-$N$ value matrix need not be materialized. In characteristic-power
+order, one may instead find the first nonzero coefficient in the
+expansion of $A$ at $T=1$. These are operations on an explicitly supplied
+length-$N$ object. No bound polynomial in $\log N$ is asserted for
+acquiring that column from a succinct circuit or from a point on a curve.
+
+The main contribution of this note is the exact matrix conversion and
+the resulting all-representatives rank statement. Cyclic cohomology,
+the augmentation ideal, and polynomial-quotient rank are classical
+ingredients. The claims do not depend on numerical experiments, private
+certificates, or an uncomputed discrete logarithm.
+
+\begin{thebibliography}{9}
+\bibitem{FarmerHoradam}
+D. G. Farmer and K. J. Horadam,
+\emph{A polynomial approach to cocycles over elementary abelian groups},
+Journal of the Australian Mathematical Society \textbf{85} (2008),
+177--190. \href{https://doi.org/10.1017/S1446788708000876}{doi:10.1017/S1446788708000876}.
+\end{thebibliography}
+\end{document}

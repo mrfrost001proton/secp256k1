@@ -1,0 +1,794 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{hyperref}
+\hypersetup{
+  hidelinks,
+  pdfauthor={},
+  pdftitle={},
+  pdfsubject={},
+  pdfkeywords={},
+  pdfcreator={},
+  pdfproducer={}
+}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{O}
+\newcommand{\divisor}{\operatorname{div}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm H}
+\DeclareMathOperator{\dist}{dist}
+\title{Finite-Alphabet Obstructions for Elliptic\\Miller and Kummer Observations}
+\author{\texttt{mrfrost001@protonmail.com}\and ChatGPT}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study exact decoding from specified multiplicative observations of
+points on an elliptic curve over a finite field. A uniform character
+bound controls every sign-valued function of a fixed bank of \(r\)
+translated or reflected Miller projections into an alphabet of size
+\(d\). If the union of their zero and pole supports has \(z\) points,
+the bound is \(z d^{r/2}\sqrt p+z\) against every nontrivial elliptic
+group character. Comparing this with the exact first Fourier coefficient
+of a scalar half cut gives an explicit Hamming-error lower bound.
+For secp256k1, every decoder of at most twelve projections to the
+order-\(564522\) component fails to recover that cut exactly; the
+complementary multiplicative component also fails when supplied alone.
+A second application concerns the seven-valued sheet-independent
+Frobenius phase of an oriented order-\(49\) Kummer cover. Every phase
+occurs more than \(2^{240}\) times in each of the \(2401\) consecutive
+two-digit base-\(49\) cells, and in each scalar half. Thus a universally
+valid list based only on that phase must retain all digit pairs.
+The method combines classical Kummer and Lang character sheaves,
+the Grothendieck--Ogg--Shafarevich formula, Deligne's weight bound,
+and elementary finite Fourier analysis.
+\end{abstract}
+
+\section{Observation models and the targets}
+
+Let \(p>3\) be prime and let \(E/\Fp\) be an elliptic curve for which
+\[
+  \Gamma=E(\Fp)=\langle G\rangle
+\]
+has odd prime order \(n\). We write \([k]G\) for the point indexed
+by \(k\in\Z/n\Z\), and use \(0\le k<n\) when an integer ordering is
+needed. The scalar notation defines the functions and subsets under
+study; it is not an extra input to a decoder.
+
+Put \(m=(n-1)/2\). Our first target is the sign of the half cut,
+\begin{equation}\label{eq:half}
+ \sigma([k]G)=
+ \begin{cases}
+  1,&0\le k\le m,\\
+  -1,&m<k<n.
+ \end{cases}
+\end{equation}
+Exact recovery of its corresponding bit is equivalent to exact
+recovery of \(\sigma\).
+
+Two observation models will be considered. The first gives a decoder
+an arbitrary fixed bank of projections of one Miller value to a
+subgroup of \(\Fp^\times\). The decoder may be any function on that
+finite alphabet. The second gives only the intrinsic, sheet-independent
+phase of a specified Kummer root. In both cases the conclusion concerns
+all functions of the stated observation, irrespective of how those
+functions are represented or evaluated.
+
+The character-sum estimates used below are classical. The contributions
+are the uniform treatment of all decoders for these particular
+observations, the explicit half-cut error bound, and the complete
+digit-cell ambiguity result. They do not assert a new general
+character-sum method.
+
+\section{A uniform character estimate on a punctured elliptic curve}
+
+We recall the precise classical input so that its nontriviality
+hypotheses remain visible. A rank-one character sheaf is the
+one-dimensional \(\ell\)-adic representation associated with a
+finite-order character, for an auxiliary prime \(\ell\ne p\).
+Its trace function is regarded as complex-valued through a fixed
+identification of the relevant roots of unity. No embedding of
+\(\Fp\) into \(\C\) is involved.
+
+\begin{lemma}[Tame trace bound]\label{lem:tame}
+Let \(\mathcal Z\subset E(\Fp)\) be a finite set of \(z>0\) points
+and let \(V=E\setminus\mathcal Z\). Suppose \(\mathcal M\) is a
+rank-one, finite-order lisse sheaf on \(V\), tame at the removed
+points and geometrically nontrivial. If \(t_{\mathcal M}\) is its
+trace function, then
+\[
+ \left|\sum_{P\in V(\Fp)}t_{\mathcal M}(P)\right|
+ \le z\sqrt p.
+\]
+\end{lemma}
+
+\begin{proof}
+Finite-order character sheaves are pure of weight zero.
+In the tame rank-one case, the Grothendieck--Ogg--Shafarevich
+formula gives
+\[
+ \chi_c(V_{\overline{\Fp}},\mathcal M)
+ =\chi_c(V_{\overline{\Fp}},\overline{\mathbb Q}_\ell)
+ =2-2g(E)-z=-z.
+\]
+See \cite[Theorem 10.1]{kindler-rulling}. The compactly supported
+group \(\HH_c^0\) vanishes because \(V\) is a connected nonproper
+curve. Geometric nontriviality and duality give
+\(\HH_c^2=0\). Consequently \(\dim\HH_c^1=z\).
+Deligne's weight bound gives absolute value at most \(\sqrt p\)
+for every Frobenius eigenvalue on \(\HH_c^1\)
+\cite[Corollary 3.3.4]{deligne}. The trace formula now proves the
+assertion.
+\end{proof}
+
+For a multiplicative character \(\chi:\Fp^\times\to\C^\times\)
+of order dividing \(d\), where \(d\mid p-1\), and a rational
+function \(f\) invertible on \(V\), the Kummer sheaf attached to
+\(\chi(f)\) is tame and has finite order dividing \(d\).
+At a point where \(f\) has valuation \(v\), its local character is
+nontrivial whenever \(\chi\) raised to the \(v\)-th power is
+nontrivial.
+
+An elliptic group character
+\(\psi:\Gamma\to\C^\times\) also has a geometric realization.
+The Lang isogeny \(1-\Frob_p:E\to E\) is a finite étale,
+geometrically connected torsor with group \(\Gamma\). Its
+associated rank-one sheaf \(\mathcal L_\psi\) is unramified
+everywhere and has trace \(\psi(P)\) at \(P\in\Gamma\), with the
+usual compatible character convention
+\cite[Section 9.1.2 bis]{katz}. The connectedness of this torsor
+shows that the geometric order of \(\mathcal L_\psi\) equals
+the order of \(\psi\).
+
+\begin{lemma}[Two noncancellation criteria]\label{lem:noncancel}
+Let \(\mathcal M\) be a tame rank-one finite-order sheaf on
+\(V=E\setminus\mathcal Z\).
+\begin{enumerate}
+ \item If its order divides \(d\), \(\gcd(d,n)=1\), and
+ \(\psi\ne1\) is a character of \(\Gamma\), then
+ \(\mathcal M\otimes\mathcal L_\psi\) is geometrically nontrivial.
+ \item If \(\mathcal M\) is ramified at some point of
+ \(\mathcal Z\), then
+ \(\mathcal M\otimes\mathcal L_\psi\) is geometrically nontrivial
+ for every \(\psi\), including \(\psi=1\).
+\end{enumerate}
+In either case Lemma~\ref{lem:tame} applies to the product trace.
+\end{lemma}
+
+\begin{proof}
+Since \(n\) is prime, every nontrivial \(\psi\) has order \(n\).
+Restriction from \(E\) to \(V\) preserves the geometric order of
+\(\mathcal L_\psi\): the geometric fundamental group of \(V\)
+surjects onto that of \(E\). A character of order dividing \(d\)
+cannot cancel a character of order \(n\) when \(\gcd(d,n)=1\).
+This proves the first assertion even when \(\mathcal M\) itself
+is geometrically constant.
+
+For the second assertion, \(\mathcal L_\psi\) has trivial
+inertia at every point. Tensoring with it leaves the nontrivial
+local inertia of \(\mathcal M\) unchanged.
+\end{proof}
+
+The first criterion will control every Fourier term of an arbitrary
+Miller-alphabet decoder. The second will include the trivial
+elliptic character in the interval estimates for the ramified
+Kummer observation.
+
+\section{Arbitrary decoders of a fixed Miller-projection bank}
+
+Assume in this section that
+\begin{equation}\label{eq:coprime}
+ \gcd(n,p-1)=1.
+\end{equation}
+Let \(f=f_{n,-G}\in\Fp(E)^\times\) be any fixed normalization of
+the Miller function with
+\begin{equation}\label{eq:millerdiv}
+ \divisor(f)=n[-G]-n[\OO].
+\end{equation}
+This is the torsion specialization of the usual identity
+\[
+ \divisor(f_{a,T})=a[T]-[[a]T]-(a-1)[\OO];
+\]
+see \cite[Section 4.1, Lemma 2]{miller}.
+
+On \(E(\Fp)\setminus\{\OO,-G\}\), define \(s(P)\) by
+\begin{equation}\label{eq:splitting}
+ s(P)^n=f(P)^{-1}.
+\end{equation}
+Condition~\eqref{eq:coprime} makes this a unique nonzero field
+value. Explicitly \(s(P)=f(P)^u\), where the fixed integer
+\(u\) satisfies \(nu\equiv-1\pmod{p-1}\).
+
+For \(d\mid p-1\), fix a generator \(\zeta_d\) of
+\(\mu_d(\Fp)\). Define the alphabet coordinate \(e_d(P)\in\Z/d\Z\)
+by
+\begin{equation}\label{eq:alphabet}
+ s(P)^{(p-1)/d}=\zeta_d^{\,e_d(P)}.
+\end{equation}
+This is only a naming of the projected value. We allow the decoder
+to receive \(e_d(P)\) without charging for its production. Thus
+the obstruction remains valid even when this coordinate is
+provided as an ideal observation.
+
+Fix \(r\ge1\), signs \(\varepsilon_i\in\{1,-1\}\), and public
+points \(A_i\in\Gamma\), all independent of the input point.
+Put
+\[
+ \tau_i(P)=\varepsilon_iP+A_i,\qquad
+ \mathcal Z=\bigcup_{i=1}^r
+   \tau_i^{-1}\{\OO,-G\},\qquad z=|\mathcal Z|\le2r.
+\]
+On \(V(\Fp)=\Gamma\setminus\mathcal Z\), the observation is
+\begin{equation}\label{eq:bank}
+ \mathcal E(P)=
+ \bigl(e_d(\tau_1(P)),\ldots,e_d(\tau_r(P))\bigr).
+\end{equation}
+
+\begin{theorem}[Uniform arbitrary-decoder bound]\label{thm:bank}
+Let \(D:(\Z/d\Z)^r\to\{1,-1\}\) be any function. Define
+\(b(P)=D(\mathcal E(P))\) on \(V(\Fp)\), and assign arbitrary
+signs to \(b(P)\) on \(\mathcal Z\). Then, for every
+nontrivial character \(\psi\) of \(\Gamma\),
+\begin{equation}\label{eq:bankbound}
+ \left|\sum_{P\in\Gamma}b(P)\psi(P)\right|
+ \le B_{d,r,z}:=z d^{r/2}\sqrt p+z
+ \le 2r d^{r/2}\sqrt p+2r.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Set \(\ee_d(t)=\exp(2\pi i t/d)\). On the finite group
+\(X=(\Z/d\Z)^r\), use normalized Fourier coefficients
+\[
+ \widehat D(a)=\frac1{d^r}\sum_{x\in X}D(x)\ee_d(-a\cdot x),
+ \qquad
+ D(x)=\sum_{a\in X}\widehat D(a)\ee_d(a\cdot x).
+\]
+Since \(D(x)\) is a sign, Parseval and Cauchy--Schwarz give
+\begin{equation}\label{eq:fouriermass}
+ \sum_a|\widehat D(a)|^2=1,\qquad
+ \sum_a|\widehat D(a)|\le d^{r/2}.
+\end{equation}
+
+Fix \(a=(a_1,\ldots,a_r)\). The function
+\[
+ P\longmapsto
+ \ee_d\!\left(\sum_i a_i e_d(\tau_i(P))\right)
+\]
+is the trace of a tensor product \(\mathcal M_a\) of Kummer
+sheaves. Indeed, \(s=f^u\) on rational points, so each factor
+is a multiplicative character of \(f\circ\tau_i\).
+The sheaf \(\mathcal M_a\) is tame, has order dividing \(d\),
+and is lisse on \(V\). Its possible ramification is contained
+in \(\mathcal Z\), regardless of the multiplicities \(n\) in
+\eqref{eq:millerdiv}.
+
+Because \(d\mid p-1\), condition~\eqref{eq:coprime} implies
+\(\gcd(d,n)=1\). Lemma~\ref{lem:noncancel}(1), followed by
+Lemma~\ref{lem:tame}, therefore gives
+\[
+ \left|
+ \sum_{P\in V(\Fp)}
+ \ee_d\!\left(\sum_i a_i e_d(\tau_i(P))\right)\psi(P)
+ \right|
+ \le z\sqrt p
+\]
+for every \(a\), including \(a=0\). Fourier inversion and
+\eqref{eq:fouriermass} bound the sum on \(V(\Fp)\) by
+\(z d^{r/2}\sqrt p\). Restoring the \(z\) exceptional terms
+adds at most \(z\), proving \eqref{eq:bankbound}.
+\end{proof}
+
+\begin{remark}[Fixed-bank adaptivity]\label{rem:adaptive}
+A deterministic procedure that chooses which members of this fixed
+bank to inspect, according to previously observed values, still
+outputs a function of the full tuple \(\mathcal E(P)\).
+The theorem therefore applies to such a procedure. It does not
+give the same \(r\)-dependent bound to a procedure that chooses
+new translations from an unbounded collection as a function of
+the input. For a randomized procedure, the theorem applies
+after its random choices are fixed.
+\end{remark}
+
+\subsection{The half-cut Fourier coefficient and Hamming error}
+
+The group character
+\[
+ \psi_1([k]G)=\exp(2\pi i k/n)
+\]
+detects a large Fourier coefficient of the ordered half cut.
+
+\begin{lemma}\label{lem:halfcoeff}
+For the sign function in \eqref{eq:half},
+\begin{equation}\label{eq:halfcoefficient}
+ A_n:=
+ \left|\sum_{P\in\Gamma}\sigma(P)\psi_1(P)\right|
+ =\csc\!\left(\frac{\pi}{2n}\right)
+ >\frac{2n}{\pi}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write \(\omega=\exp(2\pi i/n)\). Since
+\(\sum_{k=0}^{n-1}\omega^k=0\), the sum in question equals
+\[
+ 2\sum_{k=0}^m\omega^k
+ =2\frac{1-\omega^{m+1}}{1-\omega}.
+\]
+Its magnitude is
+\[
+ \frac{2\cos(\pi/(2n))}{\sin(\pi/n)}
+ =\csc(\pi/(2n)).
+\]
+The strict inequality follows from \(\sin x<x\) for \(x>0\).
+\end{proof}
+
+Let \(\dist(b,\sigma)=|\{P\in\Gamma:b(P)\ne\sigma(P)\}|\).
+
+\begin{corollary}[Error lower bound]\label{cor:error}
+Under the assumptions of Theorem~\ref{thm:bank},
+\begin{equation}\label{eq:hamming}
+ \dist(b,\sigma)\ge
+ \max\left\{0,\
+ \left\lceil\frac{A_n-B_{d,r,z}}2\right\rceil\right\}.
+\end{equation}
+In particular \(B_{d,r,z}<A_n\) excludes exact decoding.
+\end{corollary}
+
+\begin{proof}
+At each disagreement \(b-\sigma\) has absolute value two and
+it vanishes elsewhere. Thus
+\[
+ A_n
+ \le\left|\sum_Pb(P)\psi_1(P)\right|
+    +\left|\sum_P(\sigma(P)-b(P))\psi_1(P)\right|
+ \le B_{d,r,z}+2\dist(b,\sigma).
+\]
+The distance is a nonnegative integer.
+\end{proof}
+
+The arbitrary values allowed on \(\mathcal Z\) are useful here.
+Even a decoder with perfect special handling of every zero or pole
+is subject to the same inequality.
+
+\section{The two multiplicative components on secp256k1}
+
+We now use the standard secp256k1 group from
+SEC~2, Section~2.4.1 \cite{sec2}. Its curve is \(y^2=x^3+7\),
+its cofactor is one, and its prime field and prime group order are
+\begin{align}
+ p&=2^{256}-2^{32}-977,\label{eq:nativep}\\
+ n&=2^{256}-432420386565659656852420866394968145599.
+ \label{eq:nativen}
+\end{align}
+The standard generator may be used for \(G\); the proofs apply to
+any generator with the corresponding scalar ordering.
+
+Define
+\begin{align}
+ S&=564522,\label{eq:S}\\
+ L&=205115282021455665897114700593932402728804164701536103180137503955397371.
+ \label{eq:L}
+\end{align}
+Direct integer multiplication gives
+\[
+ p-1=SL.
+\]
+In particular both \(S\) and \(L\) define the projections
+in \eqref{eq:alphabet}. No primality assertion about \(L\)
+is needed. The following inequalities and coprimality are
+fixed integer consequences of the displayed parameters:
+\begin{equation}\label{eq:integerfacts}
+ \gcd(n,p-1)=1,\qquad
+ 2^{255}<n<p<2^{256},\qquad
+ S<2^{20},\qquad L<2^{237}.
+\end{equation}
+
+\begin{theorem}[Twelve small-component projections]\label{thm:twelve}
+For the parameters \eqref{eq:nativep}--\eqref{eq:L}, fix any
+bank of \(1\le r\le12\) translated or reflected order-\(S\)
+projections of the Miller splitting. No function of that bank
+equals the scalar half cut on every regular input.
+More precisely, every extension of its sign output to the
+exceptional points satisfies \eqref{eq:hamming}.
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{thm:bank} gives
+\[
+ B_{S,r,z}\le24S^6\sqrt p+24
+ <24\cdot2^{248}+24<2^{253}.
+\]
+On the other hand, \(\pi<4\) and Lemma~\ref{lem:halfcoeff} give
+\[
+ A_n>\frac{2n}{\pi}>\frac n2>2^{254}.
+\]
+Corollary~\ref{cor:error} proves the assertion. If the decoder
+were correct on all regular inputs, choosing the correct signs
+at the exceptional points would contradict that corollary.
+\end{proof}
+
+\begin{corollary}[The complementary component alone]\label{cor:large}
+No function of a single translated or reflected order-\(L\)
+projection recovers the scalar half cut on all regular inputs.
+\end{corollary}
+
+\begin{proof}
+Here
+\[
+ B_{L,1,z}\le2\sqrt{Lp}+2<2^{248}<A_n.
+\]
+For the middle inequality, \eqref{eq:integerfacts} gives
+\(4Lp<2^{495}<(2^{248}-2)^2\).
+\end{proof}
+
+These are separate assertions about the two partial observations.
+The estimate with \(d=p-1\), or with the two components supplied
+jointly, need not be smaller than \(A_n\). Accordingly no
+full-value decoding obstruction is claimed. The word
+\emph{twelve} is a proved range, not a claim that thirteen
+projections suffice.
+
+\section{An oriented Kummer cover and its intrinsic phase}
+
+Continue with secp256k1, and retain \(m=(n-1)/2\).
+Define the three rational points
+\begin{equation}\label{eq:anchors}
+ A=[m]G,\qquad B=-G,\qquad
+ R=[49^{-1}\bmod n](A-B).
+\end{equation}
+For points \(T,U\), the Miller line quotient \(g_{T,U}\) has
+divisor
+\[
+ \divisor(g_{T,U})=[T]+[U]-[T+U]-[\OO]
+\]
+with tangent and identity cases interpreted as rational
+functions \cite[Section 4.1, Lemma 1]{miller}.
+Choose any nonzero \(\Fp\)-normalizations and set
+\begin{equation}\label{eq:radicand}
+ F=\bigl(f_{49,R}\,g_{A-B,B}\bigr)^{-1}.
+\end{equation}
+Since \([49]R=A-B\), addition of the two Miller divisors gives
+\begin{equation}\label{eq:radicanddiv}
+ \divisor(F)=[A]-[B]-49[R]+49[\OO].
+\end{equation}
+
+\begin{lemma}\label{lem:distinct}
+For an odd prime \(n>99\), the four points
+\(A,B,R,\OO\) in \eqref{eq:anchors} are distinct.
+\end{lemma}
+
+\begin{proof}
+The points \(A,B,\OO\) have distinct indices \(m,n-1,0\).
+Writing \(R=[r]G\), its definition gives
+\(49r\equiv m+1\pmod n\). Thus \(R=\OO\) would force
+\(m+1\equiv0\), which is impossible.
+If \(R=A\), then \(48m\equiv1\), and
+\(m=(n-1)/2\) gives \(n\mid25\).
+If \(R=B\), then \(-49\equiv m+1\), giving \(n\mid99\).
+Both contradict \(n>99\).
+\end{proof}
+
+Let
+\[
+ \mathcal D=\{A,B,R,\OO\},\qquad
+ V=E\setminus\mathcal D.
+\]
+At every rational point of \(V\), \(F\) is finite and nonzero.
+The native characteristic satisfies
+\begin{equation}\label{eq:pmod49}
+ p\equiv29\pmod{49},\qquad \gcd(p-1,49)=7.
+\end{equation}
+Define the seven-valued observation
+\begin{equation}\label{eq:seven}
+ \rho(P)=F(P)^{(p-1)/7}\in\mu_7(\Fp),\qquad P\in V(\Fp).
+\end{equation}
+
+\begin{proposition}[Complete sheet-independent phase]\label{prop:phase}
+Choose any root \(z^{49}=F(P)\) in an algebraic closure, and
+put \(\phi=z^{p-1}\). Every function of \(\phi\) that is
+invariant under all choices of this root factors through
+\(\phi^7=\rho(P)\).
+\end{proposition}
+
+\begin{proof}
+Since \(F(P)\in\Fp^\times\), we have \(\phi^{49}=1\).
+Replacing \(z\) by \(\xi z\), with \(\xi\in\mu_{49}\),
+multiplies \(\phi\) by \(\xi^{p-1}\). By
+\eqref{eq:pmod49}, the image of this power map on
+\(\mu_{49}\) is exactly \(\mu_7\).
+Its orbits on the phase values are the cosets of \(\mu_7\).
+The quotient \(\mu_{49}/\mu_7\) is identified with \(\mu_7\)
+by \(\phi\mapsto\phi^7\). Finally
+\[
+ \phi^7=z^{7(p-1)}=F(P)^{(p-1)/7}.
+\]
+\end{proof}
+
+This proposition concerns the phase as a single input. The whole
+radicand \(F(P)\), a selected root with a noninvariant sheet
+label, and additional point-dependent observations are different
+inputs.
+
+\section{Every intrinsic class meets every two-digit cell}
+
+Fix an isomorphism
+\(\iota:\mu_7(\Fp)\to\mu_7(\C)\), and let
+\[
+ \chi(a)=\iota\bigl(a^{(p-1)/7}\bigr)
+ \quad(a\in\Fp^\times).
+\]
+This is a multiplicative character of exact order seven.
+For \(j=1,\ldots,6\), define a sequence on \(\Z/n\Z\) by
+\begin{equation}\label{eq:aj}
+ a_j(k)=
+ \begin{cases}
+  \chi(F([k]G))^j,&[k]G\in V(\Fp),\\
+  0,&[k]G\in\mathcal D.
+ \end{cases}
+\end{equation}
+
+\begin{lemma}[All complete Fourier twists]\label{lem:complete7}
+For every \(j=1,\ldots,6\) and \(t\in\Z/n\Z\),
+\begin{equation}\label{eq:complete7}
+ \left|\sum_{k\bmod n}a_j(k)\exp(2\pi i tk/n)\right|
+ \le4\sqrt p.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The Kummer sheaf attached to \(\chi^j(F)\) is ramified
+at \(A\) and \(B\): the valuations there are \(1\) and
+\(-1\), respectively, by \eqref{eq:radicanddiv}.
+They are nonzero modulo seven for each \(j=1,\ldots,6\).
+Thus no unramified Lang character can cancel this local
+monodromy. Lemma~\ref{lem:noncancel}(2) applies, including
+the case \(t=0\). Lemma~\ref{lem:tame}, on the curve
+with the four points of \(\mathcal D\) removed, gives
+\eqref{eq:complete7}.
+\end{proof}
+
+For an interval \(I\) of consecutive residues in \(\Z/n\Z\),
+use the normalized Fourier transform
+\[
+ \widehat{\mathbf1_I}(t)
+   =\frac1n\sum_{k\in I}\exp(-2\pi i tk/n).
+\]
+
+\begin{lemma}[Fourier mass of an interval]\label{lem:intervalmass}
+For every cyclic interval \(I\), including the empty and
+full intervals,
+\begin{equation}\label{eq:intervalmass}
+ \sum_{t\bmod n}|\widehat{\mathbf1_I}(t)|\le2+\ln n.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The coefficient at zero has magnitude at most one.
+For \(1\le t\le(n-1)/2\), the geometric-series formula
+and \(\sin(\pi t/n)\ge2t/n\) give
+\[
+ |\widehat{\mathbf1_I}(t)|
+ \le\frac1{n\sin(\pi t/n)}\le\frac1{2t}.
+\]
+The coefficients at \(t\) and \(n-t\) have equal magnitude.
+Consequently their total contribution is at most
+\[
+ \sum_{t=1}^{(n-1)/2}\frac1t
+ \le1+\ln((n-1)/2)\le1+\ln n.
+\]
+The empty or full interval also satisfies the bound.
+\end{proof}
+
+Fourier completion of \eqref{eq:complete7} now yields
+\begin{equation}\label{eq:incomplete7}
+ \left|\sum_{k\in I}a_j(k)\right|
+ \le4\sqrt p\,(2+\ln n),\qquad 1\le j\le6.
+\end{equation}
+There is no uniformity assumption about a sampled set in this
+estimate: it holds for every cyclic interval.
+
+\begin{theorem}[Class counts on every interval]\label{thm:classcount}
+For \(\xi\in\mu_7(\Fp)\), let
+\[
+ N_\xi(I)=
+ \#\{k\in I:[k]G\in V(\Fp),\ \rho([k]G)=\xi\}.
+\]
+Then
+\begin{equation}\label{eq:classlower}
+ N_\xi(I)\ge
+ \frac{|I|-4}{7}-\frac{24}{7}\sqrt p\,(2+\ln n).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let \(e_I=|\{k\in I:[k]G\in\mathcal D\}|\le4\).
+Orthogonality of the seven characters gives the exact identity
+\[
+ N_\xi(I)=\frac{|I|-e_I}{7}
+   +\frac17\sum_{j=1}^6
+      \iota(\xi)^{-j}\sum_{k\in I}a_j(k).
+\]
+Apply \eqref{eq:incomplete7} to the six nonconstant terms.
+\end{proof}
+
+\subsection{The base-49 digits}
+
+For \(0\le k<n\), define the first two base-\(49\) digits
+of \(k/n\) by
+\begin{equation}\label{eq:digits}
+ d_1(k)=\left\lfloor\frac{49k}{n}\right\rfloor,\qquad
+ d_2(k)=\left\lfloor\frac{2401k}{n}\right\rfloor-49d_1(k).
+\end{equation}
+Both digits belong to \(\{0,\ldots,48\}\).
+Equivalently \(d_2(k)\) is the first such digit of
+\((49k\bmod n)/n\).
+
+For a pair \((a,b)\in\{0,\ldots,48\}^2\), put \(c=49a+b\).
+The exact set of indices having this digit pair is
+\begin{equation}\label{eq:digitcell}
+ I_{a,b}=
+ \left\{
+  \left\lceil\frac{cn}{2401}\right\rceil,\ldots,
+  \left\lceil\frac{(c+1)n}{2401}\right\rceil-1
+ \right\}.
+\end{equation}
+Its length is at least \(\lfloor n/2401\rfloor\).
+
+\begin{theorem}[Complete digit-cell ambiguity]\label{thm:digits}
+Fix a phase \(\xi\in\mu_7(\Fp)\).
+For every digit pair \((a,b)\in\{0,\ldots,48\}^2\),
+\begin{equation}\label{eq:digitcount}
+ \#\left\{
+ \begin{array}{c}
+ 0\le k<n:\ [k]G\in V(\Fp),\\
+ \rho([k]G)=\xi,\quad(d_1(k),d_2(k))=(a,b)
+ \end{array}
+ \right\}>2^{240}.
+\end{equation}
+Every \(\xi\) also occurs at more than \(2^{240}\) regular
+points in each of the two scalar halves.
+\end{theorem}
+
+\begin{proof}
+Since \(2401<2^{12}\) and \(n>2^{255}\),
+\[
+ |I_{a,b}|\ge\left\lfloor\frac n{2401}\right\rfloor
+ \ge2^{243}.
+\]
+Furthermore \(p<2^{256}\) and \(\ln n<256\), so
+\[
+ 24\sqrt p\,(2+\ln n)<24\cdot258\cdot2^{128}.
+\]
+The elementary integer inequality
+\begin{equation}\label{eq:integerdigit}
+ 2^{243}-4-24\cdot258\cdot2^{128}
+ >7\cdot2^{240}
+\end{equation}
+proves \eqref{eq:digitcount} from
+Theorem~\ref{thm:classcount}. For example,
+\(24\cdot258=6192<2^{13}\), and
+\(2^{240}>2^{141}+4\), which directly establish
+\eqref{eq:integerdigit}.
+Each half interval has length at least \((n-1)/2\),
+which is greater than \(2^{243}\), so the same argument
+applies to both halves.
+\end{proof}
+
+\begin{corollary}[All symbol-only decoders and candidate lists]
+\label{cor:lists}
+On \(V(\Fp)\), none of the half bit, \(d_1\), \(d_2\), or
+\(d_2-d_1\bmod49\) is a function of \(\rho\) alone.
+If a list \(\mathcal A(\xi)\subseteq\{0,\ldots,48\}^2\)
+must contain the true digit pair at every regular point with
+phase \(\xi\), then
+\[
+ \mathcal A(\xi)=\{0,\ldots,48\}^2
+ \qquad\text{for every }\xi.
+\]
+Likewise, a universally valid list for \(d_2-d_1\bmod49\)
+must contain all \(49\) residues for every phase.
+\end{corollary}
+
+\begin{proof}
+For a fixed \(\xi\), Theorem~\ref{thm:digits} realizes all
+\(2401\) pairs while the observed phase remains unchanged.
+Thus each individual digit and their difference takes every
+possible value in that same observation class. The two-half
+assertion realizes both half-bit values there. A function
+cannot choose different outputs from one unchanged input,
+and a list guaranteed to contain every possible output
+cannot omit any of the realized values.
+\end{proof}
+
+Replacing \(F\) by \(cF\), for fixed \(c\in\Fp^\times\),
+only permutes the seven phase labels. The statements above
+therefore do not depend on the chosen nonzero scalar
+normalization of the Miller functions.
+
+\section{Scope and computational interpretation}
+
+The two applications exclude different, explicitly stated
+finite observations. The Miller-bank theorem allows arbitrary
+postprocessing, all fixed public translation centers, reflections,
+and arbitrary signs at every exceptional point. Its quantitative
+bound counts the entire fixed bank, including entries not
+necessarily inspected on every branch of a procedure.
+The Kummer theorem concerns the complete sheet-independent
+phase of one root and proves ambiguity in every consecutive
+digit-pair cell.
+
+Both statements are information restrictions within these
+observation models. Their proofs use the specified divisors
+and character sheaves, rather than a bound on the size of an
+arithmetic program. The large multiplicities in a divisor
+do not enter the tame support count as large conductors.
+Conversely, an additional observation can change the input
+partition and is not excluded merely because each of its
+components has been studied separately.
+
+The algebraic constructions of Miller functions and the field
+projections can be evaluated by their usual methods; the
+negative results remain true even when the displayed alphabet
+coordinates are supplied for free. No extraction algorithm,
+performance claim, or discrete-logarithm solution is needed
+for either proof. The explicit native conclusions follow
+from the general estimates and fixed integer inequalities.
+
+\begin{thebibliography}{9}
+
+\bibitem{katz}
+N.~M. Katz,
+\emph{Twisted \(L\)-Functions and Monodromy},
+Annals of Mathematics Studies 150, Princeton University Press.
+Section 9.1.2 bis and Proposition 9.1.3.
+\url{https://web.math.princeton.edu/~nmk/twistedLfctnov052001.pdf}.
+
+\bibitem{kindler-rulling}
+L. Kindler and K. R\"ulling,
+\emph{Introductory course on \(\ell\)-adic sheaves and their
+ramification theory on curves}, Theorem 10.1.
+\url{https://arxiv.org/abs/1409.6899}.
+
+\bibitem{deligne}
+P. Deligne,
+La conjecture de Weil. II,
+\emph{Publications Math\'ematiques de l'IH\'ES} 52, 137--252.
+Corollary 3.3.4.
+\url{https://publications.ias.edu/sites/default/files/Number40.pdf}.
+
+\bibitem{miller}
+V.~S. Miller,
+The Weil Pairing, and Its Efficient Calculation,
+\emph{Journal of Cryptology} 17, 235--261.
+Section 4.1, Lemmas 1--2.
+\url{https://doi.org/10.1007/s00145-004-0315-8}.
+
+\bibitem{sec2}
+Certicom Research,
+\emph{Standards for Efficient Cryptography 2 (SEC 2):
+Recommended Elliptic Curve Domain Parameters},
+Version 2.0, Section 2.4.1.
+\url{https://www.secg.org/sec2-v2.pdf}.
+
+\end{thebibliography}
+\end{document}

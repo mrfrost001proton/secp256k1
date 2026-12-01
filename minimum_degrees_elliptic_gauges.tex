@@ -1,0 +1,573 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\hypersetup{pdftitle={},pdfauthor={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\urlstyle{same}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\pdeg}{\operatorname{pdeg}}
+\newcommand{\divisor}{\operatorname{div}}
+\newcommand{\Orb}{\operatorname{Orb}}
+\newcommand{\Ab}{\operatorname{Ab}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\F}{\mathbb{F}}
+
+\title{Minimum Degrees of Rational Gauges for\protect\\
+Finite-Order Elliptic Difference Equations}
+\author{\texttt{mrfrost001@protonmail.com}\and ChatGPT}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let translation by a point of prime order $n\equiv1\pmod3$ act on the
+function field of an elliptic curve over a finite field. Using two independent
+rational points of order three, we construct a degree-two family of
+multipliers and normalize it to have cyclic norm one. If the indexing point
+is $Q=[q]G$, with $0\leq q<n$, the minimum polar degree of a rational
+multiplicative gauge is exactly $q$, $n-q$, or $n$, according as $q$ is
+congruent to $0$, $1$, or $2$ modulo three. The proof combines translation
+orbits of divisors with their elliptic principality condition. For an
+unnormalized proper product of multipliers, we also prove that the smallest
+finite extension admitting an invariant-coefficient gauge has degree $n$;
+a pure coboundary is impossible in every finite extension with a compatible
+lift of translation. The degree formula gives an exact interval threshold
+and a two-query equivalence between a point-indexed minimum-degree oracle
+and a discrete logarithm oracle. An explicit normalization procedure costs
+$O(n+\log|K|)$ field operations. No efficient minimum-degree oracle or
+efficient reduction from point input to an arbitrary coefficient-based
+solver is asserted.
+\end{abstract}
+
+\section{Setting and classical background}
+
+Let $K$ be a finite field of characteristic different from $2$ and $3$,
+and write $M=|K|$. Let $E/K$ be a smooth elliptic curve with origin $O$.
+Fix a short Weierstrass equation
+\[
+ E:\quad y^2=x^3+a x+b,
+ \qquad 4a^3+27b^2\ne0.
+\]
+Assume that $G\in E(K)$ has prime order $n$ and that
+\begin{equation}\label{eq:assumptions}
+ n\equiv1\pmod3,\qquad n\ne\operatorname{char}K,
+ \qquad \gcd(n,M-1)=1.
+\end{equation}
+Suppose that $T,S\in E[3](K)$ are independent over $\F_3$. Set
+\begin{equation}\label{eq:tags}
+ \Gamma=\langle G\rangle,\qquad F=K(E),\qquad
+ H=T+S,\qquad B=-H,\qquad
+ \delta=T+H=S-T.
+\end{equation}
+Thus $\delta$ has order three. The intersection $\Gamma\cap E[3]$ is
+$\{O\}$, so distinct three-torsion tags determine distinct $\Gamma$-cosets.
+In particular, the four tags $-T,T,H,-H$ are distinct.
+
+Translation acts on $F$ by
+\[
+ (\tau f)(P)=f(P+G),\qquad \tau^n=1.
+\]
+On divisors the convention is $\tau[P]=[P-G]$. For $f\in F^\times$,
+$\pdeg(f)$ denotes the degree of its pole divisor, with multiplicities;
+nonzero constants have polar degree zero. Divisor degrees may be computed
+over an algebraic closure, where every point has degree one.
+
+The main result is an exact minimum within an explicit family of
+multiplicative difference equations. Its ingredients are classical:
+Miller line functions, the elliptic divisor criterion, field norms, and
+multiplicative Hilbert 90. The divisor criterion and its construction by
+lines are recalled in \cite{Lynn}; Hilbert 90 is treated in
+\cite[Theorem 10.1.12]{Sharifi}. Rational elliptic difference equations have
+also been studied algorithmically: Combot \cite{Combot} assumes a number
+field and a translating point of infinite order, while the summability
+problem of Arreche and Babbitt \cite{ArrecheBabbitt} is additive and uses
+infinite-order translation. Here finite translation orbits make possible
+an exact minimum controlled by a three-torsion divisor class. The results
+below concern this specified family and do not claim a new general
+principality criterion or a new general form of Hilbert 90.
+
+\section{A total multiplier and its normalization}
+
+For $U,V\in E(K)$, let $g_{U,V}\in F^\times$ be the Miller line function
+with
+\begin{equation}\label{eq:miller}
+ \divisor(g_{U,V})=[U]+[V]-[U+V]-[O].
+\end{equation}
+Its scalar is fixed by requiring leading coefficient one at $O$ in the
+parameter $t=-x/y$. If one point is $O$, take $g_{U,V}=1$; if $V=-U\ne O$,
+use the normalized vertical line. Otherwise the quotient of the chord or
+tangent through $U,V$ by the vertical line through $U+V$, normalized at
+$O$, gives \eqref{eq:miller}. These are identities of rational functions;
+removable singularities in a presentation are cancelled before evaluation.
+
+For $Q\in\Gamma$, define
+\begin{equation}\label{eq:a}
+ a_Q=\frac{g_{-T,Q+T}}{g_{H,Q-H}},\qquad
+ A_{Q,m}=\prod_{j=0}^{m-1}\tau^j a_Q,\qquad
+ N_Q=\prod_{j=0}^{n-1}\tau^j a_Q.
+\end{equation}
+Empty products equal one, and $a_0$ denotes $a_O$.
+
+\begin{lemma}\label{lem:divisors}
+The multiplier $a_Q$ has polar degree two and
+\begin{equation}\label{eq:adiv}
+ \divisor(a_Q)=[-T]+[Q+T]-[H]-[Q-H].
+\end{equation}
+For $1\leq m\leq n$, $A_{Q,m}$ has $2m$ distinct simple zeros and $2m$
+distinct simple poles. The divisor of $N_Q$ is independent of $Q$, and
+$N_Q$ is invariant under $\tau$.
+\end{lemma}
+
+\begin{proof}
+The terms $-[Q]-[O]$ in the two Miller divisors cancel. The four remaining
+points lie in distinct $\Gamma$-cosets by \eqref{eq:tags}. Translation by
+$jG$, for $0\leq j<m\leq n$, produces distinct points inside each coset,
+and points belonging to different cosets cannot cancel. For $m=n$ each
+coset is traversed completely, so its divisor is independent of the
+choice of $Q\in\Gamma$. Cyclic permutation of the factors gives
+$\tau N_Q=N_Q$ as a rational-function identity.
+\end{proof}
+
+Every $a_Q$ is a unit at every point of $\Gamma$. Consequently
+\begin{equation}\label{eq:normalization}
+ \nu_Q=\frac{N_Q(O)}{N_0(O)}\in K^\times,
+ \qquad c_Q=\nu_Q^{e_n},
+ \qquad b_Q=\frac{a_Q}{c_Qa_0},
+ \qquad ne_n\equiv1\pmod{M-1}
+\end{equation}
+are well-defined. A rational function with zero divisor is constant, so
+Lemma~\ref{lem:divisors} gives $N_Q/N_0=\nu_Q$. The power map
+$z\mapsto z^n$ is bijective on $K^\times$ by \eqref{eq:assumptions}; hence
+$c_Q$ is the unique element of $K^\times$ satisfying $c_Q^n=\nu_Q$.
+It follows that
+\begin{equation}\label{eq:bdivnorm}
+ \prod_{j=0}^{n-1}\tau^j b_Q=1,
+ \qquad
+ \divisor(b_Q)=[Q+T]-[T]-[Q-H]+[-H].
+\end{equation}
+For $Q=O$, we have $c_0=b_0=1$; for $Q\ne O$, $b_Q$ has polar degree two.
+
+\begin{proposition}[Explicit normalization cost]\label{prop:cost}
+Given the stated field and curve data and the point $Q$, the scalar $c_Q$
+and a bounded-degree coefficient presentation of $b_Q$ can be constructed
+using $O(n+\log M)$ field operations. This bound includes enumeration of
+the public orbit $\Gamma$ and evaluation of the two complete products in
+\eqref{eq:normalization}. The integer computation of $e_n$ is separate.
+\end{proposition}
+
+\begin{proof}
+If $Q\ne O$, let
+\[
+ \ell_1=y-\lambda_1x-\mu_1,\qquad
+ \ell_2=y-\lambda_2x-\mu_2
+\]
+be the two nonvertical chords through $-T,Q+T$ and $H,Q-H$.
+Their common third intersection is $-Q$, and their leading coefficients
+at $O$ agree. The common vertical factors in \eqref{eq:a} cancel, giving
+$a_Q=\ell_1/\ell_2$.
+The points in each chord pair are distinct and not opposite: an equality
+or an opposite pair would force a nonzero three-torsion point into
+$\Gamma$, or force $Q=O$. Their third intersection $-Q$ is different from
+both tagged intersections, so both chords vanish simply there.
+
+On the public orbit, the quotient is evaluated ordinarily except at $O$
+and $-Q$. At $O$ its value is one. At $-Q$ its value is
+\begin{equation}\label{eq:removable}
+ a_Q(-Q)=\frac{(V\ell_1)(-Q)}{(V\ell_2)(-Q)},\qquad
+ V=2y\frac{\partial}{\partial x}+(3x^2+a)\frac{\partial}{\partial y}.
+\end{equation}
+Both derivatives are nonzero, since $V$ is the nonvanishing invariant
+vector field and the intersections are simple. For $Q=O$, use
+\[
+ a_0=\frac{x-x(T)}{x-x(H)},
+\]
+whose value at $O$ is one and whose numerator and denominator are units
+at every other point of $\Gamma$.
+
+Thus each value in the two products costs a bounded number of field
+operations, including the exceptional evaluations just described.
+Enumerating $jG$ uses $O(n)$ group additions, each implemented with a
+bounded number of field operations and the usual exceptional-point
+branches. Computing $\nu_Q$ and exponentiating it by an integer
+$0\leq e_n<M-1$ requires $O(\log M)$ additional field operations.
+The extended Euclidean algorithm computes $e_n$ from the public integers
+$n,M-1$; its bit cost is charged separately. Finally, \eqref{eq:a} and
+\eqref{eq:normalization} give a bounded-degree presentation of $b_Q$.
+\end{proof}
+
+\section{The exact minimum polar degree}
+
+For a divisor $D=\sum_P d_P[P]$ of degree zero, write
+$\Ab(D)=\sum_P[d_P]P$ for its elliptic group sum. We will use the
+following form of the classical divisor criterion.
+
+\begin{lemma}[Elliptic principality]\label{lem:principal}
+A divisor of degree zero on an elliptic curve is principal over an
+algebraic closure if and only if its group sum is $O$. If its support
+consists of $K$-rational points, a principal divisor is the divisor of a
+function in $K(E)^\times$.
+\end{lemma}
+
+\begin{proof}
+The line relation \eqref{eq:miller} reduces a degree-zero divisor to
+$[\Ab(D)]-[O]$ modulo principal divisors. A divisor $[R]-[O]$ with
+$R\ne O$ cannot be principal: its function would give a degree-one map
+from the genus-one curve to the projective line. This proves the
+criterion. If all points are rational, the reduction uses lines over
+$K$. More explicitly, for a list $P_1,\ldots,P_d$, multiplying the
+successive factors $g_{P_1+\cdots+P_{i-1},P_i}$ gives a function with
+divisor
+\[
+ \sum_{i=1}^{d}[P_i]-[P_1+\cdots+P_d]-(d-1)[O].
+\]
+Divide the list functions for the positive and negative parts of $D$.
+Their lengths and group sums agree, so the resulting function has
+divisor $D$ and belongs to $K(E)$. See also \cite{Lynn}.
+\end{proof}
+
+For $Q\in\Gamma$, let
+\begin{equation}\label{eq:min}
+ D(Q)=\min\{\pdeg(f): f\in F^\times,\ \tau(f)/f=b_Q\}.
+\end{equation}
+The next theorem supplies solutions as well as their minimum degree, so
+the set in \eqref{eq:min} is nonempty.
+
+\begin{theorem}[Exact three-case minimum]\label{thm:minimum}
+Write $Q=[q]G$, where $0\leq q<n$. Then
+\begin{equation}\label{eq:minimum}
+ D(Q)=
+ \begin{cases}
+ q,&q\equiv0\pmod3,\\
+ n-q,&q\equiv1\pmod3,\\
+ n,&q\equiv2\pmod3.
+ \end{cases}
+\end{equation}
+In particular $D(O)=0$.
+\end{theorem}
+
+\begin{proof}
+For $A\in E(\overline K)$, put
+\[
+ \Orb(A)=\sum_{j=0}^{n-1}[A+jG],\qquad
+ I_q=\{1,\ldots,q\}\subset\mathbb Z/n\mathbb Z,
+ \qquad
+ D_0=\sum_{j\in I_q}\bigl([B+jG]-[T+jG]\bigr).
+\]
+The set $I_0$ is empty. Direct cancellation, using
+$\tau[A]=[A-G]$, gives
+\begin{equation}\label{eq:divdifference}
+ (\tau-1)D_0=\divisor(b_Q).
+\end{equation}
+Every divisor satisfying \eqref{eq:divdifference} differs from $D_0$ by
+a divisor with constant integral coefficient on each translation orbit.
+Every such orbit has length $n$, since translation by a nonzero point
+fixes no geometric point.
+
+Suppose that $f$ solves the equation and has polar degree less than $n$.
+Its zero divisor has the same degree. Any nonzero constant coefficient
+on an orbit other than $T+\Gamma$ and $B+\Gamma$ would already contribute
+at least $n$ zeros or $n$ poles. No such orbit can occur. Degree zero then
+forces the constants on the two remaining orbits to be opposite. Thus
+\begin{equation}\label{eq:candidates}
+ \divisor(f)=D_r:=D_0+r\Orb(T)-r\Orb(B)
+ \quad\text{for some }r\in\mathbb Z.
+\end{equation}
+On $T+\Gamma$ the coefficients are $r-1$ on $I_q$ and $r$ elsewhere;
+on $B+\Gamma$ they are the negatives. Its polar degree is therefore
+\begin{equation}\label{eq:polarr}
+ q|r-1|+(n-q)|r|=|nr-q|.
+\end{equation}
+The last equality uses that $r$ is integral. Below $n$, only $r=0$ or
+$r=1$ is possible; for $q=0$, only $r=0$ is below $n$.
+
+Since $n$ is odd, $\sum_{j=0}^{n-1}jG=O$, and hence
+$\Ab(\Orb(A))=[n]A$. The definitions of $B$ and $\delta$ give
+\begin{equation}\label{eq:abelr}
+ \Ab(D_r)=[nr-q]\delta.
+\end{equation}
+Lemma~\ref{lem:principal} now shows that $D_0$ is principal exactly when
+$q\equiv0\pmod3$, and that $D_1$ is principal exactly when
+$q\equiv1\pmod3$. Their polar degrees are $q$ and $n-q$, respectively.
+
+If $q\equiv2\pmod3$, every solution has polar degree at least $n$.
+Consider instead
+\begin{equation}\label{eq:thirddivisor}
+ D_* = D_0+\Orb(T)-\Orb(S).
+\end{equation}
+The tags $T,B,S$ are distinct. Its positive part consists of
+$T+jG$ with $j\notin I_q$ and $B+jG$ with $j\in I_q$, while its negative
+part is the entire orbit $S+\Gamma$. Both parts have degree $n$, and
+\[
+ \Ab(D_*)=-[q]\delta+[n](T-S)=-[q+n]\delta=O.
+\]
+Thus $D_*$ is principal and has polar degree $n$.
+
+In each case the chosen divisor is supported on rational points, so
+Lemma~\ref{lem:principal} supplies $f\in F^\times$ with that divisor.
+The functions $\tau(f)/f$ and $b_Q$ have the same divisor, and their
+ratio is a scalar $\zeta\in K^\times$. Both functions have cyclic norm
+one; therefore $\zeta^n=1$. The last condition in
+\eqref{eq:assumptions} forces $\zeta=1$. The constructed functions solve
+the actual normalized equation, proving existence and all the claimed
+minimum values. For $q=0$ take $f=1$.
+\end{proof}
+
+\begin{remark}\label{rem:degree}
+The quantity in \eqref{eq:min} is the minimum over all rational
+solutions. Multiplying one solution by a $\tau$-invariant function
+produces other solutions, possibly of larger degree. The displayed
+degree of an arbitrary solution is consequently insufficient to evaluate
+$D(Q)$. Polar degree also does not measure arithmetic-circuit size.
+The attaining point lists in the proof use $q$; they are existence
+certificates once that integer is known, rather than a construction of
+$q$ from the coordinates of $Q$.
+\end{remark}
+
+\section{A sharp extension-degree obstruction}
+
+Normalization removes the nonconstant cyclic norm of $a_Q$. Before that
+normalization, the same norm gives a sharp obstruction in finite field
+extensions. We first recall the short form of Hilbert 90 needed for
+attainment.
+
+\begin{lemma}[Cyclic Hilbert 90]\label{lem:h90}
+Let $\sigma$ be a field automorphism of order $n$ on a field $L$. If
+$u\in L^\times$ satisfies $\prod_{j=0}^{n-1}\sigma^j(u)=1$, there is
+$g\in L^\times$ with $\sigma(g)/g=u$.
+\end{lemma}
+
+\begin{proof}
+Put $U_0=1$ and $U_i=\prod_{j=0}^{i-1}\sigma^j(u)$. For $v\in L$, set
+\[
+ g_v=\sum_{i=0}^{n-1}U_i^{-1}\sigma^i(v).
+\]
+Distinct field automorphisms are linearly independent over $L$
+\cite[Lemma 9.13.3]{Stacks}, so $g_v\ne0$ for some $v$.
+Using $\sigma(U_i)=U_{i+1}/u$ and $U_n=1$, cyclic reindexing gives
+$\sigma(g_v)=u g_v$. This is the usual multiplicative Hilbert 90
+construction; compare \cite[Theorem 10.1.12]{Sharifi}.
+\end{proof}
+
+\begin{theorem}[Sharp degree of an invariant-coefficient extension]
+\label{thm:extension}
+Fix $Q\in\Gamma$ and integers $1\leq m,s<n$. Let $L/F$ be any finite
+field extension of degree $e$, and let $\sigma\in\operatorname{Aut}(L)$
+restrict to $\tau^s$ on $F$. If
+\begin{equation}\label{eq:extgauge}
+ A_{Q,m}=\beta\,\frac{\sigma(g)}{g},
+ \qquad \beta\in(L^\sigma)^\times,\quad g\in L^\times,
+\end{equation}
+then $n\mid e$. For every $Q,m,s$ in this range, a degree-$n$ extension
+with such a gauge exists. With $\beta=1$, no finite extension and
+compatible lift can satisfy \eqref{eq:extgauge}.
+\end{theorem}
+
+\begin{proof}
+Set $f=\Nm_{L/F}(g)$ and $C=\Nm_{L/F}(\beta)$. Field norm commutes with
+the given automorphisms: this follows from its definition as the
+determinant of multiplication, after applying $\sigma$ to an $F$-basis
+of $L$. Thus $\tau^s(C)=C$ and
+\[
+ A_{Q,m}^{\,e}=C\,\frac{\tau^s(f)}{f}.
+\]
+Because $n$ is prime and $1\leq s<n$, the powers of $\tau^s$ run through
+all powers of $\tau$. Taking their cyclic product gives
+\begin{equation}\label{eq:normobstruction}
+ N_Q^{\,me}=C^n.
+\end{equation}
+At a simple zero of $N_Q$, whose existence was proved in
+Lemma~\ref{lem:divisors}, the valuation of \eqref{eq:normobstruction}
+is $me=n\ord(C)$. Since $1\leq m<n$ and $n$ is prime, $n\mid e$.
+No separability assumption on $L/F$ was used: the determinant norm
+retains the multiplicity in an inseparable extension. If $\beta=1$,
+then $C=1$, contradicting the nonzero divisor of $N_Q^{me}$.
+
+For attainment, adjoin an element $\beta$ satisfying
+\begin{equation}\label{eq:rootextension}
+ \beta^n=N_Q^m.
+\end{equation}
+Extend the valuation at a simple zero of $N_Q$ to $F(\beta)$ and let
+$e_v$ be its ramification index. With integral normalized valuations,
+\eqref{eq:rootextension} yields
+\[
+ n\ord(\beta)=m e_v.
+\]
+Hence $n\mid e_v$. Since
+$e_v\leq[F(\beta):F]\leq n$, both the extension degree and the
+ramification index equal $n$. In particular the defining degree-$n$
+polynomial is irreducible.
+
+The function $N_Q$ is invariant under $\tau^s$, so $\tau^s$ extends to
+$F(\beta)$ by fixing $\beta$. This lift has order $n$: its $n$th power
+fixes both $F$ and $\beta$, and its restriction already has order $n$.
+The cyclic norm of $A_{Q,m}/\beta$ is
+$N_Q^m/\beta^n=1$. Lemma~\ref{lem:h90} therefore gives the required $g$.
+\end{proof}
+
+The invariant coefficient in this theorem belongs to $L^\sigma$ and
+need not be a constant in $K$. The lower bound concerns finite field
+extensions carrying the specified lift of translation. It gives no
+lower bound for unrestricted rational expressions, compressed circuits,
+or unrelated representations. The attaining Hilbert 90 sum contains
+$n$ translated terms; the proof supplies an extension and a gauge as
+existence objects, with no small evaluator asserted.
+
+\section{Degree thresholds and point-indexed oracles}
+
+For an integer $h\geq0$, write
+\[
+ [-h,h]G=\{[j]G:-h\leq j\leq h\}.
+\]
+The next two consequences isolate exactly what information the degree
+minimum carries.
+
+\begin{corollary}[Exact interval threshold]\label{cor:interval}
+For every integer $h\geq0$ with $3h<n$ and every $Q\in\Gamma$,
+\begin{equation}\label{eq:interval}
+ Q\in[-h,h]G\quad\Longleftrightarrow\quad D([3]Q)\leq3h.
+\end{equation}
+More generally, for $0\leq d<n$,
+\begin{equation}\label{eq:sublevel}
+ \{R\in\Gamma:D(R)\leq d\}
+ =\{\pm[3j]G:0\leq3j\leq d\}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The branch $q\equiv0\pmod3$ in \eqref{eq:minimum} contributes the
+nonnegative multiples $[3j]G$ with $3j\leq d$. The branch
+$q\equiv1\pmod3$ contributes their negatives, because
+$n-q\equiv0\pmod3$. The third branch contributes nothing when $d<n$.
+This proves \eqref{eq:sublevel}. Multiplication by three is a bijection
+on $\Gamma$, and applying its inverse with $d=3h$ proves
+\eqref{eq:interval}.
+\end{proof}
+
+\begin{proposition}[Exact-degree oracle equivalence]\label{prop:oracle}
+Suppose an oracle accepts a point $Q\in\Gamma$ and returns the integer
+$D(Q)$ for the fixed family \eqref{eq:normalization}. Then the canonical
+integer $q\in\{0,\ldots,n-1\}$ with $Q=[q]G$ can be recovered with at
+most two oracle calls, $O(\log n)$ additional group operations, and
+integer arithmetic. Conversely, an oracle returning $q$ returns $D(Q)$
+by \eqref{eq:minimum}.
+\end{proposition}
+
+\begin{proof}
+Let $d=D(Q)$. If $d=0$, return $q=0$. If $0<d<n$, the only possible
+integers are $q=d$ and $q=n-d$. Compute $[d]G$ and compare it with $Q$;
+the result selects the correct one. If $d=n$, then $q\equiv2\pmod3$,
+so $q\geq2$ and $q-1\equiv1\pmod3$. A second call gives
+\[
+ D(Q-G)=n-q+1,\qquad q=n+1-D(Q-G).
+\]
+Scalar multiplication for the comparison uses $O(\log n)$ group
+operations. The converse follows by inspecting the residue of $q$
+modulo three.
+\end{proof}
+
+The input type in Proposition~\ref{prop:oracle} is essential: the oracle
+accepts a point and returns the minimum associated with that point.
+A solver accepting explicit coefficients of $b_Q$ has a different
+interface. The construction proved here takes $O(n+\log M)$ field
+operations to supply those coefficients, by
+Proposition~\ref{prop:cost}. Thus the proposition is a point-indexed
+oracle equivalence, not an efficient reduction to an arbitrary solver
+given coefficient input. Likewise, Corollary~\ref{cor:interval} does
+not provide an algorithm for bounded-degree solvability. An orbit
+alignment step that determines when $Q+T=T+jG$ already determines the
+discrete logarithm $j$.
+
+\section{Endpoint transport with leading data}
+
+The normalization also gives a useful evaluation identity, provided its
+local data are supplied and their production is charged. Let $f_Q$ be
+any solution of $\tau(f_Q)/f_Q=b_Q$. Multiplication of the difference
+equation yields the rational-function identity
+\begin{equation}\label{eq:transport}
+ A_{Q,m}(P)=c_Q^m A_{0,m}(P)
+                 \frac{f_Q(P+mG)}{f_Q(P)}.
+\end{equation}
+Zeros and poles of the separate factors may cancel, so pointwise
+division alone does not give a total evaluation rule.
+
+\begin{proposition}[Leading-data evaluation]\label{prop:leading}
+Let $P\in T+\Gamma$ and $0\leq m<n$. Choose local parameters at $P$ and
+$P+mG$ that correspond under translation. Write the orders and nonzero
+leading coefficients of $f_Q$ at these points as $(v_0,u_0)$ and
+$(v_1,u_1)$, and those of $A_{0,m}$ at $P$ as $(e_0,w_0)$. Then
+\[
+ e=e_0+v_1-v_0\in\{0,1\},\qquad
+ A_{Q,m}(P)=
+ \begin{cases}
+ 0,&e=1,\\
+ c_Q^m w_0u_1/u_0,&e=0.
+ \end{cases}
+\]
+\end{proposition}
+
+\begin{proof}
+For example, choose a uniformizer $t_O$ at $O$ and put
+$t_R(X)=t_O(X-R)$; then
+$t_{P+mG}(X+mG)=t_P(X)$. Taking the first nonzero Laurent terms in
+\eqref{eq:transport} gives the stated order and coefficient. By
+Lemma~\ref{lem:divisors}, the product has no poles on $T+\Gamma$ and
+has at most one simple zero at each point of that coset. Therefore its
+order is either zero or one, which proves the evaluation rule.
+\end{proof}
+
+All divisions in this rule are by nonzero leading coefficients. For
+$Q=O$, take $c_0=f_0=1$, so the origin case is included. The rule does
+not make the gauge or the reference germ available at no cost:
+constructing $f_Q$, extracting its local data, and constructing the
+local data of $A_{0,m}$ remain part of any evaluator. The degree and
+extension theorems identify exact algebraic requirements; a computational
+improvement would require a separately proved way to produce the
+objects that an evaluator uses.
+
+\begin{thebibliography}{9}
+
+\bibitem{ArrecheBabbitt}
+C.~E.~Arreche and M.~W.~Babbitt,
+\emph{Panorbital residues and elliptic summability},
+arXiv:2508.18247 (2025).
+\url{https://arxiv.org/abs/2508.18247}.
+
+\bibitem{Combot}
+T.~Combot,
+\emph{Hyperexponential solutions of elliptic difference equations},
+arXiv:2205.00041 (2022).
+\url{https://arxiv.org/abs/2205.00041}.
+
+\bibitem{Lynn}
+B.~Lynn,
+\emph{Elliptic Curves---Zeroes and Poles}, author-hosted mathematical notes.
+\url{https://crypto.stanford.edu/pbc/notes/elliptic/divisor.html}.
+
+\bibitem{Sharifi}
+R.~Sharifi,
+\emph{Abstract Algebra}, Chapter 10, Section 10.1,
+Theorem 10.1.12, author-hosted lecture notes.
+\url{https://www.math.ucla.edu/~sharifi/notes/algebra-ch10.html}.
+
+\bibitem{Stacks}
+The Stacks Project Authors,
+\emph{The Stacks Project}, Section 9.13,
+``Linear independence of characters,'' Lemma 9.13.3.
+\url{https://stacks.math.columbia.edu/tag/0CKK}.
+
+\end{thebibliography}
+\end{document}
