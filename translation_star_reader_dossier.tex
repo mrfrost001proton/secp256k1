@@ -1,0 +1,224 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\newcommand{\F}{\mathbf F}
+\newtheorem{proposition}{Proposition}
+\title{Translation-Star Readers:\\Exact Overlap Geometry and the Remaining Scalar Gauge}
+\author{\texttt{mrfrost001@protonmail.com} \and ChatGPT}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Translation stars organize repeated public observations into overlapping
+local frames. The inspected sources record exact agreement of complete
+auxiliary orbit states on repeated physical points, reflection
+compatibility, and finite rank obstructions for specific reader
+families. These are positive geometric and algebraic results, but
+overlap consistency does not determine the canonical scalar label.
+We make that distinction precise, supply the elementary global
+six-arm audit identity requested by the source, and record the
+producer and cost obligations that remain. No source code, native
+curve query, rank computation or statistical experiment was run.
+\end{abstract}
+
+\section{Assessment and public observation contract}
+
+\textbf{Classification: explanatory reader dossier with an elementary
+completion of a stated algebraic audit gate.} This is not a new
+unconditional scalar reader or a claim that the observed finite
+geometry holds for every point. The useful objects are the complete
+public state, its repeated-point consistency, and exact tests of a
+fixed candidate on a cyclic domain. A small or redundant observation
+layout is not itself a low-cost producer.
+
+For a public point $Q$ and outer offset $u\in\{0,\ldots,7\}$, the
+source uses the six-point star
+\[
+ S_u=\{u,u+1,u+2,u+3,u+5,u+7\},
+ \qquad \{Q+[d]G:d\in S_u\}.
+\]
+The union of the eight sets is $\{0,\ldots,14\}$. Every pair
+intersects, so the one-skeleton of the nerve is $K_8$, with 28 edges
+and graph cycle rank 21. This is a statement about the graph;
+higher intersections can fill graph cycles, so 21 is not automatically
+the first cohomology rank of the full nerve.
+
+The observation $F(P)$ includes the full auxiliary C7 orbit and its
+declared chart/coordinate representation. A packet-level choice of
+common orbit index is a frame choice and may depend on the other
+points in the packet. It must not be used as if it were a function of
+$P$ alone. The source correctly preserves complete states so that
+this distinction can be audited.
+
+\section{Finite exact geometry that the records support}
+
+Across the reported 128 packets, the source records 368 distinct
+sample/physical-point groups, 192 repeated groups and 1,152 pairwise
+complete-orbit comparisons. All 1,152 repeated states agreed
+literally; there were no merely cyclic matches, merely reflected
+matches or mismatches. Within that corpus the overlap transitions
+are identities on complete states. The packet-level common index
+nevertheless shows every relative C7 difference, confirming that
+it is not a point-local coordinate.
+
+The recorded linear algebra over $\F_{53^3}$ gives rank six for each
+six-point star in 768 cases and rank 15 for the complete 15-point
+configuration in 96 cases. Thus, in those recorded configurations,
+the intersection of two star spans has exactly the dimension of
+their shared physical points. No extra linear relation joins the
+otherwise independent vectors.
+
+The implication is elementary and useful: a linear functional can
+assign arbitrary values to those 15 independent vectors. Agreement
+on overlaps only identifies the labels attached to the same vector.
+Consequently, a separately fitted functional on each star can remain
+pure interpolation after gluing. A scalar reader needs the same
+frozen function across independent points and a proof of its global
+residue law.
+
+For each inspected C7 character, the source reports source rank 154
+and joint source/successor rank 224 for 224 translation pairs. A
+linear map realizing $F(P+G)=TF(P)$ on that entire frozen state bank
+would preserve every dependence among source vectors. The rank
+increase contradicts that requirement. This excludes a linear
+translation operator on that particular frozen 541-coordinate
+representation and sample, not all nonlinear or enlarged states.
+
+The complete orbit packets also satisfy the recorded reflection law
+$D_{-P,t}=-D_{P,-t}$. A separately computed point-local orbit index
+obeys $\gamma(-P)=-\gamma(P)$ on the recorded packets. Reflection
+compatibility does not give a translation clock: the 224 recorded
+increments occur with counts
+\[
+ (29,29,34,23,35,36,38)
+\]
+for residues $0,\ldots,6$, and no recorded sample has
+$\gamma(P+dG)-d$ constant. The source's goodness-of-fit statistic is
+descriptive evidence about that sample; no inference of universal
+randomness is made here.
+
+\section{A positive exact six-arm certification theorem}
+
+The companion source requests an independent audit using
+\[
+ \mathcal S=-8I+35T-56T^2+35T^3-7T^5+T^7,
+ \qquad Tf(P)=f(P+G).
+\]
+The following elementary calculation completes its stated kernel
+obligation for the modulo-53 secp256k1 cycle. It uses no sampled
+feature data.
+
+\begin{proposition}
+On functions from the order-$n$ secp256k1 cycle to $\F_{53}$,
+$\ker\mathcal S$ consists exactly of the constants.
+\end{proposition}
+\begin{proof}
+The operator symbol factors over the integers as
+\[
+ s(X)=(X-1)^5(X^2+5X+8).
+\]
+Over $\F_{53}$ the quadratic is $(X-12)(X-36)$, since
+$12+36=-5$ and $12\cdot36=8$ modulo 53. Both nonzero roots have
+orders dividing 52. Since $n$ is prime greater than 53,
+$\gcd(n,52)=1$, so neither is an $n$th root of unity. Also
+$53\nmid n$ and hence $X^n-1$ is squarefree. Therefore
+$\gcd(s(X),X^n-1)=X-1$. The cyclic permutation module identifies
+functions with $\F_{53}[X]/(X^n-1)$, proving that the kernel is the
+one-dimensional constant space.
+\end{proof}
+
+Let $r(P)=K(P)\bmod53$ with $0\le K(P)<n$, and put
+$c_0=-8,c_1=35,c_2=-56,c_3=35,c_5=-7,c_7=1$.
+For $0\le t\le7$ the canonical wrap is
+$w_t(P)=\lfloor(K(P)+t)/n\rfloor$. Since $n\equiv35\pmod{53}$,
+\[
+ r(P+[t]G)=r(P)+t-35w_t(P).
+\]
+Both $\sum c_t$ and $\sum tc_t$ vanish. With
+$E_0(P)=\mathbf1_{P=O}$ we have
+$w_t(P)=\sum_{i=1}^{t}E_0(P+[i]G)$, and therefore
+\[
+ \mathcal S r(P)=-35\sum_{t\in\{0,1,2,3,5,7\}}
+                  c_t\sum_{i=1}^{t}E_0(P+[i]G).
+ \tag{1}
+\]
+Thus a total public candidate satisfying (1) \emph{globally} differs
+from the canonical residue by a constant; normalizing its value at
+$O$ fixes that constant. This is an exact certification criterion.
+It does not produce the candidate, and checking (1) on finitely many
+stars is not a proof of its global premise.
+
+\section{Restricted reader families and their evidential limits}
+
+The source reports a 352-equation affine family with ranks 4 and 5,
+435 projective coordinate pairs with no shift-law survivors, and
+228 simple ratios with no common-gain survivors. A further specified
+rank-one rational atlas uses denominators $1+cu_j(P)$ and linear
+numerators in 12 sign-odd coordinates. It reports 937 distinct
+enumerated charts, 891 nondegenerate charts and no common-gain
+candidates. These are inherited finite exclusions for the listed
+grammars. The word ``atlas'' does not extend the quantifier to all
+rational functions, arbitrary denominator degrees or all public
+selectors.
+
+The six-arm companion is an audit specification listing permissible
+outcomes, not evidence that an implementation was executed and passed.
+The proposition and exact wrap target above establish its elementary
+algebraic premise. They do not certify a historical candidate or
+replace a candidate-linked proof of totality and representation
+independence.
+
+\section{Producer work and mathematical use}
+
+The eight stars contain 48 memberships but only 15 distinct shifted
+points. A shared implementation can generate the base-curve
+progression and evaluate a point-local state once per distinct
+physical point. If one full state costs $C_F$, this still requires
+the costs of those 15 state evaluations, curve shifts, comparisons,
+and the shared preparation. The auxiliary extension field, divisor
+operations, torsion basis, canonicalization, all inversions and
+exceptional chart tests remain part of $C_F$. A graph with eight
+vertices does not make these computations constant-cost.
+
+Caching full states requires memory proportional to the number of
+stored points times their state dimension, in addition to public
+tables and geometry. A claimed saving must specify whether it
+reuses complete states, reduced characters or merely hashes; the
+last two may lose information required for exact overlap or
+reflection checks. The inspected reports do not give a complete
+base-field operation or peak-memory ledger for a total reader.
+
+The scientific value is a reusable distinction between geometric
+consistency and absolute scalar phase, plus exact finite tests for
+specific observation models. Delivered B12 and B13 already explain
+related canonical-reader and transport issues; B10 addresses a
+different, explicitly restricted observation model. None of those
+texts licenses a universal circuit lower bound here. The present
+elementary kernel calculation is useful as a concrete audit criterion,
+but no separate priority claim is attached to standard cyclic-module
+factorization.
+
+\section{Source record}
+
+Source fingerprints in this dossier are the first 16 hexadecimal digits
+of SHA-256. Full hashes and exact read ranges are retained in the
+accompanying review ledger.
+
+
+The complete source-body reviews used \emph{Star Smoke---Exact Geometry
+and the Remaining Gauge}, 179 lines, SHA-256 prefix
+\texttt{62dd16bdd5783fd7},
+and \emph{Independent six-arm star certificate}, 25 lines, SHA-256 prefix
+\texttt{7e932b74d9fa8983}.
+The second is a task specification. Reported ranks, state comparisons
+and finite exclusions were not recomputed. The new algebra in this
+dossier is the displayed factorization and its proof, with no
+cryptanalytic experiment.
+\end{document}

@@ -1,0 +1,331 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\Ebar}{E_{\overline{\Fp}}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Norm}{\operatorname{N}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\id}{\operatorname{id}}
+\title{Quaternion Symmetry and a Mixed-Pullback\\Quadratic Character Bound on an Elliptic Curve}
+\author{\texttt{mrfrost001@protonmail.com} \and ChatGPT}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let an equianharmonic elliptic curve over a prime field have an odd prime
+number of rational points. We consider the correlation of two quadratic
+ordinate characters, pulled back by complex-multiplication endomorphisms
+whose norms are prime to the characteristic and the group order.
+When one norm is odd and the other is even, an explicit quaternion
+action on the associated double cover improves its direct Weil bound
+from $4D\sqrt p$ to $2D\sqrt p$, where $D$ is the sum of the two norms.
+Frobenius cyclically permutes the three noncentral quaternion classes.
+This forces the relevant cohomology to have Frobenius operator $J\otimes A$
+with $\Tr J=-1$. We give the lift formulas, account for the two rational
+branch points, and record the corresponding point-count bound over every
+extension of degree not divisible by three. The method is a concrete
+application of classical curve cohomology and representation theory.
+\end{abstract}
+
+\section{The character sum}
+
+Let $p\equiv7\pmod {12}$ be prime, let $B\in\Fp^\times$, and put
+\[
+ E:\quad y^2=x^3+B.
+\]
+Assume that $\Gamma=E(\Fp)$ has odd prime order $n$.
+Choose a primitive cube root of unity $\zeta\in\Fp$, and let
+$\rho(x,y)=(\zeta x,y)$. For an element $\alpha\in\mathbb Z[\rho]$,
+write $\Norm\alpha=\deg\alpha$; this is the usual positive Eisenstein
+norm when $\alpha\ne0$.
+
+The map $[2]$ is a bijection of $\Gamma$. Let $Q/2$ denote its unique
+rational inverse image, and let $\chi$ be the quadratic character of
+$\Fp$, extended by $\chi(0)=0$. Define
+\[
+ \epsilon(O)=0,\qquad
+ \epsilon(Q)=\chi\bigl(y(Q/2)\bigr)\quad(Q\ne O).
+\]
+There is no nonzero rational point of order two, so this definition has
+values in $\{\pm1\}$ away from $O$.
+
+\begin{theorem}\label{thm:main}
+Let $C_0,C_1\in\Gamma$ be distinct. Let
+$\alpha,\beta\in\mathbb Z[\rho]\setminus\{0\}$ have norms $a,b$ such that
+\[
+ \gcd(ab,pn)=1,\qquad a\text{ is odd},\qquad b\text{ is even},
+ \qquad D=a+b.
+\]
+Then
+\[
+ T=\sum_{Q\in\Gamma}
+       \epsilon\bigl(\alpha(Q-C_0)\bigr)
+       \epsilon\bigl(\beta(Q-C_1)\bigr)
+ \quad\text{satisfies}\quad
+ |T|\le 2D\sqrt p.
+\]
+The same statement holds after exchanging $\alpha$ and $\beta$.
+\end{theorem}
+
+The ordinary double-cover estimate for this sum is $4D\sqrt p$.
+The improvement follows from the specified Frobenius action on a
+quaternion group. Neither the Weil bound nor the representation theory
+used below is new; our calculation supplies the explicit action and its
+consequence for this family of character sums. We use the standard
+cohomology and trace formulas for smooth projective curves as in
+\cite[Sections 14, 25--26]{Milne}.
+
+\section{The double cover and its rational fibers}
+
+Put $H_i=C_i/2$ and consider the rational function
+\[
+ h(P)=y\bigl(\alpha(P-H_0)\bigr)
+       y\bigl(\beta(P-H_1)\bigr).
+\]
+Let $X$ be the smooth projective curve with function field
+$\Fp(E)(z)$, where $z^2=h$. Its deck involution is
+$\iota(P,z)=(P,-z)$.
+
+\begin{lemma}\label{lem:cover}
+The curve $X$ is geometrically connected and has genus $1+2D$.
+Its branch set over $\overline{\Fp}$ is the disjoint union
+\[
+ H_0+\alpha^{-1}(E[2])
+ \quad\sqcup\quad
+ H_1+\beta^{-1}(E[2]).
+\]
+Exactly $H_0,H_1$ in this branch set are rational over $\Fp$, and
+\[
+ T=\#X(\Fp)-\#E(\Fp).
+\]
+\end{lemma}
+\begin{proof}
+The divisor of $y$ has a simple zero at each of the three nonzero
+two-torsion points and a pole of order three at $O$. Since $p\nmid ab$,
+both endomorphisms are separable. The two displayed sets therefore have
+$4a$ and $4b$ points, respectively, all of odd valuation in the
+corresponding factor.
+
+If $P$ belonged to both sets, multiplication by $2\alpha\beta$ would
+give $\alpha\beta(C_1-C_0)=O$. The kernel of $\alpha\beta$ has order
+$ab$, whereas $C_1-C_0$ is a nonzero point of prime order $n$.
+This contradicts $\gcd(ab,n)=1$. Thus the sets are disjoint, $h$ is
+not a square over $\overline{\Fp}(E)$, and the degree-two cover is
+geometrically connected. Riemann--Hurwitz gives
+$2g(X)-2=4D$.
+
+Both $\alpha$ and $\beta$ act bijectively on $\Gamma$.
+For rational $P$, an image in $E[2]$ is consequently $O$, and its
+only possible preimage is $H_0$ or $H_1$, respectively. These are
+distinct rational branch points. Each has one rational point above it.
+At every other rational point, the fiber contains $1+\chi(h(P))$
+rational points. The change of variable $Q=2P$ identifies this
+character value with the summand defining $T$. At $H_0,H_1$ that
+summand is zero, matching the contribution of the ramified fiber to
+$\#X-\#E$.
+\end{proof}
+
+Choose an auxiliary prime $\ell\notin\{2,3,p\}$ and use
+$\overline{\mathbb Q}_\ell$ coefficients. Write
+\[
+ V=H^1_{\mathrm{\acute et}}(X_{\overline{\Fp}},
+       \overline{\mathbb Q}_\ell)^{\iota=-1}.
+\]
+The positive eigenspace is the pullback of $H^1(E)$: pullback and trace
+for $X\to E$ satisfy $\pi_*\pi^*=2$ and
+$\pi^*\pi_*=1+\iota$. Hence
+\[
+ \dim V=2g(X)-2=4D.
+\]
+For geometric Frobenius $F$, Lemma~\ref{lem:cover} and the trace formula
+give
+\begin{equation}\label{eq:trace}
+ T=-\Tr(F\mid V).
+\end{equation}
+Every eigenvalue of $F$ on $V$ has complex absolute value $\sqrt p$.
+This alone gives the bound $4D\sqrt p$.
+
+\section{Explicit quaternion lifts}
+
+Reduction modulo two gives
+\[
+ \mathbb Z[\rho]/2\mathbb Z[\rho]
+   \simeq\mathbb F_2[t]/(t^2+t+1)\simeq\mathbb F_4.
+\]
+The action of this field makes $E[2]$ a one-dimensional
+$\mathbb F_4$-space. Indeed $\rho$ has no nonzero fixed point on
+$E[2]$, since $\deg(\rho-1)=3$.
+The norm modulo two is zero only at the zero element of $\mathbb F_4$.
+Consequently $\alpha$ permutes the nonzero two-torsion points, while
+$\beta\in2\mathbb Z[\rho]$ and $\beta$ kills $E[2]$.
+
+Fix $\delta=1+2\zeta\in\Fp$, so that $\delta^2=-3$.
+For $S\in E[2]\setminus\{O\}$, let
+$r_S=x(\alpha S)$ and $U=\alpha(P-H_0)$.
+The usual addition formulas on $E$ give
+\begin{align}
+ x(U+\alpha S)&=r_S+\frac{3r_S^2}{x(U)-r_S},\label{eq:xadd}\\
+ \frac{y(U+\alpha S)}{y(U)}
+   &=-\frac{3r_S^2}{(x(U)-r_S)^2}.\label{eq:yadd}
+\end{align}
+Here $r_S^3=-B$, so $r_S\ne0$.
+
+\begin{proposition}\label{prop:quaternion}
+The three translations by nonzero points of $E[2]$ lift to
+automorphisms of $X$ given on function fields by
+\[
+ \tau_S(P,z)=\left(P+S,\frac{\delta r_S}{x(U)-r_S}z\right).
+\]
+Together with $\iota$, these lifts form a group isomorphic to $Q_8$,
+whose center is $\langle\iota\rangle$.
+Frobenius permutes the three displayed lifts in a three-cycle.
+\end{proposition}
+\begin{proof}
+The second factor of $h$ is unchanged by $P\mapsto P+S$ because
+$\beta S=O$. Equation~\eqref{eq:yadd} shows that the multiplier in
+$\tau_S$ has square $h(P+S)/h(P)$. Thus it defines an automorphism
+of the quadratic function-field extension, which extends to its
+smooth projective model.
+
+Equation~\eqref{eq:xadd} gives
+\[
+ (x(U)-r_S)(x(U+\alpha S)-r_S)=3r_S^2.
+\]
+It follows that $\tau_S^2=\iota$. The group of these lifts maps onto
+the translation group $E[2]$, with kernel consisting of the two deck
+transformations. Its order is eight, and every element above a nonzero
+two-torsion translation has square $\iota$. This characterizes $Q_8$.
+
+All coefficients except $S,r_S$ in the displayed lift formula lie in
+$\Fp$, and $\alpha$ commutes with Frobenius. Arithmetic Frobenius
+therefore sends $\tau_S$ exactly to $\tau_{\operatorname{Frob}_p S}$.
+There is no rational nonzero point of order two. A permutation of its
+three nonzero points without a fixed point is a three-cycle.
+Geometric Frobenius induces the inverse three-cycle; this has the same
+order and the same consequence below.
+\end{proof}
+
+\section{The trace reduction}
+
+We make explicit the elementary representation-theoretic step.
+
+\begin{lemma}\label{lem:representation}
+Let $W_0$ be a vector space over an algebraically closed field of
+characteristic zero, with a representation of $Q_8$ in which the
+central involution acts by $-1$. Suppose that an invertible operator
+$F_0$ normalizes this representation through an order-three
+automorphism of $Q_8$ that cycles its three noncentral classes.
+Then there are a two-dimensional space $U_0$, a space $M_0$, and
+operators $J,A$ such that
+\[
+ W_0\simeq U_0\otimes M_0,
+ \qquad F_0=J\otimes A,
+ \qquad J^2+J+I=0,
+ \qquad \Tr J=-1.
+\]
+In particular, $\dim M_0=\frac12\dim W_0$.
+\end{lemma}
+\begin{proof}
+The four one-dimensional representations of $Q_8$ factor through
+$Q_8/\{\pm1\}$. Its remaining irreducible representation is
+two-dimensional, and the central involution acts by $-1$ there.
+Complete reducibility therefore writes $W_0=U_0\otimes M_0$,
+with $Q_8$ acting on $U_0$ alone. These character data can also be
+read from the standard table in \cite{Q8}.
+
+Let the given automorphism be $\varphi$. Choose a noncentral element
+$i$, and put $j=\varphi(i)$ and $k=\varphi^2(i)$.
+These lie in distinct noncentral classes. Replacing all three by
+their negatives if necessary gives $ij=k$, while $\varphi$ still
+cycles them. On $U_0$, denote their matrices by $I_q,J_q,K_q$.
+They satisfy the usual quaternion relations. The matrix
+\[
+ J_* =\frac{-I+I_q+J_q+K_q}{2}
+\]
+satisfies $J_*^2+J_*+I=0$ and has trace $-1$.
+Conjugation by $J_*$ cycles $I_q,J_q,K_q$ in one direction; its
+inverse cycles them in the other. Choose $J$ to implement
+$\varphi$. Then $(J^{-1}\otimes I)F_0$ commutes with $Q_8$.
+Schur's lemma identifies this commutant with
+$I\otimes\operatorname{End}(M_0)$, giving $F_0=J\otimes A$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Use the $Q_8$ action of Proposition~\ref{prop:quaternion} on $V$.
+Its center is the deck involution, which acts by $-1$ by definition.
+The Frobenius normalizer induces an order-three automorphism. To make
+the action a representation one can use inverse pullback; the choice
+between the two cyclic directions does not affect
+Lemma~\ref{lem:representation}.
+
+We obtain $V=U_0\otimes M_0$, with $\dim M_0=2D$ and
+$F=J\otimes A$. The two eigenvalues of $J$ are primitive cube
+roots of unity. Purity of $H^1(X)$ therefore implies that every
+eigenvalue of $A$ has complex absolute value $\sqrt p$.
+Equation~\eqref{eq:trace} now gives
+\[
+ |T|=|\Tr J\,\Tr A|=|\Tr A|
+       \le (\dim M_0)\sqrt p=2D\sqrt p.
+\]
+\end{proof}
+
+\begin{corollary}\label{cor:extensions}
+For the cover $X\to E$ above and every positive integer $r$,
+\[
+ \bigl|\#X(\mathbb F_{p^r})-\#E(\mathbb F_{p^r})\bigr|
+ \le
+ \begin{cases}
+  2D p^{r/2},&3\nmid r,\\
+  4D p^{r/2},&3\mid r.
+ \end{cases}
+\]
+\end{corollary}
+\begin{proof}
+The difference is $-\Tr(F^r\mid V)$.
+Since $F^r=J^r\otimes A^r$, the factor $\Tr J^r$ equals $-1$
+when $3\nmid r$ and $2$ when $3\mid r$. The eigenvalues of $A^r$
+have absolute value $p^{r/2}$.
+\end{proof}
+
+\section{Scope and arithmetic interpretation}
+
+The mixed parity has a precise role. One endomorphism permutes $E[2]$
+and the other kills it. This produces the quaternion lifts. The lack
+of rational nonzero two-torsion then gives the order-three Frobenius
+action. The dimension-$4D$ anti-invariant space alone would yield the
+larger constant. Corollary~\ref{cor:extensions} shows explicitly why
+the improved constant disappears over extensions of degree divisible
+by three.
+
+The theorem is a uniform correlation estimate for supplied centers and
+endomorphisms. Its proof does not evaluate the character sum, construct
+a scalar decoder, or bound general arithmetic circuits. The cover has
+genus $1+2D$, so using its point count as an input to an algorithm must
+include the construction and point-count costs. The two-dimensional
+quaternion factor leaves a multiplicity space of dimension $2D$; it
+is not a constant-dimensional representation of all the required data.
+
+\begin{thebibliography}{9}
+\bibitem{Milne}
+J.~S.~Milne,
+\emph{Lectures on \'Etale Cohomology}, version 2.21, 2013.
+\url{https://www.jmilne.org/math/CourseNotes/LEC.pdf}.
+
+\bibitem{Q8}
+GroupNames,
+\emph{Quaternion group \(Q_8\): structure and character table}.
+\url{https://people.maths.bris.ac.uk/~matyd/GroupNames/1/Q8.html}.
+\end{thebibliography}
+\end{document}

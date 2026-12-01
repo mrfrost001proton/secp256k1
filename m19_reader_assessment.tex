@@ -1,0 +1,564 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,longtable,array}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{O}
+\newcommand{\softO}{\widetilde O}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\Res}{Res}
+\title{The M19 Readers: Exact Construction,\protect\\Complete Costs, and Publication Assessment}
+\author{\texttt{mrfrost001@protonmail.com}\and ChatGPT}
+\date{}
+\hypersetup{pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\begin{document}
+\maketitle
+\begin{abstract}
+The historical label M19 covers several different constructions. The
+local chamber experiments, an exact universal anchor reader, and a
+grouped interval-product evaluator have different input and output
+contracts. We give a complete proof of the universal construction from
+point coordinates, including its exceptional points, Boolean conversion,
+and canonical wrap. An explicit interval-product construction has
+soft-square-root total cost. Sharing eighteen shifted selectors improves
+specified resource counts without changing that exponent. Sixty-one
+exact residue queries suffice for full scalar recovery on the stated
+curve, with every query and all preparation charged. These are positive
+exact algorithms even though their present resource requirements are
+large. The assessment also identifies source-level corrections and the
+precise contraction needed for lower cost. The result is a research
+dossier; the retained construction is not presented as a newly proved
+low-cost scalar algorithm or as a new independent theorem manuscript.
+\end{abstract}
+
+\section{Verdict and separation of the historical labels}
+
+\textbf{The universal anchor reader is mathematically complete.}
+It computes the canonical residue modulo nineteen from a public elliptic
+curve point. Its global correctness does not depend on fitting a local
+phase or extrapolating finite examples. A large exact interval predicate
+is part of its construction, and the known producer for that predicate
+must be included in the cost. The grouped version shares that work.
+
+\begin{center}\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{.22\linewidth}>{\raggedright\arraybackslash}p{.33\linewidth}>{\raggedright\arraybackslash}p{.35\linewidth}}
+\toprule
+Historical family & Exact output contract & Audit disposition\\
+\midrule
+Local M19/A19 chamber pilots & Candidate residues or a local phase on the
+declared covered cells & Preserve finite and local evidence; no universal
+coverage theorem is inferred.\\[2mm]
+Universal anchor M19 & $k\bmod19$ for every $P=[k]G$, $0\le k<n$ &
+Accept the explicit point-input construction and its proof.\\[2mm]
+Grouped eighteen-channel M19 & The first anchor label, then the same
+canonical residue & Accept the root geometry, with the explicit
+totalization and signed localization stated below.\\[2mm]
+Interval-resultant and jet forms & A product value, zero test, or a
+specified derivative channel & These are exact implementations or
+interfaces; their scalar costs include the polynomial operands.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The local prototypes and the universal construction must not be assigned
+one collective verdict. In particular, failure of a fixed chamber
+descriptor does not refute the anchor construction. Conversely, the
+existence of the anchor construction does not validate an unrelated
+fitted descriptor. The principal authentic sources are the universal
+M19 report and step-by-step account, the grouped reduction, and the
+grouped-jet audit \cite{M19report,M19steps,M19group,M19jet}.
+
+\section{Precise point-input contract}
+
+Work on the smooth curve
+\[
+ E/\F_p:\ y^2=x^3+7,
+ \qquad p=2^{256}-2^{32}-977,
+\]
+with the specified generator $G$ of prime order
+\[
+\begin{split}
+n={}&115792089237316195423570985008687907852\\[-2pt]
+&\hspace{9mm}837564279074904382605163141518161494337.
+\end{split}
+\]
+The two displayed digit strings are concatenated. Primality, smoothness,
+and the order of $G$ are hypotheses of this dossier; no native group-order
+computation is performed. The algebraic proof below applies more generally
+whenever
+\begin{equation}\label{eq:params}
+ n=19q+8,\qquad q=2s+1,\qquad H=[19]G,\qquad C=[s+1]H,
+\end{equation}
+with $n$ odd, $\gcd(19,n)=1$, and the stated smooth short Weierstrass
+model. Let $\Gamma=\langle G\rangle$.
+
+The query is a valid point $P\in\Gamma$, given by its coordinates and
+origin flag. The integer $k$ in $P=[k]G$, $0\le k<n$, is used only in
+the correctness proof. It is not a query input, a phase sidecar, or an
+uncharged entry in a table. Public constants include the curve, $n,G$,
+and known multiples used to construct the selector. Their production
+and storage are charged.
+
+The required output is the integer in $\{0,\ldots,18\}$ congruent to
+$k$ modulo nineteen. Selector arithmetic is in $\F_p$, whereas residue
+arithmetic is in $\Z/19\Z$. Passing a Boolean from one to the other
+means identifying the two values $0,1$; it is not a field embedding.
+
+\section{The complete universal construction}
+
+Define the anchor set and its centered product by
+\begin{equation}\label{eq:anchor}
+ \mathcal A=\{\OO,H,[2]H,\ldots,[q]H\},\qquad
+ K_s(Z)=\prod_{i=1}^{s}\bigl(Z-x([i]H)\bigr).
+\end{equation}
+Define a total Boolean predicate
+\begin{equation}\label{eq:a}
+ a(P)=
+ \begin{cases}
+ 1,&P=\OO\ \text{or}\ P=C,\\
+ 1-K_s(x(P-C))^{p-1},&\text{otherwise}.
+ \end{cases}
+\end{equation}
+
+\begin{lemma}[Exact anchor support]\label{lem:anchor}
+For every $P\in\Gamma$, $a(P)=\ind_{\mathcal A}(P)$.
+\end{lemma}
+\begin{proof}
+The nonzero anchors are the disjoint set
+\[
+ \{C\}\ \cup\ \{C+[i]H,C-[i]H:1\le i\le s\}.
+\]
+Their $H$-indices are respectively $s+1$, $s+2,\ldots,2s+1$, and
+$1,\ldots,s$. They are distinct since $q<n$. When $P\ne C$,
+$P-C$ is finite, and a factor in \eqref{eq:anchor} vanishes exactly
+when $P-C=\pm[i]H$. Equality of two finite abscissas on this curve
+means equality up to sign. Fermat's identity turns this zero test into
+a Boolean. The separate branches add $C$ and the remaining anchor
+$\OO$. They also avoid evaluating $x(\OO)$.
+\end{proof}
+
+For $0\le j\le18$, set
+\[
+ A_j(P)=a(P+[j]G)\prod_{i=0}^{j-1}(1-a(P+[i]G)).
+\]
+Write $\overline{A_j}$ for its Boolean value in $\Z/19\Z$, and put
+\begin{equation}\label{eq:edge}
+ d_{19}(P)=1-8\ind_{\{P=-G\}}\quad\text{in }\Z/19\Z.
+\end{equation}
+The reader is
+\begin{equation}\label{eq:reader}
+ R_{19}(P)=-\sum_{j=0}^{18}\overline{A_j(P)}
+                 \sum_{i=0}^{j-1}d_{19}(P+[i]G).
+\end{equation}
+
+\begin{theorem}[Universal exact M19 reader]\label{thm:m19}
+For every $P=[k]G\in\Gamma$, with $0\le k<n$, the point-input
+construction \eqref{eq:reader} returns $k\bmod19$.
+\end{theorem}
+\begin{proof}
+The canonical anchor indices are $0,19,\ldots,19q=n-8$. Their cyclic
+gaps are nineteen, except the closing gap of eight. Thus every window
+$P,P+G,\ldots,P+18G$ contains an anchor. Exactly one prefix selector
+$A_j$ equals one: it selects the first anchor, even when the window
+contains two.
+
+For the reference function $r([k]G)=k\bmod19$, a step by $G$ has
+increment one except at $-G$. At that point the canonical residue
+changes from $n-1\equiv7\pmod{19}$ to zero, so its increment is
+$-7=1-8$. Consequently $r(P+G)-r(P)=d_{19}(P)$ on the entire
+cycle. If $j_*$ is the selected first anchor, then $r(P+[j_*]G)=0$.
+Telescoping gives
+\[
+ -r(P)=\sum_{i=0}^{j_*-1}d_{19}(P+[i]G),
+\]
+which is exactly \eqref{eq:reader}. At $P=\OO$, $A_0=1$ and the
+empty sum gives zero.
+\end{proof}
+
+This establishes an algorithm, not merely the set-theoretic existence
+of a residue function. For example, generating all factors and
+multiplying them directly evaluates \eqref{eq:a} in finite, explicitly
+bounded work. The next section supplies the faster known product
+architecture. Neither proof uses a fitted gauge or an unknown index.
+
+\section{The actual selector producer and its total cost}
+
+For finite source abscissas $a=x(U)$ and $z=x(V)$ define
+\begin{equation}\label{eq:F}
+ F(X;a,z)=(a-z)^2X^2-2\{az(a+z)+14\}X
+                       +a^2z^2-28(a+z).
+\end{equation}
+If $U\ne\pm V$, the group law gives
+\[
+ F(X;x(U),x(V))=(x(U)-x(V))^2
+ (X-x(U+V))(X-x(U-V)).
+\]
+This is the elliptic product/resultant framework of
+Bernstein, De Feo, Leroux, and Smith, particularly their
+Theorem~4.11 \cite{BFLS}. Its use here is an application to an anchor
+segment, not a new general square-root product algorithm.
+
+For a block of $2uv$ successive $H$-indices beginning at $a_0+1$,
+use
+\begin{equation}\label{eq:grid}
+ U_i=[a_0+2iv+v+1/2]H\quad(0\le i<u),\qquad
+ V_j=[j+1/2]H\quad(0\le j<v).
+\end{equation}
+Here $1/2$ means the inverse of two modulo $n$. For each $i$, the
+differences cover $a_0+2iv+1,\ldots,a_0+2iv+v$, and the sums cover
+the following $v$ indices. Thus the rectangular product is a nonzero
+public multiple of the corresponding block of $K_s$.
+
+At a query $X$, form the degree-at-most-$2u$ polynomial
+\[
+ B_X(Z)=\prod_{i=0}^{u-1}F(X;x(U_i),Z),
+\]
+evaluate it at the $v$ abscissas $x(V_j)$, and multiply the values.
+The same scalar is a resultant with the monic polynomial
+$q_V(Z)=\prod_j(Z-x(V_j))$. For a zero predicate the public nonzero
+normalizing factor may be omitted. For a normalized product or a
+logarithmic derivative its role must be specified.
+
+Choose balanced $u,v$ and handle the remaining fewer than $2v$ factors
+recursively. Let $D$ be the sum of all list lengths and terminal factors.
+Then $D=O(\sqrt{s})$, with an additional logarithmic initialization
+cost for public multiples. With $\mathsf M(d)$ the cost of multiplying
+degree-$d$ polynomials, the principal polynomial work is
+$O(\mathsf M(D)\log(D+1))$. Under quasi-linear polynomial arithmetic
+this is $\softO(\sqrt{s})$ base-field operations.
+
+\begin{center}\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{.25\linewidth}>{\raggedright\arraybackslash}p{.65\linewidth}}
+\toprule
+Resource & Charged construction and evaluation\\
+\midrule
+Preparation & $O(D+\log n)$ public group operations for arithmetic
+progressions, affine normalization if used, and
+$O(\mathsf M(D)\log(D+1))$ field work for retained polynomial trees.\\[1mm]
+One anchor query & A complete point translation, product/resultant
+application of cost $O(\mathsf M(D)\log(D+1))$, terminal factors,
+and $O(\log p)$ field work for a zero test.\\[1mm]
+One M19 query & At most nineteen anchor queries, eighteen successive
+translations by $G$, and linear work in nineteen for prefixes and
+wrap corrections.\\[1mm]
+Storage & Retained lists and trees use $O(D\log(D+1))$ field words;
+streaming and recomputation change the time--memory tradeoff.\\[1mm]
+Inversions & Public affine sources can be normalized with batched
+inversion. A homogeneous query predicate needs no query-dependent
+inversion. An affine variant instead charges one inverse-or-zero
+normalization, or its $O(\log p)$ powering implementation.\\[1mm]
+Representation & One field word has $\lceil\log_2p\rceil$ bits.
+No operation on a growing polynomial algebra is counted as a single
+base-field operation.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For $q_{\mathrm{queries}}$ residue queries, the correct account is
+\[
+ C_{\rm prep}+q_{\mathrm{queries}}C_{R_{19}},
+\]
+including any retained source shared among them. Building a dense degree
+$s$ coefficient array is an alternative with linear storage and at least
+linear input production; it is not part of the square-root source
+representation. Direct factor streaming has $O(s)$ work and constant
+working storage. These are different valid algorithms.
+
+The historical scales $\sqrt{s}\approx2^{125.376}$ and
+$19\sqrt{s}\approx2^{129.624}$ describe a leading resource proxy.
+They are not complete base-field operation totals, since the trees,
+source generation, additions, inversions, and zero tests remain charged
+\cite{M19report}. No native evaluation of these enormous products was
+performed in this audit.
+
+\section{Grouped eighteen-channel evaluation}
+
+The grouped construction \cite{M19group} shares the first eighteen
+anchor predicates. Its integer geometry is exact. Put
+\[
+ c=(19q-17)/2=19s+1,
+ \qquad T=P-[c]G.
+\]
+The indexed set of shifted anchors
+\[
+ \{[19t-j]G:0\le t\le q,\ 0\le j\le17\}
+\]
+is paired by $(t,j)\mapsto(q-t,17-j)$. After centering, its Kummer
+roots are represented by
+\begin{equation}\label{eq:D}
+ \{[19k+j+1]G:0\le k\le s,\ 0\le j\le17\}.
+\end{equation}
+Indeed, for $t=s-k$,
+$19t-j-c=-(19k+j+1)$. The paired point has the opposite centered
+index and label $17-j$.
+
+The ten public points $P=[n-d]G$ with $8\le d\le17$ have two
+anchors among these eighteen positions; their first label is $d-8$.
+Handle them by complete point equality before using a simple-root
+argument. There is also a separate projective case: $T=\OO$ means
+$P=[19s+1]G$, whose first anchor is at $j=18$. Away from these cases,
+a vanishing labeled leaf is unique. If no leaf vanishes, the original
+nineteen-window theorem forces the first anchor to be $j=18$.
+
+For a block of $2uv$ successive $k$-values beginning at $k_0$, take
+\begin{align*}
+ U_i&=[19(k_0+2vi+v)]G,&&0\le i<u,\\
+ V_{b,j}&=[19(v-b)-j-1]G,&&0\le b<v,\ 0\le j\le17.
+\end{align*}
+Then
+\begin{align*}
+ U_i-V_{b,j}&=[19(k_0+2vi+b)+j+1]G,\\
+ U_i+V_{b,j}&=[19(k_0+2vi+2v-1-b)+(17-j)+1]G.
+\end{align*}
+The same biquadratic therefore covers the labeled block. Evaluate
+$\prod_iF(x(T);x(U_i),Z)$ at the $18v$ right abscissas and scan
+the results for zero.
+
+\paragraph{Signed localization.}
+If a zero identifies $(b,j)$, recover a source center from the four
+candidates $\pm T\pm V_{b,j}$, or use an explicitly signed Kummer
+equivalent. A bounded baby-step--giant-step search in the known
+progression of $u$ centers costs $O(\sqrt u)$ group operations and
+storage per fixed number of candidates. Testing only $T\pm V_{b,j}$
+as full points is insufficient for negative orientations. Once the
+center is known, comparison with $\pm(U_i\pm V_{b,j})$ gives
+\[
+\begin{array}{c|cccc}
+T&-(U_i-V_{b,j})&U_i-V_{b,j}&-(U_i+V_{b,j})&U_i+V_{b,j}\\\hline
+\text{label}&j&17-j&17-j&j.
+\end{array}
+\]
+The corrected wrap telescope \eqref{eq:reader} then returns the residue.
+This supplies a total mathematical algorithm after the explicit cases
+above; it does not rely on an unreviewed runtime branch.
+
+\paragraph{Jet alternative.}
+At a unique simple root with $T=\tau(U_i+\sigma V)$,
+$\sigma,\tau\in\{1,-1\}$, implicit differentiation gives
+\begin{equation}\label{eq:jet}
+ -\frac{y(V)\,\partial_ZB_{x(T)}(x(V))}
+        {y(T)\,\partial_XB_X(x(V))|_{X=x(T)}}=\sigma\tau.
+\end{equation}
+To prove this, deform $V$ along the invariant tangent $Dx=2y$.
+The root $x(U_i+\sigma V)$ has derivative
+$2\sigma y(U_i+\sigma V)$. Differentiating the factor equation
+and using $y(T)=\tau y(U_i+\sigma V)$ yields the ratio; all
+nonvanishing factors cancel in the full product. The ratio is $+1$
+for label $j$ and $-1$ for label $17-j$. Its denominator is nonzero
+on the stated simple-root chart. The ten double-anchor queries and
+$T=\OO$ are handled first.
+
+The ratio removes the mathematical need to recover $i$ for the residue
+output. Producing the derivatives requires a dual-number product tree
+and additional evaluations. The authentic jet audit explicitly retains
+these costs and does not claim a lower total exponent \cite{M19jet}.
+
+\paragraph{Full grouped cost.}
+If $U=\sum u_\ell$ and $V=\sum v_\ell$, the stored public list
+has $U+18V$ entries, plus terminal data. With public squares prepared,
+the rank-three affine leaf uses three general field products or squares.
+One complete account is
+\begin{align*}
+C_{\rm grouped}={}&C_{\rm source}+C_{\rm translate}+3U
+ +\sum_\ell\{\mathsf P_2(u_\ell)
+               +\mathsf E(2u_\ell,18v_\ell)\}\\
+&+C_{\rm scan}+C_{\rm signed\ localization}+O(\log p).
+\end{align*}
+Here $\mathsf P_2$ multiplies quadratics and $\mathsf E$ is
+multipoint evaluation in base-field units. The jet alternative replaces
+the last localization by its charged derivative producer and quotient.
+Both forms remain $\softO(\sqrt n)$.
+
+The frozen grouped proxy $\sqrt{18(s+1)}\approx2^{127.461}$,
+the list size of approximately $2^{127.961}$, and the direct coefficient
+subtotal of approximately $2^{128.546}$ measure three different resources.
+The factor $19/\sqrt{18}$ compares the historical leading proxies.
+It is not a benchmarked speedup over every complete discrete-logarithm
+algorithm. We do not promote recorded arithmetic certificates to newly
+reproduced native runs.
+
+\section{Complete scalar recovery and the cost of its composition}
+
+\begin{proposition}[Exact radix-nineteen finish]\label{prop:finish}
+An exact total $R_{19}$ evaluator recovers the canonical scalar of every
+$P\in\Gamma$ in at most $\lceil\log_{19}n\rceil$ queries.
+\end{proposition}
+\begin{proof}
+Let $a=19^{-1}\bmod n$, $P_0=P$, and, while $P_i\ne\OO$, put
+\[
+ r_i=R_{19}(P_i),\qquad
+ P_{i+1}=[a](P_i-[r_i]G).
+\]
+If $P_i=[k_i]G$ with $0\le k_i<n$, Euclidean division gives
+$k_i=r_i+19\lfloor k_i/19\rfloor$. Hence $P_{i+1}$ has
+canonical scalar $\lfloor k_i/19\rfloor$. Induction yields
+$k_i=\lfloor k/19^i\rfloor$, and termination returns
+$k=\sum_i r_i19^i$. The origin has the immediate answer zero.
+\end{proof}
+
+For the stated order, sixty-one queries suffice. With shared public
+preparation, a complete upper bound is
+\[
+ C_{\rm prep}+61C_{R_{19}}
+ +O(61\log n)\ \text{group operations}
+ +C_{\rm final\ verification}.
+\]
+The final verification computes $[k]G$ and compares it with the original
+point. Known digits $[r_i]G$ may be stored in a nineteen-entry public
+table. No unknown digit enters preparation. This is a complete but
+expensive recovery chain for the explicit reader. The same reduction was
+already included in the delivered residue-reader baseline
+\cite{B12}; it is not a new theorem here.
+
+An alternative exact reduction uses translations of one fixed anchor
+interval. If its length is $L=q+1$ and $2L\le n$, at most
+$\lceil n/L\rceil$ covering queries locate an arc of length $L$.
+A translated length-$L$ interval can cut that arc in half, so at most
+$\lceil\log_2L\rceil$ additional queries isolate its coordinate.
+Every translation costs $O(\log n)$ group operations; these costs are
+charged for every query \cite{P21G}. This explains why a compact
+anchor predicate would itself settle the computational objective.
+
+\section{What would actually reduce the dominant cost?}
+
+The current dominant operation is the production and application of a
+marked partial-orbit product, or an equivalent exact zero predicate,
+with lists of square-root size. Replacing
+\[
+ \prod_{i,j}F(X;x(U_i),x(V_j))
+\]
+by a resultant symbol does not remove its operands. For a block parameter
+$b$, the standard scalar cost is soft $O(b+s/b)$, minimized at
+square-root scale. Constant-dimensional derivative channels multiply
+that work by a constant; they do not supply a smaller producer.
+
+For example, the grouped source has an exact polynomial identity. Put
+$m=(n-1)/2=19s+13$ and $x_j=x([j]G)$, and define
+\[
+ K=\prod_{j=1}^m(X-x_j),\quad
+ A_s=\prod_{k=1}^s(X-x_{19k}),\quad
+ D_s=\prod_{k=0}^s\prod_{r=1}^{18}(X-x_{19k+r}),\quad
+ E_5=\prod_{j=m-4}^m(X-x_j).
+\]
+Then $A_sD_s=KE_5$: the left indices are $1,\ldots,m+5$, and the
+five excess indices reflect to $m-4,\ldots,m$. At a root of $A_s$,
+literal division is $0/0$; the correct value is
+$D_s(x_{19k})=K'(x_{19k})E_5(x_{19k})/A_s'(x_{19k})$.
+Thus a short full-orbit carrier does not eliminate the partial product
+or its required germ \cite{M19rectangle}.
+
+A lower-cost result must construct the exact anchor predicate or the
+required marked germ from the allowed point input, prove its support
+and normalization, totalize every exceptional point, and bound
+preparation, query, extraction, verification, inversions, and memory.
+The proof of Theorem~\ref{thm:m19} then composes automatically with
+that producer. No additional universal-phase identity remains missing
+for this particular construction.
+
+The generic-group lower bound of Shoup \cite{Shoup} supplies a
+comparison for algorithms restricted to generic group encodings. It
+does not exclude a special coordinate identity on this curve. Likewise,
+large degree, dense coefficients, and the width of the present two-list
+architecture are not lower bounds for arbitrary arithmetic circuits.
+
+\section{Utility, source corrections, and publication decision}
+
+The construction is useful as a complete reference reader, a proof of
+exact global normalization, and a benchmark for proposed interval
+contractions. Its value does not depend on being competitive with
+generic scalar recovery. It also exposes a sharply testable improvement
+target: the universal proof is already closed, whereas a smaller exact
+selector producer remains open.
+
+The clean formulation makes several source qualifications explicit:
+Boolean field conversion, both origin branches, the closing edge,
+the ten grouped double-anchor inputs, the grouped centered origin,
+and signed macro localization. Historical integer-position controls
+test cyclic combinatorics; they are not coordinate evaluations of
+the native enormous product. No supplied historical program was run
+or imported for this dossier.
+
+\textbf{Publication decision.} Retain this separate English dossier as
+an exact costly reader exposition. Do not present it as a new independent
+research theorem beyond the delivered thirty-two texts. The underlying
+interval-product framework has a clear primary antecedent \cite{BFLS};
+the previous interval-product manuscript already covers exact
+localization and reflected-excess predicates \cite{B08}; the
+residue-to-scalar reduction and wrap distinction are already delivered
+\cite{B12,B13}. The explicit M19 assembly repairs the record's scope
+and is valuable documentation. Establishing independent novelty for
+the assembly would require a more specific mathematical contribution
+than its exactness or its large cost alone.
+
+\section{The separate C15 provenance question}
+
+The name C15 appears in earlier contextual descriptions of another
+Green-related reader. That description is not interchangeable with
+Theorem~\ref{thm:m19}. The reviewed sources did not supply the complete
+construction and cost proof for the specifically requested C15 artifact
+set:
+\begin{itemize}
+\item \nolinkurl{C15_BELOW_SQRT_STUDY_ES.md};
+\item \nolinkurl{C15_RECURSIVE_SCHEDULE.json};
+\item \nolinkurl{verify_c15_sqrt_candidate.sage.py};
+\item \nolinkurl{C15_SQRT_CANDIDATE_RESULT.json};
+\item \nolinkurl{C15_BELOW_SQRT_ADVERSARIAL_REVIEW.md}.
+\end{itemize}
+The targeted source search included the available historical narrative
+files, the retrieved Green reports, and existing master-report and atlas
+bodies. Quoted recollections and references to old file locations did
+not provide those mathematical source bodies. This is a provenance
+limit, not a proof that a C15 construction is impossible or absent from
+all historical material. We therefore assign no independently verified
+formula, scalar-recovery contract, or cost theorem to C15 in this
+dossier. Its exact source and proof would require a separate assessment.
+
+\begin{thebibliography}{99}\small
+\bibitem{M19report} Historical research record,
+\emph{Universal M19 Reader Report}, 16 September 2026.
+Reviewed construction, proof, and cost sections; source fingerprint
+\texttt{5bd5c0e6eada}.
+\bibitem{M19steps} Historical research record,
+\emph{Universal M19 Reader: Discovery, Construction, and Exact Scope}.
+Complete step-by-step account; fingerprint \texttt{11a7bac36e4a}.
+\bibitem{M19group} Historical research record,
+\emph{A grouped zero-leaf reduction for the universal M19 reader},
+6 October 2026; fingerprint \texttt{cf77267739dc}.
+\bibitem{M19jet} Historical research record,
+\emph{Transverse jet of the grouped M19 Kummer rectangle},
+7 October 2026; fingerprint \texttt{708b8099ab96}.
+\bibitem{M19rectangle} Historical research record,
+\emph{Contraction of the M19 rectangle: exact result},
+8 October 2026; fingerprint \texttt{54a8998b2dcd}.
+\bibitem{P21G} Historical research record,
+\emph{P21G Succinct Centered-Interval Selector Contract};
+fingerprint \texttt{1d86ea950c56}.
+\bibitem{BFLS} D.~J. Bernstein, L. De Feo, A. Leroux, and B. Smith,
+\emph{Faster computation of isogenies of large prime degree},
+The Open Book Series \textbf{4} (2020), 39--55, especially
+Algorithm~2 and Theorem~4.11.
+\href{https://arxiv.org/abs/2003.10118}{arXiv:2003.10118}.
+\bibitem{Shoup} V. Shoup,
+\emph{Lower Bounds for Discrete Logarithms and Related Problems},
+EUROCRYPT 1997, 256--266, revised author version.
+\url{https://www.shoup.net/papers/dlbounds1.pdf}.
+\bibitem{B08} Previously delivered manuscript B08,
+\emph{Elliptic interval products: exact localization, cofactors,
+and quotient normalization}.
+\bibitem{B12} Previously delivered manuscript B12,
+\emph{Public geometric candidate sets: contracts and recorded evidence
+from two reader prototypes}, Section~2.
+\bibitem{B13} Previously delivered manuscript B13,
+\emph{Corrected specifications for canonical cyclic readers}.
+\end{thebibliography}
+\end{document}

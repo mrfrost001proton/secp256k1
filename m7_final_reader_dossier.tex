@@ -1,0 +1,343 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,longtable,array}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\newcommand{\F}{\mathbf F}
+\newcommand{\Z}{\mathbf Z}
+\newtheorem{proposition}{Proposition}
+\title{M7 and FINAL Public Geometric Readers:\\Contracts, Exact Auxiliary Arithmetic, and Recorded Evidence}
+\author{\texttt{mrfrost001@protonmail.com} \and ChatGPT}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+This explanatory reader dossier reconstructs the public-input contract of
+the frozen M7 evaluator and the related FINAL candidate-set experiments.
+It separates exact arithmetic in an auxiliary Jacobian from recovery of
+the canonical scalar of a secp256k1 point. The M7 source contains an
+operational public feature producer, but its recorded zero-miss result is
+selection and replay on the same 56 labeled views, not a held-out theorem.
+The FINAL reports contain useful auxiliary arithmetic checks and narrower
+candidate sets, but also false exclusions and label-dependent diagnostics.
+We give the precise conditional digit-recovery theorem, identify the
+missing transfer law, and charge producer work rather than interpreting
+candidate-set scores as bits per field operation. No historical code was
+executed and no new curve experiment was performed.
+\end{abstract}
+
+\section{Assessment and scope}
+
+\textbf{Classification: explanatory reader dossier and reproducibility
+audit; not a new scalar-recovery research manuscript.}
+The exact auxiliary construction is mathematically meaningful: a public
+point can be lifted to a divisor, translated in a finite torsion orbit,
+and assigned a deterministic orbit phase. The outstanding claim is a
+proved relation between those public observations and the canonical
+integer scalar. The absence of that relation does not invalidate the
+auxiliary geometry or establish an impossibility theorem.
+
+The principal mathematical and experimental conclusions were already
+presented in delivered text B12, \emph{Public geometric candidate sets:
+contracts and recorded evidence from two reader prototypes}.
+This dossier adds a source-level reconstruction from the newly available
+frozen M7 bundle, especially the inference/selection split, exceptional
+inputs, and the literal operation loops. It does not relabel B12 as new
+research. The four named FINAL implementation files listed in
+Section~\ref{sec:sources} remain absent under exact-name searches of the
+recursive historical and Downloads inventories. This is a bounded
+provenance conclusion, not proof that no related implementation exists.
+
+\section{The output contract and its strength}
+
+Let $E/\F_p:y^2=x^3+7$ be the secp256k1 curve and let $G$ have prime
+order $n$. Write $K(Q)$ for the unique integer $0\le K(Q)<n$ satisfying
+$Q=[K(Q)]G$. An exact residue reader for modulus $m$ returns
+$K(Q)\bmod m$ for every public point, including the identity when needed.
+A candidate reader instead returns a set $C(Q)\subseteq\Z/m\Z$.
+Universal containment, $K(Q)\bmod m\in C(Q)$, is an additional theorem;
+it does not follow from the ability to evaluate $C$ publicly.
+
+\begin{proposition}[Exact residue oracle implies full recovery]
+Suppose $m\ge2$ and $\gcd(m,n)=1$ and a total oracle returns the canonical residue
+$R(Q)=K(Q)\bmod m$. Starting from $Q_0=Q$, put
+\[
+ r_i=R(Q_i),\qquad
+ Q_{i+1}=[m^{-1}\bmod n]\bigl(Q_i-[r_i]G\bigr).
+\]
+Then $K(Q_i)=\lfloor K(Q)/m^i\rfloor$, and at most
+$\lceil\log_m n\rceil$ oracle calls recover $K(Q)$.
+\end{proposition}
+\begin{proof}
+For $k_i=K(Q_i)$, the difference $k_i-r_i$ is a nonnegative multiple
+of $m$ and $(k_i-r_i)/m<n$. The group update therefore has exactly that
+canonical scalar. Induction gives the digits and termination.
+\end{proof}
+
+This proposition applies to an exact singleton reader on every
+successive input. It does not apply to a fitted candidate list, an oracle
+that sees the evaluation label, or a rule proved only on the initial
+corpus. The group updates, public digit multiples and final verification
+also have costs; the number of oracle calls is not a field-operation
+count.
+
+For any integer shift $t$, canonical residues obey
+\[
+ R_m(Q+[t]G)=R_m(Q)+t-
+ n\left\lfloor\frac{K(Q)+t}{n}\right\rfloor\pmod m.
+\]
+The floor is essential. A universal unit-shift law without this wrap
+term would imply $n=0\pmod m$ after going around the cycle. This excludes
+that incorrect law when $m\nmid n$; it does not exclude other public
+representations of $R_m$.
+
+\section{What the M7 producer actually constructs}
+
+The frozen implementation uses the genus-two curve
+\[
+ C_b:\quad Y^2=(X^3+7)(X^3+b),\qquad b=567,
+\]
+over $\F_{p^6}$. For a finite point $Q=(x_Q,y_Q)$ it constructs two
+sheet divisors using
+$Y=\pm y_Q\sqrt{x_Q^3+b}$ and works in the Jacobian of $C_b$.
+The configured torsion order is seven, with eight projective directions
+from a rank-two torsion basis. This is an auxiliary cyclic-orbit
+construction; it does not identify a principally polarized quotient
+without the additional hypotheses such an identification requires.
+The underlying divisor arithmetic is classical Jacobian arithmetic
+\cite{Cantor}.
+
+For a point $T$ of exact order $m$ in the auxiliary group and an injective
+totally ordered encoding $\kappa$ of complete divisor states, define
+\[
+ i_T(D)=\mathop{\rm argmin}_{0\le i<m}\kappa(D+iT).
+\]
+Distinct orbit states give a unique minimum, and reindexing proves
+\[
+ i_T(D+aT)=i_T(D)-a\pmod m.
+\]
+This is an exact auxiliary phase law. It becomes a scalar-residue law
+only after proving how the lift of $Q+[t]G$ relates to translation by
+$T$. Such a global relation is not supplied by an anchor match.
+The source minimizes complete canonical keys and records a hash only
+after the minimum is selected; an arbitrary hash order would require a
+separate collision and tie contract.
+
+The public query workflow uses the 37-point window $Q+[t]G$,
+$-18\le t\le18$, and a table of 62 public anchors $[a]G$.
+For an individual feature $f$ its candidate construction has the form
+\[
+ C_f(Q)=\bigcup_{t=-18}^{18}
+ \{(a-t)\bmod7:1\le a\le62,\ f([a]G)=f(Q+[t]G)\}.
+\]
+The implementation combines selected feature sets by unions or
+intersections, then routes by public density indices $(j,u)$.
+The backend marks its query records as having no scalar or residue
+label. This confirms a public inference path. It does not establish
+that the policy was chosen without labels.
+
+\subsection{Selection, replay, and finite observations}
+
+Four base scalars generate views
+$k_{j,u}=49^j k+u\pmod n$, with $j\in\{1,2\}$ and
+$u\in\{0,\ldots,6\}$, giving 56 correlated views and 14 routing
+groups. The source feature search reads the separate truth records,
+ranks features and combinations by false exclusions and width, and
+the policy builder selects entries from its zero-miss output.
+The successful replay therefore evaluates a policy selected using
+these same labels. It is not a holdout of 56 independent base points.
+
+The recorded routed result has zero false exclusions and width
+histogram
+\[
+ \begin{array}{c|rrrrrr}
+ |C|&1&2&3&4&5&6\\\hline
+ \text{views}&3&9&10&15&11&8
+ \end{array}
+\]
+with total width 214 and mean $214/56\approx3.8214$. An earlier policy
+recorded 31 false exclusions. These are inherited records, not newly
+reproduced measurements. They establish the finite behavior of the
+recorded policies; they do not prove a global containment theorem or
+statistical generalization.
+
+The adapter also exposes alternative score and top-$k$ modes. A claim
+about one selected-or-union policy cannot be transferred to those modes
+without identifying and checking the corresponding rule.
+
+\subsection{Exceptional inputs and a semantic mismatch}
+
+The public job parser rejects the identity. A window point can itself
+be the identity, where the builder accesses affine coordinates without
+a separate branch. The divisor factory returns the zero divisor when
+$x_Q^3+b=0$, and raises an error if its required square root is absent
+in the chosen field. A total theorem must show coverage, assign the
+exceptional outputs, and prove that the claimed residue property
+survives those choices.
+
+There is a further distinction between policy selection and inference:
+the inference function intersects only nonempty feature candidate
+sets, whereas the search implementation includes empty sets in the
+intersection. These rules differ on a query having one empty component.
+The successful finite replay does not remove this off-corpus mismatch.
+Any revised theorem must freeze one exact rule and prove it, including
+empty-list handling.
+
+\section{Producer cost, preparation, inversions, and memory}
+
+The literal backend loops provide a useful exact count of one limited
+operation class. With eight torsion directions, two sheets, 37 window
+points, three ruler shifts, seven ordinary/control shifts and five
+cocycle shifts, the query portion calls the orbit routine
+\[
+8\cdot2\cdot37\bigl(1+3+7+5+5\cdot7\bigr)=30\,192
+\]
+times. The recomputed seven-residue rulers add
+\[
+8\cdot2\cdot7\bigl(3+5+5\cdot7\bigr)=4\,816
+\]
+calls. The routine enumerates seven states with six auxiliary-group
+additions each: 35,008 calls imply 210,048 Jacobian additions
+\emph{inside orbit enumeration alone} per job. This is a static loop
+count for the configured code, not a measurement and not the full cost.
+
+Additional work includes base-curve shifts, point/divisor construction,
+square roots and square tests, Jacobian differences in the feature
+formulas, torsion setup, canonical encoding, hashing, serialization,
+the anchor table and policy fitting. All arithmetic in $\F_{p^6}$ must
+be expanded into a specified base-field representation before comparison
+with an $\F_p$ operation budget. The source does not supply a complete
+base-field multiplication/squaring/inversion ledger, so no numerical
+all-in arithmetic total is certified here. In particular, inversions
+inside divisor reduction, normalizations and square-root routines are
+not zero merely because they occur inside library calls.
+
+The inherited 56-job records report mean elapsed time 160.15825 seconds,
+range 155.675--167.024, and setup times 7.334--7.658 seconds per worker
+under an eight-worker run. The separate anchor preparation reports
+220.993 seconds. These timings describe that historical environment and
+the reported stages; they are not fresh benchmarks or estimates for a
+sequential all-in deployment. The anchor JSON occupies 4,312,941 bytes
+and the 56 transcripts total 61,593,527 bytes in the audited record.
+File sizes do not determine peak resident memory. Divisor caches grow
+with the distinct points and shifts retained; their lifetime and worker
+replication must be included in an implementation budget.
+
+\section{FINAL: what the reported scores do and do not measure}
+
+For candidate sets $C_i\subseteq\Z/m\Z$ and true labels $r_i$, two
+reported summaries are
+\[
+ A=\frac1N\sum_i\mathbf1_{r_i\in C_i}\log_2\frac m{|C_i|},
+ \qquad
+ B=\widehat{\mathrm{coverage}}\,
+       \log_2\frac m{\overline{|C|}}.
+\]
+These are different descriptive scores. Neither divides by the cost of
+the producer. Neither is mutual information: a uniformly random
+$s$-element subset independent of the label has expected score
+$(s/m)\log_2(m/s)>0$ for the first formula even though it reveals no
+information about that label.
+
+The inherited modulo-19 tables include the following record-level
+observations. The score column is the coverage/mean-width summary;
+it must not be substituted for a separately reported mean row score.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Rows&Rows containing truth&Mean width&Reported score\\
+\midrule
+49&30&1.571&2.202\\
+64&34&3.156&1.376\\
+132&60&3.712&1.071\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first table separately reports mean row score 2.193.
+False exclusions prevent the use of these lists as guaranteed branches
+of an exact recovery algorithm.
+
+The diagnostic named \texttt{greedy\_exact\_union} chooses correct
+labels after seeing the evaluation truth. Its positive coverage is
+evidence about available candidates under an oracle, not a frozen
+public selector. The records also contain 512 auxiliary factor-DLP
+calls and 256/256 agreements with a direct table. Those checks support
+the auxiliary arithmetic. A later held-out query result returns FULL
+on 209/209 cases, which preserves truth but supplies no residue
+reduction. None of these observations proves the missing map from
+auxiliary phase to the original canonical scalar.
+
+\section{Mathematical utility and the missing operation}
+
+The reusable contributions are an explicit public feature architecture,
+deterministic auxiliary orbit phases, clear candidate-set contracts,
+and finite examples showing why evaluation labels, wrap counts,
+exceptional charts and cost denominators matter. Classical Jacobian
+and Kummer arithmetic supplies the geometric machinery
+\cite{Cantor,Flynn}; the present source does not establish a new
+general group-law theorem.
+
+A complete cheap reader would need one frozen, total public rule that
+converts the produced observations into the canonical residue with a
+proof valid for every point used in the digit recurrence. For a list
+reader it would instead need a proved containment and width contract,
+followed by a complete charge for all branches and verification. The
+existing finite fitting tables provide neither substitute. Independent
+mathematical interest is therefore assessed separately from efficient
+scalar recovery: the auxiliary construction and methodology remain
+useful, while novelty beyond B12 is principally source clarification.
+
+\section{Source record}
+
+Source fingerprints in this dossier are the first 16 hexadecimal digits
+of SHA-256. Full hashes and exact read ranges are retained in the
+accompanying review ledger.
+\label{sec:sources}
+
+The static review used the frozen M7 README and results, the job
+generator, feature-combination search, policy builder, public evaluator,
+adapter and configured backend. Their exact hashes and read ranges are
+recorded in the accompanying machine-readable ledger. The most direct
+source anchors are:
+\begin{itemize}
+\item Orbit and divisor factory, lines 424--481:
+\texttt{a1cd3d1521f8505a}.
+\item Public job and producer loops, lines 73--270:
+\texttt{4ca7f2bc24d24ab1}.
+\item Label-based feature-combination selection, complete source:
+\texttt{87572312464e4e71}.
+\item Public feature combination, lines 1--230:
+\texttt{b7d47853b65dfb45}.
+\item Delivered B12 mathematical and experimental record:
+\texttt{ceadf4c6f1f112a2}.
+\end{itemize}
+Exact-name searches did not locate these implementation files in the
+recursive historical and Downloads inventories:
+\begin{itemize}\small
+\item \nolinkurl{q_smoke_v2.sage.py};
+\item \nolinkurl{smoke_factorwise_sequence_emitter_20260513.sage.py};
+\item \nolinkurl{public_q_oracle_teacher_dispatcher_20260512.py};
+\item \nolinkurl{analyze_sameq_oracle_distilled_selector_20260513.py}.
+\end{itemize}
+Consequently,
+the FINAL runtime implementation is not certified from those missing
+files. Historical measurements are explicitly inherited; no source
+program was imported, executed or used to generate new curve samples.
+
+\begin{thebibliography}{9}
+\bibitem{Cantor} D.~G.~Cantor, Computing in the Jacobian of a hyperelliptic
+curve, \emph{Mathematics of Computation} \textbf{48} (1987), 95--101.
+\href{https://doi.org/10.1090/S0025-5718-1987-0866101-0}{doi:10.1090/S0025-5718-1987-0866101-0}.
+\bibitem{Flynn} E.~V.~Flynn, \emph{The group law on the Jacobian of a curve
+of genus 2}, author manuscript,
+\url{https://people.maths.ox.ac.uk/flynn/arts/art5.pdf}.
+\bibitem{B12} \texttt{mrfrost001@protonmail.com} and ChatGPT,
+\emph{Public geometric candidate sets: contracts and recorded evidence
+from two reader prototypes}, delivered baseline text B12.
+\end{thebibliography}
+\end{document}

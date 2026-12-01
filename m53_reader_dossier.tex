@@ -1,0 +1,373 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,longtable}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\newcommand{\F}{\mathbf F}
+\newcommand{\Z}{\mathbf Z}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\title{The M53 Canonical Residue Reader:\\Exact Selector Identities and the Compact-Producer Question}
+\author{\texttt{mrfrost001@protonmail.com} \and ChatGPT}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We reconstruct the exact mathematical contract of the M53 reader.
+On the secp256k1 cycle, an explicit residue-zero selector satisfies a
+short endpoint equation. Every total solution differs from that
+selector by a constant, and a fixed weighted translate formula recovers
+the canonical scalar modulo 53. This is a valid exact construction even
+when its direct evaluation is very expensive. The frozen research
+program searches for a compact evaluator of the same function; the
+available finite fits and linear-bank obstructions do not settle that
+question. We state the producer, wrap correction, field-conversion
+conditions and total costs, and distinguish mathematical proof from
+inherited computation reports. No historical program or native curve
+calculation was run for this dossier.
+\end{abstract}
+
+\section{Assessment}
+
+\textbf{Classification: explanatory reader dossier with elementary exact
+theorems; no independent novelty claim for the cyclic identities.}
+The positive mathematics is not rejected because the explicit sum is
+expensive. It gives a complete, transparent specification of the
+desired selector and a precise global proof obligation for any shorter
+implementation. Its importance is that a proposed feature formula can
+be evaluated against an exact target rather than against a statistical
+proxy. The elementary cyclic algebra, however, does not by itself
+establish a new efficient scalar-recovery algorithm.
+
+Delivered B12 already proves the exact residue-oracle reduction and
+distinguishes candidate sets from singleton residues. Delivered B13
+corrects canonical transport and list contracts. This dossier supplies
+the specific M53 selector and finite-bank history as a reader-facing
+companion; it does not count those existing explanations as new papers.
+
+\section{Canonical cycle and exact selector}
+
+Let $E/\F_p:y^2=x^3+7$ be secp256k1, let $G$ have order $n$, and
+write $P=[k]G$ with $0\le k<n$. The fixed parameters satisfy
+\[
+ n=53m+35,\qquad
+ m=(n-35)/53.
+\]
+All scalar-output equations below are in $\F_{53}$. This is a field
+for the output labels, not a homomorphic reduction of the base field.
+Let $E_0(P)=\mathbf1_{P=O}$, a total public equality predicate, and put
+$Xf(P)=f(P-G)$.
+
+Define the explicit function
+\[
+ C_0(P)=\sum_{t=0}^{m}E_0(P-[53t]G).
+ \tag{1}\label{eq:c0}
+\]
+The labels $53t$, $0\le t\le m$, are distinct canonical integers below
+$n$. Therefore at most one summand is nonzero and
+\[
+ C_0([k]G)=\mathbf1_{k\equiv0\ (53)}.
+\]
+This gives an unconditional exact public producer by enumeration.
+The historical implementation did not evaluate this huge sum; it
+searched for a compact equivalent expression using geometric features.
+Replacing $E_0$ by a proposed geometric event $E_{\rm F03}$ is valid
+only after proving $E_{\rm F03}(P)=E_0(P)$ at every point. Agreement on
+a stored sample does not supply that equality.
+
+\begin{theorem}[Endpoint and block identities]
+The selector in \eqref{eq:c0} satisfies
+\begin{align}
+ C_0(P-53G)-C_0(P)&=E_0(P-18G)-E_0(P),\tag{2}\label{eq:endpoint}\\
+ \sum_{a=0}^{52}C_0(P-aG)&=1+\sum_{b=0}^{17}E_0(P-bG).
+ \tag{3}\label{eq:block}
+\end{align}
+Every total function $C:E(\F_p)\to\F_{53}$ satisfying either identity
+differs from $C_0$ by a constant.
+\end{theorem}
+\begin{proof}
+The first identity telescopes because $53(m+1)=n+18$. For the second,
+the 53 translates encounter exactly one residue-zero position, except
+at canonical labels $0,\ldots,17$, where the wrap gives an additional
+position. This gives the stated correction.
+
+If $C$ satisfies the endpoint identity then $D=C-C_0$ is invariant
+under translation by $53G$. Since $\gcd(53,n)=1$, that translation is
+a single cycle, so $D$ is constant. If $C$ satisfies the block identity,
+apply $X-I$ to obtain the endpoint identity. Conversely, adding a
+constant to $C_0$ preserves both identities because $53=0$ in the
+output field.
+\end{proof}
+
+The global quantifier is essential. A function defined only on a set of
+sampled rows, or with missing shifted chart values, is not a function
+to which the theorem applies. The proof uses the entire cyclic domain,
+not an unproved extension of an observed graph.
+
+\begin{theorem}[A fixed final reader]
+If a total $C$ satisfies \eqref{eq:endpoint} or \eqref{eq:block}, then
+\[
+ R(P)=\sum_{a=0}^{52}aC(P-aG)
+       +\sum_{b=0}^{17}(18-b)E_0(P-bG)
+       =k\pmod{53}
+ \tag{4}\label{eq:reader}
+\]
+for every canonical $P=[k]G$.
+\end{theorem}
+\begin{proof}
+For $C=C_0$, the first sum normally selects the canonical residue of
+$k$. If $k=b$ with $0\le b\le17$, it also includes the wrapped index
+$35+b$. The second sum cancels that extra contribution because
+$(35+b)+(18-b)=53$. These are the only extra indices: an index
+$a\le52$ wraps only when $k<a$, and $k-a+n\equiv0\pmod{53}$ then
+forces $a=35+k$. Finally, replacing $C_0$ by $C_0+\beta$ changes the
+sum by $\beta\sum_{a=0}^{52}a=1378\beta=0$ in $\F_{53}$.
+\end{proof}
+
+This proof makes the gauge cancellation and the endpoint correction
+explicit. It does not assume that canonical residue is a group
+homomorphism. Indeed the exact translation law includes the integer
+wrap count.
+
+\section{Complete producers and their costs}
+
+One evaluation of \eqref{eq:c0} can generate the progression
+$P,P-[53]G,\ldots,P-[53m]G$ sequentially. After preparing $[53]G$,
+it uses at most $m$ group additions and $m+1$ identity checks,
+with constant point storage. A stored list instead requires
+$\Theta(m)$ points of preprocessing and memory. Early termination
+on a hit does not reduce the worst-case cost on a miss.
+
+The formula \eqref{eq:reader} has 53 formal selector calls, but the
+$a=0$ term is zero and can be omitted. An implementation with a
+generic selector oracle needs 52 calls to $C$, 18 public identity
+checks, the shared translated inputs $P-aG$ for $0\le a\le52$, and
+the output-field weighted sum. Constructing those shared inputs by
+successive translations costs 52 group additions. Thus if $T_C$
+denotes a fully charged selector evaluation, a direct implementation
+has cost
+\[
+ 52T_C+T_{\rm 52\ translations}+T_{\rm equality}+T_{\rm small\ sum},
+\]
+in addition to preparation and memory for $C$. Substituting the
+enumerative producer makes this an order-$n$ algorithm, not a cheap
+residue reader. The bound is an upper bound for that specified
+construction, not a lower bound for all representations of $C_0$.
+
+\subsection{The existing square-root interval producer also applies}
+
+Enumeration is not the best exact producer already available in the
+delivered framework. The displayed integer $m$ is even. Set
+\[
+ H=[53]G,\qquad C=[m/2]H,\qquad
+ A(Z)=\prod_{i=1}^{m/2}(Z-x([i]H)).
+\]
+The order of $H$ is $n$, and $m/2<n/2$. Centering gives the exact
+point set
+\[
+ C+\{O,\pm H,\ldots,\pm[m/2]H\}
+   =\{O,H,\ldots,[m]H\}.
+\]
+Consequently
+\[
+ C_0(P)=
+ \begin{cases}
+ 1,&P=C,\\
+ 1-A(x(P-C))^{p-1},&P\ne C.
+ \end{cases}
+\]
+The Boolean values zero and one are interpreted in the output field
+$\F_{53}$. This is a point-input algorithm with an explicit identity
+branch, not a homomorphism between the two coefficient fields.
+An unnormalized nonzero public multiple of $A$ suffices for the
+same zero test.
+
+The exact interval-product construction of delivered B08 applies
+with generator $H$ and interval $[1,m/2]$~\cite{B08}. It supplies the
+complete public producer using square-root-sized point axes, product
+trees and resultants or monic multipoint evaluation. With fast
+polynomial arithmetic, preparation and each selector query have
+$\widetilde O(\sqrt m+\log n+\log p)$ cost, with the corresponding
+large operand storage; retained product trees add logarithmic
+storage factors. Centering, zero testing and any chosen normalization
+must also be charged. This positive producer is available even
+though its scale is impractical for the fixed native parameters.
+
+Formula \eqref{eq:reader} can reuse that public preparation across
+its 52 nonzero-weight calls. Repeated digit recovery can reuse it
+again across at most 45 reader calls, but still pays for each query,
+all shifted points and the group updates. Straight substitution gives
+up to $52\cdot45$ selector applications; this is a complete expensive
+algorithm, not a new improvement of the square-root exponent. Joint
+query scheduling could change constants only after being supplied
+and charged. The original feature search seeks a substantially
+smaller evaluator, rather than the existence of any exact producer.
+
+Group-operation costs must be expanded under a declared coordinate
+model. Complete projective arithmetic can postpone affine inversions,
+whereas a naive affine progression inverts denominators repeatedly.
+Neither convention gives free inversions, free normalization or a
+free precomputed point table. No numerical base-field total for a
+proposed cheaper feature-based candidate is available because such
+a complete candidate and its producer are not supplied. This does
+not affect the mathematical existence of the product producer above.
+
+An exact total singleton oracle for \eqref{eq:reader} would recover all
+base-53 digits by
+\[
+ r_i=R(Q_i),\qquad Q_{i+1}=[53^{-1}\bmod n](Q_i-[r_i]G).
+\]
+At most 45 calls suffice for the fixed order. The proof is integer
+division by 53 at each step. This conditional implication is already
+covered by B12 and by the historical reduction note. It is not an
+assertion that the compact oracle has been constructed; the group
+updates and final verification also have costs.
+
+\section{Canonical lifts and global certification}
+
+The source features may calculate in $\F_p$ or $\F_{p^6}$, choose
+canonical representatives, and then reduce integer coefficients modulo
+53. This is not a field map $\F_p\to\F_{53}$. For example, with
+canonical integers and $s=a+b-p\kappa$, the fixed relation
+$p\equiv-2\pmod{53}$ gives
+\[
+ \rho(s)=\rho(a)+\rho(b)+2\kappa\pmod{53}.
+\]
+Dropping $\kappa$ changes the function. Multiplication and inversion
+have their own exact quotient equations and nonzero predicates.
+A symbolic proof has to retain the representation choices and these
+integer relations. Algebraically equivalent expressions over $\F_p$
+need not have the same intermediate integer-shadow features.
+
+The historical global-certification specification correctly requires
+four linked statements: the geometric event has exact neutral-point
+support; the candidate and every required shifted evaluation are
+total; the endpoint identity holds globally; and public representatives
+or selectors are uniquely specified. For chartwise formulas, coverage,
+boundary cases, overlap agreement and the constants on overlaps must
+all be proved. Agreement of chart differences on a finite sample does
+not establish a global atlas.
+
+The \texttt{SAFE} and \texttt{DEFINED} feature conventions are useful
+ways to make evaluation total, provided the definedness predicates
+are themselves public and exact. A zero value used on an undefined
+branch must remain distinguishable from a genuine zero when the
+claimed identity depends on that distinction.
+
+\section{What the finite linear obstructions establish}
+
+For a fixed bank $f_1,\ldots,f_s$ and a fixed sample, the source
+searches for $C=\sum_j c_jf_j$ over $\F_{53}$, stacking sampled
+block and endpoint equations as $Ac=b$. A vector $\lambda$ with
+\[
+ \lambda^TA=0,\qquad\lambda^Tb\ne0
+\]
+is an exact certificate that no linear combination of that bank
+satisfies those rows. This is a valid finite algebraic exclusion,
+stronger than a failed numerical optimization. If a new column $v$
+satisfies $\lambda^Tv=0$, the same witness persists after adjoining
+it. This gives a proof-preserving feature-screening criterion.
+
+The corrected historical record distinguishes individual-channel
+banks from combined channels. Early cross-channel B2/C7 fits passed
+96/96 groups on an initial sample. A separate B3 experiment had
+364 failures and 84 passes among 448 frozen groups; the 84 passes
+were finite solutions, not global selectors.
+
+The final August 6 record supersedes the earlier statement that
+calibration was still running. It reports 96 combined B2/C7 groups,
+each with 1,624 rows and 3,383 columns across the frozen training
+partitions, all inconsistent. The recorded rank pairs are:
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$\operatorname{rank}A$&$\operatorname{rank}[A\mid b]$&Groups\\
+\midrule
+414&415&6\\
+456&457&6\\
+483&484&6\\
+507&508&6\\
+639&640&72\\
+\bottomrule
+\end{tabular}
+\end{center}
+The source reports independent equation and source replays. In this
+dossier those are inherited computational findings; the large matrices
+and replays were not recomputed. The conclusion excludes the frozen
+finite linear family. It says nothing universal about nonlinear,
+carry-aware or newly selected chart formulas outside that family.
+
+The same record reports that two specified bi-elliptic factors have
+$\#E_\pm(\F_{p^6})\equiv43\pmod{53}$, hence no rational 53-torsion
+in that field. Conditional on the reported exact order calculation,
+the proposed cofactor projection to a 53-torsion line in those factors
+cannot exist. This is a correction to that concrete realization, not
+to all extensions or all auxiliary geometric cocycles. An overlay in
+an auxiliary modulo-19 chart likewise cannot be relabeled as an M53
+backend or as proof of the M53 endpoint identity.
+
+\section{Utility, novelty, and the remaining task}
+
+The precise missing operation is a total public evaluation of $C$
+that substantially improves on the known interval-product producer,
+together with a global proof linked to the exact candidate and its
+representation rules. Complete expensive producers already exist:
+the explicit sum \eqref{eq:c0} and the centered square-root product
+construction above. Their expense does not compromise exactness.
+
+The cyclic uniqueness theorem, explicit endpoint correction and
+Fredholm-style finite certificates are standard algebraic mechanisms.
+Their particular assembly provides an effective correctness contract
+and a useful record of narrowed feature families. An independent
+research claim would require a genuinely new structural theorem,
+new compact producer, or comparably substantive result beyond these
+specifications and the 32 delivered baseline texts. The current
+evidence supports this explanatory dossier without such a claim.
+
+\section{Source provenance}
+
+Source fingerprints in this dossier are the first 16 hexadecimal digits
+of SHA-256. Full hashes and exact read ranges are retained in the
+accompanying review ledger.
+
+
+The complete source-body reviews used:
+\begin{itemize}\raggedright
+\item \emph{Mathematical specification: compact public C53}, 339 lines,
+SHA-256 prefix
+\texttt{b2e5ca2c95ff2f6e}.
+\item \emph{From a sampled primitive to a global identity}, 231 lines,
+SHA-256 prefix
+\texttt{cf423926a44eb05d}.
+\item \emph{Exact Any-Q Mod-53 Reader to Full secp256k1 DLP Reduction},
+42 lines, SHA-256 prefix
+\texttt{ec0f6e91549d3dda}.
+\item Corrected cross-channel and final calibration report, selected
+lines 85--243, SHA-256 prefix
+\texttt{5a65cff61c626935}.
+\end{itemize}
+The byte/range ledger distinguishes these manual source reviews from
+machine indexing and inherited audits. No native probe, fitting,
+historical execution or new matrix elimination was performed.
+
+\begin{thebibliography}{9}
+\bibitem{B12} \texttt{mrfrost001@protonmail.com} and ChatGPT,
+\emph{Public geometric candidate sets: contracts and recorded evidence
+from two reader prototypes}, delivered baseline text B12.
+\bibitem{B13} \texttt{mrfrost001@protonmail.com} and ChatGPT,
+\emph{Corrected specifications for canonical cyclic readers},
+delivered baseline text B13.
+\bibitem{B08} \texttt{mrfrost001@protonmail.com} and ChatGPT,
+\emph{Elliptic interval products: exact localization, cofactors, and
+quotient normalization}, delivered baseline text B08.
+\bibitem{Spec} \emph{Mathematical specification: compact public C53},
+historical source identified by the SHA-256 prefix above, Sections 1--9.
+\bibitem{Global} \emph{From a sampled primitive to a global identity},
+historical certification specification identified above.
+\end{thebibliography}
+\end{document}

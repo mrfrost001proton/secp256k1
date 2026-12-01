@@ -1,0 +1,681 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,longtable,array}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{O}
+\newcommand{\softO}{\widetilde O}
+\newcommand{\ind}{\mathbf1}
+\DeclareMathOperator{\Res}{Res}
+\title{The Green Reader Families:\protect\\Exact Outputs, Constructions, and Complete Costs}
+\author{\texttt{mrfrost001@protonmail.com}\and ChatGPT}
+\date{}
+\hypersetup{pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\begin{document}
+\maketitle
+\begin{abstract}
+Several historical constructions use the name Green reader. They include
+a cyclic Green difference that is exactly an interval predicate, a folded
+resolvent with prescribed residues, a second primitive of an elliptic
+Cauchy kernel, and a modular Bernoulli realization. We state their
+different contracts and identify what is constructed from public point
+coordinates. The dGreen interval predicate has a complete
+soft-square-root algorithm using centered Kummer products and polynomial
+arithmetic. The second-primitive construction also gives complete scalar
+recovery, with a linear orbit traversal in the explicit method already
+delivered as manuscript B31. A folded resolvent has an exact numerator
+and residue construction but still requires the root--weight association.
+The modular realization identifies a marked cusp order, while its
+point-input component selector remains unspecified. All are assessed for
+mathematical content independently of practical cost. This dossier
+retains the exact positive results, states the remaining operations, and
+does not relabel previously delivered theorems as new.
+\end{abstract}
+
+\section{The four contracts}
+
+\textbf{The dGreen fixed-interval reader is an exact algorithm.}
+Its square-root product producer is part of the proof and cost. It is
+distinct from evaluation of the full cyclic Green potential and from
+universal scalar recovery. The following distinctions are essential.
+
+\begin{center}\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{.21\linewidth}>{\raggedright\arraybackslash}p{.36\linewidth}>{\raggedright\arraybackslash}p{.33\linewidth}}
+\toprule
+Object & Output from its stated input & Proven constructive status\\
+\midrule
+Cyclic dGreen difference & One exact fixed-interval bit, shifted by a
+public field constant & Complete point-input construction in
+$\softO(\sqrt L)+O(\log p)$ field work.\\[2mm]
+Folded Green resolvent & A numerator/denominator pair, or the prescribed
+residue at a support point & Explicit polynomial or streaming
+construction; full root--weight association is charged.\\[2mm]
+Elliptic second primitive & A rational solution and two residues that
+determine an absolute index & Exact point-input construction with
+$O(n)$ orbit traversal; already delivered as B31.\\[2mm]
+Siegel--Bernoulli realization & A marked cusp order encoding
+$k(n-k)$ & Exact identity after compatible marking; a compact native
+component-preserving producer is not supplied.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+An expensive construction can be mathematically complete. A formula
+with an unprovided marked input has a different status even if its final
+arithmetic is short. The scope of each conclusion below follows the
+corresponding source body, not the name of its directory or a historical
+success flag \cite{DGtotal,DGrank,Folded,Siegel,B31}.
+
+\section{The cyclic Green difference is exactly an interval bit}
+
+Let $E/\F_p:y^2=x^3+7$ be smooth, with $p>3$, and let $G$ have
+odd order $n$ with $p\nmid n$. Put $\Gamma=\langle G\rangle$.
+For the canonical integer $0\le k<n$, define the periodic sequence
+\[
+ \kappa(k)=\frac{k(n-k)}{2n}\in\F_p,
+ \qquad d(k)=\kappa(k+1)-\kappa(k)
+            =\frac{n-1-2k}{2n}.
+\]
+Periodicity is used at $k=n-1$. The quadratic cyclic Green kernel is
+classical; its normalization differs by a scalar and constant from
+other Laplacian conventions \cite{Ellis}.
+
+Let $L=2h+1<n$ be odd. For a point $P=[k]G$, the target is
+\[
+ \Delta_Ld(P)=d(P+[L]G)-d(P).
+\]
+This notation defines the target without providing $k$ to the evaluator.
+
+\begin{proposition}[Exact output semantics]\label{prop:wrap}
+For every $P\in\Gamma$,
+\begin{equation}\label{eq:wrap}
+ \Delta_Ld(P)=I_L(P)-L/n,
+ \qquad
+ I_L(P)=\ind_{\{[-j]G:1\le j\le L\}}(P).
+\end{equation}
+\end{proposition}
+\begin{proof}
+If $k+L<n$, subtraction of the two affine expressions for $d$ gives
+$-L/n$. Otherwise the canonical representative of $k+L$ is $k+L-n$,
+and the difference is $1-L/n$. These are exactly the two cases in
+\eqref{eq:wrap}.
+\end{proof}
+
+Thus the output has two values. An evaluator for this difference need
+not evaluate either full potential value separately. In particular,
+$\Delta_Ld$ cannot be identified with the canonical scalar, its
+parity, a complete small residue, or $d(P)$ itself.
+
+\section{The complete coordinate construction}
+
+Put $C=[h+1]G$, $T=P+C$, and
+\[
+ A_h(X)=\prod_{r=1}^h(X-x([r]G)).
+\]
+The translated target set is exactly
+$\{\OO,\pm G,\ldots,\pm[h]G\}$. Since $h<n/2$, the displayed
+finite abscissas are distinct. Consequently
+\begin{equation}\label{eq:indicator}
+ I_L(P)=
+ \begin{cases}
+ 1,&T=\OO,\\
+ 1-A_h(x(T))^{p-1},&T\ne\OO.
+ \end{cases}
+\end{equation}
+This already gives a finite exact algorithm by direct multiplication.
+The square-root implementation uses the following identity.
+
+\begin{lemma}[Biquadratic factorization]\label{lem:biquad}
+For finite $U=(a,b)$ and $V=(c,e)$ with $U\ne\pm V$, put
+\[
+ F(X;a,c)=(a-c)^2X^2-2\{ac(a+c)+14\}X
+                       +a^2c^2-28(a+c).
+\]
+Then
+\[
+ F(X;a,c)=(a-c)^2(X-x(U+V))(X-x(U-V)).
+\]
+\end{lemma}
+\begin{proof}
+The two abscissas are
+$((e-b)/(c-a))^2-a-c$ and $((e+b)/(c-a))^2-a-c$.
+Their sum and product, after substituting $b^2=a^3+7$ and
+$e^2=c^3+7$, give the three displayed coefficients.
+\end{proof}
+
+For a block $a_0+1,\ldots,a_0+2uv$ contained in $1,\ldots,h$,
+define
+\begin{equation}\label{eq:indices}
+ U_i=[a_0+2iv+v+1/2]G\quad(0\le i<u),\qquad
+ V_j=[j+1/2]G\quad(0\le j<v).
+\end{equation}
+All half-indices use $2^{-1}$ modulo $n$. The differences cover the
+first half of each row and the sums cover its second half. Each target
+index occurs once. No sum or difference is the origin; hence the
+public scale
+\[
+ \Lambda_{a_0,u,v}=\prod_{i,j}(x(U_i)-x(V_j))^2
+\]
+is nonzero. The source points themselves are finite for this
+positive-index schedule.
+
+For a fixed query abscissa $X$, form
+\[
+ B_X(Z)=\prod_{i=0}^{u-1}F(X;x(U_i),Z),\qquad
+ q_V(Z)=\prod_{j=0}^{v-1}(Z-x(V_j)).
+\]
+Multipoint evaluation followed by multiplication, or the equivalent
+resultant, gives
+\begin{equation}\label{eq:resultant}
+ \Res_Z(q_V,B_X)=\prod_jB_X(x(V_j))
+ =\Lambda_{a_0,u,v}\prod_{r=1}^{2uv}(X-x([a_0+r]G)).
+\end{equation}
+Because $q_V$ is monic, this is valid even when $B_X$ drops degree
+or shares a root with it. A zero is a valid result, not a division
+failure. For the zero predicate, the unit $\Lambda$ need not be
+computed or inverted. The general evaluation framework is classical
+square-root elliptic polynomial evaluation \cite[Algorithm~2 and
+Theorem~4.11]{BFLS}.
+
+At length $m$, choose
+\[
+ v=\lfloor\sqrt{m/2}\rfloor,\qquad
+ u=\lfloor m/(2v)\rfloor,\qquad \ell=m-2uv,
+\]
+using direct factors below a fixed small threshold. The remainder
+satisfies $0\le\ell<2v=O(\sqrt m)$ and is treated in the next
+block. This construction is uniform: every index and source point is
+computed from public integers.
+
+\paragraph{Projective totalization.}
+Write the Kummer coordinate of $T$ as $(X:W)$ and homogenize every
+factor in its query variable. The complete raw output satisfies
+\[
+ S_h(X,W)=\Lambda_h W^hA_h(X/W)\quad(W\ne0),
+ \qquad\Lambda_h\in\F_p^\times.
+\]
+Define $\delta=1-W^{p-1}$. Then the everywhere-defined expression
+\begin{equation}\label{eq:total}
+ I_L(P)=\delta+(1-\delta)(1-S_h(X,W)^{p-1})
+\end{equation}
+returns one at $T=\OO$ and the correct root indicator elsewhere.
+Nonzero rescaling of $(X,W)$ does not change any zero test. A complete
+group-law implementation is used for $P+C$.
+
+\begin{theorem}[Exact dGreen interval evaluator]\label{thm:DG}
+Under the stated hypotheses, \eqref{eq:indices}--\eqref{eq:total},
+followed by subtraction of $L/n$, evaluate $\Delta_Ld(P)$ for every
+$P\in\Gamma$. With quasi-linear polynomial multiplication, the
+total work is $\softO(\sqrt L)+O(\log p+\log n)$ base-field
+operations, with public point generation charged, and
+$\softO(\sqrt L)$ field-word memory for the retained-tree version.
+\end{theorem}
+\begin{proof}
+The factorization and grid coverage prove \eqref{eq:resultant}.
+Multiplying all blocks and terminal factors proves the formula for
+$S_h$. Fermat's identity proves \eqref{eq:total}, including the
+origin. Proposition~\ref{prop:wrap} identifies the final output.
+
+At each level, $u+v=O(\sqrt m)$. Successive remainders have
+square-root size, so the sum of all list lengths is $O(\sqrt h)$.
+Each public list is an arithmetic progression, constructed from an
+initial scalar multiple and repeated addition. Product and monic
+remainder trees have quasi-linear cost in those list lengths, up to
+logarithms. The two final zero tests cost $O(\log p)$ field
+operations. The following ledger makes the source and inversion terms
+explicit.
+\end{proof}
+
+\section{Preparation, application, inversion, and memory}
+
+Let $(u_i,v_i)$ be the rectangle sizes, let $r$ be the number of
+terminal factors, and set $U=\sum_i u_i$, $V=\sum_i v_i$,
+$D=U+V+r$. Let $\mathsf P_2(u)$ multiply $u$ quadratics and let
+$\mathsf E(d,v)$ evaluate a degree-$d$ polynomial at $v$ supplied
+points. All these quantities are measured in base-field arithmetic,
+not as one norm, extension-ring, or resultant operation.
+
+\begin{center}\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{.25\linewidth}>{\raggedright\arraybackslash}p{.65\linewidth}}
+\toprule
+Stage & Complete cost contribution\\
+\midrule
+Public preparation & $O(D+\log n)$ group operations for source
+progressions and initialization; $O(D)$ coordinate products; retained
+monic trees and public source caches.\\[1mm]
+Query production & Complete translation $P\mapsto P+C$ and
+projective Kummer conversion.\\[1mm]
+Polynomial application & Leaf coefficients, plus
+$\sum_i(\mathsf P_2(u_i)+\mathsf E(2u_i,v_i))$,
+or the explicitly implemented resultant equivalent.\\[1mm]
+Extraction & Multiplication of scalar block values, terminal factors,
+two zero tests, and subtraction of the public constant $L/n$.\\[1mm]
+Inversions & Batch normalization of public sources costs one inverse
+per chosen batch, or can be replaced by projective source formulas.
+The homogeneous query uses no input-dependent inversion.
+An affine normalized implementation charges its inverse-or-zero step.\\[1mm]
+Persistent and working memory & Lists require $O(D)$ points/field
+words. Straightforward retained trees require $O(D\log(D+1))$
+words; recomputation can exchange time for memory.\\[1mm]
+Bit cost & Multiply field-operation counts by the chosen exact
+$\F_p$ arithmetic cost; inversions remain separately accounted.
+A field word requires $\lceil\log_2p\rceil$ bits.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For $q$ arbitrary queries against the same fixed interval, charge
+\[
+ C_{\rm prep}+qC_{\rm query}.
+\]
+Preprocessing is reusable; it is not free for the first query. A
+precomputed root table of linear size is another valid method, with
+its own preparation and memory cost. No amortized statement is made
+without an explicit number of queries.
+
+For the specified secp256k1 constants,
+\[
+ L=2^{256}-n=432420386565659656852420866394968145599,
+ \qquad h=(L-1)/2.
+\]
+The historical recursive schedule records approximately $2^{64.173}$
+list entries. Its direct coefficient/accumulation subtotal and its
+product/remainder-tree work are additional, different quantities
+\cite{DGtotal}. This is a fixed interval of about $2^{128.346}$
+points, not the full orbit of roughly $2^{256}$ points. A small exponent
+for this predicate cannot be transferred unchanged to a full-orbit
+scalar recovery claim.
+
+\section{What the rank-three update improves}
+
+For an affine query $t$ and a prepared source $a,a^2$, put
+\[
+ r=at,\qquad s=r^2,\qquad z=r(t+a).
+\]
+Then the quadratic in the right source variable is
+\begin{equation}\label{eq:rank3}
+ F(t;a,Z)=(t^2-2r+a^2)Z^2+(-2z-28)Z+s-28(t+a).
+\end{equation}
+Expansion proves the identity. After one shared $t^2$ square, it
+uses three general products or squares per left leaf. Multiplication
+by small constants and additions are accounted according to the
+declared model; a count of general products is not a count of all
+machine instructions.
+
+For fixed axes the leading direct term changes from the historical
+$6U+V$ convention to $3U+V$. With identical prepared data and
+polynomial backends this lowers that part of the full query cost.
+If the axes are also changed, minimizing $3u+v$ subject to $2uv=m$
+gives $u=\sqrt{m/6}$ and $v=3u$, with direct leading term
+$\sqrt{6m}$. The tree dimensions and memory then change, so the
+ratio of direct subtotals is not an implementation-independent full
+speedup \cite{DGrank}.
+
+The affine totalization uses
+\[
+ \iota=W^{p-2},\quad t=X\iota,\quad e=W\iota,
+ \qquad I_L=(1-e)+e(1-S_h(t)^{p-1}).
+\]
+It is total because $0^{p-2}=0$. Although no division instruction
+appears, the inverse-or-zero normalization is still charged by its
+powering cost. It is not a free inverse.
+
+\paragraph{A source-level correction.}
+The rank-three manuscript's pseudocode prints source indices
+$[a_0+iv]G$ and $[j]G$, including $j=0$. Those lines do not
+implement the proved interval cover and make $x([0]G)$ undefined.
+The clean algorithm uses \eqref{eq:indices}, as proved in the baseline
+manuscript. The rank-three coefficient identity itself is unaffected.
+No assertion here relies on executing the faulty printed pseudocode.
+
+\section{Zero predicates, jets, and the remaining contraction}
+
+A zero predicate tolerates repeated desired roots and multiplication
+by a nonzero public unit. A normalized product, a simple-root derivative
+ratio, and an oriented leaf reader have stricter contracts. In
+particular, reflected excess can be retained for membership while
+changing derivative multiplicities. The delivered interval-product
+manuscript B08 already treats reflected-excess schedules and exact
+localization \cite{B08}; those results are not newly claimed here.
+
+The dGreen resultant can be lifted to a fixed-dimensional coefficient
+algebra to propagate, for example, a value and one or two genuine
+derivatives. This gives a constant-factor simulation of an available
+circuit. It does not construct an unprovided deformation or remove the
+square-root-sized source. The distinction between a spatial derivative
+and a marked transverse derivative must be preserved. In particular,
+an infinitesimal deformation of a half-point must specify its local
+lift, not merely an integer representative modulo $n$ \cite{B08,B09}.
+
+The precise lower-cost operation would be a uniform contraction of
+\[
+ \prod_{i,j}F(X;x(U_i),x(V_j))
+\]
+that preserves the required zero set or the specifically requested
+marked jet, while producing and applying its representation with
+smaller total preparation, query, and memory cost. Ordinary two-list
+arithmetic has the scale $\softO(b+h/b)$, minimized at
+$\softO(\sqrt h)$. A rectangle with $u+v$ supplied centers can
+cover at most $2uv$ root occurrences; this gives a width bound for
+that architecture. It is not a lower bound for arbitrary arithmetic
+circuits. Nor is the degree of $A_h$ such a bound.
+
+\subsection{Prepared-table online tradeoffs}
+
+The historical dGreen tables use another complete exact algorithm:
+an asymmetric collision table. With a baby length $M$ and about
+$A=\lceil(h+1)/M\rceil$ centers, a query checks translated points
+against the baby dictionary, retaining sign and interval-range checks.
+Its preparation and persistent table are at least linear in $M$;
+its online search is proportional to $A$, together with the charged
+field, dictionary, and exceptional-case work. A bound for the complete
+method has the form
+\[
+ C_{\rm prep}(M,A)+qC_{\rm online}(A),
+ \qquad S_{\rm persistent}=\Theta(M+A).
+\]
+The records quote online points near $2^{60}$ and $2^{32}$ with baby
+tables near $2^{70.516}$ and $2^{98.516}$ entries respectively
+\cite{Summary}. These are recorded model counts, not new benchmarks
+in this audit. They illustrate a valid time--memory tradeoff; they do
+not establish those exponents for total resources.
+
+\section{What interval membership implies for scalar recovery}
+
+There are complete recovery reductions, but their domains and costs
+must be composed explicitly. Suppose an exact total oracle tests
+membership in a fixed cyclic interval of length $L$ with $2L\le n$.
+Query translated copies beginning at $0,L,2L,\ldots$ until one
+contains the unknown coordinate. At most $\lceil n/L\rceil$ queries
+suffice. In a known candidate arc $[a,a+m-1]$ with $m\le L$, let
+$r=\lfloor m/2\rfloor$ and query the interval
+\[
+ [a-(L-r),\ a+r-1].
+\]
+Its intersection with the candidate arc is exactly its first $r$
+positions: $2L\le n$ prevents cyclic overlap with the other end.
+Thus at most $\lceil\log_2L\rceil$ further queries isolate the
+coordinate. All translations and final point verification are charged.
+
+For the short fixed dGreen interval, the initial covering term is
+large. The existence of its exact predicate therefore does not imply
+a scalar algorithm with the same $\sqrt L$ cost. If the evaluator
+is allowed to construct intervals of variable lengths, ordinary
+halving can recover the scalar with logarithmically many predicates,
+but the first large intervals have square-root scale in $n$.
+The complete cost is then $\softO(\sqrt n)$ with the stated
+construction. These are positive exact reductions, not an efficiency
+failure of the predicate itself.
+
+\section{The second Green primitive: complete, costly, already delivered}
+
+The second-primitive reader is a different object. For the invariant
+differential $\omega=dx/(2y)$, let
+\[
+ (\tau f)(P)=f(P+G),\qquad L_G=\tau+\tau^{-1}-2,
+ \qquad f_Q(P)=\frac{y(P)}{x(Q)-x(P)}.
+\]
+Assume $p>3$, $p\nmid n$, and $Q=\pm[q]G$ with
+$1\le q<\min(p,n/2)$. The explicit cyclic sum
+\begin{equation}\label{eq:primitive}
+ U_Q(P)=\sum_{r=0}^{n-1}\frac{r(n-r)}{2n}f_Q(P+[r]G)
+\end{equation}
+is defined from $Q,G,n$; the unknown $q$ is not an input. Its exact
+identity is $L_GU_Q=f_Q$. One way to check it is to use
+\[
+ \Delta^2\!\left(\frac{r(n-r)}{2n}\right)=\delta_{r,0}-1/n
+\]
+and the zero translation trace of $f_Q$. The latter has simple
+residues $1,-1/2,-1/2$ at $\OO,Q,-Q$, respectively. Its cyclic
+trace has no poles and is odd, hence is zero.
+
+Every rational solution $u$ has residues
+\[
+ b_j=\Res_{[j]G}(u\omega)=c-\frac12\max(q-\min(j,n-j),0).
+\]
+If $m=(n-1)/2<p$, then
+\begin{equation}\label{eq:twores}
+ q=2(b_m-b_0)\in\F_p
+\end{equation}
+determines the integer $1\le q\le m$, and comparing $[q]G$ with
+$Q$ determines the sign. The full proof, including the exact minimum
+of $n-z$ geometric poles with $z\in\{0,1,2\}$, is already delivered
+as B31 \cite{B31}. It is not republished here as a new theorem.
+
+The direct construction is complete: stream the orbit, generate the
+quadratic weights by their first-difference recurrence, and accumulate
+the required values or principal parts. This uses $O(n)$ group and
+field work and constant streaming workspace. Off the support, a direct
+rational sum can use $O(n)$ inversions; a common-denominator or
+product formulation changes that account. For the two residues, one
+can traverse and compare translated points with $\OO,Q,-Q$ and
+accumulate their known principal-part contributions, without asking
+for the unknown index. Final sign verification costs $O(\log n)$
+group operations.
+
+Thus there is an exact complete scalar-recovery chain. Its current
+dominant operation is the linear source traversal. The pole-minimum
+theorem is geometric and does not prove a general circuit lower bound.
+A proposed faster primitive must also provide inexpensive extraction
+of the two genuine residues; a short rational expression alone does
+not establish that cost after cancellations.
+
+\section{The folded Green column and its marked numerator}
+
+The folded atlas \cite{Folded} considers another prescribed residue
+profile. Let $m=(n-1)/2$, let $\zeta$ have odd order $b>1$ in a
+declared coefficient field $k$ extending $\F_p$, and put $\lambda=\zeta+\zeta^{-1}$.
+Define continuants
+\[
+ s_0=0,\quad s_1=1,\quad s_{j+1}=\lambda s_j-s_{j-1}.
+\]
+The folded tridiagonal matrix has diagonal $-\lambda$, neighboring
+entries one, and last diagonal entry $1-\lambda$. Its first inverse
+column is
+\[
+ \gamma_j=-\frac{s_{m+1-j}-s_{m-j}}{s_{m+1}-s_m}
+          =-\frac{\zeta^j+\zeta^{n-j}}{1+\zeta^n}.
+\]
+The determinant is
+$(-1)^m\zeta^{-m}(1+\zeta^n)/(1+\zeta)$, nonzero because an
+odd-order root of unity cannot be $-1$. The recurrence checks every
+interior row, and $\gamma_0=-1$, $\gamma_{m+1}=\gamma_m$ give
+the endpoint equations. Each $\gamma_j$ is nonzero for the same
+odd-order reason.
+
+For $x_j=x([j]G)$, the exact associated polynomials are
+\[
+ K(T)=\prod_{j=1}^m(T-x_j),\qquad
+ N(T)=\sum_{j=1}^m\gamma_j\prod_{i\ne j}(T-x_i).
+\]
+They satisfy
+\begin{equation}\label{eq:gammares}
+ N(x_j)=\gamma_jK'(x_j),\qquad
+ \Res_{T=x_j}\frac{N(T)}{K(T)}\,dT=\gamma_j.
+\end{equation}
+These are exact prescribed residues. A fast formula for a supplied
+index $j$ does not itself evaluate the residue belonging to an
+unknown abscissa.
+
+There is a total scalar constructor. Starting from $(K,N)=(1,0)$,
+for each public pair $(x_j,\gamma_j)$ update
+\[
+ (K,N)\longmapsto((T-x_j)K, (T-x_j)N+\gamma_jK),
+\]
+using the old $K$ on the right. At a supplied scalar $t$ this takes
+$O(m)$ coefficient-field operations and constant workspace. It returns
+the numerator and denominator even at a pole; it does not form an
+undefined quotient. A dense polynomial implementation uses $O(m^2)$
+elementary operations and $O(m)$ words; a product tree reduces the
+polynomial arithmetic, while still charging all input pairs.
+
+At a root, recovering $\gamma_j$ additionally requires $K'(t)$,
+which can be propagated by a constant-size derivative channel. The
+native atlas uses a degree-sixteen coefficient field. Its presentation,
+root mark, basis conversions, and extension arithmetic must be supplied
+and converted to base-field work. Fixed extension degree is a constant
+factor, not a free operation.
+
+\paragraph{Scalar information and extraction.}
+The value in \eqref{eq:gammares} does not automatically identify the
+integer $j$. Setting $z=\zeta^j$ gives
+\[
+ z^2+\gamma_j(1+\zeta^n)z+\zeta^n=0.
+\]
+Even after factoring this quadratic, converting its roots to exponents
+of $\zeta$ is a separate finite-field discrete logarithm, followed by
+any remaining residue-class search and sign verification. Those costs
+must be charged. The direct orbit traversal can instead retain the
+matching known index when it encounters $x(Q)$, yielding complete
+recovery in $O(n)$ work; it obtains no speedup from relabeling that
+traversal as residue extraction.
+
+The mathematical object and its explicit constructor are therefore
+retained. A compact constructor of the correct root--weight pairing,
+with a complete extraction bound, is the precise missing lower-cost
+operation. The atlas's narrow rank and pole statements do not rule
+out every nonlinear coordinate circuit.
+
+\section{The modular Bernoulli realization}
+
+The Bernoulli polynomial $B_2(t)=t^2-t+1/6$ gives the leading cusp
+exponent of a Siegel function with characteristic $(a_1,a_2)$:
+\[
+ \operatorname{ord}_{q_{\rm cusp}}g_{(a_1,a_2)}
+       =\tfrac12B_2(\{a_1\}).
+\]
+The primary modular-unit reference states this through its
+$q$-expansion \cite[Section~2]{KS}. In a compatible cusp marking
+$G=\tau/n$, $Q=k\tau/n$, one obtains the exact identity
+\[
+ k(n-k)=n^2\left(\frac16-
+      2\operatorname{ord}_{q_{\rm cusp}}g_{(k/n,a_2)}\right).
+\]
+Reduction modulo $n$ gives $-k^2$; a modular square root and final
+point comparison would recover the scalar, with those operations
+charged.
+
+This is an exact realization of the target, but the marking is part of
+its input. The moduli problem of triples $(E,G,Q)$ with $Q\in\langle
+G\rangle$ decomposes into the disjoint graphs
+\[
+ \Gamma_k=\{(E,G,[k]G)\},\qquad k\in\Z/n\Z.
+\]
+The graphs are disjoint by exact order, and away from characteristic
+$n$ the torsion is etale. Selecting the graph of a native query is
+exactly the required component selection. Evaluating a modular unit
+at a smooth point is not evaluation of its order at a chosen cusp.
+
+The historical audit correctly leaves the component-preserving
+specialization or component idempotent as an unprovided producer
+\cite{Siegel}. The result is a meaningful geometric identity and a
+precise conditional recovery reduction. It does not establish a
+point-input cost bound for that producer, and it does not prove a
+general obstruction to modular methods.
+
+\section{Publication and research decision}
+
+\textbf{Retain the exact expensive constructions.} The dGreen
+membership algorithm, the folded numerator, and the second primitive
+all have concrete mathematical definitions and finite constructors.
+The current total costs are respectively square-root in the interval
+length, linear or larger in the full orbit for the supplied folded
+construction, and linear in the orbit for the explicit second
+primitive. Their expense does not invalidate their identities.
+
+\textbf{Keep conditional input contracts explicit.} The modular
+boundary identity and any supplied marked-jet consumer retain value
+without being promoted to complete inexpensive native readers. The
+missing operation is a named producer or extraction step, not an
+undefined appeal to greater computing power.
+
+\textbf{No additional independent theorem manuscript is selected from
+this branch.} The dGreen square-root product mechanism has the
+primary antecedent \cite{BFLS}; its interval, cofactor, and
+localization refinements overlap the already delivered B08 and B09
+\cite{B08,B09}. The exact second-primitive pole theorem is already
+B31. The classical cyclic Green kernel and the classical Siegel
+valuation must receive their appropriate attribution. The present
+dossier adds a careful reconciliation of the historical contracts,
+complete cost composition, and concrete source corrections. A future
+standalone paper would need a distinct, important proved result, such
+as a new contraction with a complete bound or a substantive new
+geometric classification.
+
+All historical code and finite-run counts remain source records:
+no supplied program was executed or imported, and no unknown native
+scalar, parity, carry, or marked value was computed in this audit.
+
+\section{The separate C15 provenance question}
+
+The name C15 appears in earlier contextual descriptions of another
+Green-related reader. That description is not interchangeable with any
+of the four fully specified contracts above. The reviewed sources did not supply the complete
+construction and cost proof for the specifically requested C15 artifact
+set:
+\begin{itemize}
+\item \nolinkurl{C15_BELOW_SQRT_STUDY_ES.md};
+\item \nolinkurl{C15_RECURSIVE_SCHEDULE.json};
+\item \nolinkurl{verify_c15_sqrt_candidate.sage.py};
+\item \nolinkurl{C15_SQRT_CANDIDATE_RESULT.json};
+\item \nolinkurl{C15_BELOW_SQRT_ADVERSARIAL_REVIEW.md}.
+\end{itemize}
+The targeted source search included the available historical narrative
+files, the retrieved Green reports, and existing master-report and atlas
+bodies. Quoted recollections and references to old file locations did
+not provide those mathematical source bodies. This is a provenance
+limit, not a proof that a C15 construction is impossible or absent from
+all historical material. We therefore assign no independently verified
+formula, scalar-recovery contract, or cost theorem to C15 in this
+dossier. Its exact source and proof would require a separate assessment.
+
+\begin{thebibliography}{99}\small
+\bibitem{DGtotal} Historical research record,
+\emph{Total Evaluation of a Centered Green Difference on an Elliptic
+Orbit}, 5 October 2026; fingerprint \texttt{e36fca8a8cda}.
+\bibitem{DGrank} Historical research record,
+\emph{Rank-Three Constant-Factor Reductions for the Total DGREEN
+Evaluator}, 5 October 2026; fingerprint \texttt{9e5d10738aa8}.
+\bibitem{Summary} Historical research record,
+\emph{Frozen Reader Inventory and Any-Query Cost Audit},
+8 October 2026; fingerprints \texttt{e7e98ab38809} and
+\texttt{aefff9f20dd9} distinguish the two reviewed versions.
+\bibitem{Folded} Historical research record,
+\emph{Folded Green Column Geometry Atlas};
+fingerprint \texttt{2290e2d4b9dd}. The first-column proofs and total
+reference-construction sections were reviewed.
+\bibitem{Siegel} Historical research record,
+\emph{Siegel-unit Bernoulli realization of the marked Green target},
+9 September 2026; fingerprint \texttt{43c09e4c67b3}.
+\bibitem{BFLS} D.~J. Bernstein, L. De Feo, A. Leroux, and B. Smith,
+\emph{Faster computation of isogenies of large prime degree},
+The Open Book Series \textbf{4} (2020), 39--55.
+\href{https://arxiv.org/abs/2003.10118}{arXiv:2003.10118}.
+\bibitem{Ellis} R.~B. Ellis,
+\emph{Discrete Green's functions for products of regular graphs},
+\href{https://arxiv.org/abs/math/0309080}{arXiv:math/0309080}, 2003.
+\bibitem{KS} S. Kamienny and G. Stevens,
+\emph{Special values of L-functions attached to $X_1(N)$},
+Compositio Mathematica \textbf{49} (1983), 121--142, Section~2.
+\url{https://www.numdam.org/article/CM_1983__49_1_121_0.pdf}.
+\bibitem{B08} Previously delivered manuscript B08,
+\emph{Elliptic interval products: exact localization, cofactors,
+and quotient normalization}.
+\bibitem{B09} Previously delivered manuscript B09,
+\emph{Local marks in elliptic products: first traces, collision tests,
+and conormal sheet selectors}.
+\bibitem{B31} Previously delivered manuscript B31,
+\emph{Exact Pole Minima for Cyclic Second Primitives of an Elliptic
+Cauchy Kernel}; fingerprint \texttt{a24074bf1b73}.
+\end{thebibliography}
+\end{document}

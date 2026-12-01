@@ -1,0 +1,304 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\F}{\mathbb F}
+\newcommand{\can}{\operatorname{can}}
+\newcommand{\ind}{\mathbf1}
+\title{Exact False-Witness Counts and Verified Restarts\\for Fingerprinted Group-Sum Constraints}
+\author{\texttt{mrfrost001@protonmail.com}\and ChatGPT}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We calculate exact first moments for a fingerprint relaxation of a
+finite-group sum constraint. The formulas distinguish all relaxed
+witnesses, witnesses with false index tuples, and distinct false
+indices. For independently sampled affine labelled lists in a
+prime-order cyclic group, a second-moment coverage bound combines
+with these formulas to give a verified-restart guarantee valid for
+an arbitrary complete witness selector, even when it sees the
+fingerprints. We give separate bounds for attempts, false
+verifications, decision calls, and total conditional work.
+Fingerprinting, second-moment estimates, and verified search are
+classical. The note provides an exact accounting identity for this
+model and prevents a fixed-pair collision probability from being
+misapplied to an adaptively selected output. It does not supply an
+efficient solver for the relaxed constraint.
+\end{abstract}
+
+\section{A relaxation with two different kinds of witnesses}
+
+Let $\Gamma$ be a finite abelian group of order $n\ge2$.
+For $1\le i\le m$, let $I_i$ be a nonempty finite index set and
+$C_i:I_i\to\Gamma$ an indexed list. Repeated points and the identity
+are allowed. Put $N=\prod_i|I_i|$, and fix $P\in\Gamma$.
+An index tuple $t=(t_1,\ldots,t_m)$ is \emph{true} if
+\[
+ \sum_i C_i(t_i)=P.
+\]
+Let $Z$ be the number of true tuples.
+
+Fix an injective encoding of $\Gamma$. Independently for each $i$,
+sample a fingerprint $h_i$, independently of the lists and target,
+such that for every fixed pair $A\ne C$,
+\begin{equation}\label{eq:hash}
+ \Prb[h_i(A)=h_i(C)]=\theta,\qquad 0\le\theta\le1.
+\end{equation}
+We suppress the encoding from the notation.
+A relaxed witness is a pair $(t,A)$, where $A\in\Gamma^m$, satisfying
+\begin{equation}\label{eq:relax}
+ \sum_i A_i=P,\qquad h_i(A_i)=h_i(C_i(t_i))\quad(1\le i\le m).
+\end{equation}
+Let $S$ count all such pairs and let $B_{\rm bad}$ count only those
+whose index tuple $t$ is false. A true index may have several lifts
+$A$; these do not all count towards $B_{\rm bad}$.
+
+Condition~\eqref{eq:hash} holds with $\theta=2^{-\ell}$ for an
+independently uniform binary matrix mapping an injective binary
+encoding to $\ell$ bits. Each nonzero input difference has uniform
+output. Only independence between the $m$ fingerprint keys is needed;
+different witnesses using one key need not be independent.
+
+\section{Exact first moments}
+
+\begin{theorem}\label{th:moment}
+Condition on the indexed lists and the target before sampling the
+fingerprints. Set
+\[
+ U=(1+(n-1)\theta)^m,\qquad V=(1-\theta)^m.
+\]
+Then
+\begin{align}
+ \E_h S&=\frac{N}{n}U+\left(Z-\frac{N}{n}\right)V,\label{eq:S}\\
+ \E_h B_{\rm bad}&=\frac{N-Z}{n}(U-V).\label{eq:B}
+\end{align}
+These identities hold with duplicate list entries and identity points.
+\end{theorem}
+
+\begin{proof}
+For a fixed $t$, put $R_t=P-\sum_iC_i(t_i)$ and
+$D_i=A_i-C_i(t_i)$. For any fixed choice of $D$, the chance of all
+fingerprint equalities is $\theta^{|\{i:D_i\ne O\}|}$.
+
+Let $u_j(R)$ count ordered $j$-tuples of nonidentity group elements
+summing to $R$. Since the sum over all possible targets is $(n-1)^j$,
+\[
+ u_{j+1}(R)=(n-1)^j-u_j(R),\qquad
+ u_0(O)=1,\quad u_0(R)=0\ (R\ne O).
+\]
+Induction gives
+\[
+ u_j(O)=\frac{(n-1)^j+(n-1)(-1)^j}{n},\qquad
+ u_j(R)=\frac{(n-1)^j-(-1)^j}{n}\quad(R\ne O).
+\]
+There are $\binom mj$ choices of nonzero support.
+Summing $\binom mj\theta^ju_j(R_t)$ gives expected lift count
+$(U+(n-1)V)/n$ for a true $t$, and $(U-V)/n$ for a false $t$.
+Summation over the $Z$ true and $N-Z$ false index tuples proves both
+identities. No independence between different index tuples is used.
+\end{proof}
+
+The number of distinct false indices is at most $B_{\rm bad}$.
+The quantity $S-Z$ also counts additional lifts of true indices, so
+it is generally different from $B_{\rm bad}$. This distinction matters
+when the final verification checks the index tuple rather than its lift.
+
+\section{Affine labelled lists and coverage}
+
+Now let $\Gamma=\langle G\rangle$ have prime order $n$.
+Choose integers $m\ge1$ and $1\le L\le n$. Independently sample
+$a_i,b_i$ uniformly from $\F_n$, including $a_i=0$, and define
+\[
+ C_i(t)=[a_it+b_i]G,\qquad 0\le t<L,\qquad N=L^m,\quad \mu=N/n.
+\]
+The target $P$ is fixed before sampling these seeds.
+Write $B=\sum_i b_i$ in $\F_n$.
+
+\begin{proposition}\label{prop:coverage}
+For these lists,
+\[
+ \E Z=\mu,\qquad
+ \E Z^2=\mu^2+\mu(1-1/n),\qquad
+ \Prb[Z>0]\ge p_0:=\frac{N}{N+n-1}.
+\]
+In particular $N\ge n$ implies $p_0>1/2$.
+\end{proposition}
+
+\begin{proof}
+Use $K$ only in this proof to denote the scalar of $P$.
+For each fixed $t$, $B+\sum_i a_it_i$ is uniform in $\F_n$.
+For distinct $t,u$, the vector $t-u$ is nonzero modulo $n$
+because $L\le n$. The linear form $\sum_i a_i(t_i-u_i)$ is uniform.
+Independence of the uniform $B$ gives joint probability $n^{-2}$
+for the two equations with target $K$. Thus the indicators are
+pairwise independent, yielding the two moment formulas.
+Cauchy--Schwarz applied to $Z\ind_{\{Z>0\}}$ gives
+$\Prb[Z>0]\ge(\E Z)^2/\E Z^2=p_0$.
+\end{proof}
+
+Averaging Theorem~\ref{th:moment} over these seeds gives
+\begin{equation}\label{eq:averaged}
+ \E S=\mu U,\qquad
+ \E(S-Z)=\mu(U-1),\qquad
+ \delta:=\E B_{\rm bad}=\mu(1-1/n)(U-V).
+\end{equation}
+Consequently
+\[
+ \Prb[\hbox{some false index has a relaxed lift}]
+ \le\min(1,\delta).
+\]
+The ratio $\E S/\E Z=U$ is a ratio of means. It is not
+$\E(S/Z)$, a typical witness multiplicity, or a running-time lower bound.
+
+\section{An arbitrary complete selector and verified restarts}
+
+Suppose a producer, on each sampled instance of \eqref{eq:relax},
+terminates with some relaxed witness whenever one exists and returns
+\texttt{EMPTY} only if none exists. The producer may see the keys and
+select its output using them; no uniform-output hypothesis is made.
+Given its indices, form
+\[
+ K_{\rm cand}=\can_n\left(\sum_i(a_it_i+b_i)\right)
+\]
+and verify $[K_{\rm cand}]G=P$. This accepts precisely the true indices,
+even if their reported lift differs from the list points.
+
+One attempt samples new list seeds and new fingerprint keys, produces
+a witness or \texttt{EMPTY}, and verifies the candidate if nonempty.
+After failure, repeat with fresh independent seeds and keys.
+The producer's random coins, if any, are also fresh.
+
+\begin{theorem}[Verified restart bound]\label{th:restart}
+If $\sigma:=p_0-\delta>0$, then each attempt succeeds with probability
+at least $\sigma$. If $T$ counts attempts through the first success
+and $F$ counts false candidate verifications before success, then
+\[
+ \E T\le\frac1\sigma,\qquad \E F\le\frac{\delta}{\sigma}.
+\]
+The algorithm is exact whenever it returns.
+If a complete decision oracle is used to recover the
+$h=m\lceil\log_2L\rceil$ index bits by prefix restrictions, then
+\begin{equation}\label{eq:decisions}
+ \E D_{\rm calls}\le h+\frac{1+h\delta}{\sigma}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+On the event that $Z>0$ and no false index has a relaxed lift,
+every complete producer returns a true index. The union bound gives
+success probability $\gamma\ge p_0-\delta$ without independence
+between these two events. The probability $\beta$ of a false
+candidate in one attempt is at most $\delta$.
+Independence between attempts gives $\E T=1/\gamma$ and
+$\E F=\beta/\gamma$.
+
+For decision-based search, one initial decision is made per attempt.
+For a positive instance, at most one additional decision per index
+bit suffices: ask whether a zero extension is feasible, and otherwise
+use the one extension. All original range constraints remain.
+Each nonempty proposal therefore costs at most $h$ further decisions.
+There are $F+1$ proposals before success, so
+$D_{\rm calls}\le T+h(F+1)$, proving \eqref{eq:decisions}.
+\end{proof}
+
+The success proof bounds the existence of \emph{any} false index.
+It does not apply the fixed-pair probability $\theta$ to a witness
+chosen after the fingerprints are known. Refreshing fingerprints
+alone is insufficient for the unconditional coverage claim: lists
+with $Z=0$ acquire no true solution from a new hash.
+
+\begin{corollary}[A sufficient fingerprint length]\label{cor:length}
+If $N\ge n$ and $\theta=2^{-\ell}$ with $2^\ell\ge8mN$, then
+$\delta<1/7$, $\sigma>5/14$, and $\E T<14/5$.
+\end{corollary}
+
+\begin{proof}
+Write $a=1+(n-1)\theta$ and $b=1-\theta$.
+Since $a-b=n\theta$,
+\[
+ U-V=(a-b)\sum_{j=0}^{m-1}a^{m-1-j}b^j
+ \le nm\theta a^{m-1}.
+\]
+Hence $\delta\le Nm\theta a^{m-1}$.
+Put $x=(n-1)\theta<1/(8m)$. For $m\ge2$,
+the binomial expansion is bounded by the geometric series with ratio
+$(m-1)x<1/8$, so $(1+x)^{m-1}<8/7$; this bound also holds when $m=1$.
+Thus $\delta<(1/8)(8/7)=1/7$. Proposition~\ref{prop:coverage}
+and Theorem~\ref{th:restart} finish the proof.
+\end{proof}
+
+This length is sufficient, not necessary. A nonpositive $\sigma$
+means this bound provides no guarantee; it does not prove zero success
+probability or rule out a better producer.
+
+\section{Costs and mathematical scope}
+
+Let $C_{\rm shared}$ be public preparation shared within this one
+scalar query, $C_{\rm trial}$ a uniform expected bound for each fresh
+instance, and $C_{\rm out}$ a uniform bound for extracting and verifying
+one proposal. If every decision, including its current prefix
+restrictions, costs at most $T_D$, then
+\[
+ \E C_{\rm total}\le C_{\rm shared}+\frac{C_{\rm trial}}{\sigma}
+ +\left(h+\frac{1+h\delta}{\sigma}\right)T_D
+ +\left(1+\frac{\delta}{\sigma}\right)C_{\rm out}.
+\]
+For a direct witness producer of uniform expected cost $T_W$,
+replace the decision term by $T_W/\sigma$.
+These bounds do not require a cost to be independent of success
+within one attempt: reaching the next attempt depends only on
+earlier independent trials. Any shared random preparation must first
+be conditioned on, with the stated bounds valid under that conditioning.
+
+All list generation, keys, encodings, field operations, inversions,
+prefix updates, and exact group verification belong in these costs.
+For example, explicit lists require up to $2m$ public scalar
+multiplications and $m(L-1)$ additions, plus normalization and storage.
+Alternatively, an implicit list evaluates one entry from its public
+label in $O(\log L)$ group operations after its public starting points
+are prepared; this avoids the full table but does not solve the sum
+constraint. Independent binary matrix keys occupy
+$m\ell k$ bits for a $k$-bit encoding, in addition to the solver's
+memory. A small expected number of attempts is not a small total time.
+
+Universal hashing is classical~\cite{CW}. Hashing-based Las Vegas
+algorithms for $k$-SUM are established~\cite{Wang}, and compact
+representations with false witnesses followed by exact verification
+and witness enumeration appear in~\cite{GKLP}. We do not claim a new
+general filtering paradigm, a faster $k$-SUM algorithm, or a
+discrete-logarithm speedup. The precise content here is the pair of
+identities \eqref{eq:S}--\eqref{eq:B} and their application to an
+arbitrary complete selector with explicitly separated decision costs.
+They provide a reusable accounting lemma for this specified model.
+The required solver may be expensive, and remains an explicit
+algorithmic input to the conditional bounds.
+
+\begin{thebibliography}{9}
+\bibitem{CW} J. L. Carter and M. N. Wegman,
+\emph{Universal classes of hash functions},
+Journal of Computer and System Sciences \textbf{18} (1979), 143--154.
+\url{https://doi.org/10.1016/0022-0000(79)90044-8}.
+\bibitem{Wang} J. Wang,
+\emph{Space-Efficient Las Vegas Algorithms for K-SUM},
+arXiv:1303.1016.
+\url{https://arxiv.org/abs/1303.1016}.
+\bibitem{GKLP} I. Goldstein, T. Kopelowitz, M. Lewenstein, and E. Porat,
+\emph{How Hard is it to Find (Honest) Witnesses?},
+ESA 2016, LIPIcs \textbf{57}, 45:1--45:16.
+\url{https://doi.org/10.4230/LIPIcs.ESA.2016.45}.
+\end{thebibliography}
+\end{document}

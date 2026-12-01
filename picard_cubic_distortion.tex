@@ -1,0 +1,424 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\title{Explicit Cubic Distortion and a Perfect Quotient Pairing\\on a Bielliptic Picard Prym}
+\author{\texttt{mrfrost001@protonmail.com}\and ChatGPT}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the Picard curve $Y^3=X^4+b$ over a prime field with
+$p\equiv7\pmod{12}$ and noncubic $b$, we give explicit order-four
+automorphisms over the cubic extension. Their restrictions to the
+Prym surface satisfy quaternion relations and are cyclically permuted
+by Frobenius. We prove the Prym Frobenius polynomial, including the
+twist sign, and determine the resulting action on its prime-to-three
+rational torsion without factoring its order. A distortion followed
+by Frobenius gives a bilinear pairing whose radical on rational
+points is exactly the subgroup of order three. The induced quotient
+pairing is perfect for the restricted polarization of type $(1,2)$.
+The same automorphism removes an elliptic correction from a divisor
+section using a four-point representative. These are explicit
+constructions within classical Prym and distortion-map theory;
+they do not transfer a discrete logarithm through a nonhomomorphic
+section.
+\end{abstract}
+
+\section{The curve and the restricted polarization}
+
+Let $p\equiv7\pmod{12}$ be prime and $b\in\F_p^\times$.
+Let $C_b$ be the smooth projective curve with affine equation
+$Y^3=X^4+b$. Its plane model is
+\[
+ Y^3W=X^4+bW^4,
+\]
+with unique point at infinity $\infty=(0:1:0)$.
+Put
+\[
+ \tau(X,Y)=(-X,Y),\qquad
+ \pi:C_b\longrightarrow E_b,\quad (X,Y)\longmapsto(Y,X^2),
+ \qquad E_b:v^2=u^3-b.
+\]
+The curve has genus three. For example, the degree-three map to the
+$X$-line has five totally ramified geometric points, and
+Riemann--Hurwitz gives $2g-2=4$.
+The degree-two map $\pi$ is ramified over $E_b[2]$.
+Write $J_b=\Jac(C_b)$ and $A_b=(\ker\pi_*)^0$.
+All automorphism actions on divisor classes below are covariant.
+
+The ramification implies that $\pi^*:E_b\to J_b$ is injective.
+Indeed, a nonzero two-torsion line bundle in its kernel would give
+an unramified double cover of $E_b$ through which $\pi$ factors;
+the remaining map would have degree one, contradicting ramification.
+Since $\pi_*\pi^*=[2]$ and $p\ne2$, this proves the injection.
+Duality gives connected kernel of $\pi_*$, so $A_b=\ker\pi_*$.
+The norm identities are
+\[
+ \pi^*\pi_*=1+\tau_*,\qquad
+ \tau_*|_{A_b}=-1,\qquad
+ A_b\cap\pi^*E_b=\pi^*E_b[2].
+\]
+Thus $A_b$ has dimension two. The restriction $\lambda$ of the
+principal polarization of $J_b$ has kernel of order four and type
+$(1,2)$. These standard Prym facts agree with the general bielliptic
+Picard framework of Laga--Shnidman~\cite[Section 2.5]{LS}.
+In particular, for any odd $d$ prime to $p$, its Weil pairing
+$e_d^\lambda$ on $A_b[d]$ is alternating and perfect.
+
+\section{Frobenius and its twist sign}
+
+Let $F$ denote the $p$-power Frobenius endomorphism. Its characteristic
+polynomial is taken on a rational Tate module at a prime different
+from $p$.
+
+\begin{proposition}\label{prop:weil}
+Put $\chi_b=b^{(p-1)/3}$ and let $s_b=2$ if $\chi_b=1$, and $s_b=-1$
+otherwise. Then
+\[
+ f_{A_b}(T)=T^4-p s_bT^2+p^2.
+\]
+In particular, for noncubic $b$,
+\[
+ f_{A_b}(T)=T^4+pT^2+p^2,\qquad
+ \#A_b(\F_p)=p^2+p+1.
+\]
+\end{proposition}
+
+\begin{proof}
+Over $\F_{p^2}$ choose $i^2=-1$ and let $\alpha(X,Y)=(iX,Y)$.
+On $A_b$, $\alpha_*^2=-1$, and $i^p=-i$ gives
+$F\alpha_*=-\alpha_*F$. Hence the polynomial of $F$ is even,
+of the form $T^4+cT^2+p^2$. We determine $c$, rather than infer
+its sign from evenness.
+
+First take $b=1$. Choose $s^2=3$ in $\F_{p^2}$; then $s^p=-s$.
+The two commuting involutions
+\[
+ h_+(X,Y)=\left(\frac{sX}{Y-1},\frac{Y+2}{Y-1}\right),
+ \qquad h_-=\tau h_+
+\]
+extend to the smooth projective curve. Indeed
+\[
+ \left(\frac{Y+2}{Y-1}\right)^3-1
+   =\frac{9(Y^3-1)}{(Y-1)^4},
+\]
+and applying $h_+$ twice is the identity.
+Its fixed points have $Y=1+s$ and $X^4=9+6s$, giving four
+distinct points. The analogous statement holds for $h_-$.
+Both quotients therefore have genus one.
+The common quotient by $\tau,h_+$ has genus zero: on $E_1$,
+$h_+$ sends
+\[
+ (u,v)\longmapsto
+ \left(\frac{u+2}{u-1},\frac{3v}{(u-1)^2}\right)
+\]
+and negates $du/v$. Decomposition under this four-element group
+shows that $A_1$ is isogenous over $\F_{p^2}$ to the product of the
+two genus-one quotient Jacobians.
+
+Their models and twists can be checked explicitly.
+Set
+\[
+ w=\frac{X}{Y-(1-s)},\qquad z=\frac{Y-(1+s)}{Y-(1-s)}.
+\]
+The involution fixes $w$ and negates $z$, and substitution gives
+\[
+ 144w^4=(9+6s)-18z^2+(9-6s)z^4.
+\]
+Writing $V=z^2$ and $H=((9-6s)V-9)/6$ gives the quotient
+$H^2=3+12(3-2s)w^4$, with rational point $(0,s)$.
+For $H^2=s^2+Aw^4$, the birational coordinates
+\[
+ U=\frac{2s(H+s)}{w^2},\qquad
+ W=\frac{4s^2(H+s)}{w^3}
+\]
+satisfy $W^2=U^3-4s^2AU$. Thus the quotient Jacobians are
+\[
+ B_\pm: W^2=U^3+D_\pm U,\qquad D_\pm=144(\pm2s-3).
+\]
+All rational charts here extend on the smooth projective curves.
+
+We determine the fourth-power class of $D_+$. Every element of
+$\F_p^\times$ is a fourth power in $\F_{p^2}^\times$ because
+$4\mid p+1$. Put $d=2s-3$, $a=2+s$ and $m=(p+1)/4$.
+Then $d^{p-1}=-a^2$, and
+$(1+s)^2=2a$, $(1+s)^{p+1}=-2$ imply
+$a^{(p+1)/2}=-(2/p)$. Since $(2/p)=(-1)^m$,
+\[
+ d^{(p^2-1)/4}=(-a^2)^m=-1.
+\]
+Hence $D_\pm$ are squares but not fourth powers over $\F_{p^2}$.
+The curve $B_0:W^2=U^3+U$ has trace zero over $\F_p$, by cancellation
+of the terms at $U$ and $-U$ in its quadratic-character count.
+Its $\F_{p^2}$-Frobenius is therefore $[-p]$.
+The displayed $B_\pm$ are its nontrivial quadratic twists over
+$\F_{p^2}$, so their Frobenius is $[p]$.
+The isogeny gives $F^2=[p]$ on $A_1$.
+
+For general $b$, choose $r^{12}=b$. The isomorphism
+$C_1\to C_b$, $(X,Y)\mapsto(r^3X,r^4Y)$ transports $F^2$ to
+$[p]a_{b^{(p^2-1)/12}}$, where
+$a_\xi(X,Y)=(\xi^3X,\xi^4Y)$.
+As $p\equiv7\pmod{12}$,
+$b^{(p^2-1)/12}=\chi_b^{-1}$.
+For $\xi\in\mu_3$, $a_\xi(X,Y)=(X,\xi Y)$.
+This cubic automorphism has no invariant part in $H^1(C_1)$,
+since its quotient has genus zero, and its two nontrivial
+eigenspaces on $A_1$ have equal dimension by polarization.
+Each has dimension two. Thus the squared eigenvalues of $F$
+are $p\chi_b$ and $p\chi_b^{-1}$, each twice, in the noncubic case.
+Evenness now gives
+$(T^2-p\chi_b)(T^2-p\chi_b^{-1})=T^4+pT^2+p^2$.
+For cubic $b$, it gives $(T^2-p)^2$.
+Evaluating the characteristic polynomial at $1$ gives the order.
+\end{proof}
+
+\section{The cubic automorphisms}
+
+For the remainder assume $b$ is not a cube in $\F_p$.
+Put
+\[
+ \zeta=b^{(p-1)/3},\quad \eta=\zeta-\zeta^2,\quad
+ K=\F_p(\beta),\quad\beta^3=b,\quad\beta_i=\zeta^i\beta.
+\]
+Then $\eta^2=-3$, $K=\F_{p^3}$, and $\beta_i^p=\beta_{i+1}$,
+with indices modulo three.
+Let $B_i=(0,\beta_i)\in C_b(K)$.
+
+\begin{proposition}\label{prop:autos}
+The projective transformations
+\[
+ S_i(X:Y:W)=(\beta_i\eta X:\beta_iY+2\beta_i^2W:Y-\beta_iW)
+\]
+restrict to automorphisms $\sigma_i$ of $C_b$ satisfying
+\[
+ \sigma_i^2=\tau,\quad
+ \sigma_i\sigma_{i+1}=\tau\sigma_{i+2},\quad
+ \sigma_{i+1}\sigma_i=\sigma_{i+2},\quad
+ F\sigma_i=\sigma_{i+1}F.
+\]
+They lift translation by $(\beta_i,0)$ on $E_b$, and their
+induced action fixes $\pi^*E_b$ pointwise in $J_b$.
+\end{proposition}
+
+\begin{proof}
+Let $H=Y^3W-X^4-bW^4$. Direct expansion gives
+$H(S_i)=9\beta_i^4H$.
+The determinant of $S_i$ is $-3\beta_i^3\eta\ne0$, and
+$S_i^2=3\beta_i^2\diag(-1,1,1)$. Thus the transformations are
+global and $\sigma_i^2=\tau$.
+They exchange $\infty$ and $B_i$, which resolves the affine
+denominator exceptions.
+
+For cyclic $i,j,k$, multiplication of the displayed matrices gives
+\[
+ S_iS_j=(\beta_j-\beta_i)\diag(-1,1,1)S_k,\qquad
+ S_jS_i=(\beta_i-\beta_j)S_k.
+\]
+Here $\beta_i+\beta_j+\beta_k=0$,
+$\beta_i\beta_j=\beta_k^2$ and
+$\beta_j-\beta_i=-\eta\beta_k$.
+These identities prove the composition signs.
+The Frobenius relation follows from $\beta_i^p=\beta_{i+1}$.
+
+On the quotient, the transformation is
+\[
+ u'=\frac{\beta_i(u+2\beta_i)}{u-\beta_i},\qquad
+ v'=-\frac{3\beta_i^2v}{(u-\beta_i)^2}.
+\]
+These are the addition formulas for $(u,v)+(\beta_i,0)$ on
+$E_b$. Translation acts as the identity on $\operatorname{Pic}^0(E_b)$.
+Transporting fiber divisors, or applying pullback and norm to the
+commuting diagram, shows that $\sigma_{i,*}\pi^*=\pi^*$ and
+$\pi_*\sigma_{i,*}=\pi_*$. In particular the Prym is preserved.
+\end{proof}
+
+Write $s_i=\sigma_{i,*}|_{A_b}$. They satisfy
+$s_i^2=-1$, $s_is_{i+1}=-s_{i+2}$, and
+$Fs_i=s_{i+1}F$. Their field of definition is genuinely cubic:
+$\sigma_i(\infty)=B_i$ is not rational.
+
+\section{Rational torsion and the distortion matrix}
+
+Put $M=p^2+p+1$ and $N=M/3$. Writing $p=1+3u$ gives
+$M=3(1+3u+3u^2)$, so $3\nmid N$.
+The integers $2,3,p,p-1,p+1$ are units modulo $N$.
+Let $R=\Z/N\Z$.
+
+\begin{lemma}\label{lem:torsion}
+The geometric $N$-torsion decomposes into free rank-one $R$-modules
+\[
+ A_b[N]=G_1\oplus G_{-1}\oplus G_p\oplus G_{-p},
+ \qquad G_a=\ker(F-[a])\cap A_b[N].
+\]
+Moreover $A_b(\F_{p^3})[N]=G_1\oplus G_p$ and
+$A_b(\F_p)[N]=G_1$.
+\end{lemma}
+
+\begin{proof}
+Modulo $N$, Proposition~\ref{prop:weil} factors as
+\[
+ T^4+pT^2+p^2=(T-1)(T+1)(T-p)(T+p).
+\]
+The four pairwise root differences are units in $R$.
+The usual Lagrange projectors in $F$ give the direct sum.
+To justify the ranks over a possibly composite $N$, work
+theoretically at each prime power dividing $N$. The four distinct
+roots modulo that prime and the Tate-module characteristic
+polynomial give rank-one summands; reduction at higher powers and
+the Chinese remainder theorem give the stated free modules.
+No factorization is needed to evaluate any automorphism here.
+Since $p^3=1$ in $R$ while $(-1)^3=(-p)^3=-1$,
+and $2$ is a unit, the fixed-point assertions follow.
+\end{proof}
+
+Choose abstract generators $e,f$ of $G_1,G_p$.
+They are proof devices, not algorithmic inputs.
+The cyclic Frobenius relation gives $F^3s_i=s_iF^3$, so each
+$s_i$ preserves $W=A_b(\F_{p^3})[N]$.
+On $W=G_1\oplus G_p$ we have $F=\diag(1,p)$.
+As $s_1$ conjugates $s_0$ to $-s_0$, the trace of $s_0$ is zero.
+Write
+\[
+ s_0=\begin{pmatrix}a&u\\v&-a\end{pmatrix}.
+\]
+The relation $s_0^2=-1$ gives $a^2+uv=-1$.
+Frobenius conjugation gives
+$s_1=\left(\begin{smallmatrix}a&p^{-1}u\\pv&-a\end{smallmatrix}\right)$.
+Taking traces in $s_0s_1=-s_2$, and using $p+p^{-1}=-1$, yields
+$2a^2-uv=0$. Hence
+\[
+ a^2=-\frac13,\qquad uv=-\frac23.
+\]
+The upper left entry of that same relation gives
+$a^2+puv=-a$, so
+\begin{equation}\label{eq:matrix}
+ a=\frac{2p+1}{3},\qquad
+ a-1=\frac{2(p-1)}3.
+\end{equation}
+In particular $u,v,a-1$ are units in $R$.
+For $D=s_0-1$, both projections of $D(G_1)$ onto $G_1,G_p$
+are isomorphisms; also $\det D=2$.
+
+\section{The perfect quotient pairing}
+
+\begin{theorem}\label{th:pairing}
+Let $A=A_b(\F_p)$. The pairing
+\[
+ \mathcal B(U,V)=
+ e_N^\lambda\bigl([3]DU,\ F[3]DV\bigr),\qquad U,V\in A,
+\]
+has radical exactly $A[3]$ in each argument.
+It induces a perfect bilinear pairing
+\[
+ A/A[3]\ \times\ A/A[3]\longrightarrow\mu_N.
+\]
+The group $A/A[3]$ is cyclic of order $N$.
+\end{theorem}
+
+\begin{proof}
+The order of $A$ is $3N$ with $3\nmid N$. Its $N$-primary
+subgroup is $G_1$, free of rank one over $R$ by
+Lemma~\ref{lem:torsion}. Thus $[3]:A\to G_1$ is surjective with
+kernel $A[3]$, of order three.
+
+The polarization pairing is perfect on $A_b[N]$ because its
+polarization kernel has order four. Frobenius satisfies
+$e_N^\lambda(Fx,Fy)=e_N^\lambda(x,y)^p$.
+For $x\in G_a$, $y\in G_c$, this implies
+$e_N^\lambda(x,y)^{ac-p}=1$.
+It follows that $G_1,G_p$ are isotropic and that
+$W=G_1\oplus G_p$ is orthogonal to
+$G_{-1}\oplus G_{-p}$: all the relevant exponents are units
+modulo $N$. Perfection on the full torsion therefore makes
+$G_1\times G_p\to\mu_N$ perfect.
+
+For the abstract generators above, let
+$\omega=e_N^\lambda(e,f)$, which has order $N$.
+Writing $A_0=a-1$, bilinearity and alternation give
+\[
+ e_N^\lambda(D([x]e),FD([y]e))
+   =\omega^{A_0v(p-1)xy}.
+\]
+The coefficient $A_0v(p-1)$ is a unit by \eqref{eq:matrix}.
+This is a perfect bilinear pairing on $G_1\times G_1$.
+Composing both arguments with $[3]$ proves the precise radical
+and quotient assertions. The resulting pairing is symmetric
+on this cyclic line; no alternation in its original arguments
+is asserted.
+\end{proof}
+
+\section{A four-point representative and exact scope}
+
+Let $j_C(R)=[R]-[\infty]$. Suppose a supplied divisor section has
+the form
+$T=\varepsilon j_C(R)-\pi^*V\in A_b$,
+where $\varepsilon\in\{1,-1\}$, $R\in C_b$, and $V\in E_b$.
+Proposition~\ref{prop:autos} gives the exact cancellation
+\[
+ (\sigma_{i,*}-1)T
+ =\varepsilon\bigl([\sigma_iR]-[R]-[B_i]+[\infty]\bigr).
+\]
+The correction at infinity is necessary because $\sigma_i$ moves
+the Abel--Jacobi base point. The representative has constant
+support over the cubic field and requires no production of the
+elliptic correction $\pi^*V$.
+For rational affine $R=(r,u)$ with $r\ne0$,
+\[
+ (u-\beta_i)^{-1}
+   =\frac{u^2+u\beta_i+\beta_i^2}{u^3-b}
+   =\frac{u^2+u\beta_i+\beta_i^2}{r^4}.
+\]
+Thus its affine conversion can use one base-field inversion;
+projective coordinates avoid this conversion. The field extension,
+its constants, and any supplied section remain charged inputs.
+
+The four-point construction is not the whole cost of evaluating
+$e_N^\lambda$. A divisor-pairing implementation must separately
+account for Miller functions or explicit quotient maps, regularization,
+field extensions, and inversions. The theorem supplies a perfect
+pairing with a specified radical without assuming that any particular
+input section value generates its quotient.
+
+Bielliptic Picard Pryms and their quaternionic multiplication are
+established~\cite{LS}; existence and constructions of distortion maps
+in higher genus are established~\cite{GPRS}.
+Our specific calculation consists of the cubic formulas, their
+oriented Frobenius action, the unit matrix coefficients over
+$\Z/N\Z$ for possibly composite $N$, and the exact radical for
+the restricted polarization. It is an explicit specialization
+and construction, not a new general existence theorem.
+Finally, if $T$ depends nonhomomorphically on points of another
+elliptic curve, bilinearity on $A_b$ does not imply
+$\mathcal B(T([a]G),T([b]G))=\mathcal B(T(G),T(G))^{ab}$.
+No scalar-recovery claim follows from nondegeneracy alone.
+
+\begin{thebibliography}{9}
+\bibitem{LS} J. Laga and A. Shnidman,
+\emph{The geometry and arithmetic of bielliptic Picard curves},
+Journal of the London Mathematical Society \textbf{112} (2025), e70347.
+\url{https://doi.org/10.1112/jlms.70347};
+preprint \url{https://arxiv.org/abs/2308.15297}.
+\bibitem{GPRS} S. D. Galbraith, J. Pujol\`as,
+C. Ritzenthaler, and B. Smith,
+\emph{Distortion maps for genus two curves}, arXiv:math/0611471.
+\url{https://arxiv.org/abs/math/0611471}.
+\end{thebibliography}
+\end{document}

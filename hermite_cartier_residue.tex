@@ -1,0 +1,453 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+  pdftitle={},pdfauthor={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Fp}{\mathbf F_p}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Cart}{\mathcal C}
+\newcommand{\divisor}{\operatorname{div}}
+\title{An Elliptic Hermite Source with Kernel Poles\newline
+and a Universal Cartier Coefficient}
+\author{\texttt{mrfrost001@protonmail.com}\and ChatGPT}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+On an ordinary elliptic curve $y^2=x^3+B$ in characteristic
+$p\equiv1\pmod6$, we construct a rational function from the logarithmic
+derivative of its Verschiebung kernel polynomial.  A two-term Hermite
+polynomial matches the inverse function to first order at the nonzero
+kernel-character values.  Taking its function trace through multiplication
+by two gives a source whose poles are exactly the kernel, each of order
+$2p-3$.  After two Cartier operations, the coefficient of the differential
+with inverse-square kernel residues is universally $-4$.  We give the
+other coefficients as explicit origin residues and prove all source
+normalizations directly.  This is an exact pole and residue calculation
+within classical isogeny, interpolation and Cartier theory.  The remaining
+residue components are retained, and no complexity bound for Cartier
+reduction or subsequent projection is asserted.
+\end{abstract}
+
+\section{The normalized logarithmic source}
+
+Let $p>7$ be prime with $p\equiv1\pmod6$, and let
+\[
+ E/\Fp:\quad y^2=x^3+B,\qquad B\in\Fp^\times,
+ \qquad \omega=\frac{dx}{2y},\quad D=2y\frac{d}{dx}.
+\]
+Assume that $E$ is ordinary.  Write
+$a=p+1-\#E(\Fp)$ and $h=a\bmod p\in\Fp^\times$.
+Let $\pi$ be the $p$-power Frobenius and let
+$\alpha=[a]-\pi$ be Verschiebung.  The usual Frobenius equation gives
+\[
+ \pi\alpha=\alpha\pi=[p],\qquad
+ \deg\alpha=p,\qquad \alpha^*\omega=h\omega.
+\]
+In particular, $\alpha$ is separable.  We use standard elliptic-curve
+facts about invariant differentials, isogenies and Riemann--Roch as
+in \cite{milne}.
+All kernel points below are geometric points.  Put
+\[
+ H=\ker\alpha,\qquad
+ K(X)=\prod_{\{T,-T\}\subset H\setminus\{O\}}(X-x(T)),
+ \qquad L=\frac{DK}{K}.
+\]
+Thus $K\in\Fp[X]$ is monic of degree $(p-1)/2$; it is a specified
+polynomial, not an unspecified evaluation oracle.  Finally set
+\[
+ U=h^2x\circ\alpha,\qquad V=h^3y\circ\alpha,
+ \qquad \kappa=Bh^6,\qquad g=\frac{U^3}{V^2}.
+\]
+
+\begin{lemma}\label{lem:normalization}
+The functions just defined satisfy
+\begin{equation}\label{eq:normalization}
+ DL=-U,\qquad DU=2V,\qquad DV=3U^2,
+ \qquad V^2=U^3+\kappa.
+\end{equation}
+There is an injective additive map $c:H\longrightarrow\overline{\Fp}$
+such that
+\begin{equation}\label{eq:character}
+ L(P+T)=L(P)+c(T),\qquad c(T)^p=h\,c(T).
+\end{equation}
+The function $L$ has simple poles at every point of $H$, including $O$,
+and $\res_T(L\omega)=1$ at each such point.  It is odd under $[-1]$.
+\end{lemma}
+
+\begin{proof}
+The divisor of $K(x)$ is
+\[
+ \divisor(K(x))=\sum_{T\in H\setminus\{O\}}[T]-(p-1)[O].
+\]
+The residue of $dK/K=L\omega$ is the corresponding order reduced
+modulo $p$, hence equals $1$ at every point of $H$.  There are no other
+poles.  Since $K(x)$ is even and $D$ reverses parity, $L$ is odd.
+
+Translation by any $T\in H$ preserves $\omega$ and the displayed
+principal parts.  Consequently $L(P+T)-L(P)$ is regular everywhere and
+is constant; call it $c(T)$.  Composition of translations makes $c$
+additive.  If $c$ were zero, $L$ would descend through the separable
+quotient $\alpha:E\to E/H$ to a nonconstant function with a single
+simple pole.  On a genus-one curve this contradicts
+$\dim L([O])=1$.  As $H$ has prime order, $c$ is injective.
+All functions are defined over $\Fp$, so
+$c(T)^p=c(\pi T)$.  On $H$, the relation $\pi+\alpha=[a]$ gives
+$\pi T=[a]T$, proving the second equality in
+\eqref{eq:character}.
+
+The differential identity $\alpha^*\omega=h\omega$ gives
+$DU=2V$ and $DV=3U^2$; the equation for $V^2$ is immediate.
+To prove the first identity, take the odd uniformizer $t=-x/y$ at $O$.
+It has $\omega=(1+O(t^2))dt$, and
+\[
+ L=t^{-1}+O(t),\qquad U=t^{-2}+O(1).
+\]
+Here $t\circ\alpha=ht+O(t^3)$, since $\alpha$ is odd.
+It follows that $DL+U$ has no pole at $O$.  The translation laws for
+$L$ and the $H$-invariance of $U$ give the same conclusion at every
+kernel point.  Thus $DL+U$ is constant.
+
+For $u\in\mu_6\subset\Fp^\times$, let
+$\tau_u(x,y)=(u^2x,u^3y)$.  The kernel is $\tau_u$-stable and
+$K(u^2x)=K(x)$, since $2\deg K=p-1$.  As
+$\tau_u^*\omega=u^{-1}\omega$, we obtain
+\begin{equation}\label{eq:weights}
+ L\circ\tau_u=uL,\qquad U\circ\tau_u=u^2U,
+ \qquad V\circ\tau_u=u^3V.
+\end{equation}
+The same calculation gives $(DL)\circ\tau_u=u^2DL$.
+Choosing $u^2\ne1$ forces the constant $DL+U$ to vanish.
+\end{proof}
+
+The nonzero values $c(T)$ are exactly the roots of $z^{p-1}=h$.
+The preceding proof constructs and normalizes $L$ directly from $K$.
+It uses no compact recurrence for evaluating the isogeny.
+
+\section{Hermite replacement and the four-half trace}
+
+Define
+\begin{equation}\label{eq:hermite}
+ J(z)=\frac{2z^{p-2}}{h}-\frac{z^{2p-3}}{h^2}.
+ \qquad
+ zJ(z)-1=-\left(\frac{z^{p-1}}{h}-1\right)^2.
+\end{equation}
+Thus, at each nonzero character value $c$,
+$J(c)=c^{-1}$ and $J'(c)=-c^{-2}$.
+For a rational function $f$ on $E$, let
+\[
+ \Tr_{[2]}f(P)=\sum_{[2]Q=P}f(Q)
+\]
+denote the function-field trace, with all four geometric halves counted.
+Set
+\begin{equation}\label{eq:source}
+ R=\frac38\Tr_{[2]}\bigl(gJ(L)\bigr).
+\end{equation}
+This rational function is defined over $\Fp$.
+Function trace and differential trace have different normalizations:
+\begin{equation}\label{eq:tracefactor}
+ \Tr^{\mathrm{dR}}_{[2]}(f\omega)
+ =\frac12\Tr_{[2]}(f)\,\omega,
+\end{equation}
+because $[2]^*\omega=2\omega$.
+
+\begin{theorem}\label{thm:poles}
+The poles of $R$ are exactly $H$.  Every such pole has order $2p-3$,
+and its leading coefficient is $-3/(16h^2)$ in a local parameter
+whose differential agrees with $\omega$ at that point.
+There are no poles away from $H$.
+
+The pre-trace function $gJ(L)$ is regular at the three nonzero
+points of $E[2]$.  At each other point of $V=0$, its double and
+simple principal parts agree with those of $g/L$.
+\end{theorem}
+
+\begin{proof}
+Since $\deg\alpha$ is odd, $\alpha$ permutes $E[2]$.
+Every point of $V=0$ therefore has a unique expression
+$S+T$, where $S\in E[2]\setminus\{O\}$ and $T\in H$.
+Oddness gives $L(S)=0$, so $L(S+T)=c(T)$.
+If $T\ne O$, \eqref{eq:hermite} shows that
+$J(L)-1/L$ has a zero of order at least two there.
+Multiplication by $g$, which has a double pole, leaves a regular
+difference.
+
+For the precise residues choose a translated odd parameter at $S+T$
+with $\omega=(1+O(t^2))dt$.  Put $u_0=U(S)$ and $c=c(T)$.
+The identities \eqref{eq:normalization} give
+\[
+ U=u_0+3u_0^2t^2+O(t^3),\qquad
+ V=3u_0^2t+O(t^3),\qquad L=c-u_0t+O(t^3).
+\]
+Here $u_0^3=-\kappa\ne0$.  For $c\ne0$ the principal part of
+$g/L$ is
+\begin{equation}\label{eq:nonkernelpp}
+ \frac{1}{9u_0c}\,t^{-2}+\frac{1}{9c^2}\,t^{-1}.
+\end{equation}
+For $T=O$, the zero of $J(L)$ has order at least $p-2$,
+so $gJ(L)$ is regular, indeed vanishes to order at least $p-4$.
+
+At a kernel point use a translate of the parameter at $O$.  Then
+\[
+ g=1+O(t^6),\qquad L=t^{-1}+c+O(t),
+\]
+so $gJ(L)$ has pole order $2p-3$ and leading coefficient $-h^{-2}$.
+These and the points of $V=0$ are its only possible poles.
+All their images under $[2]$ lie in $H$.
+
+Above any point of $H$ there is exactly one half in $H$.
+The other three halves contribute at most double poles to the trace.
+The kernel half contributes order $2p-3$, with leading coefficient
+\[
+ -\frac38\frac{2^{2p-3}}{h^2}=-\frac{3}{16h^2}.
+\]
+This is nonzero and cannot cancel.  The same argument applies over $O$.
+The leading-coefficient calculation uses only the first-order parameter
+change under $[2]$; no formal logarithm through degree $p$ is needed.
+\end{proof}
+
+\section{Residue components and Cartier normalization}
+
+Put $e=(p-1)/6$.  For $0\le j<e$, let $F_j$ be the unique odd
+rational function, regular at $O$, with at most simple poles in
+$H\setminus\{O\}$ and
+\begin{equation}\label{eq:channel}
+ \res_T(F_j\omega)=c(T)^{-2-6j}.
+\end{equation}
+These functions exist: the residue sum is zero because
+$0<2+6j<p-1$ and the nonzero character values form a scalar multiple
+of $\Fp^\times$.  For the divisor
+$D_H=\sum_{T\in H\setminus\{O\}}[T]$, Riemann--Roch gives
+$\dim H^0(E,\Omega^1(D_H))=p-1$.
+The residue map has a one-dimensional holomorphic kernel and hence
+maps onto the $(p-2)$-dimensional space of residue vectors of total sum
+zero.  Symmetrizing the differential under $[-1]$ makes it even,
+which makes its coefficient relative to $\omega$ odd.
+The only holomorphic differentials are multiples of the odd differential
+$\omega$, proving uniqueness.  Galois compatibility of
+\eqref{eq:channel} then gives $F_j\in\Fp(E)$.
+Distinct exponents modulo $p-1$ also show that the $F_j$ are linearly
+independent.
+
+We use the usual Cartier operator on rational differentials.  Locally,
+\begin{equation}\label{eq:cartierlocal}
+ \Cart\left(\sum_m a_m t^m\,dt\right)
+ =\sum_r a_{pr+p-1}^{1/p}t^r\,dt.
+\end{equation}
+It commutes with pullback by automorphisms, satisfies
+$\Cart(f^p\eta)=f\Cart(\eta)$ and $\Cart(df)=0$, and takes a
+residue to its $p$-th root.  These are classical properties;
+\cite{sage} gives the equivalent separating-variable definition.
+In our normalization,
+\begin{equation}\label{eq:cartieromega}
+ \Cart(\omega)=h\omega.
+\end{equation}
+For completeness, write $f=x^3+B$ and let $H_0$ be the coefficient
+of $x^{p-1}$ in $f^{(p-1)/2}$.
+Since its degree is less than $2p-1$, applying the
+separating-variable definition to
+$\omega=f^{(p-1)/2}dx/(2y)^p$ gives $\Cart(\omega)=H_0\omega$.
+Counting points modulo $p$ gives
+\[
+ a\equiv-\sum_{x\in\Fp}f(x)^{(p-1)/2}=H_0\pmod p.
+\]
+This is the genus-one Hasse--Witt calculation; see also
+\cite[Section 4]{bgs}.
+
+\section{The universal coefficient}
+
+Define origin moments, with residues in $\Fp$, by
+\[
+ A_r=\res_O(gL^r\omega),\qquad r\ge0,
+ \qquad \Omega=h^{-4}\Cart^2(R\omega).
+\]
+
+\begin{theorem}\label{thm:coefficient}
+The differential $\Omega$ has the exact expansion
+\begin{equation}\label{eq:decomposition}
+ \Omega=\sum_{j=0}^{e-1}\gamma_jF_j\omega,
+ \qquad \gamma_0=-4.
+\end{equation}
+More precisely, put $r_j=1+6j$ and
+\begin{align}
+ b_j&=\frac{r_j+1}{2}
+ \left((r_j-2)A_{r_j}-\frac{r_j}{h}A_{p+r_j-1}\right),
+ \label{eq:bj}\\
+ \gamma_j&=\delta_{j0}+3\,2^{6j}h^{12j}b_j.
+ \label{eq:gamma}
+\end{align}
+These formulas determine all the residue components, without asserting
+that the components with $j>0$ vanish.
+\end{theorem}
+
+\begin{proof}
+First compute the residues of the pre-trace source at the kernel.
+Translation identifies its residue at a point with character $c$ with
+\[
+ B_0(c)=\res_O\bigl(gJ(L+c)\omega\bigr).
+\]
+Hasse expansion of the polynomial $J$ gives
+\begin{equation}\label{eq:hasse}
+ B_0(c)=\sum_{r=0}^{2p-3}A_rJ^{[r]}(c).
+\end{equation}
+The weight relations \eqref{eq:weights} imply $g\circ\tau_u=g$.
+Since residue at $O$ is unchanged by pullback,
+$A_r=u^{r-1}A_r$ for every $u\in\mu_6$.
+Consequently $A_r=0$ unless $r\equiv1\pmod6$.
+The possible indices in \eqref{eq:hasse} are therefore
+$1+6j$, $0\le j<2e$.
+
+For $r=1+6j<p$, the relevant binomial coefficients in $\Fp$ are
+\begin{equation}\label{eq:lucas}
+ \binom{p-2}{r}=-(r+1),\qquad
+ \binom{2p-3}{r}=-\frac{(r+1)(r+2)}2,\qquad
+ \binom{2p-3}{p+r-1}=\frac{r(r+1)}2.
+\end{equation}
+For example these follow by writing
+$(1+z)^{2p-3}=(1+z^p)(1+z)^{p-3}$ in characteristic $p$
+and expanding the coefficients below degree $p$.
+Pair the index $r$ with $p+r-1$ and use $c^{p-1}=h$ in
+\eqref{eq:hermite}.  Their combined contribution to
+\eqref{eq:hasse} is
+\[
+ \frac{r+1}{2}
+ \left((r-2)A_r-\frac r h A_{p+r-1}\right)c^{-r-1}.
+\]
+Thus, for $c\ne0$,
+\begin{equation}\label{eq:B}
+ B_0(c)=\sum_{j=0}^{e-1}b_jc^{-2-6j}.
+\end{equation}
+
+Now fix a nonzero kernel point with character $c$.
+Its kernel half has character $c/2$.
+Equation \eqref{eq:tracefactor} shows that its contribution to
+$\res(R\omega)$ is $(3/4)B_0(c/2)$.
+By \eqref{eq:nonkernelpp}, each of the other three halves contributes
+\[
+ \frac34\cdot\frac{1}{9(c/2)^2}=\frac{1}{3c^2}.
+\]
+The residue of $R\omega$ is consequently
+\begin{equation}\label{eq:rawres}
+ \sum_{j=0}^{e-1}\left(\delta_{j0}+3\,2^{6j}b_j\right)c^{-2-6j}.
+\end{equation}
+
+By Theorem~\ref{thm:poles}, every pole has order $2p-3<p^2$.
+Formula \eqref{eq:cartierlocal} therefore shows that two Cartier
+operations leave at most simple poles, still supported on $H$.
+Because $c^p=hc$, one $p$-th root multiplies $c^{-2-6j}$ by
+$h^{2+6j}$.  The coefficients in \eqref{eq:rawres} lie in $\Fp$,
+so two Cartier operations followed by $h^{-4}$ give exactly
+\eqref{eq:gamma}.
+
+There is no residue at $O$.  Indeed, both exponents of $J$ are
+$-1$ modulo six, and \eqref{eq:weights} gives
+$\tau_u^*(R\omega)=u^{-2}R\omega$.
+The same relation holds after Cartier, as $u\in\Fp$.
+Residue at the fixed point $O$ is invariant under pullback;
+choosing $u^2\ne1$ forces it to be zero.
+The resulting differential is thus regular at $O$.
+Subtracting the right side of \eqref{eq:decomposition} leaves a
+holomorphic differential.  Both sides are even under $[-1]$, whereas
+$\omega$ is odd, so this difference is zero.
+
+It remains to evaluate the first coefficient.  At $O$, $g=1+O(t^6)$
+and $L\omega$ has residue $1$, so $A_1=1$.
+Directly from \eqref{eq:normalization},
+\begin{equation}\label{eq:exact}
+ d(U/V)=(2-3g)\omega,
+ \qquad g\omega=\frac23\omega-\frac13d(U/V).
+\end{equation}
+Equations \eqref{eq:cartieromega} and \eqref{eq:exact} yield
+$\Cart(g\omega)=(2h/3)\omega$.  Hence
+\[
+ \Cart(L^pg\omega)=\frac{2h}{3}L\omega.
+\]
+Taking residues at $O$ gives $A_p=2h/3$, since $A_p\in\Fp$.
+For $r_0=1$, \eqref{eq:bj} gives
+$b_0=-A_1-A_p/h=-5/3$, and therefore
+$\gamma_0=1+3b_0=-4$.
+\end{proof}
+
+\begin{corollary}\label{cor:operators}
+For $0\le j<e$ and every positive integer $d$ prime to $p$,
+\[
+ \Cart(F_j\omega)=h^{2+6j}F_j\omega,
+ \qquad \Tr_{[d]}F_j=d^{3+6j}F_j.
+\]
+\end{corollary}
+\begin{proof}
+The Cartier identity follows by residues and the same even-reflection
+normalization.  For the trace identity, a nonzero point of $H$ has
+exactly one preimage in $H$ under $[d]$, with character $c/d$.
+Function trace multiplies the corresponding differential residue by $d$,
+so it becomes $d(c/d)^{-2-6j}=d^{3+6j}c^{-2-6j}$.
+There are no other poles and none at $O$.
+Oddness removes the possible constant difference of functions.
+\end{proof}
+
+\section{Construction, antecedents and exact scope}
+
+The construction is algebraically explicit even when its dense form is
+expensive.  The kernel is the geometric $p$-torsion, so standard
+division-polynomial elimination and squarefree reduction determine $K$.
+Then $L=2yK'(x)/K(x)$, while \eqref{eq:normalization} also permits
+$U=-DL$ and $V=DU/2$ to be formed directly from $K$.
+The trace in \eqref{eq:source} is the trace of a specified rational
+function in the degree-four function-field extension for $[2]$.
+It can be obtained by finite rational-function arithmetic and linear
+algebra.  Cartier is likewise determined by the separating-variable
+decomposition into $p$-th powers; all moment and coefficient formulas
+in this note are exact finite algebraic operations.
+
+These descriptions keep their representation costs.  The kernel
+polynomial has $(p-1)/2$ roots counted by abscissa, the pole divisor of
+$R$ has degree $p(2p-3)$, and the residue space displayed here has
+$e=(p-1)/6$ components.  Constructing or storing a dense source,
+performing Cartier reduction, generating the moments, and applying any
+chosen projection are separate operations.  The fixed degree of the
+halving extension does not make the other operations constant-cost.
+We give no total arithmetic-circuit bound for these tasks.
+
+Hermite interpolation, function traces, the residue theorem and Cartier
+calculus are classical.  The calculation here is the particular
+replacement \eqref{eq:hermite}, its exact pole profile after the
+four-half trace, and the normalized coefficient $-4$ together with
+\eqref{eq:bj}--\eqref{eq:gamma}.  It is an explicit construction and
+coefficient computation, not a new general theory of these operations.
+The nonzero coefficient singles out a component of $\Omega$; identifying
+that component does not evaluate a projection onto it.
+
+\begin{thebibliography}{9}
+\bibitem{milne}
+J.~S.~Milne, \emph{Elliptic Curves}, second edition,
+World Scientific, 2021.
+\url{https://www.jmilne.org/math/Books/EC2.pdf}.
+
+\bibitem{bgs}
+A.~Bostan, P.~Gaudry and \'E.~Schost,
+\emph{Linear recurrences with polynomial coefficients and computation
+of the Cartier--Manin operator on hyperelliptic curves},
+author manuscript, Section~4.
+\url{https://cs.uwaterloo.ca/~eschost/publications/cartier.pdf}.
+
+\bibitem{sage}
+The SageMath Developers, \emph{Differentials of function fields},
+reference manual, Cartier operator definition.
+\url{https://doc.sagemath.org/html/en/reference/function_fields/sage/rings/function_field/differential.html}.
+\end{thebibliography}
+\end{document}

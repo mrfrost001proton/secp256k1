@@ -1,0 +1,642 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,longtable,array}
+\usepackage[margin=26mm]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\newtheorem{proposition}{Proposition}[section]
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\M}{\mathsf M}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\softO}{\widetilde O}
+\title{FastLayer: Exact Interval Products and Their Readers\\[3pt]\large An individual technical dossier}
+\author{\texttt{mrfrost001@protonmail.com}\and ChatGPT}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+FastLayer has an actual public-input construction for elliptic interval
+products, a version sufficient for exact zero tests, and exact root
+localization on the specified interval. Its correctness does not depend on
+supplying the unknown scalar or the identity of the correct cell. This
+dossier explains those positive results, separates the polynomial identity
+from its implementations, and records the preparation, query, inversion,
+association, and storage costs. The historical phase readers retain a
+fixed public prefix and square-root-sized operands. Their reported decimal
+operation totals are normalized polynomial-arithmetic proxies, not executed
+full-size benchmarks. The exact product and marked-jet mathematics already
+appears in the delivered interval-product and marked-jet papers. This is
+an explanatory reader dossier, not an additional claim of research novelty.
+\end{abstract}
+
+\section{Assessment and exact contract}
+
+\textbf{Assessment: exact constructive mathematics, including a complete
+interval reader; no certified low-cost full-orbit scalar recovery.}
+Expense does not invalidate the construction. In particular, describing
+FastLayer as having ``no source producer'' would be incorrect: the source
+is produced by public point progressions, product trees, and a resultant or
+an equivalent multipoint calculation. The outstanding efficiency problem is
+the size and cost of these actual operands.
+
+Let $E/\Fp:y^2=x^3+7$ be smooth, with $p>3$, and let $G$ have odd order
+$n$. Fix public integers $1\leq u\leq v\leq(n-1)/2$ and put $L=v-u+1$.
+The principal output is
+\[
+ F_{u,v}(X)=\prod_{r=u}^{v}(X-x([r]G)),\qquad X\in\Fp.
+\]
+The unknown $r$ is not an input. An alternative output
+$Z_{u,v}(X)=c_{u,v}F_{u,v}(X)$ has a public constant
+$c_{u,v}\in\Fp^\times$, and therefore exactly the same zeros. These are
+different value contracts; they are interchangeable for a zero test.
+
+The roots are distinct: equal abscissas imply that two nonzero group
+points are equal or opposite, and neither possibility identifies distinct
+indices in $[1,(n-1)/2]$. Thus an $x$-only root locator can return the unique
+positive representative in $[u,v]$, or a miss. For a point $Q$, the two
+points $Q$ and $-Q$ have the same input abscissa. Returning its original
+canonical scalar additionally requires its ordinate, a sign comparison,
+and the convention $0\leq k<n$. The identity point is treated separately.
+
+Three coverage statements must remain distinct. The product is defined
+for every field input. Its nontrivial support is a public interval. A
+prefix phase reader returns the prescribed phase on that support and a
+specified miss or zero elsewhere. None of these statements alone says
+that the prefix covers the whole group. One may use the same construction
+on the full half-orbit, but then its operand width is $\Theta(\sqrt n)$.
+
+\section{Why the public producer is exact}
+
+For $L\geq2$, choose $a,b\geq1$ with $2ab\leq L$ and set $t=L-2ab$.
+Interpret $1/2$ modulo $n$ and define
+\[
+ U_i=[u+(2i+1)b-1/2]G\quad(0\leq i<a),\qquad
+ V_j=[j+1/2]G\quad(0\leq j<b).
+\]
+The two labels in cell $(i,j)$ are
+\[
+ r_-=u+2bi+b-j-1,\qquad r_+=u+2bi+b+j.
+\]
+Their union, as $i,j$ vary, is exactly $[u,u+2ab-1]$, with no repetitions.
+The remaining $t$ indices form a public tail, which can be processed
+directly or by another rectangle. The source points are finite; their
+abscissas $c_i=x(U_i)$ and $d_j=x(V_j)$ are distinct within each list and
+satisfy $c_i\ne d_j$. For example, an equality across lists would make
+$U_i=\pm V_j$ and hence make one covered positive label zero modulo $n$.
+
+The addition law gives the polynomial identity
+\begin{align*}
+ \Phi(X;c,d)
+ &=(c-d)^2X^2-2\{cd(c+d)+14\}X+c^2d^2-28(c+d)\\
+ &=(c-d)^2(X-x(U+V))(X-x(U-V)).
+\end{align*}
+Define
+\[
+ q_a(Z)=\prod_i(Z-c_i),\quad
+ P_X(Z)=\prod_j\Phi(X;Z,d_j),\quad
+ T(X)=\prod_{r=u+2ab}^{v}(X-x([r]G)).
+\]
+The resultant convention used here is
+$\Res(f,g)=\operatorname{lc}(f)^{\deg g}\prod_{f(\alpha)=0}g(\alpha)$.
+
+\begin{proposition}[Exact product, including query zeros]
+For every $X\in\Fp$,
+\[
+ \Res_Z(q_a,P_X)T(X)=\Delta F_{u,v}(X),\qquad
+ \Delta=\prod_{i,j}(c_i-d_j)^2=\Res(q_a,q_b)^2\ne0,
+\]
+where $q_b(Z)=\prod_j(Z-d_j)$.
+\end{proposition}
+\begin{proof}
+Because $q_a$ is monic, its resultant with $P_X$ equals
+$\prod_iP_X(c_i)$. Apply the cell identity and the exact label coverage.
+All factors in $\Delta$ are nonzero. This is an identity of polynomials
+in $X$, so specialization at a root or a degree drop introduces no
+division by a query value.
+\end{proof}
+
+This proves an effective producer, not merely an existence statement.
+The public lists construct $q_a$ and all the factors of $P_X$; standard
+polynomial algorithms compute the resulting value. Dividing by the
+prepared $\Delta$ gives the monic product. A zero-test consumer omits
+the construction and inversion of $\Delta$ entirely. Over $\Fp$,
+$1-Z_{u,v}(X)^{p-1}$ is the exact abscissa-support indicator. It counts
+both orientations of a point with that abscissa.
+
+For the specialized curve, put $r=dX$, $s=r^2$, and $w=r(X+d)$.
+With $X^2$ shared across factors and $d^2$ publicly prepared,
+\[
+ [Z^2]\Phi=X^2-2r+d^2,\quad
+ [Z]\Phi=-2w-28,\quad
+ [1]\Phi=s-28(X+d).
+\]
+This realizes the three nonconstant products advertised by the
+rank-three version. Additions and multiplication by constants must also
+be charged in a complete arithmetic model. We do not infer an optimal
+general circuit bound from this particular decomposition.
+
+\section{Exact localization, association, and exceptions}
+
+\begin{proposition}[Unique row]
+If $X$ is in the rectangle's root support, then
+$\gcd(q_a,P_X)=Z-c_{i_*}$ for its unique incident row. Otherwise the gcd
+is one.
+\end{proposition}
+\begin{proof}
+The polynomial $q_a$ is squarefree. Its common roots with $P_X$ are
+precisely the $c_i$ for which at least one cell factor vanishes. The
+squarefree interval coverage supplies exactly one such cell on a hit.
+\end{proof}
+
+A linear subresultant supplies the same row when its actual-degree
+hypotheses are met: if it is $s_1Z+s_0$, then $s_1\ne0$ and
+$c_{i_*}=-s_0/s_1$. Scanning the public row list identifies $i_*$;
+scanning $\Phi(X;c_{i_*},d_j)$ identifies $j_*$. Comparing the abscissas
+of $U_{i_*}\pm V_{j_*}$ selects $r_-$ or $r_+$. Comparing ordinates with
+the supplied point determines its sign. Finally, $[k]G=Q$ checks the
+returned canonical label. No hidden label was used to choose a cell.
+
+The resulting interval solver is complete and can be costly. The
+historical phrase ``singleton reader'' refers to the unique output;
+it does not imply a source of constant width. Outside the interval, a
+gcd of one is an appropriate miss, followed by any declared tail or
+next interval.
+
+Specialization can lower $\deg P_X$: at $X=d_j$, the corresponding
+quadratic in $Z$ is linear, with coefficient $-4(d_j^3+7)\ne0$ in this
+odd-order group. A dynamic gcd or resultant must use the actual degrees.
+A fixed circuit based on a nominal subresultant must provide the relevant
+degree branches, or prove that its query support avoids those inputs.
+The historical fixed-prefix circuit gives such a baby-support separation
+for its promoted parameters; it must not be extended to arbitrary
+intervals by silently retaining that assumption. Small degrees can be
+handled directly. Repeated-root rectangles used for a predicate require
+a different localization argument and must not be substituted here.
+
+\paragraph{Complement evaluation.}
+Let $K=F_{1,(n-1)/2}$ and let $D$ be the product over the omitted indices,
+so $K=F_{u,v}D$. If a valid producer supplies $K,K'$, then
+\[
+ F_{u,v}(X)=D(X)^{p-1}K(X)D(X)^{p-2}
+ +(1-D(X)^{p-1})K'(X)D'(X)^{p-2}.
+\]
+When $D(X)=0$, squarefreeness gives $D'(X)\ne0$ and differentiation
+gives $K'=F_{u,v}D'$ there. All displayed powers are total field
+operations. This is a valid exact reduction to the omitted intervals
+and the full-support channel. Its cost includes both channels and the
+powers. The reference module accepts a supplied full-support callback;
+that interface by itself does not verify a particular compact callback
+on all field inputs.
+
+\section{What the phase and marked variants add}
+
+The frozen prefix used in the October 8 cost records has length
+\[
+ h=216210193282829828426210433197484072799.
+\]
+A separate October 10 construction uses
+\[
+ h_T=(p-n)/2=216210193282829828426210433195336588663.
+\]
+These are different endpoints. A correct certificate for one does not
+silently certify the other.
+
+After localization, a phase $\zeta^r$ and its inverse give
+$H_b(X)=\zeta^{r-c}+\zeta^{c-r}$ for the declared public $b,c,\zeta$.
+The historical variants change how that mark is associated with the
+located root:
+\begin{itemize}
+\item The scan-based version uses the public one-dimensional lists.
+An arithmetic version replaces scans by Fermat zero-test projectors.
+\item The CRT version forms row and column residues from those projectors,
+then reconstructs the phase through the squarefree factorization of $b$.
+It still pays for the coordinate projectors and their parent resultant.
+\item The recursive relative version applies smaller readers to the
+recovered row abscissa and the two quadratic column candidates. Its
+auxiliary lengths are $O(\sqrt L)$, so their own source widths are
+$O(L^{1/4})$. Its correctness requires separated progression supports
+at every recursive call, valid quadratic/linear cases, and total miss
+handling. This reduces association overhead while retaining the
+dominant parent product and resultant.
+\end{itemize}
+
+The recursive package contains a small-curve verifier whose row packet
+is obtained by enumerating the vanishing cells. That is a legitimate
+finite verifier of the association logic. It is not execution of a
+large fast subresultant implementation. The theoretical replacement
+by a gcd follows from the preceding proposition; exact constants for
+that backend remain a separate implementation obligation.
+
+The conormal selector is another precise component. For a simple-root
+geometric parent $R(X,\epsilon)$ obtained by translating both source
+families, its supplied derivatives satisfy, on the root support,
+\[
+ e_+=\frac{R_\epsilon^2}{16(X^3+7)R_X^2}.
+\]
+The assumptions include nonzero ordinates, a squarefree support, and a
+valid first-order geometric source program. A two-direction forward
+lift of a program with $A$ additions, $M$ multiplications and $I$ unit
+inversions uses at most $3A+2M+2I$ additions, $5M+3I$ multiplications,
+and $I$ inversions; its storage is at most three times the supplied live
+register schedule plus a constant. This exact result is already in the
+delivered marked-jet paper. It does not construct a shorter parent
+program. A scalar-value identity that is not valid on the first-order
+neighborhood cannot be differentiated as a substitute.
+
+\section{Complete cost ledger}
+
+Let $w=a+b+t$ for a balanced rectangle with a direct tail, so
+$w=O(\sqrt L)$; recursive tails retain the same leading order. Let
+$\M(d)$ be the cost of a specified polynomial multiplication algorithm,
+in base-field units. The following table separates charges that can be
+hidden by calling the entire operation a norm or a resultant.
+
+\begin{longtable}{p{.21\linewidth}p{.72\linewidth}}
+\toprule
+Stage & Required charge and qualification\\
+\midrule
+Public geometry & $O(w+\log n)$ group operations for progressions,
+including their initial points and steps. A projective realization can
+charge ordinary field operations and separately charge affine
+normalization/batch inversions. The literal reference instead calls
+scalar multiplication for each public point.\\
+Polynomial preparation & Product trees for $q_a$; the monic contract
+also needs $q_b$, the nonzero normalizer, and its inversion.
+Fast preparation has $O(\M(w)\log w)$ field cost. The reference monic
+normalizer explicitly loops over $ab$ differences.\\
+Query production & All $b$ quadratic coefficient vectors, their
+product $P_X$, and every tail value. Three nonconstant products per
+factor do not include the product-tree cost.\\
+Application & A resultant, gcd/subresultant, or a multipoint product,
+with $O(\M(w)\log w)$ field arithmetic using appropriate fast algorithms.
+Its inversions and exceptional degree handling belong to the backend.\\
+Extraction & Scanning costs $O(w)$ comparisons/field operations.
+Arithmetic projectors cost $O(w\log p)$ multiplications instead.
+Recursive or CRT association has its own preparation and query terms.\\
+Verification & Sign and range checks, followed when a scalar is
+returned by $O(\log n)$ group operations for $[k]G=Q$.
+A replay of an expensive evaluation has that evaluation's cost.\\
+Memory & The public lists and dense operands occupy $O(w)$ field words.
+Keeping full trees can require $O(w\log w)$ words; linear-space
+claims require an explicit reuse schedule. Unbounded caches across
+different intervals need separate accounting.\\
+\bottomrule
+\end{longtable}
+
+For $q$ queries sharing the same public interval, the total is
+\[
+ C_{\rm prep}+q(C_{\rm production}+C_{\rm application}
+                  +C_{\rm extraction}+C_{\rm verification}),
+\]
+with conversion, curve arithmetic, and storage included in their
+respective stages. Over a degree-$d$ coefficient extension, one word is
+$d$ base-field coordinates; one multiplication or inverse is not a
+unit-cost base-field operation. The historical degree-16 phase ledger
+uses $16^2$ base products as its declared schoolbook multiplication
+proxy. It does not establish a measured complete extension backend.
+
+\paragraph{Inversions are not absent.}
+The product identity contains no division by a query value. The
+reference resultant code, however, explicitly inverts each current
+nonzero leading coefficient during Euclidean remainder computation.
+The degree decreases, so there are at most the initial smaller degree
+such remainder inversions. The code implements them by exponentiation.
+Root normalization and geometric additions can add more. A fast backend
+requires its own inversion count; the identity's polynomial form is
+not that count. Fermat inverses can instead be charged as
+$O(\log p)$ multiplications each.
+
+\paragraph{Reference versus intended fast implementation.}
+The inspected reference has schoolbook polynomial products and
+Horner or Euclidean routines, and the monic normalizer has an $ab$
+loop. Those are exact small-instance realizations. The quasi-linear
+polynomial bounds refer to standard fast algorithms, not to running
+that Python reference at the large historical parameters. There is
+no conflict between an exact prototype, a valid asymptotic algorithm,
+and an unimplemented concrete fast-operation ledger, provided these
+are distinguished.
+
+\section{How to interpret the frozen numerical totals}
+
+The following are historical normalized proxies for the displayed
+prefix. They are retained as evidence about the stated model, rather
+than reclassified as measured native execution.
+\begin{center}\small
+\begin{tabular}{p{.52\linewidth}r}
+\toprule
+Variant and declared scope & One preparation plus one query\\
+\midrule
+Balanced-tree, maximum-degree scalar resultant & $2^{76.686735236499\ldots}$\\
+Scan-based singleton plus HB16 & $2^{76.687346578429\ldots}$\\
+CRT arithmetic phase reader & $2^{76.823741395167\ldots}$\\
+Recursive relative arithmetic phase reader & $2^{76.684032266290\ldots}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The model sets $\M(s)=s\lceil\log_2s\rceil$, sums the sizes of actual
+product-tree nodes, and assigns a coarse resultant/gcd proxy based on
+the maximum degree. Replacing a sum-of-degrees proxy by a
+maximum-degree proxy and correcting a coarse tree sum improves that
+model. It does not establish the corresponding percentage improvement
+in a concrete FFT implementation.
+
+The recursive ledger's \texttt{base\_cost} function charges the
+public $q_a$ tree, query product tree, coarse resultant, coefficient
+products, and tail. It does not explicitly charge generation of the
+public curve lists. Consequently its displayed integer must be
+supplemented by the geometry charge even within a full-operation
+comparison. Actual fast-backend constants, inversions, exceptional
+control, and final verification also require stated treatment.
+
+The retained dominant lists contain on the order of $2^{64}$ entries
+at this prefix. Even one 256-bit coordinate per entry therefore has
+an enormous storage cost. These widths describe the chosen
+representation. They are not lower bounds for every possible
+coordinate circuit or every algorithm for the same observable.
+
+\section{The October 24 joint producer: a positive extension}
+
+The later report \emph{Application of the residual and joint contraction
+of the inverse path} supplies a concrete producer that was not present
+in the short October 8 summaries. Its contribution is a shared exact
+application and coherent marked reading. It preserves the root-scale
+single-query cost. The proof below is checked statically from that
+report; its program runs and small-radius counts remain inherited.
+
+\subsection{Two resultants for all inverse classes}
+
+Take $0\le h\le(n-1)/2$ and a public integer $b=2^d$ with $1\le b\le h$;
+the empty support $h=0$ is handled separately. Write $h=bq+r$,
+$0\le r<b$, and partition the positive labels as
+\[
+ k=a+bj,\qquad 1\le a\le b,\quad 0\le j<m_a,
+ \qquad m_a=\begin{cases}q+1&a\le r,\\q&a>r.\end{cases}
+\]
+Discard empty groups. There are at most two nonempty sizes. In the
+original query chart define
+\[
+ C_a=[a+(m-1)b/2]G,
+\]
+and the half set of offsets
+\[
+ \mathcal B_m=
+ \begin{cases}
+ \{[b\ell]G:1\le\ell\le(m-1)/2\},&m\text{ odd},\\
+ \{[b(\ell+1/2)]G:0\le\ell<m/2\},&m\text{ even}.
+ \end{cases}
+\]
+Group halves use $2^{-1}\bmod n$. Form
+\begin{align*}
+ A_m(Z)&=\prod_{a:m_a=m}(Z-x(C_a)),\\
+ P_m(T,Z)&=(T-Z)^{m\bmod2}
+          \prod_{B\in\mathcal B_m}\Phi(T;Z,x(B)).
+\end{align*}
+The same biquadratic product identity used earlier gives
+\[
+ S_b(T)=\prod_m\operatorname{Res}_Z(A_m,P_m(T,Z))
+       =\Lambda_b\prod_{k=1}^{h}(T-x([k]G)),
+\qquad
+ \Lambda_b=\prod_{m,a,B}(x(C_a)-x(B))^2\ne0.
+\]
+Each positive label occurs once. This is a polynomial identity, including
+at roots and at specializations where an intermediate degree falls.
+Consequently $H(O)=0$ and, for finite $Q$, $H(Q)=1$ precisely when
+$S_b(x(Q))=0$.
+
+The exceptional-point proof is substantive. Retain the unreduced
+integers $c_2=2a+(m-1)b$ and $v_2=2\ell$ or $2\ell+1$.
+Then $2C_a=[c_2]G$, $2B=[bv_2]G$, and
+$c_2\pm bv_2=2(a+bj)$ lies in $[2,2h]\subset(0,n)$.
+Thus neither a center nor a summed point is the identity and no center
+equals an offset up to sign. Within one size the center abscissas are
+distinct. Centers from the two different sizes can coincide; keeping
+two resultants avoids incorrectly assigning one size's factor to the
+other center list.
+
+For zero detection the nonzero $\Lambda_b$ need not be evaluated. For a
+monic scalar output it must be constructed, for example as
+$\prod_m\operatorname{Res}(A_m,V_m)^2$ with
+$V_m(Z)=\prod_{B\in\mathcal B_m}(Z-x(B))$.
+The original-query formulation uses $Q$ directly. The equivalent
+inverse chart $D=[b^{-1}]G$, $R=[b^{-1}]Q$ incurs an additional public
+scalar multiplication of the query and has different scalar
+normalizers; their values must not be identified across charts.
+
+\subsection{A coherent three-channel source and signed recovery}
+
+Mark the generator by $G(\epsilon)=G+\operatorname{Exp}(\epsilon)$,
+keeping $Q$ fixed. The formal center branch satisfies
+$[2]C_a(\epsilon)=[c_2]G(\epsilon)$, so
+\[
+ \dot c_a=c_2y(C_a),\qquad
+ \dot w_B=bv_2y(B).
+\]
+These are formal half velocities in $\Fp$. Differentiating the integer
+representative of $2^{-1}\bmod n$ would give a different and invalid
+mark. Point halving and germ halving must remain distinct.
+
+The source computes $(S,S_T,S_G)$ in
+$\Fp[z,\epsilon]/(z,\epsilon)^2$, a three-dimensional algebra with
+two independent first-order directions. This is neither a univariate
+second jet nor the five-coefficient algebra used for collision tests.
+If the marked leaf product has coefficient channels $P_0,P_T,P_G$ in
+the variable $Z$, evaluate at each public center
+\[
+ \bigl(P_0(c_a),\ P_T(c_a),\
+        P_G(c_a)+\dot c_a\partial_ZP_0(c_a)\bigr).
+\]
+Four multipoint evaluations using the same prepared monic tree give
+these entries; their three-channel product gives $(S,S_T,S_G)$.
+The last summand is the chain rule for a moving center. Monic remainder
+division needs no query-dependent leading-coefficient inverse.
+Leading coefficients whose scalar channel vanishes must retain their
+derivative channels.
+
+At a root with $Q=[\sigma j]G$, $1\le j\le h$ and $\sigma=\pm1$,
+the derivative of $\Lambda_b$ disappears because the primal vanishes.
+The unique root factor then yields
+\[
+ S_G=-2j\,y([j]G)S_T,\qquad
+ k_{\rm signed}=-\frac{S_G}{2y(Q)S_T}=\sigma j\quad\text{in }\Fp.
+\]
+The denominator is nonzero: the support roots are simple and an odd
+order nonidentity point has nonzero ordinate. With the additional
+condition $2h<p$, the field value has a unique lift to $[-h,h]$.
+Range and full-point verification complete exact recovery on the
+promised symmetric interval. Outside the support no index is claimed.
+The final inversion and verification are additional to source
+evaluation.
+
+\subsection{Costs and shared queries}
+
+The joint construction has $b$ centers and at most order $h/b$ offsets.
+With fast polynomial arithmetic it gives preparation
+$\widetilde O(b+h/b+\log n+\log p)$ and scalar or marked query
+$\widetilde O(b+h/b+\log p)$, with different constants for the marked
+version. The documented marked implementation generates geometric
+progressions and uses affine group arithmetic; its order $b+h/b$
+preparation inversions must be charged. Its literal retained-tree
+memory is $O(b\log(b+2)+h/b)$ coefficients, in addition to points and
+buffers. Strict linear space requires a different reconstruction
+schedule. Its polynomial backend is schoolbook monic division, not an
+executed fast-multiplication implementation.
+
+A second exact construction shares one interval polynomial over $k$
+query points for the same support of radius $m$. With $B$ baby offsets
+and $A=\lfloor m/(2B)\rfloor$ giant centers, one multipoint tree
+evaluates $q_A$ at all $x(Q_r\pm V_j)$, plus explicit tail factors.
+Only its zero set is asserted equal to that of the monic interval
+product. Translated points at infinity contribute the homogeneous
+monic value one; repeated nodes are allowed because the remainder
+algorithm divides by monic polynomials and does not invert node
+differences. Balancing $A+kB$ gives
+\[
+ \widetilde O(\sqrt{km}+k+\log n+\log p)
+\]
+for preparation and the batch, including geometric generation and
+properly charged normalization. A projective/batch implementation can
+use one normalization inversion per finite batch plus linear products;
+the inherited affine verifier instead charges its own inversions.
+The retained-tree space is logarithmically larger than the linear
+operands; a reconstruction strategy trades that space for extra work.
+For $k=b$ and $m$ of order $h/b$, the joint work returns to
+$\widetilde O(\sqrt h+b)$, avoiding duplicated independent readers.
+It does not improve the root exponent for an isolated support query.
+
+\subsection{The split-quartic local improvement}
+
+The same report factors a public quadratic whose two roots are already
+known as $x(D_j-C)$ and $x(D_j+C)$. The exact identity
+\[
+ \operatorname{Res}_V(q_j,\Phi(T;Z,V))
+ =q_{j,2}^{\,2}\Phi(T;Z,v_{j,-})\Phi(T;Z,v_{j,+})
+\]
+omits only a nonzero public unit under the zero-set contract. A pair of
+quadratics uses six coefficient multiplications and 13 additions;
+with the two three-product leaf constructions, the local subtotal is
+$12M+27A$ instead of the earlier $36M+32A$. This is an exact local
+identity and scheduled count, not a generic circuit optimum.
+
+For the recorded prepared query $Q=G$, $h=31$, the scalar multiplication
+subtotals are 180, 100 and 87 for the old kernel, split kernel and
+split kernel with one-row precompilation. The corresponding scalar
+preparations are 31, 22 and 36. Geometry, inversions, comparisons and
+optional signed recovery have separate columns. Thus $180\to87$ is a
+51.67\% reduction of that online subtotal; it is not a native total
+speedup. The split axes occupy $A+2B$ points instead of $A+B$.
+Under the report's frozen native cost proxy, the balanced prepared
+query saves about 0.097068\%, while preparation plus one query with
+affine geometry and binary inversion expansion increases by about
+1.346227\%. These estimates and the small-radius observations are
+inherited. The large support was not expanded or timed.
+
+\section{What would make a cheaper reader, and publication value}
+
+A complete improvement must replace or reduce the public lists,
+construction of $P_X$, or its resultant/gcd contraction, with a proved
+cost from the allowed input. A short formula for the final phase,
+a first-order marked contraction, a smaller number of output channels,
+or a unique root does not supply that change. A proposed alternative
+can still be mathematically useful without reducing this cost.
+
+The comparison for a promised interval of length $L$ is an interval
+discrete-logarithm method at the $O(\sqrt L)$ group-operation scale,
+with matching success conditions and memory. Comparing the prefix
+algorithm directly with $O(\sqrt n)$ full-group search would change
+the input promise. If the goal is one fixed support test, its cost
+should be reported for that test rather than for a scalar it never
+returns.
+
+The square-root product framework, its biquadratic index systems,
+resultants, and coefficient-algebra extensions have established
+antecedents in Bernstein--De Feo--Leroux--Smith~\cite{BFLS}. Fast univariate
+resultants are standard half-gcd applications; Moroz--Schost explicitly
+separate their univariate field case from the additional difficulty of
+truncated coefficient rings~\cite{MS}. Automatic differentiation of an already
+supplied arithmetic program is likewise classical~\cite{BS}.
+
+The delivered paper \emph{Elliptic interval products: exact localization,
+cofactors, and quotient normalization} already contains the exact
+interval, resultant, gcd/subresultant, orientation, and full-cost
+arguments used here~\cite{Interval}. The delivered marked-jet paper contains the
+conormal sheet extraction and the first-order source contract~\cite{Jets}. Recasting
+these as a new FastLayer research paper would duplicate that delivery.
+The present dossier is still useful: it identifies the executable and
+theoretical layers, corrects the interpretation of the large cost
+numbers, and supplies a coherent entry point for implementation work.
+The October 24 joint source adds a concrete integration, shared-query
+schedule and local kernel optimization with proved positive contracts.
+Those are mathematically useful technical results even at large cost.
+A standalone priority claim would still require comparison of the
+specific integration with the existing product/resultant framework;
+this bounded review does not certify that priority.
+
+\section*{Evidence and review scope}
+
+Source fingerprints in this dossier are the first 16 hexadecimal digits
+of SHA-256. Full hashes and exact read ranges are retained in the
+accompanying review ledger.
+
+
+This review read the original October 7--10 FastLayer descriptions,
+selected implementation passages, the recursive cost ledger, and the
+relevant already delivered mathematical arguments, followed by selected
+proof and cost passages of the October 24 joint-contraction report.
+It did not execute
+or import any historical source, issue native unknown-scalar queries,
+or reproduce the reported finite tests. Historical assertion counts,
+small-curve successes, and large integer schedule certificates retain
+their inherited evidential status. The propositions proved in this
+dossier are justified by the displayed arguments independently of those
+test counts.
+
+Source identifiers below are content hashes of the inspected records;
+the private audit ledger records the precise line ranges. Different
+source versions and different endpoints are not merged by filename.
+\begin{itemize}\raggedright
+\item Exact total product: October 7 README,
+\texttt{9cfdc977cd971d15}.
+\item Scalar rank-three contract: October 8 README,
+\texttt{d0e0904361169f6c}.
+\item Resultant reduction: October 8 note,
+\texttt{e84f72404a4ab1a5}.
+\item Balanced-tree cost correction: October 8 README,
+\texttt{dcba9f817d66780f}.
+\item Unique-root locator: October 8 README,
+\texttt{08a2da9546185d05}.
+\item Recursive relative reader: October 8 README,
+\texttt{098ff33932b08e01}.
+\item Scalar reference implementation,
+\texttt{4b1a67b4d29515f2};
+recursive cost program,
+\texttt{cd787c3513220b51}.
+\item October 24 joint contraction, marked source, multipoint application
+and split-quartic report, selected lines 422--658, 772--1012,
+1024--1210, 1337--1516 and 1962--2029:
+\texttt{a9ba27f2dc060eb9}.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{BFLS} D.~J.~Bernstein, L.~De~Feo, A.~Leroux, and B.~Smith,
+\emph{Faster computation of isogenies of large prime degree},
+The Open Book Series \textbf{4} (2020), 39--55.
+\url{https://doi.org/10.2140/obs.2020.4.39}.
+\bibitem{MS} G.~Moroz and E.~Schost,
+\emph{A fast algorithm for computing the truncated resultant}, ISSAC 2016.
+\url{https://doi.org/10.1145/2930889.2930931}.
+\bibitem{BS} W.~Baur and V.~Strassen,
+\emph{The complexity of partial derivatives},
+Theoretical Computer Science \textbf{22} (1983), 317--330.
+\url{https://doi.org/10.1016/0304-3975(83)90110-X}.
+\bibitem{Interval} \texttt{mrfrost001@protonmail.com} and ChatGPT,
+\emph{Elliptic interval products: exact localization, cofactors, and
+quotient normalization}, previously delivered mathematical text B08.
+\bibitem{Jets} \texttt{mrfrost001@protonmail.com} and ChatGPT,
+\emph{Local marks in elliptic products: first traces, collision tests,
+and conormal sheet selectors}, previously delivered mathematical text B09.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,215 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\newtheorem{proposition}{Proposition}
+\title{SPOIR: Exact Interval Intersection\\and the Distinct Contracts of Its Backends}
+\author{\texttt{mrfrost001@protonmail.com} \and ChatGPT}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+SPOIR expresses membership in a declared elliptic interval as an
+intersection of translated orbit sets. A complete deterministic scan
+returns the unique interval representative or certifies that none
+exists. Its collision-walk backend instead returns exactly verified
+witnesses on a promised domain and has no finite-time negative
+certificate. The later persistent backend source reports state
+continuation and aggregation machinery, so an earlier blanket
+statement that checkpoint support is absent is no longer an adequate
+description of the archive. We preserve these positive constructions
+and their precise cost, memory and evidence limits. This is a static
+explanatory dossier, not a new experiment or a new algorithmic
+priority claim.
+\end{abstract}
+
+\section{Assessment and exact domain}
+
+\textbf{Classification: explanatory reader dossier for an exact expensive
+algorithm and its promise-domain collision backend.} The 32 delivered
+baseline titles do not include SPOIR; in particular, B11 concerns
+common pole divisors of Cauchy minors. An existing archived English
+SPOIR review does exist. This dossier consolidates its mathematical
+contract with the newer persistent/hybrid backend records, without
+counting classical interval matching as new research.
+
+Let $\langle G\rangle$ have order $n$ and let
+$S=\{s_0,s_0+1,\ldots,s_0+L-1\}$ with $1\le L<n$.
+For every point $Q$ the desired output is the unique $j\in S$
+with $Q=[j]G$, or \texttt{OUTSIDE}. The consecutive-interval
+condition ensures that distinct labels are distinct modulo $n$.
+For an arbitrary set of integers, the condition $|S|<n$ alone would
+not suffice: distinct labels could differ by $n$. An arbitrary-set
+version must require injectivity modulo $n$ explicitly.
+
+\section{Exact nonlinear contraction}
+
+Choose a public integer $1\le a\le L$. Put
+\[
+ D=\{(u,v):0\le u<\lceil L/a\rceil,\ 0\le v<a,\ au+v<L\}.
+\]
+Then
+\[
+ Q\in[S]G
+ \quad\Longleftrightarrow\quad
+ \exists(u,v)\in D:\ Q-[s_0+au]G=[v]G.
+ \tag{1}
+\]
+The forward implication follows by dividing the interval offset
+$j-s_0$ by $a$. The reverse implication is the group law and the
+explicit final-block bound. A match returns $j=s_0+au+v$.
+All statements include the identity point, which has its own exact
+representation rather than an undefined affine coordinate.
+
+Equation (1) is the Boolean OR of exact point-equality atoms.
+It therefore preserves an exceptional point contribution whenever
+that contribution is represented by one of the declared atoms.
+No field sum, rational denominator or cancellation is introduced
+in that Boolean contraction. This is a valid comparison-based
+realization. It is not, without an additional construction and cost,
+a short straight-line arithmetic circuit over the base field.
+
+\section{A total deterministic implementation}
+
+Store the $a$ baby points $([v]G,v)$ and stream the
+$\lceil L/a\rceil$ giant positions. Exact matching, the final-block
+bound and full-point verification give a valid witness. Exhausting
+the finite giant list proves \texttt{OUTSIDE}.
+
+The structural cost is of order
+$a+\lceil L/a\rceil$ group operations, with $O(a)$ table entries,
+plus public starting-point preparation. A deterministic sorted
+table adds $O(a\log a)$ construction comparisons and
+$O(\log a)$ comparisons per lookup. Hashing needs its own
+collision handling and performance assumptions. Coordinate
+normalization, field inversions, exceptional addition branches,
+I/O and final verification are separate costs, not free group
+operations.
+
+Balancing $a$ near $\sqrt L$ gives square-root work and storage.
+This is a tradeoff of the specified schedule, not a theorem that
+negative certification requires square-root memory: taking $a=1$
+gives linear work with constant-sized baby storage. Other schedules
+must be compared with their own time and memory charges.
+
+For the archived interval
+\[
+ L=2^{256}-n
+   =432420386565659656852420866394968145599=2h+1,
+\]
+the recorded balanced axis is
+$a=20\,794\,720\,160\,792\,249\,932$.
+Its table occupies about 665.431 decimal exabytes if one assumes
+32 bytes per entry, or 1.331 decimal zettabytes at 64 bytes per
+entry, before storage-engine overhead. These are storage scenarios
+for explicit entries, not information-theoretic lower bounds on
+all representations. A complete full-point/index record can cost
+more, and product-tree alternatives have different working storage.
+
+\section{Collision walks preserve witnesses, not absence certificates}
+
+The kangaroo backend replaces an explicit balanced table with walks
+and distinguished-point records. The interval-DLP literature gives
+expected-average square-root analyses under its walk model; for
+example, the four-kangaroo constant discussed by Fowler and
+Galbraith is $1.714+o(1)$ \cite{FG}. Such an analysis is not a
+worst-case deadline or a proof that a particular finite campaign
+has covered every representative.
+
+Every accepted candidate must pass both the interval check and
+$[j]G=Q$. Truncated coordinate prefixes are only candidate
+collision keys; they never replace that equality. These checks
+give exact output correctness even if the walk or a prefix
+collision is misleading. A run with no accepted candidate returns
+an unresolved search state. It cannot certify \texttt{OUTSIDE}.
+An almost-sure termination claim for a particular implementation
+would additionally need its randomness, cycle handling and restart
+contract; candidate verification alone is not that proof.
+
+The hybrid source uses a point-dependent distinguished predicate:
+a GPU test on one 32-bit block, followed by host filtering of
+disjoint coordinate bits. Identical points receive identical
+filter decisions, which preserves the collision logic. Uniformity
+is needed only for its rate and memory estimates, and is not
+proved by the predicate's determinism. The implemented binary
+range has length $2^{129}$, larger than $2h+1$; returned witnesses
+must be checked against the original signed prefix before using
+its promised phase contract.
+
+After a valid representative is recovered, the source evaluates a
+degree-16 auxiliary-field phase from that representative. This
+postprocessing is exact under its declared field and root setup,
+but it does not produce the representative for free. Its extension
+arithmetic, exponentiations, preparation and storage belong to the
+full phase-reader cost.
+
+\section{The persistent backend is a distinct, later source}
+
+The earlier English review described checkpoint/network support
+as missing from its cited upstream implementation. The persistent
+frozen package subsequently reports exact walker-state saving,
+resume compatibility checks, epoch chaining, shared collision
+aggregation and a partitioned merger. It reports equality of final
+state and distinguished-record hashes between continuous and
+save/reload runs. These are meaningful implementation records and
+supersede the blanket absence claim for that later package.
+
+The persistent README specifies 35-byte distinguished records,
+96 bytes of state per walker plus additional persistent arrays,
+and a reported 158,728,340-byte checkpoint per configured GPU.
+It preserves all distinct prefix/distance/type records and checks
+all candidate pairs in a prefix group; keeping only one record
+could discard the valid witness. Its counters distinguish bounded
+epochs from the mathematical accumulated distances.
+
+This review did not execute those programs, load GPU binaries,
+reproduce the continuation tests or deploy the fleet. Their exact
+implementation claims remain inherited rather than independently
+reproduced. Historical throughput figures and projected fleet times
+also remain version-specific reports. Aggregate rates assume
+scaling, and distinguish walk work, distinguished reporting,
+sorting/merging, duplicates, checkpoint I/O and final verification.
+Finite campaigns and empirical work constants do not turn the
+backend into a total membership oracle.
+
+\section{Mathematical utility, novelty and the remaining task}
+
+The exact interval reader is complete in its comparison model,
+and the persistent collision architecture can be useful despite
+its high expected cost. Classical baby-step/giant-step and kangaroo
+methods are the relevant antecedents. The independent mathematical
+contribution of this dossier is clarification of contracts and
+resource assumptions, not a newly invented interval-DLP method.
+
+For a total low-memory replacement of the norm-based membership
+reader, the missing operation is an exact negative certificate
+with an explicit cost, or a total alternative producer. For a
+promised witness task, that negative certificate is unnecessary,
+but the walk and verification costs remain. These two goals must
+not be merged into one success claim. The positive deterministic
+construction and the promised collision backend both remain
+valid within their actual contracts.
+
+\section{Source record}
+
+Source fingerprints below are the first 16 hexadecimal digits of
+SHA-256; full hashes and exact ranges are in the review ledger.
+The English archived dossier, 460 lines, has fingerprint
+\texttt{f28f7cbe9db502b3}; the persistent backend README, 262 lines,
+\texttt{7e6aa0e7e32afcf0}; and the hybrid backend README, 149 lines,
+\texttt{e83285801b9dec01}. All three were read as inert text.
+No native curve operation, historical program, fitting or new
+benchmark was performed.
+
+\begin{thebibliography}{9}
+\bibitem{FG} A.~Fowler and S.~Galbraith,
+\emph{Kangaroo Methods for Solving the Interval Discrete Logarithm Problem},
+arXiv:1501.07019 (2015),
+\url{https://arxiv.org/abs/1501.07019}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,267 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\can}{\operatorname{can}}
+\newcommand{\ind}{\mathbf1}
+\title{A Local Binary-Carry Certificate\\for Coordinates on a Prime Cycle}
+\author{\texttt{mrfrost001@protonmail.com}\and ChatGPT}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We characterize a pair of binary functions on a prime cycle by a single
+compatibility identity involving translation and doubling. Normalization
+at the origin and nontriviality force the functions to be the canonical
+translation and doubling carries of one multiplication permutation.
+The proof uses an integer primitive and a finite minimum--maximum
+argument; neither primitive is required as an algorithmic input.
+For a finite-field cochain, two binary range conditions imply the entire
+canonical carry law. We give an exact calibrated coordinate extractor
+and charge all oracle evaluations, group operations, and preparation.
+The contribution is a finite certification criterion. Recovery from a
+correct bit oracle is classical, and the criterion does not construct
+an inexpensive oracle.
+\end{abstract}
+
+\section{The compatibility problem}
+
+Let $\Gamma=\langle G\rangle$ be a cyclic group of odd prime order $n$.
+Write $O$ for its identity and $K(P)\in\{0,\ldots,n-1\}$ for the canonical
+integer satisfying $P=[K(P)]G$. A formula involving $K$ specifies a
+function; it does not make $K$ available to an evaluator.
+For an integer $a$, let $\can_n(a)$ be its representative in this interval.
+
+The canonical coordinate after multiplication by an unknown nonzero
+$\tau\in\Z/n\Z$ is
+\[
+ F(P)=\can_n(\tau K(P)).
+\]
+It has two binary carries: one for $P\mapsto2P$, and one for
+$P\mapsto P+G$. The next theorem gives a converse using only compatibility
+of these two operations.
+
+\begin{theorem}[Binary compatibility]\label{th:rigidity}
+Suppose $b,\gamma:\Gamma\to\{0,1\}$ satisfy
+\begin{gather}
+ b(O)=\gamma(O)=0,\qquad \gamma\not\equiv0,\label{eq:normal}\\
+ 2\gamma(P)+b(P+G)=b(P)+\gamma(2P)+\gamma(2P+G)
+ \quad(P\in\Gamma).\label{eq:compat}
+\end{gather}
+There is a unique integer $\tau\in\{1,\ldots,n-1\}$ such that, with
+$F(P)=\can_n(\tau K(P))$,
+\begin{align}
+ F(2P)&=2F(P)-nb(P),\label{eq:double}\\
+ F(P+G)&=F(P)+\tau-n\gamma(P).\label{eq:translate}
+\end{align}
+In particular,
+\[
+ b(P)=\left\lfloor\frac{2F(P)}n\right\rfloor,\qquad
+ \gamma(P)=\left\lfloor\frac{F(P)+\tau}n\right\rfloor .
+\]
+Conversely, each such $\tau$ gives a pair satisfying
+\eqref{eq:normal}--\eqref{eq:compat}. Thus there are exactly $n-1$ pairs.
+\end{theorem}
+
+\begin{proof}
+Put $b_j=b([j]G)$ and $\gamma_j=\gamma([j]G)$ for all integers $j$,
+periodically modulo $n$. Define, only for this proof,
+\[
+ T=\sum_{j=0}^{n-1}\gamma_j,\qquad
+ t_0=0,\quad t_{j+1}-t_j=\gamma_j,\qquad F_j=jT-nt_j.
+\]
+The recurrence defines $t_j$ also for negative $j$ and gives
+$t_{j+n}=t_j+T$, hence $F_{j+n}=F_j$.
+Summing \eqref{eq:compat} from $j=0$ to $j=k-1$ yields
+$2t_k+b_k=t_{2k}$ for $k\ge0$. Consequently
+\[
+ F_{2k}=2F_k-nb_k.
+\]
+The finite set of values of $F$ has minimum $m$ and maximum $M$.
+If $m<0$, a minimizing $k$ would satisfy
+$F_{2k}\le2m<m$. If $M>n$, a maximizing $k$ would satisfy
+$F_{2k}\ge2M-n>M$. Both are impossible, so $0\le F_k\le n$.
+
+By \eqref{eq:normal}, $1\le T\le n-1$. Primality implies
+$kT\not\equiv0\pmod n$ for $0<k<n$. Since $F_k\equiv kT\pmod n$,
+the endpoints are excluded at those indices and
+$F_k=\can_n(kT)$; also $F_0=0$. Set $\tau=T$. The defining recurrence
+gives $F_{k+1}=F_k+\tau-n\gamma_k$, proving both identities and their
+floor forms. Moreover $F_1=T$ because $\gamma_0=0$, so $\tau$ is unique.
+
+Conversely, define $F$ and the two floor functions from $\tau$.
+Their ranges and origin values are as stated. Computing
+$F(2P+2G)$ by doubling $P+G$, or by translating $2P$ twice,
+gives \eqref{eq:compat}. Summing \eqref{eq:translate} around the cycle
+gives $\sum\gamma_j=\tau>0$.
+\end{proof}
+
+\begin{remark}[The role of the hypotheses]
+Primality is used to exclude the value $n$ at nonzero indices.
+For a composite cycle the same argument works if the resulting
+$T=\sum\gamma_j$ is a unit modulo $n$; that extra condition must be
+retained. A finite sample of \eqref{eq:compat} or of the binary ranges
+does not establish their universal hypotheses.
+\end{remark}
+
+\section{Two range conditions for a cochain}
+
+The compatibility identity becomes automatic when both carries arise
+from one cochain. The difficult part can then be isolated precisely.
+
+\begin{corollary}\label{cor:cochain}
+Let $\ell>3$ be prime with $\ell\nmid n$, and let
+$z:\Gamma\to\F_\ell$ satisfy $z(O)=0$. Suppose
+\[
+ b(P)=z(2P)-2z(P)\in\{0,1\},\qquad
+ \gamma(P)=z(P+G)-z(P)-z(G)\in\{0,1\}
+\]
+for every $P$, and suppose $\gamma\not\equiv0$.
+Then for a unique $\tau\in\{1,\ldots,n-1\}$,
+\[
+ z(P)=-n^{-1}\bigl(\can_n(\tau K(P))\bmod\ell\bigr).
+\]
+Every two-point defect is also binary:
+\[
+ z(P+Q)-z(P)-z(Q)
+ =\left\lfloor\frac{F(P)+F(Q)}n\right\rfloor
+ \quad\text{in }\F_\ell .
+\]
+\end{corollary}
+
+\begin{proof}
+Expanding either side of \eqref{eq:compat} in $\F_\ell$ gives
+$z(2P+2G)-2z(P)-2z(G)$. Both integer representatives of those sides
+lie in $\{0,1,2,3\}$. As $\ell>3$, equality in the field is equality
+of integers. Theorem~\ref{th:rigidity} applies.
+With its notation, telescoping gives
+$z([k]G)=kz(G)+t_k$ and $nz(G)+T=0$ in $\F_\ell$.
+Multiplication by $-n$ therefore gives $-nz([k]G)=kT-nt_k=F_k$.
+Finally $F(P+Q)=\can_n(F(P)+F(Q))$ proves the last assertion.
+\end{proof}
+
+A useful sufficient nontriviality condition is available without a
+coordinate oracle. Let $s:\Gamma\to\F_\ell$ be odd, with $s(O)=0$,
+and set $z=s-\tfrac12\ind_{\Gamma\setminus\{O\}}$. Then
+\[
+ \gamma(-G)=-z(-G)-z(G)=1.
+\]
+The two universal range conditions are still required. Choosing signs
+or corrections after observing outputs does not prove them.
+
+\section{Exact extraction and its full conditional cost}
+
+Let $L=\lceil\log_2 n\rceil$. For a starting point $P$, set $P_j=[2^j]P$
+and compute $b_j=b(P_j)$ for $0\le j<L$. Form the integer
+\[
+ B_0=0,\qquad B_{j+1}=2B_j+b_j.
+\]
+Iterating \eqref{eq:double} gives
+\[
+ 2^L F(P)=nB_L+F(P_L),\qquad 0\le F(P_L)<n.
+\]
+Thus the interval
+\[
+ \left[\frac{nB_L}{2^L},\,\frac{n(B_L+1)}{2^L}\right)
+\]
+contains exactly one integer, namely
+$F(P)=\lceil nB_L/2^L\rceil$.
+Existence follows from the identity, and uniqueness from $n<2^L$,
+since $n$ is odd. Range and strict upper-end checks can be performed.
+Applying the same procedure to $G$ gives $\tau=F(G)$.
+Then
+\[
+ K(P)=\can_n\bigl(\tau^{-1}F(P)\bigr),
+\]
+which is verified by checking $[K(P)]G=P$.
+
+Let $C_{\rm prep}$ include all public preparation and the production
+of any evaluation representation. Let $C_b$ bound one certified
+bit evaluation, and let $C_E$ bound a doubling in the chosen group
+model. A conservative single-query bound is
+\begin{equation}\label{eq:cost}
+ C_{\rm prep}+2L C_b+2L C_E+C_{\rm int}+C_{\rm verify}.
+\end{equation}
+Here $C_{\rm int}$ includes the two integer reconstructions, reduction
+modulo $n$, one inversion in $\Z/n\Z$, and multiplication.
+$C_{\rm verify}$ includes the final scalar multiplication; any field
+inversions used in the group representation must be charged.
+The final doubling of a direct-bit chain can be omitted, but
+\eqref{eq:cost} is a valid uniform upper bound.
+
+If $b$ is obtained from the cochain in Corollary~\ref{cor:cochain},
+caching consecutive values uses at most $2(L+1)$ evaluations of $z$
+and $2L$ doublings for the two chains. These are internal evaluations
+for one scalar query. They do not justify amortizing preparation over
+unspecified future queries. Beyond the evaluator's own memory,
+the extraction streams a constant number of points and $O(\log n)$
+integer bits.
+
+\section{An exact canonical boundary specification}
+
+Fixing the translation carry removes the unknown calibration.
+Set $\gamma_*(P)=\ind_{\{-G\}}(P)$ and
+$M=[(n-1)/2]G$. Then $\gamma_*(2P)=\ind_{\{M\}}(P)$ and
+$\gamma_*(2P+G)=\ind_{\{-G\}}(P)$. The compatibility identity is
+equivalent to
+\begin{equation}\label{eq:boundary}
+ b(P+G)-b(P)=\ind_{\{M\}}(P)-\ind_{\{-G\}}(P),\qquad b(O)=0.
+\end{equation}
+Following this recurrence once around the cycle proves that its unique
+solution is $b(P)=\lfloor2K(P)/n\rfloor$. The recurrence is an exact
+specification; integrating it through $n$ points is not a cheap evaluator.
+The same statement holds if its values are initially allowed in
+$\F_\ell$: the recurrence and normalization force the binary solution.
+
+Equivalently, for $\ell\nmid n$, the unique normalized cochain satisfying
+\[
+ z(P+G)-z(P)=-n^{-1}+\ind_{\{-G\}}(P),\qquad z(O)=0
+ \quad\text{in }\F_\ell
+\]
+is $z(P)=-n^{-1}(K(P)\bmod\ell)$. A short public description of the
+right-hand side is not a short construction of this primitive.
+
+\section{Mathematical use and relation to prior work}
+
+Bit-oracle reductions for discrete logarithms are established.
+Blum--Micali's reduction and its relationship with elliptic-curve
+discrete logarithms are discussed by Kaliski~\cite{Kaliski};
+more general bit-security results use list decoding~\cite{MR}.
+The exact extraction above is included to make its contract and
+cost explicit, not as a new hardness theorem.
+
+The specific content of this note is the converse in
+Theorem~\ref{th:rigidity}: two binary observables satisfying one
+local compatibility law force a global multiplication coordinate.
+It can replace a longer global carry specification by two range
+proofs and one identity, and it can reject a proposed reader when
+one of those obligations fails. Its proof is independent of elliptic
+curve geometry. The note claims neither an efficient construction
+of the observables nor priority for canonical carries or radix
+reconstruction. A literature comparison establishes related methods,
+not an exhaustive guarantee of first publication of every equivalent
+formulation.
+
+\begin{thebibliography}{9}
+\bibitem{Kaliski} B. S. Kaliski Jr.,
+\emph{A Quantum Magic Box for the Discrete Logarithm Problem},
+Cryptology ePrint Archive, Report 2017/745.
+\url{https://eprint.iacr.org/2017/745}.
+\bibitem{MR} P. Morillo and C. R\`afols,
+\emph{The security of all bits using list decoding},
+Public Key Cryptography--PKC 2009, LNCS 5443, 15--33.
+\url{https://www.iacr.org/archive/pkc2009/54430016/54430016.pdf}.
+\end{thebibliography}
+\end{document}
