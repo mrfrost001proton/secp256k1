@@ -1,0 +1,184 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\newtheorem{proposition}{Proposition}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\title{Scalar parity on the cubic orbits of secp256k1}
+\author{\texttt{mrfrost001@protonmail.com}\\ChatGPT}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $G$ be a fixed generator of secp256k1, let $n$ be its order, and draw
+$K$ uniformly from $1,\ldots,n-1$. The ordinate of $[K]G$ determines
+an unordered orbit of three scalars. We compute its mutual information
+with the parity of $K$. Exactly $(n-1)/4-52$ orbits contain both parities,
+giving $1-\bigl(3/4-156/(n-1)\bigr)H_2(1/3)$ bits, approximately
+$0.311278124459133$. The count admits two interpretations, as a parity
+transition count for modular multiplication and as a half-interval orbit
+count. A short exact computation reproduces the finite correction.
+\end{abstract}
+
+\section{The distribution on a cubic orbit}
+Write $E/\Fp$ for $y^2=x^3+7$ with $p=2^{256}-2^{32}-977$.
+Its rational points form a cyclic group of prime order $n$ with cofactor
+one~\cite[Sec.~2.4.1]{sec2}. Let $N=n-1$ and $M=N/2$. For a nonzero
+residue $u$ modulo $n$, write $[u]_n$ for its representative in
+$\{1,\ldots,N\}$. Throughout, parity means parity of this integer.
+Set $B=K\bmod 2$ and $Y=y([K]G)$.
+
+Since $p\equiv1\bmod 3$, choose $\beta\in\Fp$ of order three.
+The map $\phi(x,y)=(\beta x,y)$ fixes the point at infinity. It is a group
+automorphism since it preserves collinearity, tangency, and negation in
+the chord-and-tangent addition law. A rational point with $x=0$ would
+have a horizontal tangent meeting the cubic there with multiplicity three,
+and hence would be killed by three. The group order excludes such a
+point. It follows that $\phi$ acts on $G$ by a scalar $\lambda$ of order
+three modulo $n$. The two choices of $\beta$ give inverse multipliers
+and the same orbits. For a fixed ordinate, the equation $x^3=y^2-7$
+has exactly the three roots $x,\beta x,\beta^2x$ whenever it has one.
+Thus each value of $Y$ corresponds to precisely one orbit
+$\{k,[\lambda k]_n,[\lambda^2 k]_n\}$, with $G$ held fixed.
+
+For $0<t<1$, put $H_2(t)=-t\log_2t-(1-t)\log_2(1-t)$, with
+$H_2(0)=H_2(1)=0$. Write $F(\lambda)$ for the number of even $k$
+such that $[\lambda k]_n$ is odd. This is the linear parity transition
+count studied by Bourgain et al.~\cite[Eq.~(1.5)]{bcpp}.
+
+\begin{proposition}
+The number of cubic orbits of mixed parity equals $F(\lambda)$, and
+\[
+ I(B;Y)=1-\frac{3F(\lambda)}{N}\,H_2(1/3).
+ \tag{1}
+\]
+\end{proposition}
+\begin{proof}
+In a directed three-cycle containing both parities, exactly one edge
+goes from even to odd. A constant-parity cycle contributes no such edge.
+All $N/3$ cycles are equally probable, and the three positions on each
+cycle are conditionally uniform. On a mixed cycle the conditional
+probability of an odd scalar is $1/3$ or $2/3$, giving the same binary
+entropy. On every other cycle the conditional entropy is zero.
+There are $M$ odd and $M$ even scalars, so $H(B)=1$.
+Subtracting $H(B\mid Y)$ gives (1).
+\end{proof}
+
+\section{An exact half-interval count}
+Put $r=[\lambda]_n$. For $1\le j\le M$, the integer $[2rj]_n$ is odd
+exactly when $[rj]_n>M$. Indeed the first doubling of $[rj]_n$ is even,
+and reduction subtracts the odd modulus exactly in the upper half.
+For any nonnegative integer $v$, adding $M$ to $v$ crosses a multiple of
+$n$ exactly when the remainder is at least $M+1$. With
+\[
+ S(m,d,a,b)=\sum_{i=0}^{m-1}\floor{\frac{ai+b}{d}},
+\]
+the substitution $k=2j$ therefore gives
+\[
+ F(\lambda)=S(M,n,r,r+M)-S(M,n,r,r).                         \tag{2}
+\]
+Of the $M$ edges ending at an odd scalar, the other $M-F(\lambda)$ start
+at an odd scalar. Hence (2) also counts odd-to-odd pairs by subtraction.
+
+\paragraph{Relation to the centered-orbit count.}
+Let $d_+$ count orbits wholly contained in $\{1,\ldots,M\}$.
+Negation gives equally many orbits wholly contained in the upper half.
+Doubling commutes with multiplication by $\lambda$ and sends the lower
+half to the even residues and the upper half to the odd residues.
+Consequently $2d_+$ orbits have constant parity and
+\[
+  F(\lambda)=N/3-2d_+.                                        \tag{3}
+\]
+This $d_+$ is the numerator degree in the cubic norm of~\cite[Sec.~2]{cubic}.
+Indeed, choose the representatives of an orbit in $[-M,M]$. Their sum is
+divisible by $n$ since $1+\lambda+\lambda^2=0\bmod n$. The sum equals
+$n$ exactly when all three representatives are positive. Three positive
+representatives sum to a positive multiple below $2n$, and a nonpositive
+one leaves the sum at most $2M<n$. Thus (1) gives an information-theoretic
+interpretation of the previously defined degree.
+
+\paragraph{Evaluation.}
+For the secp256k1 integers printed below, (2) gives
+\[
+ F(\lambda)=N/4-52,\qquad M-F(\lambda)=N/4+52,\qquad d_+=N/24+26.
+\]
+The last equality follows from (3). Substitution into (1) yields
+\[
+ \boxed{ I(B;Y)=1-\left(\frac34-\frac{156}{n-1}\right)H_2(1/3). }
+\]
+Three independent fair bits would be mixed with probability $3/4$.
+The exact excess over $1-(3/4)H_2(1/3)$ is positive and equals
+$156 H_2(1/3)/(n-1)$, about $1.24\times10^{-75}$ bits.
+Computing $Y$ for a given point requires only its ordinate.
+Computing (2) gives the total number of mixed orbits. It leaves open
+how to identify the parity distribution on the orbit of a given
+ordinate efficiently.
+
+\section{Reproducing the integer calculation}
+The following Python~3 code evaluates (2) for both cubic multipliers.
+The group order is from SEC~2~\cite{sec2}. The first multiplier is the
+one used in libsecp256k1~\cite{code}. Its quadratic identity suffices
+here because either nontrivial cube root labels the same three-cycles.
+
+\noindent\begin{minipage}{\linewidth}
+{\small
+\begin{verbatim}
+def floor_sum(m, d, a, b):
+    total = 0
+    while True:
+        u, a = divmod(a, d)
+        v, b = divmod(b, d)
+        total += u*m*(m-1)//2 + v*m
+        h, c = divmod(a*m + b, d)
+        if h == 0:
+            return total
+        m, d, a, b = h, a, d, c
+
+n = int("fffffffffffffffffffffffffffffffe"
+        "baaedce6af48a03bbfd25e8cd0364141", 16)
+r = int("5363ad4cc05c30e0a5261c028812645a"
+        "122e22ea20816678df02967c1b23bd72", 16)
+assert (r*r + r + 1) % n == 0
+M = (n-1)//2
+for a in (r, r*r % n):
+    F = floor_sum(M, n, a, a+M) - floor_sum(M, n, a, a)
+    print(4*F - (n-1))                 # -208 for each root
+\end{verbatim}
+}
+\end{minipage}
+
+For completeness, strip the quotients of $a,b$ by $d$ from $S$,
+contributing $u m(m-1)/2+vm$. With the reduced coefficients
+$0\le a,b<d$, put $am+b=dh+c$, $0\le c<d$. If $h=0$ the remaining
+sum vanishes. Otherwise $a>0$, and the row at positive height $j\le h$
+contains $m-\lceil(dj-b)/a\rceil=\lfloor(d(h-j)+c)/a\rfloor$
+terms. Summing these row lengths proves $S(m,d,a,b)=S(h,a,d,c)$.
+The moduli follow Euclidean division, so (2) takes $O(\log n)$
+iterations on integers of $O(\log n)$ bits. This is the standard
+Euclidean floor-sum algorithm~\cite{floorref}.
+
+\begin{thebibliography}{9}\small
+\bibitem{sec2} Certicom Research. \emph{SEC 2: Recommended Elliptic Curve
+Domain Parameters}, version 2.0, 2010.
+\href{https://www.secg.org/sec2-v2.pdf}{SEC 2, Section 2.4.1}.
+\bibitem{bcpp} J.~Bourgain, T.~Cochrane, J.~Paulhus, and C.~Pinner.
+On the parity of $k$-th powers modulo $p$. A generalization of a problem
+of Lehmer. \emph{Acta Arithmetica} 147 (2011), 173--203.
+\href{https://doi.org/10.4064/aa147-2-6}{doi:10.4064/aa147-2-6}.
+\bibitem{cubic} \texttt{mrfrost001@protonmail.com} and ChatGPT.
+\emph{Cubic Symmetry, Norm Support, and Exact Interval Geometry}.
+\href{https://github.com/mrfrost001proton/secp256k1/blob/8409bd88d48c681e990db868c77b812ef38f37bb/cubic_symmetry_interval_geometry.tex}{Public manuscript, Section 2}.
+\bibitem{code} The libsecp256k1 contributors. \emph{libsecp256k1},
+release 0.6.0.
+\href{https://github.com/bitcoin-core/secp256k1/blob/v0.6.0/src/scalar_impl.h}{Scalar endomorphism constants}.
+\bibitem{floorref} yosupo. \emph{C -- Floor Sum}. AtCoder Library Practice
+Contest, \href{https://atcoder.jp/contests/practice2/editorial/579}{official editorial}.
+\end{thebibliography}
+\end{document}

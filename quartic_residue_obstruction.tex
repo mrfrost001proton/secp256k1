@@ -1,0 +1,255 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\hypersetup{pdftitle={},pdfauthor={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Fp}{\mathbf F_p}
+\title{Three residue coefficients of a deformed quartic Hasse tail}
+\author{\texttt{mrfrost001@protonmail.com} \and ChatGPT}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the polynomial quotient of \(B_\kappa(z)^{(p-1)/2}\) by
+\(z^p\), where \(B_\kappa\) is a quartic over an equianharmonic
+elliptic function field. Evaluation at the characteristic-\(p\) zeta
+function gives a differential on a degree-\(p\) cover. Its residues
+above infinity form a polynomial in the additive mark of each branch.
+We compute the first three coefficients by reversing a translated
+quartic and extracting terms of degrees \(1,7,13\). For the prime
+\(2^{256}-2^{32}-977\), cancellation of the second coefficient fixes
+the deformation parameter, and the third coefficient then survives.
+\end{abstract}
+
+\section{The quartic and the residue problem}
+
+Let \(p>13\) be prime with \(p\equiv1\bmod 6\), let
+\(k=\overline{\Fp}\), and fix \(C\in k^\times\). Write \(E\) for the
+smooth projective curve \(y^2=x^3+C\) with origin \(O\) at infinity,
+and \(\omega=dx/(2y)\). For \(\kappa\in k\), define
+\[
+ B_\kappa(z)=z^4-6xz^2-8yz-3x^2+\kappa C/x,\qquad d=(p-1)/2 .
+\]
+At \(\kappa=0\) the quartic is the discriminant in the abscissa \(X\)
+of the residual intersection of \(Y=z(X-x)-y\) with \(E\). Indeed,
+removing the root \(X=x\) leaves the monic quadratic
+\(X^2+(x-z^2)X+x^2+xz^2+2yz\).
+For a polynomial \(g(z)\), let \([z^j]g\) denote its coefficient of
+\(z^j\). The \emph{high tail} here means the Euclidean quotient
+\[
+ T_\kappa(z)=\sum_{m=0}^{p-2} [z^{p+m}]B_\kappa(z)^d\,z^m.
+\]
+We evaluate this polynomial at the zeta function \(L\) on the classical
+elliptic cover described below. Translation by a deck transformation
+adds a constant \(c\) to \(L\). The question is whether changing only
+\(\kappa\) can make the residue of \(T_\kappa(L)\omega\) proportional
+to the leading power of \(c\) on all the nonzero branches over \(O\).
+
+\subsection*{The marked branches}
+
+Put \(e=(p-1)/6\), \(f=x^3+C\), and use division by \(x^p\) to write
+\[
+ f^d=R(x)+A x^{p-1}+x^p S(x),\qquad \deg R\le p-4,
+ \qquad A=\binom{3e}{2e} C^e\ne0 .
+\]
+The bound on \(R\) follows since only powers divisible by three occur.
+The binomial coefficient is a unit since \(3e<p\). Use the equation
+\begin{equation}\label{cover}
+ L^p-AL=F,\qquad F=-yS(x).
+\end{equation}
+This is the ordinary characteristic-\(p\) zeta construction studied by
+Cassels and Voloch \cite{cassels,voloch}. We give the local calculation
+to specify completely the signs and normalizations of the marks.
+
+\begin{lemma}\label{branches}
+Choose the parameter \(q\) at \(O\) characterized by
+\(x=q^{-2}\) and \(y=-q^{-3}\sqrt{1+Cq^6}\), with square root of
+constant term \(1\). Above \(O\), equation~\eqref{cover} has \(p\)
+branches indexed by \(c^p=Ac\). The corresponding series \(L_c\)
+satisfies \(L_c=L_0+c\), \(L_0=q^{-1}+O(q)\), and
+\[
+ dL_c=-x\omega,\qquad \omega=(1+Cq^6)^{-1/2}\,dq .
+\]
+\end{lemma}
+
+\begin{proof}
+The parameter exists since \(x\) has pole order two, the residue field
+is algebraically closed, and \(p\ne2\). The sign of \(yq^3\)
+distinguishes the two choices. The identity
+\(2f(f^d)'+f'f^d=0\) holds in characteristic \(p\). Taking its
+quotient by \(x^p\) gives \(2fS'+f'S=-Ax\). Indeed the terms from
+\(R\) have degree below \(p\), and the terms from \(Ax^{p-1}\) are
+\(Ax^{p+1}-2ACx^{p-2}\). Thus \(dF=Ax\omega\);
+differentiating \eqref{cover} gives the claimed formula for \(dL_c\).
+
+The monic polynomial \(S\) has degree \((p-3)/2\), so \(F\) starts
+with \(q^{-p}\). Since \(dF=Aq^{-2}(1+Cq^6)^{-1/2}\,dq\), its only
+other possible negative power is \(-Aq^{-1}\). Its constant term
+vanishes because \(F\) is odd in \(q\). Consequently
+\(F-q^{-p}+Aq^{-1}\in qk[[q]]\). Subtracting \(q^{-1}\) from \(L\)
+in \eqref{cover} gives a monic equation over \(k[[q]]\) with the
+\(p\) distinct roots \(c^p=Ac\) modulo \(q\). Each lifts uniquely,
+coefficient by coefficient, since the linear coefficient is \(-A\).
+The lifts differ by their constant terms, as asserted.
+\end{proof}
+
+All residues below use the pullback of \(\omega\). A residue in \(q\)
+is the coefficient of \(q^{-1}dq\). Thus the question only involves
+the indicated \(p\) branches. The term \(C/x\) also allows poles above
+\(x=0\).
+
+\section{The three coefficients}
+
+\begin{theorem}\label{main}
+There is a polynomial \(R_\kappa(c)\) giving
+\(\Res(T_\kappa(L_c)\omega)\) on the branches of Lemma~\ref{branches},
+of the form
+\[
+ R_\kappa(c)=\sum_{j=0}^{e-1} C^j a_j(\kappa)c^{p-3-6j}.
+\]
+Its first three coefficients, in \(k\), are
+\begin{align*}
+ a_0&=-2,\\
+ a_1&=70\kappa-\frac{16}{5},\\
+ a_2&=-\frac{9009}{2}\kappa^2+66352\kappa-\frac{38228}{275}.
+\end{align*}
+\end{theorem}
+
+\begin{proof}
+Set \(h=Cq^6\). To the precision that enters a residue below, write
+\(qL_c=\ell(h)+cq\). Explicitly, modulo \(q^{p-2}\) we can take
+\[
+ \ell(h)=\sum_{i=0}^{e-1}
+       \frac{-\binom{-1/2}{i}}{6i-1} h^i
+       =1+\frac h{10}-\frac{3h^2}{88}+\cdots .
+\]
+Indeed \(dL_0=-q^{-2}(1+Cq^6)^{-1/2}\,dq\); integrating its
+terms gives the indicated coefficients. The constant of \(L_0-q^{-1}\)
+is zero, and every positive exponent involved in this integration is
+less than \(p\). Possible integration constants in \(q^p k[[q^p]]\)
+cannot affect the stated precision.
+
+After the scaling \(z=Z/q\), the quartic becomes
+\[
+ b(Z)=q^4B_\kappa(Z/q)=Z^4-6Z^2+8\sqrt{1+h}\,Z-3+\kappa h .
+\]
+Let \(Q(Z)\) be the quotient of \(b(Z)^d\) by \(Z^p\). Comparison of
+powers gives \(T_\kappa(L_c)=q^{-(p-2)}Q(qL_c)\). Hence
+\begin{equation}\label{extract}
+ R_\kappa(c)=[q^{p-3}]\,(1+h)^{-1/2}\,Q(\ell(h)+cq),
+ \qquad h=Cq^6 .
+\end{equation}
+In particular we only use \(qL_c\) through degree \(p-3\).
+Every term contributing to this coefficient uses \(s^r h^j\) in
+\((1+h)^{-1/2}Q(\ell+s)\), with \(r+6j=p-3\), where \(s=cq\).
+This gives exactly the permitted monomials in the statement.
+
+Fix \(j\le2\) and put \(r=p-3-6j\), \(N=1+6j\). Translating
+\(b(Z)^d=Z^pQ(Z)+\text{remainder}\) by \(Z=\ell+s\) gives
+\[
+ [s^r]Q(\ell+s)=[s^{p+r}]b(\ell+s)^d .
+\]
+Here \((\ell+s)^p=\ell^p+s^p\), and both the translated remainder and
+\(\ell^pQ(\ell+s)\) have degree below \(p\) in \(s\).
+Write \(P(w,h)=w^4b(\ell+1/w)\). Reversing the polynomial sends
+the exponent \(p+r\) to \(4d-p-r=N\). We obtain
+\begin{equation}\label{bounded}
+ a_j=[h^jw^N]\,(1+h)^{-1/2}P(w,h)^{-1/2},\qquad j=0,1,2 .
+\end{equation}
+Indeed, the reversal first gives \(P^d\), and \(P(0,h)=1\).
+Through degree \(N\le13\) its binomial expansion depends only on
+\(\binom d m\) for \(0\le m\le13\). Those coefficients reduce to
+\(\binom{-1/2}m\) in \(k\).
+
+For completeness put \(D=1+4w\). Expanding the single polynomial
+\[
+ P=(1+\ell w)^4-6w^2(1+\ell w)^2
+    +8\sqrt{1+h}\,w^3(1+\ell w)+(-3+\kappa h)w^4
+\]
+gives \(P=D+hJ+h^2K+O(h^3)\), where
+\begin{align*}
+ J&=\tfrac25w+\tfrac65 w^2+4w^3+(\kappa+4)w^4,\\
+ K&=-\tfrac3{22}w-\tfrac{96}{275}w^2-\tfrac{22}{25}w^3-\tfrac35w^4.
+\end{align*}
+The coefficients of \(h^0,h^1,h^2\) in \eqref{bounded} are the
+following series, in order.
+\begin{align*}
+ &D^{-1/2},\\
+ &-\tfrac12D^{-1/2}-\tfrac12J D^{-3/2},\\
+ &\tfrac38 D^{-1/2}+(\tfrac14J-\tfrac12K)D^{-3/2}
+                  +\tfrac38 J^2D^{-5/2}.
+\end{align*}
+For each summand, use
+\([w^N]w^vD^\alpha=4^{N-v}\binom{\alpha}{N-v}\) for \(v\le N\)
+and zero otherwise. At \(N=1\) this gives \(-2\).
+At \(N=7\) the two contributions are \(1716\) and
+\(70\kappa-8596/5\). At \(N=13\) the three contributions are
+\[
+ -3900225,\qquad
+ \frac{2215505773}{275}-230945\kappa,\qquad
+ -\frac{9009}{2}\kappa^2+297297\kappa-\frac{103907466}{25}.
+\]
+Summing yields the three coefficients. All denominators in this
+bounded calculation are invertible for the stated primes.
+\end{proof}
+
+\section{Failure of one-parameter cancellation}
+
+\begin{corollary}
+For \(p=2^{256}-2^{32}-977\) and each \(C\ne0\), there are no
+\(\kappa,\lambda\in k\) for which
+\[
+       R_\kappa(c)=\lambda c^{p-3}
+       \quad\text{at every nonzero mark }c^p=Ac .
+\]
+\end{corollary}
+
+\begin{proof}
+This prime, the field characteristic specified for secp256k1 in
+\cite[\S2.4.1]{sec}, is \(1\bmod 6\). The \(p-1\) nonzero marks are
+distinct and the difference in the display has degree at most \(p-3\).
+If it vanished at every mark, all its coefficients would vanish.
+The coefficient of \(c^{p-9}\) forces \(\kappa=8/175\).
+Substitution gives
+\[
+            a_2(8/175)=\frac{19833068}{6875}\ne0 \pmod p ,
+\]
+since both positive integers are smaller than \(p\). Multiplication by
+\(C^2\) preserves nonvanishing, contradicting the required vanishing of the coefficient of
+\(c^{p-15}\).
+\end{proof}
+
+For a small example, take \(p=19\) and \(C=7\). Here \(e=3\), so
+Theorem~\ref{main} gives the entire polynomial. The original quartic
+has \(R_0(c)=17c^{16}+8c^{10}\). The parameter \(8/175\) reduces to
+\(2\) and gives \(R_2(c)=17c^{16}+3c^4\). The adjustment eliminates
+the degree-ten term while introducing a degree-four term.
+
+\begin{thebibliography}{9}
+\bibitem{cassels}
+J.~W.~S. Cassels, Some elliptic function identities,
+\emph{Acta Arithmetica} \textbf{18} (1971), 37--52.
+\href{https://doi.org/10.4064/aa-18-1-37-52}{doi:10.4064/aa-18-1-37-52}.
+
+\bibitem{sec}
+Standards for Efficient Cryptography Group,
+\emph{SEC 2: Recommended Elliptic Curve Domain Parameters},
+version 2.0, 2010, \S2.4.1.
+\url{https://www.secg.org/sec2-v2.pdf}.
+
+\bibitem{voloch}
+J.~F. Voloch, An analogue of the Weierstrass \(\zeta\)-function in
+characteristic \(p\), \emph{Acta Arithmetica} \textbf{79} (1997),
+1--6, \S2. \href{https://doi.org/10.4064/aa-79-1-1-6}{doi:10.4064/aa-79-1-1-6}.
+\end{thebibliography}
+\end{document}

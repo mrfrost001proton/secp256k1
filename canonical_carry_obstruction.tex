@@ -1,0 +1,420 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=27mm]{geometry}
+
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\Ftwo}{\mathbb F_2}
+\newcommand{\rep}{\operatorname{rep}_p}
+\newcommand{\ep}{\mathrm e_p}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\xor}{\mathbin{\oplus}}
+\allowdisplaybreaks[2]
+\raggedbottom
+\title{Canonical Carry Bits on Elliptic Curves:\\
+An Explicit Collision Obstruction}
+\author{\texttt{mrfrost001@protonmail.com}\and ChatGPT}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We consider the parities of three signed integer quotients in affine
+point doubling on an equianharmonic elliptic curve over a prime field.
+The six-bit observation at two consecutive points is inexpensive to
+produce, but need not determine the parity of the canonical scalar.
+We prove an explicit count for adjacent observation collisions, using
+fifteen rational functions with disjoint two-torsion pole blocks and
+the Fourier expansion of canonical integer parity. On secp256k1 there
+are more than $3\cdot2^{247}-2$ such interior collisions for every generator.
+Every decoder depending only on the six bits therefore makes more than
+$3\cdot2^{246}-1$ parity errors. The result is a specialization of classical
+character-sum methods to a precise observation model. It gives no
+lower bound for decoders with additional coordinate information.
+\end{abstract}
+
+\section{The observation and the decoding question}
+
+Let $p>7$ be prime, let $c\in\Fp^\times$, and suppose that
+\[
+ E_c:\quad y^2=x^3+c,\qquad
+ E_c(\Fp)=\langle G\rangle
+\]
+has odd order $n>4$. The curve is nonsingular because $p>3$ and
+$c\ne0$. Let $O$ be its identity, and let
+$K(P)\in\{0,\ldots,n-1\}$ denote the integer satisfying $P=[K(P)]G$.
+The target bit is $b(P)=K(P)\bmod2$. This notation specifies the target;
+the integer $K(P)$ is not supplied to an observer.
+
+For $R\ne O$, write $R=(x,y)$ and $2R=(X,Y)$, always using the
+canonical representatives in $\{0,\ldots,p-1\}$. Put
+\[
+ \lambda=\rep\!\left(\frac{3x^2}{2y}\right).
+\]
+The denominator is nonzero: a rational point with $y=0$ would have
+order two, contrary to oddness of $n$. Define signed integer quotients
+\begin{equation}\label{eq:quotients}
+ q_s=\frac{2\lambda y-3x^2}{p},\qquad
+ q_x=\frac{\lambda^2-2x-X}{p},\qquad
+ q_y=\frac{\lambda(x-X)-y-Y}{p}.
+\end{equation}
+The doubling identities make these divisions exact. Their values depend
+on the stated representative convention. Let
+$a(R)=(q_s,q_x,q_y)\bmod2\in\Ftwo^3$. Since $p$ is odd,
+\begin{equation}\label{eq:carrybits}
+ a(R)=\bigl(x,\lambda+X,\lambda(x+X)+y+Y\bigr)\bmod2.
+\end{equation}
+In particular, these bits are not additive characters of $\Fp$.
+
+The total observation is
+\begin{equation}\label{eq:H}
+ H(P)=
+ \begin{cases}
+  *,& P\in\{O,-G\},\\
+  (a(P),a(P+G)),&P\notin\{O,-G\},
+ \end{cases}
+\end{equation}
+where $*$ is a separate symbol. A decoder is any function
+\[
+ d:(\Ftwo^3\times\Ftwo^3)\sqcup\{*\}\longrightarrow\Ftwo.
+\]
+It may be an arbitrary table; no degree or running-time restriction is
+imposed on $d$. It receives only $H(P)$, together with fixed public
+parameters. The two exceptional points both have target bit zero,
+although the lower bound below permits either decoder value at $*$.
+
+The observation itself uses a fixed number of point additions and
+doublings, field operations and inversions, followed by arithmetic on
+integers of $O(\log p)$ bits. Thus it is a natural example of a cheap
+coordinate-derived observation. Its information content, rather than
+the time needed to evaluate a decoder, is the question studied here.
+
+Character sums have long been used to analyze bits extracted from
+elliptic points. Farashahi and Shparlinski study different families of
+elliptic sequences and convert additive estimates to bit-distribution
+bounds~\cite{FS}. Our analytic input is the classical curve
+character-sum estimate of Bombieri \cite[Theorem~5]{Bombieri}, as restated in
+\cite[Theorem 5]{CDGM}. The contributions here are the exact quotient
+conventions, the nondegeneracy check for the fifteen functions, and the
+explicit collision and error bounds for~\eqref{eq:H}. We do not claim a
+new general Fourier or character-sum technique.
+
+\section{A transfer bound for Boolean observations}
+
+For $z\in\Fp$ define
+\[
+ \ep(z)=\exp\!\left(2\pi i\rep(z)/p\right),\qquad
+ \eps(z)=(-1)^{\rep(z)}.
+\]
+Let
+\[
+ \widehat\eps(t)=\frac1p\sum_{z\in\Fp}\eps(z)\ep(-tz),\qquad
+ L_p=\sum_{t\in\Fp}|\widehat\eps(t)|.
+\]
+
+\begin{lemma}\label{lem:paritynorm}
+For odd $p$,
+\[
+ \widehat\eps(0)=\frac1p,\qquad
+ |\widehat\eps(t)|=\frac1{p|\cos(\pi\rep(t)/p)|},
+ \qquad 1\le L_p<3+\ln p.
+\]
+\end{lemma}
+\begin{proof}
+The geometric series with ratio $-\ep(-t)$ has numerator $2$,
+because $p$ is odd. Taking its absolute value gives the formula.
+Fourier inversion at zero gives $L_p\ge1$. Pair frequencies about
+$p/2$ and use $\sin v\ge2v/\pi$ on $[0,\pi/2]$. This yields
+\[
+ L_p\le\frac1p+2\sum_{j=0}^{(p-3)/2}\frac1{2j+1}
+ \le\frac1p+2+\ln(p-2)<3+\ln p.
+\]
+The middle inequality is the integral comparison for the decreasing
+function $x\mapsto(2x+1)^{-1}$.
+\end{proof}
+
+\begin{proposition}[Character-to-Boolean transfer]\label{prop:transfer}
+Let $U$ be a finite set of size $N$, let $r\ge1$, and let
+$f_1,\ldots,f_r:U\to\Fp$. Suppose that
+\begin{equation}\label{eq:additivehyp}
+ \left|\sum_{P\in U}\ep\!\left(\sum_{j=1}^r t_jf_j(P)\right)\right|
+ \le B\qquad(t\in\Fp^r\setminus\{0\}).
+\end{equation}
+For $F:\Ftwo^r\to\mathbb C$, write its normalized Walsh expansion as
+\[
+ F(z)=\sum_{S\subseteq\{1,\ldots,r\}}\widehat F(S)
+                 (-1)^{\sum_{j\in S}z_j}.
+\]
+Then
+\begin{equation}\label{eq:transfer}
+ \left|\sum_{P\in U}F\bigl((\rep(f_j(P))\bmod2)_{j=1}^r\bigr)
+           -N\widehat F(\varnothing)\right|
+ \le\left(\sum_{S\ne\varnothing}|\widehat F(S)|\right)
+       \left(\frac Np+B L_p^r\right).
+\end{equation}
+\end{proposition}
+\begin{proof}
+For a nonempty $S$, expand each factor in
+$\prod_{j\in S}\eps(f_j(P))$ by additive Fourier inversion.
+The zero frequency contributes exactly $N/p^{|S|}$. Every other
+frequency vector satisfies~\eqref{eq:additivehyp}, and its total
+absolute coefficient mass is at most $L_p^{|S|}$. Consequently
+\[
+ \left|\sum_{P\in U}\prod_{j\in S}\eps(f_j(P))\right|
+ \le\frac{N}{p^{|S|}}+B L_p^{|S|}
+ \le\frac Np+B L_p^r.
+\]
+Substitute these bounds in the Walsh expansion of $F$.
+\end{proof}
+
+This elementary transfer proposition is stated to expose the precise
+distributional hypothesis. Statistical independence of the coordinate
+bits is not assumed. The geometric work is to prove
+\eqref{eq:additivehyp} for the particular rational functions.
+
+\section{Fifteen functions with separated pole blocks}
+
+Set
+\[
+ U=E_c(\Fp)\setminus\{O,-G,-2G\},\qquad N=n-3.
+\]
+For each $i=0,1,2$ consider the five rational functions
+\begin{equation}\label{eq:functions}
+ x(P+iG),\quad y(P+iG),\quad \lambda(P+iG),\quad
+ x(2(P+iG)),\quad y(2(P+iG)),
+\end{equation}
+where $\lambda=3x^2/(2y)$ now denotes a rational function. Number the
+fifteen functions $f_1,\ldots,f_{15}$ in this block order. They are
+regular on $U$.
+
+\begin{lemma}\label{lem:poles}
+The functions $f_1,\ldots,f_{15}$ are linearly independent modulo
+constants. Every nonzero linear combination has at most twelve
+geometric poles, each of order at most three, and has at least one pole.
+\end{lemma}
+\begin{proof}
+The pole support of block $i$ is contained in $S_i=E_c[2]-iG$.
+These three supports are disjoint: an intersection between $S_i$ and
+$S_j$ would give $[2(i-j)]G=O$, impossible for odd $n>4$ and
+$0<|i-j|\le2$.
+
+At a nonidentity geometric two-torsion point $T$, the functions
+$y\circ[2]$, $x\circ[2]$ and $\lambda$ have pole orders $3,2,1$,
+respectively. Indeed, $[2]$ is separable and unramified, while $y$ has a
+simple zero at $T$ and $3x(T)^2\ne0$, since $x(T)^3=-c\ne0$.
+The functions $x,y$ are regular there. If a linear combination has no
+pole at $T-iG$, the distinct orders successively force the coefficients
+of $y\circ[2]$, $x\circ[2]$ and $\lambda$ in block $i$ to vanish.
+At $-iG$, the remaining functions $y,x$ have pole orders $3,2$;
+their coefficients must vanish as well. Other blocks are regular at
+each point used in this argument. Repeating for $i=0,1,2$ proves
+independence modulo constants. There are four points in $E_c[2]$, so
+the support and order bounds follow.
+\end{proof}
+
+\begin{proposition}\label{prop:charsum}
+For every $t\in\Fp^{15}\setminus\{0\}$,
+\begin{equation}\label{eq:characterbound}
+ \left|\sum_{P\in U}\ep\!\left(\sum_jt_jf_j(P)\right)\right|
+ \le48\sqrt p+3.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The classical additive-character bound for a rational function $f$ on
+a smooth projective curve of genus $g$ is
+\[
+ \left|\sum_{P\in C(\Fp),\,f\text{ regular at }P}\ep(f(P))\right|
+ \le\bigl(2g-2+s+\deg(f)_\infty\bigr)\sqrt p,
+\]
+provided $f$ is not $u^p-u$ over the algebraic closure; $s$ counts its
+geometric poles~\cite{Bombieri,CDGM}. A pole of $u^p-u$ has order
+divisible by $p$. Lemma~\ref{lem:poles} gives a pole of order between
+one and three, so the exceptional form is impossible, even after
+adding a constant. Here $g=1$, $s\le12$ and
+$\deg(f)_\infty\le36$.
+
+The only rational points in the union of the three pole blocks are
+$O,-G,-2G$, because the rational group has odd order. A particular
+combination may be regular at some of these points. Passing from its
+regular rational locus to the common set $U$ therefore deletes at most
+three terms of absolute value one. This proves~\eqref{eq:characterbound}.
+\end{proof}
+
+\section{Counting genuine adjacent collisions}
+
+For $z=(x,y,\ell,X,Y)\in\Ftwo^5$, define
+\[
+ A(z)=\bigl(x,\ell+X,\ell(x+X)+y+Y\bigr)\in\Ftwo^3.
+\]
+All operations in this definition are in $\Ftwo$. Let
+$F(z_0,z_1,z_2)$ be the indicator of
+$A(z_0)=A(z_1)=A(z_2)$.
+
+\begin{lemma}\label{lem:walsh}
+Its constant Walsh coefficient is $1/64$. Its spectrum has precisely
+$16$ coefficients of absolute value $1/64$, $192$ of absolute value
+$1/128$, and all others zero. Hence the Walsh norm is $7/4$.
+\end{lemma}
+\begin{proof}
+The fibre of $A$ over $a=(a_1,a_2,a_3)$ consists of four points.
+Its free coordinates are $\ell,y$ and the remaining ones are
+\[
+ x=a_1,\qquad X=a_2+\ell,\qquad
+ Y=a_3+y+\ell(1+a_1+a_2).
+\]
+In each block write a Walsh frequency as
+$(u,v,l,w,t)$ in the coordinate order $(x,y,\ell,X,Y)$.
+Summing its sign over the fibre gives zero unless
+\[
+ v=t,\qquad l+w+t=t(a_1+a_2).
+\]
+When these hold, the sum equals $4(-1)^{u a_1+w a_2+t a_3}$.
+For a triple of frequencies, multiply the three fibre sums, sum
+over $a$, and divide by $2^{15}$. This yields its coefficient
+because $F$ selects triples in one common fibre.
+
+Write $U=\sum_j u_j$ and $W=\sum_j w_j$ in $\Ftwo$.
+Summing over $a_3$ requires $\sum_j t_j=0$. If all $t_j$ are zero,
+then $v_j=0$ and $l_j=w_j$. The sum over $a_1,a_2$ survives
+exactly when $U=W=0$. There are $4\cdot4=16$ choices
+of $(u_j)_j,(w_j)_j$, each giving $4^3\cdot8/2^{15}=1/64$.
+This includes the constant frequency.
+
+Otherwise exactly two $t_j$ are one. There are three choices
+of their positions. In each active block the constraint on $l_j$
+fixes the value $\sigma=a_1+a_2$; the two prescriptions must agree.
+In the inactive block $l_j=w_j$. For either $\sigma$, summing over
+$a_1$ with $a_2=\sigma+a_1$ leaves a nonzero result exactly when
+$U=W$. The six bits $(u_j,w_j)_j$ then have $2^5$ choices, and
+all $(v_j,l_j)_j$ are determined. These $3\cdot2\cdot2^5=192$
+frequencies have coefficient of magnitude $4^3\cdot4/2^{15}=1/128$.
+The two cases give norm $16/64+192/128=7/4$.
+\end{proof}
+
+\begin{theorem}[Uniform collision count]\label{thm:count}
+Under the hypotheses of Section~1, let
+\[
+ M=\#\{P\in U:a(P)=a(P+G)=a(P+2G)\}.
+\]
+Then
+\begin{equation}\label{eq:count}
+ \left|M-\frac{n-3}{64}\right|
+ \le\frac{111}{64}\left(\frac{n-3}{p}
+                   +(48\sqrt p+3)L_p^{15}\right),
+ \qquad L_p<3+\ln p.
+\end{equation}
+If the right side is smaller than $(n-3)/64$, no function of
+$H(P)$ computes the canonical scalar parity on all of $E_c(\Fp)$.
+\end{theorem}
+\begin{proof}
+Evaluate $F$ on the fifteen canonical bits of~\eqref{eq:functions}.
+Equation~\eqref{eq:carrybits} identifies its sum over $U$ with $M$.
+Apply Proposition~\ref{prop:transfer},
+Proposition~\ref{prop:charsum} and the nonconstant Walsh mass $7/4-1/64=111/64$ from Lemma~\ref{lem:walsh} to obtain
+\eqref{eq:count}.
+
+If $M>0$, one of these points satisfies
+$H(P)=(a,a)=H(P+G)$. Both observations are ordinary because $P\in U$.
+On the other hand, canonical scalar parity obeys
+\begin{equation}\label{eq:transport}
+ b(P+G)\xor b(P)=1\xor\ind_{P=-G}.
+\end{equation}
+This follows by incrementing the canonical integer, with the single
+wrap from $n-1$ to zero. At an interior collision $P\ne-G$, the target
+bits are opposite, whereas a function of $H$ gives equal outputs.
+\end{proof}
+
+\begin{corollary}[Error count]\label{cor:error}
+For any decoder $d$, put
+$e_d=\#\{P:d(H(P))\ne b(P)\}$. Then $e_d\ge M/2$.
+\end{corollary}
+\begin{proof}
+Each of the $M$ directed pairs $(P,P+G)$ has equal observations and
+opposite target bits, so at least one endpoint is an error. Each point
+is an endpoint of at most two such pairs. Counting these incidences
+gives $M\le2e_d$.
+\end{proof}
+
+\section{The secp256k1 specialization and scope}
+
+For secp256k1, $c=7$ and $p=2^{256}-2^{32}-977$. The full rational
+group has the odd prime order recorded in SEC~2~\cite[Section 2.4.1]{SEC2}:
+\begin{center}
+\small\texttt{n = FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFE}\par
+\small\texttt{\phantom{n = }BAAEDCE6AF48A03BBFD25E8CD0364141}.
+\end{center}
+These two lines concatenate to one 64-digit hexadecimal integer.
+We take the standard order and cofactor-one assertions as parameter
+premises, rather than claiming a new point count or primality proof.
+They give $n<p<2^{256}$ and $n-3>2^{255}$.
+
+\begin{corollary}\label{cor:secp}
+For every generator $G$ of the secp256k1 group,
+\[
+ M>3\cdot2^{247}-2,\qquad e_d>3\cdot2^{246}-1
+\]
+for every function $d$ of the observation~\eqref{eq:H}.
+\end{corollary}
+\begin{proof}
+Lemma~\ref{lem:paritynorm} gives $L_p<181$. One purely rational
+check of this constant is
+\[
+ \ln2=2\sum_{j\ge0}\frac{3^{-(2j+1)}}{2j+1}
+ <\frac23+\frac1{36}=\frac{25}{36},\qquad
+ 3+256\ln2<\frac{1627}{9}<181.
+\]
+Also $48\sqrt p+3<49\sqrt p$ and $(111/64)49<85$.
+Since $85^2<2^{13}$ and $181^2<2^{15}$, we obtain
+\[
+ \frac{111}{64}(48\sqrt p+3)L_p^{15}
+ <85\cdot181^{15}\sqrt p
+ <2^{13/2+225/2+128}=2^{247}.
+\]
+The remaining term $(111/64)(n-3)/p$ is smaller than two, while
+$(n-3)/64>2^{249}$. Theorem~\ref{thm:count} gives
+$M>2^{249}-2^{247}-2=3\cdot2^{247}-2$.
+Corollary~\ref{cor:error} gives the error bound.
+\end{proof}
+
+A randomized decoder with independent private randomness has the same lower bound on its expected total number of errors. Conditioning on its random tape gives a deterministic rule to which Corollary~\ref{cor:error} applies, and the bound survives averaging. The argument uses the exact input alphabet in \eqref{eq:H}. A change of the symbol at either exceptional point leaves all collisions counted in $M$ intact.
+
+\begin{thebibliography}{9}
+\bibitem{Bombieri}
+E.~Bombieri, \emph{On exponential sums in finite fields},
+American Journal of Mathematics \textbf{88} (1966), 71--105, Theorem~5.
+\href{https://doi.org/10.2307/2373048}{doi:10.2307/2373048}.
+
+\bibitem{CDGM}
+G.~Cohen, D.~Doron, N.~Goldgraber and T.~Manket,
+\emph{Tracing AG Codes: Toward Meeting the Gilbert--Varshamov Bound},
+ICALP 2026, LIPIcs 374, article 68, Section 2.2, Theorem 5
+(the classical Bombieri bound).
+\url{https://doi.org/10.4230/LIPIcs.ICALP.2026.68}.
+
+\bibitem{FS}
+R.~R.~Farashahi and I.~E.~Shparlinski,
+\emph{Pseudorandom Bits From Points on Elliptic Curves},
+IEEE Transactions on Information Theory \textbf{58}(2) (2012),
+1242--1247.
+\url{https://doi.org/10.1109/TIT.2011.2170054}.
+Author preprint: \url{https://arxiv.org/abs/1005.4771},
+Section 3.3 and Theorem 8.
+
+\bibitem{SEC2}
+Certicom Research,
+\emph{SEC 2: Recommended Elliptic Curve Domain Parameters},
+version 2.0, 2010, Section 2.4.1.
+\url{https://www.secg.org/sec2-v2.pdf}.
+\end{thebibliography}
+\end{document}
