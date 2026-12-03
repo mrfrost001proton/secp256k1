@@ -58,8 +58,10 @@ exact cost is controlled by the number of exceptional abscissae. At exponent
 in at most two queries. Two public doublings give the second difference at
 that exponent. Its linear reconstruction, the loss from retaining only
 the ordinate, and bounds for quadratic-character tests on both coordinates
-are developed from page~\pageref{quartercurvature}. An efficient exact
-evaluator on arbitrary public coordinates at this exponent remains open.
+are developed from page~\pageref{quartercurvature}. The review on
+page~\pageref{postreview} leads to an exact point-pair count and a
+sixteen-term sum evaluable by two doublings. An efficient exact evaluator
+for one arbitrary public input at this exponent remains open.
 
 \claim{Setting.} Let \(E_0:y^2=x^3+7\) be secp256k1 over \(\Fp\), let
 \(G\) have prime order \(n\), and take \(Q=[k]G\ne O\). The cofactor is one.
@@ -904,5 +906,388 @@ efficient production of the exact integer \(V_\ell\) remains open in
 this investigation. The public records reviewed above provide neither
 a demonstrated general-purpose classical secp256k1 break nor a verifiable
 RSA-2048 challenge factorization.
+
+\newpage
+\heading{What the two December posts establish}\label{postreview}
+Andrew Curran's post of 3 December 2026 points to two manuscripts by
+Carlo Pagano in the Google DeepMind repository. The release describes
+a collaboration using Cogentic and Aletheia 2 with internal Gemini 4
+models. The two theorems concern ideal classes in quadratic number
+fields ordered by absolute discriminant. For a finite abelian group
+\(H\), write \(H[q]\) for the elements killed by \(q\).
+{\small \url{https://x.com/AndrewCurran_/status/2128405131612078227}}
+
+\claim{What is averaged.}
+For negative fundamental discriminants \(-d\) with \(d\le X\), the first
+manuscript reports that the mean of
+\(\#\mathrm{Cl}(\mathbb Q(\sqrt{-d}))[5]\) tends to \(2\).
+This is the imaginary-quadratic first-moment prediction at \(5\).
+The second reports a bounded second moment of
+\(\#\mathrm{Cl}(K)[3]\) for imaginary quadratic fields and, by reflection,
+for real quadratic fields. Combined with known first moments this gives
+positive lower density for divisibility of the class number by \(3\) in
+each family. An exact limiting value for the second moment is a stronger
+statement than the bound in that paper.
+
+The DeepMind release reports internal Lean 4 verification of the main
+theorems. At the inspected repository revision
+\texttt{cec5818b7352}, the release directory contained the two PDFs and
+a README which said the Lean code would follow. The theorem statements
+and their relation-counting arguments were inspected here. An independent
+Lean replay is not part of this verification.
+{\small \url{https://github.com/google-deepmind/superhuman/tree/main/cohen_lenstra}}
+
+\claim{Reading the second post.}
+Mert mentions roughly 70 percent of production systems and about three
+weeks, then ends by suggesting a subscription to his own company. That
+ending reads as satire. The post supplies no affected primitive, technical
+result, measurements, or independently checkable instance. It provides
+no input for a secp256k1 or RSA calculation.
+{\small \url{https://x.com/mert/status/2128526092097171835}}
+
+\claim{Transfer to the fixed curve.}
+For \(J=\langle G\rangle\) of prime order \(n>5\), every group
+homomorphism from \(J\) to a group of exponent \(3\) or \(5\) is trivial
+because the order of the image divides both \(n\) and that exponent. The
+geometric endomorphism ring \(\mathbb Z[\omega]\) on page 4 is Euclidean,
+so its own ideal class group is trivial as well. A construction assigning
+a varying number field to a point would need a separate map and a proof
+that its output distinguishes the relevant scalar ranges.
+
+The first paper couples a class \(x\) to \(y=2x\) and imposes
+\(2y=-x\) in additive notation. These two relations generate a lattice
+of index five. The second paper counts pairs to control a moment. Below we
+give the curve its own relation count, compute its integral quotient,
+and use a squared-error bound to test whether that count admits a small
+numerical representation. These results have direct proofs on \(J\) and
+do not depend on either new number-field theorem.
+
+\newpage
+\heading{Counting relations for one public point}\label{onecount}
+For \(\ell=(n-1)/4\), let \(D(Q)=A-V_\ell(k)\) on \(Q=[k]G\ne O\)
+and keep the convention \(D(O)=0\). Define two intervals of public points
+\[
+ U=\{[i]G:0\le i<\ell\},\qquad
+ W=\{[\ell+1+j]G:0\le j\le\ell\}.
+\]
+Then the deficit is the exact count
+\[
+ \boxed{\quad D(Q)=\#\{(u,w)\in U\times W:u+w=Q\}
+                  =\#\bigl(U\cap(Q-W)\bigr).\quad}               \tag{15}
+\]
+Indeed \(\ell+1+i+j\) runs from \(\ell+1\) to \(3\ell\) without
+wrapping modulo \(n\). The numbers of representations rise from one to
+\(\ell\), attain \(\ell\) twice, then decrease to one. This is exactly
+the deficit in (4), including its zeros.
+
+\claim{Optimal size for two explicit lists.}
+The first two power sums on the whole group are
+\[
+ \sum_Q D(Q)=\ell(\ell+1),\qquad
+ \sum_Q D(Q)^2=\frac{\ell(\ell+1)(2\ell+1)}3.
+\]
+Both sums are unchanged by translating \(Q\). If any two multisets
+represent \(D\) by counting unweighted ordered pairs with specified sum,
+their cardinalities \(a,b\), counted with multiplicity, satisfy
+\(ab\ge\ell(\ell+1)\), even if the answer at \(O\) is unrestricted.
+Thus \(a+b\ge 2\ell+1\) by integrality and the arithmetic--geometric
+mean inequality. Formula (15) attains this minimum. Describing the
+intervals takes few bits. Listing their points takes order \(n\) work.
+
+\claim{An aggregate available with two doublings.}
+Write \(A_j(z)=1+z+\cdots+z^{j-1}\) and \(J_n(z)=A_n(z)\) in
+\(\mathbb Z[z]/(z^n-1)\). By (15) the coefficient vector of \(D\) is
+\(K(z)=z^{\ell+1}A_\ell(z)A_{\ell+1}(z)\).
+Four consecutive blocks of length \(\ell\) omit the residue \(-1\).
+Four blocks of length \(\ell+1\) count \(0,1,2\) a second time. Hence
+\[
+ A_{4\ell}=J_n-z^{-1},\qquad A_{4(\ell+1)}=J_n+A_3 .
+\]
+Multiplying \(K\) by \(A_4(z^\ell)A_4(z^{\ell+1})\) gives
+\((n+2)J_n-z^\ell A_3\). On coefficients this reads
+\[
+ \sum_{a,b=0}^3 D\bigl(Q-[a\ell+b(\ell+1)]G\bigr)
+  = n+2-{\bf1}_{[4]Q\in\{-G,[3]G,[7]G\}} .                    \tag{16}
+\]
+The membership test uses full point equality. The three exceptional
+scalar classes before multiplication by four are
+\(\ell,\ell+1,\ell+2\). Only two doublings of the input and three
+comparisons are required, and the fixed comparison points take a
+constant number of additions to construct. This evaluates the sum
+with its stated multiplicities. Its two possible values leave the
+individual summands undetermined.
+
+\newpage
+\heading{What the integral relation matrix records}\label{relationmatrix}
+The two manuscripts suggest asking whether small torsion in a natural
+group of relations can distinguish individual inputs. Formula (15)
+gives such a group on the fixed curve. Its structure can be determined
+exactly, including what happens to the label of each point.
+
+Let \(M\) be the \(n\)-by-\(n\) integer matrix with
+\(M_{i,j}=D([i-j]G)\), and let \(\mu=\ell(\ell+1)\).
+A column of \(M\) records all counts after one translation. Then
+\[
+ \det M=\mu,\qquad
+ \mathbb Z^n/M\mathbb Z^n\simeq\mathbb Z/\mu\mathbb Z,\qquad
+ [v]\longmapsto\sum_i v_i\bmod\mu .                              \tag{17}
+\]
+In particular, the Smith normal form has \(n-1\) entries equal to one
+and a single entry equal to \(\mu\).
+
+\claim{Proof.}
+The eigenvalues of this circulant matrix are \(K(z)\) as \(z\) ranges
+over the complex \(n\)-th roots of unity. At \(1\), this value is
+\(\mu\). For \(r=\ell\) and \(r=\ell+1\), raising the nontrivial
+\(n\)-th roots to the power \(r\) permutes them, so
+\[
+ \prod_{\substack{z^n=1\\z\ne1}} A_r(z)
+ =\prod_{\substack{z^n=1\\z\ne1}}\frac{1-z^r}{1-z}=1.
+\]
+The roots themselves have product one since \(n\) is odd. Using the
+factorization of \(K\) on page~\pageref{onecount} gives \(\det M=\mu\).
+Every column has sum \(\mu\), so the image lies in the lattice of
+vectors whose coordinate sum vanishes modulo \(\mu\). The determinant
+and the surjectivity of the coordinate sum give both lattices index
+\(\mu\) in \(\mathbb Z^n\). They coincide, which proves (17).
+
+\claim{The torsion retains exactly one sum.}
+For the published order, \(\ell\equiv6\bmod 9\) and
+\(\ell\equiv9\bmod25\). Both the \(3\)-part and the \(5\)-part of the
+quotient have order exactly their respective primes. Every basis vector
+for an individual point maps to \(1\bmod\mu\). Every difference of two
+such vectors maps to zero. Consequently these torsion classes cannot
+distinguish the label of one public point from another in this quotient.
+
+\claim{A compact polynomial and its evaluation cost.}
+Doubling a length uses \(A_{2r}(z)=(1+z^r)A_r(z)\), and appending one
+term gives \(A_{2r+1}(z)=A_{2r}(z)+z^{2r}\). Repeated squaring and
+these identities describe \(K\) with \(O(\log n)\) formal additions
+and multiplications. Its coefficients are indexed by scalar residues.
+An input point identifies the group element but supplies no residue
+index. The formal expression therefore still needs an algorithm to
+extract its coefficient at that point, with the work of each operation
+and any stored data accounted for.
+
+\newpage
+\heading{The cost of rounding a separated approximation}\label{roundrank}
+Consider a proposed evaluator on a pair of distinct public points
+\(P,R\) that approximates \(D(P-R)\) by a sum of \(r\) real products
+\[
+ \widetilde M(P,R)=\sum_{u=1}^{r} a_u(P)b_u(R).
+\]
+The functions may be chosen arbitrarily and may use preprocessing. A
+constant term counts as one product. Even an approximation with
+uniform absolute error at most \(1/2\) on distinct nonzero points of
+secp256k1 requires
+\[
+                         r>2^{167}.                              \tag{18}
+\]
+This includes approximations accurate enough for exact nearest-integer
+rounding. The restriction here is the separation of the two inputs in
+each product.
+
+\claim{A submatrix independent of the value at the identity.}
+Take \(P_i=[\ell+2+i]G,\ R_j=[1+j]G\) for \(0\le i,j<\ell\).
+Both lists contain distinct nonzero points and the lists are disjoint.
+Their difference has scalar \(\ell+1+i-j\) in \([2,2\ell]\). Thus
+\[
+ D(P_i-R_j)=(1+i-j)_+,\qquad x_+=\max(x,0).
+\]
+This triangular matrix already has exact rank \(\ell\). On the full
+group, including the diagonal with the stated convention at \(O\),
+(17) gives exact real rank \(n\).
+
+\claim{Stability under error.}
+For an integer spacing \(s>0\), take
+\(t=\lfloor(\ell-1)/s\rfloor-1\ge1\). Retain rows \(i=bs-1\)
+for \(1\le b\le t\). For \(1\le a\le t\), replace column \(j=as\)
+by the combination of columns \(j-s,j,j+s\) with weights \(1,-2,1\).
+All indices used are in the displayed submatrix. The true answer is
+\(sI_t\), since the second difference of the ramp vanishes away from
+its corner. On the approximation the resulting matrix \(W\) has rank
+at most \(r\). Each entry has error at most \(2\), whence
+\(\lVert W-sI_t\rVert_F^2\le4t^2\). On each unit vector in
+\(\ker W\) the error has length \(s\). Summing over an orthonormal
+basis of the kernel gives
+\[
+                  r\ \ge\ t-\frac{4t^2}{s^2}.
+\]
+With \(s=2^{86}\), substitution of the published integer \(n\) gives
+\(t(s^2-4t)>2^{167}s^2\). This exact integer comparison proves (18).
+
+Joint nonlinear operations, including first forming \(P-R\), fall
+outside this representation. The bound measures the number of products
+in the displayed model. It gives no general lower bound on algorithms
+taking the single point \(Q\) as input.
+
+\newpage
+\heading{A cubic residue resolves the ordinate ambiguity}\label{cubictag}
+Page~\pageref{ordinate} quantifies the loss from retaining only \(y\).
+On this particular field, one additional value in a three-element set
+recovers the missing coordinate at small cost. Let
+\[
+ m_3=(p-1)/3,\qquad t_3=(p+2)/9,\qquad c(P)=x(P)^{m_3}\in\mu_3(\Fp),
+\]
+where \(\mu_3(\Fp)\) denotes the three cube roots of unity.
+The parameters are integers since \(p\equiv7\bmod9\).
+For every finite rational point one has
+\[
+                    x=(y^2-7)^{t_3}c(P)^{-1}.                    \tag{19}
+\]
+Indeed a rational point with \(x=0\) would be fixed by
+\(\phi(x,y)=(\beta x,y)\) for a primitive cube root \(\beta\).
+The only rational fixed point is \(O\), as shown on
+page~\pageref{ordinate}. For \(x\ne0\), use \(y^2-7=x^3\)
+and \(3t_3=m_3+1\) in (19). Both encoding the cubic residue and
+recovering \(x\) take \(O(\log p)\) field operations by repeated
+squaring and constant storage of field elements.
+
+The three points over a given ordinate have abscissae
+\(x,\beta x,\beta^2x\). Since \(m_3\equiv2\bmod3\), applying
+\(\phi\) multiplies the residue \(c\) by \(\beta^2\). Thus the
+three labels occur once each. The same residue also distinguishes
+the three possible abscissae above \(x^3\). Any joint evaluator
+using \(y\) and \(c\) can be transferred to the original coordinates,
+and conversely, at the explicit conversion cost of (19).
+
+\claim{Where the individual value enters.}
+For an attained finite ordinate \(y\), define three functions in \(\Fp\)
+by the finite Fourier transform on its three-point fibre,
+\[
+ F_j(y)=\tfrac13\sum_{R:\,y(R)=y}c(R)^{-j}D(R),
+ \qquad j=0,1,2.
+\]
+Orthogonality of the cube roots gives
+\[
+                 D(P)\bmod p=F_0(y)+c(P)F_1(y)+c(P)^2F_2(y).
+\]
+The representative in \([0,p-1]\) is the exact integer since
+\(0\le D(P)\le\ell<p\). Three exact deficit values on the orbit give
+the three coefficients, and the coefficients give every deficit on
+that orbit. This is an invertible change of data. Formula (19)
+computes the label, while the production cost of these three
+coefficient functions at a specified ordinate is still open.
+
+\claim{The fifth-power test.}
+Since \(p\equiv3\bmod5\), exponentiation by five is a bijection on
+\(\Fp^\times\). Every nonzero base-field value is a fifth power,
+and remains one on inclusion in any extension. A test asking only
+whether such a value is a fifth power therefore gives the same answer
+at every ordinary input. The next page considers a genuinely
+nonconstant cubic observation.
+
+\newpage
+\heading{What one cubic character can predict}\label{cubicbound}
+Let \(B(P)=1\) when the deficit is zero and \(B(P)=-1\) otherwise.
+Exactly half of the nonidentity inputs have each sign. Choose a fixed,
+nonzero rational function \(f\) on \(E_0\) over \(\Fp\) with geometric
+pole degree \(d\) and \(2d<n\). At each ordinary rational point observe
+only \(H(P)=\chi(f(P))\), where \(\chi\) is a cubic character of order
+three with values in \(\mu_3(\mathbb C)\). Assign any of the three
+values at each rational zero and pole. For \(d\le64\), every Boolean
+decoder of this one observation has, on uniform nonzero target points,
+\[
+           \Pr\{\text{correct sign}\}<\tfrac12+2^{-60}.           \tag{20}
+\]
+The statistic may use a function of both coordinates. The observation
+in (20) consists of one cube root. In (19) the full ordinate is also
+part of the input.
+
+\claim{Autocorrelation from three covers.}
+Mark the geometric points where the order of \(f\) is nonzero modulo
+three. If there are none, its divisor is \(3Z\) and the rational
+divisor class of \(Z\) is killed by three. Since
+\(\operatorname{Pic}^0(E_0)(\Fp)[3]=E_0(\Fp)[3]=0\), the divisor
+\(Z\) is principal over \(\Fp\). Thus \(f=cg^3\) for a constant
+\(c\in\Fp^\times\). At most \(2d\) assigned values can differ from
+the constant character. The success probability is then at most
+\(1/2+2d/(n-1)\).
+
+Otherwise the marked set has size between \(1\) and \(2d<n\).
+Translation by any rational \(T\ne O\) has every geometric orbit
+of size \(n\), so the marked set changes. The ratio
+\(g_T(P)=f(P+T)/f(P)\) therefore has a nonempty set of \(b\le4d\)
+geometric places with order prime to three. For representatives
+\(u\in\Fp^\times/(\Fp^\times)^3\), the smooth projective models of
+\(w^3=u g_T\) are geometrically connected. The places just counted
+are exactly the branch points, each with ramification index three.
+Tame Riemann--Hurwitz gives genus \(1+b\).
+Hasse--Weil bounds the absolute difference between each cover's point
+count and \(n=\#E_0(\Fp)\) by \((4+8d)\sqrt p\).
+
+Set \(Z_T(P)=H(P+T)\overline{H(P)}\). At an ordinary point the
+fibre size for the twist \(u\) is
+\(1+\chi(u)Z_T(P)+\overline{\chi(u)Z_T(P)}\).
+At most \(4d\) rational points are exceptional, and the discrepancy
+in this expression at each is at most three. Multiply the three
+twisted counts, less \(n\), by their respective
+\(\overline{\chi(u)}\) and average them. Orthogonality then isolates
+the required sum, giving
+\[
+ \left|\sum_P Z_T(P)\right|
+ \le M_d^{(3)}=(4+8d)\ceil{\sqrt p}+12d.                         \tag{21}
+\]
+
+\newpage
+\heading{Prediction bound and verification record}\label{relationchecks}
+For \(1\le L<n\), set \(W(P)=\sum_{j=0}^{L-1}H(P+[j]G)\).
+The interval-shift argument of (13) also applies to complex numbers
+of absolute value one. Expanding \(\sum_P|W(P)|^2\) and using
+(21) bounds this sum by \(nL+L(L-1)M_d^{(3)}\).
+Cauchy--Schwarz and deletion of the identity yield
+\[
+ \left|\sum_{P\ne O}B(P)H(P)\right|\le U,\qquad
+ U=2(L-1)+1+\sqrt{n\{n+(L-1)M_d^{(3)}\}/L}.
+\]
+This estimate is for the branched case of page~\pageref{cubicbound}.
+Any nonconstant decoder \(h:\mu_3(\mathbb C)\to\{1,-1\}\) takes
+one sign on a single input and the other sign on the remaining two.
+Its two nonconstant Fourier coefficients both have magnitude \(2/3\).
+The constant coefficient contributes zero to its correlation with
+the balanced sign \(B\). Using the displayed bound and its complex
+conjugate, the success probability is at most
+\[
+                    \frac12+\frac{2U}{3(n-1)} .
+\]
+A constant decoder succeeds with probability \(1/2\).
+For \(L=2^{128}\) and \(d=64\), set
+\(v=3(n-1)-2^{61}(2(L-1)+1)\). Exact integer substitution gives
+\(v>0\) and \(2^{122}n\{n+(L-1)M_{64}^{(3)}\}<Lv^2\).
+This proves (20) in the branched case. The bound for \(cg^3\) on
+the preceding page is smaller as well. A valuation prediction made
+from the same observation induces a sign prediction by comparison with
+\(A\), so its probability of being exactly correct also satisfies (20).
+
+\claim{Independent checks on two small curves.}
+On \(y^2=x^3+7\) over \(\mathbb F_{349}\) and \(\mathbb F_{1051}\),
+take generators \((2,109)\) and \((3,385)\) of the groups of orders
+\(313\) and \(1093\), respectively. Enumerating all rational points
+and starting from the defining valuation sum on nonzero inputs gave
+the following checks.
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}\toprule
+Quantity checked across both curves & Count\\ \midrule
+Ordered point pairs in the relation count (15) & \(80{,}964\)\\
+Points in the sixteen-term identity (16), including \(O\) & \(1{,}406\)\\
+Finite points reconstructed from the ordinate and residue (19) & \(1{,}404\)\\
+Translated correlations for the functions \(x,y,x+y+1\) & \(4{,}212\)\\
+Grid entries used in the proof of (18) & \(30{,}390\)\\ \bottomrule
+\end{tabular}\end{center}
+Exact determinants and Smith forms also agreed with (17) for cyclic
+orders \(5,13,17,29,37,41\).
+
+\claim{Checks on secp256k1 itself.}
+Using the published generator, affine group arithmetic checked (16)
+at sixteen specified scalar classes. These were \(0,1,2,3,7,-1\),
+\(\ell-1,\ldots,\ell+3\), \(2\ell,2\ell+1,3\ell,3\ell+1\), and
+\(2^{211}+2^{77}+11\). This includes all three exceptional inputs.
+For the left side, each of the 256 shifted terms was checked with the
+known-scalar formula (6) at nonidentity inputs and the stated convention
+at \(O\). For the right side only the input point and the three fixed
+comparison points were used. All fifteen finite points also satisfied
+(19) in the target field. The rank and probability thresholds use
+exact integer comparisons. Efficient evaluation of the individual
+valuation from an arbitrary public point remains open.
 
 \end{document}

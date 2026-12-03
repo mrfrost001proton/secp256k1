@@ -1,0 +1,1674 @@
+\ifdefined\pdfvariable
+  \pdfvariable suppressoptionalinfo 1023\relax
+\fi
+\ifdefined\pdfinfoomitdate
+  \pdfinfoomitdate=1
+  \pdftrailerid{}
+  \pdfsuppressptexinfo=15
+  \ifdefined\pdfomitinfodict
+    \pdfomitinfodict=1
+  \else
+    \pdfinfo{/Creator () /Producer ()}
+  \fi
+\fi
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,left=23mm,right=23mm,top=23mm,bottom=23mm,headheight=14pt,headsep=11pt,footskip=20pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,microtype,url}
+\definecolor{ink}{HTML}{18333A}
+\definecolor{accent}{HTML}{245D62}
+\definecolor{rulegray}{HTML}{B9CAC9}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt}
+\emergencystretch=1.2em
+\raggedbottom
+\makeatletter
+\def\ps@note{%
+  \def\@oddhead{\vbox{\hbox to\textwidth{\small\sffamily\color{accent}Nodal norm valuations on secp256k1\hfil}\vskip 3pt{\color{rulegray}\hrule}}}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{\hfil\small\sffamily\color{accent}\thepage}%
+  \let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\newcommand{\heading}[1]{\par\noindent{\color{ink}\Large\bfseries #1}\par\vspace{2pt}}
+\newcommand{\claim}[1]{\par\smallskip\noindent{\color{accent}\bfseries #1}\enspace}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\Fn}{\mathbb F_n}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\EO}{\mathcal O}
+\newcommand{\ad}{\operatorname{deg}}
+\newcommand{\Nr}{\operatorname{N}}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\begin{document}
+\thispagestyle{plain}
+{\color{ink}\LARGE\bfseries Nodal norm valuations on secp256k1\par}
+{\small\ttfamily mrfrost001@protonmail.com\par}
+\medskip
+
+A comparison of two public abscissae evaluates the exact integer valuation at
+exponent one for every nonzero target point. Near the upper endpoint, the
+exact cost is controlled by the number of exceptional abscissae. At exponent
+\((n-1)/4\), access to the exact valuation suffices to determine the scalar
+in at most two queries. Two public doublings give the second difference at
+that exponent. Its linear reconstruction, the loss from retaining only
+the ordinate, and bounds for quadratic-character tests on both coordinates
+are developed from page~\pageref{quartercurvature}. The review on
+page~\pageref{postreview} leads to an exact point-pair count and a
+sixteen-term sum evaluable by two doublings. From
+page~\pageref{individualresidue}, the individual deficit is read as a
+residue at the public abscissa. We determine the minimum degree of a
+logarithmic primitive on the target. An efficient way to produce and
+evaluate the individual answer remains open.
+
+\claim{Setting.} Let \(E_0:y^2=x^3+7\) be secp256k1 over \(\Fp\), let
+\(G\) have prime order \(n\), and take \(Q=[k]G\ne O\). The cofactor is one.
+Write \(h=(n-1)/2\), let \(\bar x\in[0,n-1]\) denote the residue of an integer,
+and set \(m(x)=\min(\bar x,n-\bar x)\). The full synchronized norm of the
+family \(E_T:y^2=x^3-27Tx+7+47T\) has, for each integer \(e\ge0\), valuation
+\[
+ V_e(k)=\sum_{b=1}^{h}\min\{m(kb),eb\},\qquad
+ A=\sum_{b=1}^{h} b=\frac{n^2-1}{8}.
+\]
+The local justification is given on page~\pageref{local}. For \(e\ge0\),
+\(V_e=A\) exactly when \(e\ge m(k)\). Indeed the values \(m(kb)\) permute
+\(1,\ldots,h\), and \(m(kb)\le m(k)b\) with equality at \(b=1\).
+The identity input is recognized separately.
+
+\claim{An exact public evaluator.} For \(n>3\),
+\[
+ \boxed{\quad V_1(k)=
+ \begin{cases}
+ (n^2-1)/8,&x(Q)=x(G),\\[2pt]
+ (n^2-1)/12,&x(Q)\ne x(G).
+ \end{cases}\quad}
+\]
+To see this, put \(C(x)=\bar x(n-\bar x)\). For arbitrary integers \(x,y\),
+\[
+ 2n\min(m(x),m(y))
+ =2C(x)+2C(y)-C(x+y)-C(x-y).
+ \tag{1}
+\]
+Indeed, for \(u=m(x),v=m(y)\) the sum \(C(x+y)+C(x-y)\) equals
+\(n(u+v+|u-v|)-2(u^2+v^2)\). The formula follows on using
+\(C(x)=nu-u^2\). For any \(c\not\equiv0\bmod n\), multiplication by \(c\)
+permutes nonzero residues modulo sign, giving
+\[
+ \sum_{b=1}^h C(cb)=\sum_{b=1}^h b(n-b)=\frac{n(n^2-1)}{12}.
+\]
+Apply (1) to \(x=kb,y=b\). For \(k\ne\pm1\), all four complete sums have
+the displayed value. For \(k=\pm1\), one of the subtracted sums is zero.
+This proves the formula. Its cost is one public abscissa comparison, one
+integer squaring and a division by a fixed small integer.
+
+\newpage
+\heading{What higher exponents retain}
+\claim{Complete folded sums.} For \(u,v\in\Fn^\times\),
+\[
+ \sum_{b=1}^h\min\{m(ub),m(vb)\}=
+ \begin{cases}
+ A,&u=\pm v,\\
+ (n^2-1)/12,&u\ne\pm v.
+ \end{cases}
+ \tag{2}
+\]
+This follows from (1), or by replacing \(b\) by \(v^{-1}b\) modulo sign.
+If either argument is zero, the sum is zero. In particular these sums
+at public linear combinations of \(G,Q\) can be evaluated by group
+equalities. For the original exponent \(e\), the second argument is the
+ordinary integer \(eb\). The distinction already appears at \(k=1,e=2\),
+where \(V_2=A\) and (2) gives \((n^2-1)/12\).
+
+\claim{An exact formula for the remaining sum.} For integers \(e\ge1\), put
+\(H=\floor{h/e}\) and \(T_H(c)=\sum_{b=1}^{H}C(cb)\). Then
+\[
+ 2n(A-V_e)=
+ 2T_H(k)-T_H(2k)-2T_H(e)+T_H(k+e)+T_H(k-e).
+ \tag{3}
+\]
+Only \(b\le H\) can contribute a deficit. In that interval \(m(eb)=eb\).
+Subtract (1) from \(2n\,m(kb)=4C(kb)-C(2kb)\) term by term. At
+\(e=1\) the interval is complete. At a general exponent the five terms
+require incomplete sums with their indices synchronized.
+
+\claim{One informative exponent on the target.} For the published order,
+\(n=4\ell+1\), so \(h=2\ell\). At \(e=\ell\) every term with \(b\ge2\)
+has reached its maximum. It follows that
+\[
+ \boxed{\quad A-V_\ell(k)=(m(k)-\ell)_+,\qquad z_+=\max(z,0).\quad}
+ \tag{4}
+\]
+Consequently an exact evaluator for this single exponent on arbitrary
+nonzero public inputs would determine \(k\) with at most two calls and
+ordinary point comparisons. A positive deficit gives the magnitude of
+the scalar of that input. The public point distinguishes its two signs.
+Use the two possible inputs with scalar classes \(k\) and \(k+h\).
+If a shifted point is the identity, the scalar is already determined by
+the shift. For \(1\le u\le h\),
+\[
+ m(h+u)=h+1-u,\qquad m(h-u)=h-u.
+\]
+Thus the two deficits vanish simultaneously only for \(k=-\ell\bmod n\).
+All group work outside the calls costs \(O(\log n)\) additions, including
+checking a specified magnitude. This reduction applies to the integer
+valuation. A query returning only the equality \(V_\ell=A\) supplies one bit.
+
+\claim{Scope of the collapse.} A complete folded sum of two affine forms
+in \(k\) changes from its default value only where one form vanishes or the
+two forms agree up to sign. Off identities between the forms these give
+at most four exceptional residues. Along a default path, \(t\) adaptive
+queries of this restricted kind can single out at most \(4t\) exceptions.
+This accounts for the information available from the fully folded sums alone.
+
+\newpage
+\heading{A direct evaluator near the upper endpoint}
+Write \(n=4\ell+1\) and \(h=2\ell\). The argument for (4) applies to
+every \(e\ge\ell\), since \(eb\ge h\) for all \(b\ge2\). For
+\(0\le j\le\ell\), it gives
+\[
+ A-V_{h-j}(k)=(m(k)-h+j)_+.
+\]
+There are exactly \(j\) exceptional public abscissae. On the input
+\(x(Q)=x([h-i]G)\), \(0\le i<j\), the deficit is \(j-i\).
+On every other input the answer is \(A\). Starting at \([h]G\) and
+subtracting \(G\) successively tests the list in \(O(\log n+j)\) group
+operations, with \(j\) abscissa comparisons and constant working storage
+in group elements. This includes the cost of constructing the list as
+it is read. In particular every \(j\) polynomial in \(\log n\) gives an
+exact public evaluator of polynomial bit cost. At \(j=1\) a single
+comparison decides between \(A\) and \(A-1\).
+
+\claim{The cost of relying on point equalities.}
+Consider a classical computation that can form points
+\([a]G+[b]Q\) with known \(a,b\in\Fn\). Its choices and integer output
+may depend on point equalities, including equality up to sign. Count
+every point expression used, including inputs and precomputed points.
+Allow all pairwise comparisons among the \(t\) expressions for free.
+For uniform \(k\in\Fn^\times\), any such computation using at most \(t\)
+expressions satisfies
+\[
+ \Pr\{\widehat V=V_\ell(k)\}
+ \ \le\ \min\!\left(1,\frac12+\frac{t^2}{n-1}\right).
+\]
+The bound is immediate when \(t^2\ge(n-1)/2\). Otherwise fix any
+internal randomness and follow the computation
+with formal affine expressions in an indeterminate \(k\). An equality
+between two expressions, with either sign, holds identically or
+constrains \(k\) by a nonzero affine polynomial. Its formal answer
+can change on at most one residue. Across distinct pairs and the
+possible self-negations there are at most \(2\binom{t}{2}+t=t^2\)
+exceptional residues. Outside them the entire transcript and output are
+fixed. By (4), \(A\) is the correct value on exactly \(2\ell\) of the
+\(4\ell\) nonzero classes. Every other attained value occurs on just two.
+Adding the possible successes on the exceptional residues proves the bound.
+Averaging preserves the bound for randomized choices. In particular a
+fixed success advantage over one half requires \(\Omega(\sqrt n)\)
+point expressions in this model. Computations that branch on actual
+field coordinates lie outside the model.
+
+\claim{What a degree bound measures.}
+Suppose \(1\le j\le\ell\) and a single rational function of \(x(Q)\)
+represents \(A-V_{h-j}(k)\bmod p\) at all \(h\) public abscissae, with
+denominator nonzero at each. Its numerator is nonzero and has at least
+\(h-j\) distinct zeros. Its degree is therefore at least \(h-j\).
+At \(j=1\) this linear-in-\(n\) degree coexists with the one-comparison
+evaluator above. The degree bound concerns a single rational representation.
+
+\newpage
+\heading{Low-degree equations on the secp256k1 subgroup}
+Put \(\mathcal R=\Z[\omega]\), where \(\omega^2+\omega+1=0\). The target has
+the automorphism \(\phi(x,y)=(\beta x,y)\) for either primitive cube root
+\(\beta\in\Fp\). Choose \(\omega\) to act as \(\phi\). On the rational group
+\(J=\langle G\rangle\) this induces the scalar \(\lambda\), with
+\(\lambda^2+\lambda+1=0\bmod n\). Write \(c_*=a+b\lambda\bmod n\) and
+\(\Nr(c)=a^2-ab+b^2\) for \(c=a+b\omega\). The two possible roots for
+\(\lambda\) can be matched to the chosen \(\phi\) by comparing their
+known multiples of \(G\). Computing roots of this fixed quadratic and
+checking them has expected bit cost polynomial in \(\log n+\log p\).
+
+\claim{Public-orbit theorem.} Suppose \(d\ge1\) and \(8d^2+4d<n-1\).
+A nonzero equation of bidegree at most \((d,d)\) vanishes on all
+\((x(P),x([k]P))\), \(P\in J\setminus\{O\}\), if and only if there are
+coprime \(r,s\in\mathcal R\) satisfying
+\[
+  1\le\Nr(r),\Nr(s)\le d,\qquad s_*=kr_*.
+ \tag{5}
+\]
+Here degree refers to the degrees in the two abscissae separately.
+
+\emph{Proof.} Pull the equation back by \(x\times x\) to a divisor \(C_0\)
+on \(E_0^2\). For bidegree \((a,b)\) its class is \(2aL_1+2bL_2\), where
+the two fibre classes have square zero and \(L_1L_2=1\). Thus
+\(C_0^2\le8d^2\) and there are at most \(4d\) geometric components by
+intersection with the ample class \(L_1+L_2\). Let \(J'=\langle(G,Q)\rangle\).
+A component \(D'\) meeting \(J'\setminus\{0\}\) which is not stable under
+\(J'\) has \(n\) distinct translates. Choose \(u\in J'\) so that \(D'+u\)
+is not a component. Every nonzero orbit point on \(D'\), with the possible
+exception of \(-u\), belongs to \(D'\cap(C_0-u)\). Summing these bounds
+would give at most \(C_0^2+4d<n-1\) orbit points. A stable component must
+therefore meet \(J'\) and contain all of it.
+
+For any \(z\) on this component, \(D'\) and \(z+D'\) meet in \(z+J'\).
+Distinct translates would have at most \(D'^2\le C_0^2<n\) intersections.
+The inequality uses nonnegativity of intersections of effective curves on
+an abelian surface, including self-intersection by generic translation.
+Hence \(D'\) is a one-dimensional subgroup through the origin.
+
+The trace \(p+1-n\) is nonzero modulo \(p\), so \(E_0\) is ordinary.
+By the ordinary endomorphism-ring theorem its geometric endomorphism
+algebra is imaginary quadratic. It contains \(\omega\), and
+\(\mathcal R\) is the maximal order of that field. Its full geometric
+endomorphism ring is therefore \(\mathcal R\). Composing the dual of the
+first projection isogeny \(D'\to E_0\) with the inclusion into \(E_0^2\)
+parametrizes \(D'\) by \((rP,sP)\). Divide the two endomorphisms by their
+greatest common divisor in the Euclidean ring \(\mathcal R\). B\'ezout's
+identity now makes this parametrization an isomorphism onto \(D'\).
+Each projection has degree at most \(2d<p\), hence is separable.
+On abscissae the induced parametrization is generically one-to-one.
+Opposite choices of signs for a common image force \(2rsP=O\), and equal
+signs give the same input up to sign by B\'ezout. The image has bidegree
+\((\Nr(s),\Nr(r))\) and its equation divides the given one. As
+\((G,Q)\in D'\), also \(sG=rQ\). Conversely (5) gives the equation
+\(x(sP)=x(rP')\) in the two abscissae. The residue \(r_*\) is nonzero,
+since \(r_*=0\) would imply \(n\mid\Nr(r)\). This proves both directions.
+
+\newpage
+\heading{Coverage and the degree gap on the target}\label{targetgap}
+Two reduced pairs in (5) with the same residue satisfy
+\((sr'-s'r)_*=0\). Their determinant has norm at most \(4d^2<n\), so it
+vanishes in \(\mathcal R\). Reduced pairs then differ by one of the six
+units. Thus the exact number of oriented scalar classes covered is
+\[
+ \frac16\#\{(r,s)\in\mathcal R^2:\ 1\le\Nr(r),\Nr(s)\le d,\ (r,s)=1\}.
+\]
+There are \(O(d)\) ring elements in this norm range, giving \(O(d^2)\)
+covered classes. Testing the public equality \(sG=rQ\) for this class
+uses two lists of \(O(d)\) points, \(O(d\log(d+1))\) group operations and
+the same order of comparisons after sorting. Field encodings cost
+\(O(\log p)\) bits per coordinate. When a relation is present, its known
+residues give a numerical class \(s_*/r_*\). Page~\pageref{floorpage}
+then evaluates the integer valuation at any chosen exponent with
+polynomial bit cost in \(\log n\). The procedure is efficient for
+polylogarithmic \(d\).
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Degree bound \(d\)&1&2&3&4&9\\\midrule
+Public cyclic graph on secp256k1&6&6&18&42&174\\
+Full geometric graph&2&2&2&6&14\\\bottomrule
+\end{tabular}
+\end{center}
+For instance the nonzero Eisenstein norms up to 9 are \(1,3,4,7,9\),
+with respectively \(6,6,6,12,6\) elements. Of \(36^2\) ordered pairs,
+removing common prime factors leaves \(36^2-12^2-6^2-2\cdot6^2=1044\).
+Dividing by six gives 174. The full-graph count is justified on
+page~\pageref{degreepage}.
+
+\claim{A linear equation valid on only one torsion line.}
+For the public automorphism scalar \(\lambda\), the equation \(Y=\beta X\)
+holds for all nonzero \(P\in J\). On \(E_0[n]\), \(\phi\) has eigenvalues
+\(\lambda,\lambda^2\), each once. Its characteristic roots satisfy
+\(z^2+z+1=0\), and its determinant is its degree \(1\bmod n\) by the Weil
+pairing. This rules out a repeated nontrivial cube root. The abscissa
+equation requires \(\phi P=\pm[\lambda]P\). The negative eigenvalue is
+absent. Exactly \(h\) of the \(D=(n^2-1)/2\) abscissae satisfy it, a
+fraction \(1/(n+1)\).
+
+\claim{A target-size lower bound.} Let \(\delta(\lambda)\) be the least
+symmetric bidegree bound of any nonzero equation on the full graph. A
+positive coprime solution of \(r^2+rs+s^2=n\) is given by
+\[
+ \begin{split}
+ r&=64502973549206556628585045361533709077,\\
+ s&=303414439467246543595250775667605759171 .
+ \end{split}
+\]
+The roots are \(s/r,r/s\bmod n\). Under \(X=R_r(z),Y=R_s(z)\), where
+\(R_j(x(P))=x([j]P)\), the cleared numerator of a degree-\((d,d)\)
+equation has degree at most \(d(r^2+s^2)\) and has \(D\) roots. If it is
+identically zero, the image curve forces \(d\ge\max(r^2,s^2)\). Otherwise
+\(d\ge\ceil{D/(r^2+s^2)}\). Transposing coordinates covers both roots.
+Consequently
+\[
+ 0.60169\,n < \delta(\lambda) \ \le\ \floor{\sqrt D}<0.70711\,n .
+\]
+The upper bound follows from more than \(D\) monomials in that degree box.
+These are degree bounds. For a specified multiplier the multiplication map
+itself admits a short arithmetic circuit.
+
+\newpage
+\heading{An exact sum for a specified scalar}\label{floorpage}
+Take an integer representative \(k\) as input to this part only. For
+\(1\le e\le h\), put \(L_b=\min(h,eb)\). Define the discrete antiderivative
+\[
+ J(x)=xq-\frac n2q(q+1),\qquad q=\floor{x/n}.
+\]
+It satisfies \(J(x+1)-J(x)=\floor{x/n}\) even for negative \(x\).
+For \(1\le c\le L_b\), the condition \(c\le m(kb)\) has indicator
+\[
+ 1+\floor{(kb-c)/n}-\floor{(kb+c-1)/n}.
+\]
+Summing over \(c\) and then \(b\) gives the exact equality
+\[
+ V_e(k)=\sum_{b=1}^{h}
+ \{L_b+2J(kb)-J(kb-L_b)-J(kb+L_b)\}.                 \tag{6}
+\]
+The change in \(L_b\) at \(\floor{h/e}\) leaves a constant number of sums
+of \(J(ai+c)\) on arithmetic progressions. Reindex each to \(0\le i<N\).
+For \(f_i=\floor{(ai+c)/m}\), define
+\[
+ S=\sum_i f_i,\qquad W=\sum_i if_i,\qquad U=\sum_i f_i^2.
+\]
+At \(m=n\) the required sum is \(aW+cS-n(U+S)/2\).
+
+\claim{Euclidean recursion.} Write \(a=Am+a_0,\ c=Bm+c_0\), with
+\(0\le a_0,c_0<m\), and \(g_i=\floor{(a_0i+c_0)/m}\). The original
+moments follow by expanding \(f_i=Ai+B+g_i\), using the elementary sums
+of \(1,i,i^2\). Empty sums vanish. For \(N>0\) let
+\(t=\floor{(a_0(N-1)+c_0)/m}\). If \(t=0\) all normalized moments vanish.
+Otherwise \(a_0>0\). For \(0\le j<t\), the first index with \(g_i\ge j+1\) is
+\[
+ v_j=\floor{(mj+m+a_0-1-c_0)/a_0}.
+\]
+Recursively compute \(S'=\sum v_j,\ W'=\sum jv_j,\ U'=\sum v_j^2\).
+Summing rows by height, with \(I=N(N-1)/2\), gives
+\[
+ \sum g_i=tN-S',\qquad
+ \sum i g_i=tI-(U'-S')/2,\qquad
+ \sum g_i^2=Nt^2-2W'-S'.
+\]
+For the last identity each level \(j+1\) contributes \(2j+1\) to the
+square. The new modulus is \(a_0\) and the next normalized slope is
+\(m\bmod a_0\), so the recursion follows Euclidean remainders. There are
+\(O(\log n)\) integer operations for (6). Every argument and moment is
+bounded by a fixed power of \(n\) for \(0\le k<n,\ 0\le e\le h\).
+Schoolbook arithmetic therefore gives \(O((\log n)^3)\) bit operations.
+The endpoints \(V_0=0\) and \(V_e=A\) for \(e\ge h\) are immediate.
+
+\claim{Input cost.} The recurrence consumes the integer \(k\) or its
+negative, since \(V_e(-k)=V_e(k)\). In the small class of (5), the preceding
+list cost pays for that input. For an arbitrary point \(Q\), formula (6)
+does not supply the argument of its floor functions. The exponent-one
+formula on the first page avoids that input altogether.
+
+\newpage
+\heading{The synchronized nodal norm}\label{local}
+Set \(t=T-1\) in \(E_T\). Its discriminant is
+\(432(T-1)(2916T^2+707T+49)\). The coefficient of \(t\) is
+\(1586304\ne0\bmod p\). At \(t=0\) the split node is at \(X=3\) on
+\(Y^2=(X-3)^2(X+6)\). Work over geometric constants to compute valuations.
+Define \(u=(X-3)/36\). With \(C_j^*(z+z^{-1})=z^j+z^{-j}\), put
+\[
+ U(u)=u^n C_n^*(2+u^{-1})-2u^n,\qquad F(u)=(U(u)-1)/(2n).
+\]
+On the smooth multiplicative locus of the special fibre,
+\(u=z/(1-z)^2\), and \(U=(z^n-1)^2/(1-z)^{2n}\). In the polynomial
+variable, \(U=1+2nu+O(u^2)\), so \(F=u+O(u^2)\).
+
+The two polynomials have a short evaluation circuit. Put
+\(L_j=u^j C_j^*(2+u^{-1})\), so \(L_0=2,\ L_1=1+2u\). Multiplication
+of \(z^j+z^{-j}\) gives
+\[
+ L_{2j}=L_j^2-2u^{2j},\qquad
+ L_{2j+1}=L_j L_{j+1}-(1+2u)u^{2j}.
+\]
+Maintaining adjacent \(L_j,L_{j+1}\) and \(u^j\) along the binary
+digits of \(n\) gives \(U=L_n-2u^n\) and \(F\) in \(O(\log n)\)
+operations in the field containing one input abscissa. An operation on
+the entire torsion algebra carries the cost of arithmetic at its rank.
+
+On the generic fibre take the finite \'etale algebra of all nonzero
+\(n\)-torsion abscissae, of rank \(D\), with a formal point \(P\) up to
+sign. The full geometric graph norm is
+\[
+ {\cal N}_e=\Nr\!\left(F(u([k]P))+U(u(P))F(u(P))^e\right).
+\]
+The definition specifies its mathematical value. Constructing the input
+element from \(G,Q\) for an unknown \(k\) is the producer problem.
+
+\claim{Branch count.} The Tate parameter \(q\) has \(t\)-order one. With
+\(\pi=q^{1/n}\) and \(v_\pi(\pi)=1\), the ramified abscissae have representatives
+\(z=\xi\pi^b\), \(\xi^n=1,\ 1\le b\le h\). There are \(n\) for each \(b\).
+The Tate abscissa has leading term \(\xi\pi^b\) in this range. Indeed the
+term \(z/(1-z)^2\) contributes \(z\), the next possible reflected
+term has order \(n-b>b\), and terms in \(q\) have order at least \(n\).
+In the chosen \(u\)-coordinate the integral Weierstrass change has
+unit scale congruent to one and translation \(O(t)\). Indeed the Tate
+special fibre \(y_0^2+x_0y_0=x_0^3\) gives
+\(X=36x_0+3,\ Y=216(y_0+x_0/2)\). The two choices of orientation of
+the multiplicative parameter have identical abscissa. The same calculation
+at \([k]P\), choosing a representative up to inversion, gives order \(m(kb)\).
+
+The two summands in the norm have orders \(m(kb)\) and \(eb\).
+Equality implies \(k=\pm e\bmod n\) and \(eb\le h\). The abscissa of
+\([e]P\) then has leading term \(\xi^e\pi^{eb}\), the same as
+\(F(u(P))^e\). The leading coefficient doubles and \(p\ne2\).
+For \(e=0\) the two ramified orders are already distinct. The \(h\)
+unramified abscissae reduce to \(\xi\ne1\) modulo inversion. There
+\(F(u([k]P))\) is a unit and \(U(u(P))\) vanishes in the residue field.
+All these factors thus have order zero. Adding the ramified orders and
+dividing by \(v_\pi(t)=n\) proves \(v_t({\cal N}_e)=V_e(k)\). Working with
+the full \'etale algebra avoids an irreducibility hypothesis. A norm over
+an individual field factor needs its own orbit count.
+
+\claim{First-order test for the public symmetry.} At \(T=0\) the map
+\((x,y)\mapsto(\beta x,y)\) is an automorphism. Over \(\Fp[T]/T^2\),
+an origin-preserving automorphism of the short model scales \(x,y\) by
+\(u^2,u^3\), since 2 and 3 are units. Its coefficients require
+\((-27T)(u^4-1)=0\) and \((7+47T)(u^6-1)=0\).
+The residue \(u^2=\beta,\ u^3=1\) has \(u^4\ne1\bmod T\), contradicting
+the first equation. Thus this same-fibre automorphism already fails to
+lift over the dual numbers, even though \(j(T)\) starts in degree three.
+
+\newpage
+\heading{Full-graph degree and public-orbit sampling}\label{degreepage}
+The following arguments concern an odd prime \(n\) different from the
+characteristic and the Kummer abscissa on a smooth elliptic curve in
+characteristic different from two. They record the degree criteria used
+in the target comparison.
+
+\claim{Full graph.} For \(4d<n\), a nonzero equation of bidegree at most
+\((d,d)\) contains all \(D\) pairs \((x(P),x([k]P))\) if and only if
+\[
+ s\equiv kr\bmod n,\qquad
+ 1\le r\le\floor{\sqrt d},\quad 1\le |s|\le\floor{\sqrt d},
+ \qquad \gcd(r,s)=1
+\]
+for ordinary integers \(r,s\). Indeed, with \(B=\floor{\sqrt n}\), two of the
+\((B+1)^2\) pairs \(0\le i,j\le B\) have the same \(j-ki\bmod n\).
+Their difference gives a fraction \(s/r\) with both absolute values at
+most \(B\). Both are nonzero and the common divisor can be removed.
+The substitution \((R_r(z),R_s(z))\) gives \(D\) distinct roots and a
+cleared numerator of degree at most \(2dB^2<D\). The equation contains
+the entire image curve. Its bidegree is \((s^2,r^2)\), because the degree
+of the parametrization divides both \(r^2\) and \(s^2\). The converse
+uses \(R_s(X)=R_r(Y)\). Distinct reduced fractions in the stated box are
+distinct modulo \(n\), since each cross determinant has absolute value at
+most \(2d<n\). The exact count is \(4\sum_{j=1}^{\floor{\sqrt d}}\varphi(j)-2\),
+where \(\varphi\) is Euler's totient.
+
+\claim{Worst case.} If \(\delta(k)\) is the minimum symmetric degree bound,
+\[
+ \floor{D^{1/4}}^2\le \max_{k\ne0}\delta(k)\le\floor{\sqrt D}.
+\]
+For \(k=m\) with \(m^4\le D\), substitution of \(Y=R_m(X)\) in a putative
+equation with \(d<m^2\) gives degree at most \(m^4-1<D\).
+The primitive equation of that graph would divide it, requiring degree
+\(m^2\) in \(X\). The graph itself attains that degree. The upper bound
+is the dimension count for the evaluation map. Degree can move between
+coordinates. For \(k=2\), degrees \((1,b)\) require \(1+4b\ge D\), by the
+same substitution and the graph degree four in \(X\).
+
+\claim{Cyclic sampling.} On the public orbit \(J\), the full space of
+equations in a degree box \((a,b)\) can be found from the first
+\[
+ M=\min\{h,8ab+2(a+b)+1\}
+\]
+consecutive pairs \((x([i]G),x([i]Q))\), beginning at \(i=1\). For
+\(M=h\) the sample is complete. Otherwise a pulled-back divisor \(C_0\)
+has \(C_0^2=8ab\) and at most \(R=2(a+b)<n\) components. A component
+through an orbit point which is stable under \((G,Q)\) contains the whole
+orbit. For each other relevant component choose \(1\le j\le R\) so its
+translate by \(j(G,Q)\) is not a component. Every start of \(R+1\)
+consecutive hits lies in the proper intersection of one such component
+with \(C_0-j(G,Q)\). Their total intersection bound is \(8ab\), whereas
+there are \(M-R=8ab+1\) distinct starts. This proves the claim, with the
+constant-polynomial case immediate. Computing the nullspace uses \(M\)
+rows and \((a+1)(b+1)\) columns. It certifies precisely the public orbit.
+
+\newpage
+\heading{Verification record and domain parameters}\label{basetests}
+The target domain parameters come from \emph{Standards for Efficient
+Cryptography (SEC 2), Version 2.0}, section 2.4.1.
+The curve has \(p=2^{256}-2^{32}-977\), \(a=0\), \(b=7\), cofactor one, and
+prime subgroup order \(n\) given below in hexadecimal, most significant
+word first.
+\begin{center}\small\ttfamily
+FFFFFFFF FFFFFFFF FFFFFFFF FFFFFFFE\\
+BAAEDCE6 AF48A03B BFD25E8C D0364141
+\end{center}
+The standard is available at \texttt{https://www.secg.org/sec2-v2.pdf}.
+Only its domain parameters enter the calculations.
+
+\claim{Integer checks.} On every odd prime from 3 to 73, the floor
+recursion was compared with the defining sum for all \(1\le k<n\) and
+\(0\le e\le h+1\). All 18,346 profile values agreed. Separately, 24,570
+signed floor-moment triples were compared with direct enumeration.
+Equation (1) agreed at 35,332 pairs of residues. Equation (2) agreed in
+33,932 cases, and (3) agreed for all 17,656 positive-exponent cases in the
+profile tests. The fixed-exponent identity was checked on all 320 nonzero
+classes for the tested primes congruent to one modulo four.
+We also tested the upper-endpoint evaluator using actual abscissae on
+\(y^2=x^3+7\) over \(\mathbb F_{349}\) and \(\mathbb F_{433}\). The points
+\((2,109)\) and \((1,21)\) generate groups of orders 313 and 397. Testing
+all \(k\ne0\) and \(0\le j\le(n-1)/4\) gave 64,248 agreements with the
+defining integer sum.
+
+\claim{Independent polynomial norms.} Over \(\mathbb F_{1009}\), use the
+stated family, with \(T=1+t\), and the monic abscissa division polynomial
+\(\psi_n/n\). For \(n=3,5\), \(k=1,2\), \(e=0,1,2\), we computed the
+resultants of the cleared numerator and denominator of the normalized
+norm integrand separately. For \(k=2\) we used the duplication map with
+denominator \(4(x^3+ax+b)\). Both resultants were recovered by exact
+interpolation in \(t\). A degree bound for the numerator resultant is
+\(2nD+(4+e)n\,\ad_t(\psi_n)\), using \(\ad_t(\psi_3)\le2,\ \ad_t(\psi_5)\le6\).
+The same bound covers the denominator. The largest bound was 300, and an
+additional specialization at 713 checked each interpolation. All 12
+orders of the quotient agreed with \(V_e\). In the \(n=5,k=2,e=1\) case
+the numerator and denominator had orders 32 and 30, giving the predicted 2.
+
+\claim{Public graph tests.} On \(y^2=x^3+7\) over \(\mathbb F_{733}\),
+the point \((6,174)\) has order 691, equal to the curve order. The
+automorphism root \(307\) acts by the scalar \(253\bmod691\). For each of
+the 345 nonzero classes up to sign, an independent monomial-matrix rank
+test on all public abscissae checked each degree in the table on page~\pageref{targetgap}.
+All 1,725 decisions agreed with (5). The full-graph counts at orders 17
+and 41 had also been checked in 224 rank tests on 144 and 840 geometric
+abscissae, respectively. Neither enumeration assumes a factorization of
+the generic division polynomial.
+
+\claim{Target-order controls.} For \(t_0=p+1-n\), the integers on page~\pageref{targetgap}
+can be reconstructed as \(s=\sqrt{(4p-t_0^2)/3}\) and
+\(r=(t_0-2-s)/2\). Exact arithmetic verifies \(\gcd(r,s)=1\),
+\(r^2+rs+s^2=n\) and the stated degree bounds. Eight integer-profile
+consistency checks used the explicitly specified public classes \(2\)
+and \(\lambda=s/r\bmod n\), including (4), sign symmetry, saturation and
+the closed value \(V_1=(n^2-1)/12\). These computations take the named
+integer classes as input. For arbitrary public \(Q\), direct evaluators
+cover \(V_1\), (2), and \(V_{h-j}\) at the stated cost. At the quarter-order
+exponent a general polynomial-cost evaluation of (3) remains open.
+\newpage
+\heading{Two doublings locate the changes in valuation}\label{quartercurvature}
+Throughout this continuation, \(n=4\ell+1,\ h=2\ell\). Write
+\(D(P)=A-V_\ell(k)\) for \(P=[k]G\ne O\), and extend \(D(O)=0\) solely
+for differences on the entire cyclic group. Equation (4) makes \(D\) a
+piecewise linear function of the scalar. Its second difference is accessible
+even when the scalar is unknown. Put
+\(\Delta D(P)=D(P+G)-2D(P)+D(P-G)\). Then
+\[
+ \boxed{\quad S(P):=\Delta D(P)
+  ={\bf1}_{[4]P=\pm G}-{\bf1}_{[2]P=\pm G}.\quad}                 \tag{7}
+\]
+The slope rises by one at scalar classes \(\pm\ell\) and falls by one
+at \(\pm h\), the two adjacent maxima. It is constant along every other
+edge between changes. Since \(4\ell\equiv 2h\equiv-1\bmod n\),
+the two tests in (7) detect exactly these four classes. Two doublings
+and two abscissa comparisons with \(G\) evaluate \(S\) at any public
+point, with no table. The second difference of the valuation has the
+opposite sign. Equivalently, \(S(P)\) is the order at \(P\) of
+\((x-x([\ell]G))/(x-x([h]G))\). Each finite zero and pole is simple,
+and their quotient is a unit at \(O\).
+
+\claim{The cost of linear inversion.} Consider a fixed formula
+\[
+ D(P)=c+\sum_{j\bmod n}w_j S(P+[j]G),                              \tag{8}
+\]
+with rational coefficients independent of \(P\). The minimum number of
+nonzero \(w_j\) is exactly \(n-2\) if (8) holds on the whole group.
+To prove it, put \(C(j)=\bar j(n-\bar j)\), as in (1). Its second
+difference is \(2n{\bf1}_{j=0}-2\). Thus (8) holds with
+\[
+ c=\frac{\ell(\ell+1)}n,\qquad w_j=\frac{C(j)}{2n}.
+\]
+Here \(c\) is the mean of \(D\); shifting the difference operator
+between the two factors in a cyclic sum proves the identity.
+For \(z^n=1,\ z\ne1\), the transform of \(S\) is
+\[
+ z^\ell+z^{-\ell}-z^h-z^{-h}
+   =(z^\ell-z^h)(1-z^{-(\ell+h)})\ne0 .
+\]
+The two exponents \(h-\ell\) and \(h+\ell\) are nonzero modulo the prime \(n\).
+Hence any other coefficient vector differs by a constant vector.
+Since \(C(i)=C(j)\) exactly when \(i=j\) or \(i=-j\bmod n\), one constant
+can cancel at most two coefficients, and two are attainable. This also
+holds over \(\Fp\), using \(p>n\) and an extension containing the roots of unity.
+
+If the value at \(O\) is left free, at least \((n-1)/8\) explicitly used
+shifts are still necessary. Each translate has four support points and a
+constant agrees with \(D\) on at most half the nonzero inputs. These bounds
+count terms in fixed linear formulas. They allow compact symbolic
+descriptions of the weights and leave nonlinear coordinate algorithms open.
+
+\newpage
+\heading{How much the public ordinate determines}\label{ordinate}
+The target symmetry \(\phi(x,y)=(\beta x,y)\) gives a way to quantify
+the information loss from discarding \(x\). For uniform nonzero \(P\), the
+largest possible probability of an \emph{exact} quarter-order valuation
+using \(y(P)\) alone is
+\[
+ \boxed{\qquad \frac{25}{48}-\frac{6}{n-1}.\qquad}                 \tag{9}
+\]
+This optimum allows unlimited computation and preprocessing. It also
+holds for \(x(P)^3\). The full abscissa \(x(P)\) determines \(D(P)\)
+uniquely since \(D(P)=D(-P)\). Its efficient evaluation is a separate question.
+
+\claim{Counting the best answer on each fibre.}
+The fibre of \(y\) has three points permuted by \(\phi\). A fixed
+nonidentity rational point would require \((\lambda-1)k=0\bmod n\),
+which is impossible. The fibres of \(x^3\) join each triple to its
+negative, with identical multisets of deficits. Pass to the \(h\) scalar
+magnitudes \(1,\ldots,h\). They split into triples under multiplication
+by the known cube root \(\lambda\bmod n\), followed by reduction modulo
+sign. The positive deficits in one triple are pairwise distinct.
+A triple with \(z>0\) zero deficits permits \(z\) correct answers by
+predicting zero. A triple with no zero permits one. Across all triples
+there are \(\ell\) zero deficits.
+
+In a triple all of whose magnitudes exceed \(\ell\), the three signed
+representatives of \(k,\lambda k,\lambda^2 k\) have the same sign.
+Indeed two of opposite signs would have a sum of magnitude at most
+\(\ell-1\), and \(1+\lambda+\lambda^2=0\bmod n\). Choosing the positive
+orientation, their sum is \(n\). The number \(T\) of possible first
+entries \(a\) is therefore
+\[
+ T=\#\{\,\ell<a\le 2\ell:\ \ell<(\lambda a\bmod n)\le 3\ell-a\,\}.
+\]
+Each such triple is counted three times. The exact optimal success
+fraction is \((\ell+T/3)/h\).
+
+\claim{Exact arithmetic on the published target.}
+The indicator of the displayed interval gives
+\[
+ T=\sum_{a=\ell+1}^{2\ell}\left(
+ \floor{\frac{\lambda a-\ell-1}{n}}-
+ \floor{\frac{(\lambda+1)a-3\ell-1}{n}}\right).                   \tag{10}
+\]
+Use either root from page~\pageref{targetgap}. To reproduce the integer
+calculation, set \(F(u,v)=\sum_{i=0}^{\ell-1}\lfloor(ui+v)/n\rfloor\).
+Then \(T=F(\lambda,\lambda(\ell+1)-\ell-1)
+-F(\lambda+1,(\lambda+1)(\ell+1)-3\ell-1)\). The Euclidean
+recursion on page~\pageref{floorpage} gives, for each root,
+\[
+ T=\frac{n-1}{32}-9.
+\]
+Substitution gives (9). Computing this \emph{aggregate} uses
+\(O(\log n)\) integer operations. The optimum describes the information
+available to all predictions from the ordinate, including a best
+possible lookup table.
+
+\newpage
+\heading{Quadratic-character tests on both coordinates}\label{characters}
+Another candidate is to take the quadratic character of a rational
+expression in \(x(P),y(P)\). Such a test reads both public coordinates
+and can have many zeros after its return value is encoded as a Boolean.
+We bound its ability to recognize even the event \(D(P)=0\).
+Let \(B(P)=1\) for \(m(k)\le\ell\), including \(P=O\), and \(B(P)=-1\)
+otherwise. On the nonzero inputs each sign occurs \(2\ell\) times.
+
+Let \(f\in\Fp(E_0)^\times\), of geometric pole degree \(d\), counting
+multiplicities. At ordinary inputs define \(H_f(P)=\chi(f(P))\), where
+\(\chi\) is the quadratic character of \(\Fp^\times\). At the rational
+zeros and poles one may assign arbitrary signs. Assume \(2d<n\).
+For this target, every such single test with \(d\le64\), in either
+orientation, predicts \(B(P)\) on uniform nonzero inputs with probability
+\[
+ \Pr\{\text{correct}\}<\frac12+2^{-60}.                           \tag{11}
+\]
+The next page derives the numerical bound. Here we prove the required
+uniform cancellation after translation.
+
+\claim{Autocorrelation.} Let \(R_f\) be the geometric points at which
+\(f\) has odd order. If \(R_f\ne\varnothing\), for every
+\(T\in E_0(\Fp)\setminus\{O\}\),
+\[
+ \left|\sum_{P\in E_0(\Fp)} H_f(P) H_f(P+T)\right|
+ \le M_d,\qquad M_d=(4d+4)\ceil{\sqrt p}+8d.                    \tag{12}
+\]
+Translation by \(T\) has orbits of size \(n\), even on geometric points.
+Since \(0<|R_f|\le2d<n\), the sets \(R_f\) and \(R_f-T\) differ.
+Their symmetric difference is the branch set of the smooth projective
+double cover of \(E_0\) defined by \(w^2=f(P)f(P+T)\). It is nonempty,
+so the cover is geometrically connected. Its branch set has at most
+\(4d\) points. Riemann--Hurwitz in odd characteristic gives genus at
+most \(1+2d\). Hasse--Weil on the cover and on \(E_0\) bounds the
+absolute difference of their rational point counts by
+\((4d+4)\sqrt p\).
+
+Away from the zeros and poles of the two factors, the size of the fibre
+over \(P\), less one, is exactly \(H_f(P)H_f(P+T)\). There are at most
+\(4d\) exceptional rational points. At each the two counts differ by
+at most two. This gives (12). The curve results used here are the
+Riemann--Hurwitz formula and the Weil bound for smooth projective curves.
+{\small \url{https://stacks.math.columbia.edu/tag/0C1B}\quad
+\url{https://kskedlaya.org/weil-cohom/chapter-5.html}}
+
+\claim{Even divisor.} If \(R_f\) is empty, write \(\operatorname{div}(f)=2Z\).
+The rational divisor class of \(Z\) lies in
+\(\operatorname{Pic}^0(E_0)(\Fp)[2]=E_0(\Fp)[2]=0\). Thus \(Z\) is
+principal over \(\Fp\), and \(f=cg^2\) for \(c\in\Fp^\times\).
+Off at most \(2d\) exceptional rational points its sign is constant.
+Balancedness on nonzero inputs gives success at most
+\(1/2+2d/(n-1)\) in this case.
+
+\newpage
+\heading{From correlations to prediction accuracy}
+For \(1\le L<n\), put \(W(P)=\sum_{j=0}^{L-1}H_f(P+[j]G)\).
+The positive region of \(B\) is one cyclic interval. Shifting it by
+\(j\ge0\) changes the signs at at most \(2j\) points. Consequently
+\[
+ \left|\sum_P B(P)H_f(P)-\frac1L\sum_P B(P)W(P)\right|
+ \le 2(L-1).
+\]
+For \(R_f\ne\varnothing\), expansion and (12) give
+\(\sum_P W(P)^2\le nL+L(L-1)M_d\). Cauchy--Schwarz and deletion of
+the single identity input give
+\[
+ \left|\sum_{P\ne O}B(P)H_f(P)\right|
+ \le U_d(L):=2(L-1)+1+
+ \sqrt{\frac{n\{n+(L-1)M_d\}}{L}}.                              \tag{13}
+\]
+Half this bound divided by \(n-1\) bounds prediction advantage.
+
+\claim{Several observations.} Fix \(s\) rational functions before seeing
+\(P\), with total pole degree at most \(d\). An arbitrary Boolean
+decoder of their \(s\) signs has success probability at most
+\[
+ \frac12+\frac{2^{s/2}\{U_d(L)+4d\}}{2(n-1)}.                  \tag{14}
+\]
+Indeed, on the Boolean cube expand the decoder in the products of its
+input signs. Parseval and Cauchy--Schwarz bound the sum of the absolute
+coefficients by \(2^{s/2}\). Off the union of the original zeros and
+poles, each product is the character of a rational function of pole
+degree at most \(d\). This union has at most \(2d\) points, so cancellations
+between factors change the unnormalized correlation estimate by at most
+\(4d\). A product with even divisor has constant sign outside the union,
+and the empty product has zero correlation on the balanced domain.
+The same bounds apply to randomized choices independent of \(P\), by averaging.
+
+\claim{Numerical bounds for secp256k1.} Take \(L=2^{128},\ d=64\).
+Then \(\ceil{\sqrt p}=2^{128}\). Exact integer arithmetic gives
+\[
+ \frac{U_{64}(L)+256}{2(n-1)}<2^{-60}.
+\]
+For reproducibility, put \(v=2(n-1)-2^{60}\{2(L-1)+1+256\}\).
+The checks are \(v>0\) and \(2^{120}n\{n+(L-1)M_{64}\}<Lv^2\).
+This proves (11). Using eight fixed signs with total degree at most 64
+in (14) gives success less than \(1/2+2^{-56}\). Any exact valuation
+would also decide \(B\) by comparison with \(A\). The bounds therefore
+apply to attempts to predict the exact valuation from these observations.
+The parameter \(L\) enters only the proof of the bound.
+
+\claim{Scope.} The hypotheses restrict geometric degree and the observed
+signs. A short arithmetic circuit can produce a high-degree function.
+Other encodings of the field elements, and fully adaptive computations
+on the coordinates, need their own analysis.
+
+\newpage
+\heading{What the public discrete-logarithm results establish}
+The public record reviewed here runs through 3 December 2026. A uniform
+classical evaluator must account for the work used to build its
+curve-dependent data, their size, and the cost per public input.
+A bound that becomes advantageous only at much larger sizes needs a
+separate estimate at this curve's 256-bit field.
+
+\claim{A result directly about prime-order elliptic curves.}
+Liu, Zhang and Ren's IACR ePrint 2026/3020, whose archive lists a
+3 December revision, assumes the OpenAI Cauchy--Hermite Boolean
+tensor-contraction construction. Under that assumption the authors
+claim a deterministic worst-case time of
+\[
+ 2^{O(b/\sqrt{\log\log b})},\qquad b=\lceil\log_2 p\rceil,
+\]
+for prime-order elliptic curves over prime fields of characteristic
+greater than three, as well as a result for the multiplicative group.
+The curve class includes secp256k1. The displayed upper bound is
+subexponential in \(b\). The preprint gives no polynomial bound in \(b\)
+or concrete 256-bit computation. Its use as a scalar subroutine would
+charge the valuation evaluator for that subroutine. This note reports
+the preprint's claim. Independent verification of its proof and the
+imported tensor theorem is outside the present calculation.
+{\small \url{https://eprint.iacr.org/2026/3020}}
+
+\claim{OpenAI's mathematical work and independent follow-up.}
+OpenAI publicly describes its October result on the Exponential Time
+Hypothesis and makes its mathematical collection available. Its
+24 November repository entry concerns tensor geometry and linear
+programming. A separate public ECDLP repository by Kaarelson states
+expected time \(p^{2/m+o(1)}\) for each fixed \(m\). Its stated crossover
+guarantee requires \(\log_2\log_2 p\) of order \(5\cdot10^{11}\).
+The target here has \(\log_2\log_2 p<8\). The author's guarantee
+therefore gives no target-size speedup.
+{\small \url{https://github.com/openai/math}\quad
+\url{https://github.com/kaarelkaarelson/fast-ecdlp}}
+
+\claim{Group and computing model.}
+The 25 November Google Research Cogentic collection includes a result for
+multiplicative groups of finite fields as the extension degree grows at
+fixed characteristic. The group operation in (4) is addition of points
+on \(E_0(\Fp)\). The Google Quantum AI paper on arXiv considers the
+256-bit elliptic-curve problem and reports quantum circuit resource estimates.
+{\small \url{https://github.com/google-research/google-research/tree/master/cogentic_research_papers}
+\quad\url{https://arxiv.org/abs/2603.28846}}
+
+\claim{Checks of the coordinate results in this note.}
+Equations (7) and (8) were checked at every point, including \(O\),
+on the order-313 and order-397 curves on page~\pageref{basetests}, using
+the defining integer sum on nonidentity points. Grouping by actual \(y\)
+gave optima of \(162/312\) and \(204/396\). Both cube roots in (10) agreed
+with direct counts on all 159 primes \(n<5000\) congruent to one modulo
+12. Four coordinate functions on the two small curves gave 2,832 checks
+of translated character correlations. The target calculations in (9)
+and (11) use integer arithmetic on its published parameters.
+
+\newpage
+\heading{What the RSA and laboratory disclosures establish}
+\claim{A factorization that can be checked.}
+Steve Weis published both factors of the RSA-896 challenge and
+reported an AI-assisted GPU implementation of the number field sieve.
+Multiplication of the two published 135-digit factors reproduces the
+published 896-bit integer exactly. The report puts the computation
+at approximately 30 GPU-years. Google's November Cogentic collection
+separately claims an unconditional factorization bound \(L_N[1/3,O(1)]\).
+For a positive constant \(c\),
+\[
+ L_N[1/3,c]=
+ \exp\big((c+o(1))(\log N)^{1/3}(\log\log N)^{2/3}\big).
+\]
+This expression grows faster than a polynomial in the bit length
+\(\log N\). An arXiv study of learned semiprime factorization reports
+68-bit instances and measures how its costs scale.
+{\small \url{https://saweis.net/posts/rsa-896}\quad
+\url{https://arxiv.org/abs/2611.10202}\par
+\url{https://github.com/google-research/google-research/tree/master/cogentic_research_papers}}
+
+\claim{Anthropic's release.}
+The four papers in its formal mathematics repository concern lattices.
+The 30 November Cryptography Incident Review Group assessment identifies
+the main claim as a quantum quasi-polynomial algorithm for certain
+module-lattice problems. At current ML-KEM and ML-DSA parameters the
+review group puts its cost far above existing estimates. These papers
+address a different underlying problem from factoring or the elliptic
+curve used here.
+{\small \url{https://github.com/anthropics/formal-math/tree/main/lattices}
+\quad\url{https://cirg.org/statements/1/}}
+
+\claim{What was disclosed privately.}
+On 2 December the U.S. Office of the National Cyber Director, NSA, and
+CISA acknowledged that frontier AI companies had disclosed discoveries
+affecting some cryptography in use. They assessed the threat as neither
+immediate nor widespread at that time. The joint industry statement,
+which OpenAI signed, supports accelerating post-quantum migration.
+The public statements identify no recovered arbitrary secp256k1 logarithm,
+RSA-2048 factors, or classical polynomial-time algorithm for either task.
+They leave the content of private briefings unspecified.
+{\small \url{https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf}\par
+\url{https://openai.com/index/joint-statement-post-quantum-cryptography/}}
+
+\claim{Status of the quarter-order evaluator.}
+Equation (7) computes the second difference directly on the target.
+Pages~\pageref{quartercurvature} and~\pageref{ordinate} quantify the
+cost of fixed linear reconstruction and the loss from retaining only
+the ordinate. Equations (11)--(14) bound a class of nonlinear tests
+on the actual field coordinates. For arbitrary public input, the
+efficient production of the exact integer \(V_\ell\) remains open in
+this investigation. The public records reviewed above provide neither
+a demonstrated general-purpose classical secp256k1 break nor a verifiable
+RSA-2048 challenge factorization.
+
+\newpage
+\heading{What the two December posts establish}\label{postreview}
+Andrew Curran's post of 3 December 2026 points to two manuscripts by
+Carlo Pagano in the Google DeepMind repository. The release describes
+a collaboration using Cogentic and Aletheia 2 with internal Gemini 4
+models. The two theorems concern ideal classes in quadratic number
+fields ordered by absolute discriminant. For a finite abelian group
+\(H\), write \(H[q]\) for the elements killed by \(q\).
+{\small \url{https://x.com/AndrewCurran_/status/2128405131612078227}}
+
+\claim{What is averaged.}
+For negative fundamental discriminants \(-d\) with \(d\le X\), the first
+manuscript reports that the mean of
+\(\#\mathrm{Cl}(\mathbb Q(\sqrt{-d}))[5]\) tends to \(2\).
+This is the imaginary-quadratic first-moment prediction at \(5\).
+The second reports a bounded second moment of
+\(\#\mathrm{Cl}(K)[3]\) for imaginary quadratic fields and, by reflection,
+for real quadratic fields. Combined with known first moments this gives
+positive lower density for divisibility of the class number by \(3\) in
+each family. An exact limiting value for the second moment is a stronger
+statement than the bound in that paper.
+
+The DeepMind release reports internal Lean 4 verification of the main
+theorems. At the inspected repository revision
+\texttt{cec5818b7352}, the release directory contained the two PDFs and
+a README which said the Lean code would follow. The theorem statements
+and their relation-counting arguments were inspected here. An independent
+Lean replay is not part of this verification.
+{\small \url{https://github.com/google-deepmind/superhuman/tree/main/cohen_lenstra}}
+
+\claim{Reading the second post.}
+Mert mentions roughly 70 percent of production systems and about three
+weeks, then ends by suggesting a subscription to his own company. That
+ending reads as satire. The post supplies no affected primitive, technical
+result, measurements, or independently checkable instance. It provides
+no input for a secp256k1 or RSA calculation.
+{\small \url{https://x.com/mert/status/2128526092097171835}}
+
+\claim{Transfer to the fixed curve.}
+For \(J=\langle G\rangle\) of prime order \(n>5\), every group
+homomorphism from \(J\) to a group of exponent \(3\) or \(5\) is trivial
+because the order of the image divides both \(n\) and that exponent. The
+geometric endomorphism ring \(\mathbb Z[\omega]\) on page 4 is Euclidean,
+so its own ideal class group is trivial as well. A construction assigning
+a varying number field to a point would need a separate map and a proof
+that its output distinguishes the relevant scalar ranges.
+
+The first paper couples a class \(x\) to \(y=2x\) and imposes
+\(2y=-x\) in additive notation. These two relations generate a lattice
+of index five. The second paper counts pairs to control a moment. Below we
+give the curve its own relation count, compute its integral quotient,
+and use a squared-error bound to test whether that count admits a small
+numerical representation. These results have direct proofs on \(J\) and
+do not depend on either new number-field theorem.
+
+\newpage
+\heading{Counting relations for one public point}\label{onecount}
+For \(\ell=(n-1)/4\), let \(D(Q)=A-V_\ell(k)\) on \(Q=[k]G\ne O\)
+and keep the convention \(D(O)=0\). Define two intervals of public points
+\[
+ U=\{[i]G:0\le i<\ell\},\qquad
+ W=\{[\ell+1+j]G:0\le j\le\ell\}.
+\]
+Then the deficit is the exact count
+\[
+ \boxed{\quad D(Q)=\#\{(u,w)\in U\times W:u+w=Q\}
+                  =\#\bigl(U\cap(Q-W)\bigr).\quad}               \tag{15}
+\]
+Indeed \(\ell+1+i+j\) runs from \(\ell+1\) to \(3\ell\) without
+wrapping modulo \(n\). The numbers of representations rise from one to
+\(\ell\), attain \(\ell\) twice, then decrease to one. This is exactly
+the deficit in (4), including its zeros.
+
+\claim{Optimal size for two explicit lists.}
+The first two power sums on the whole group are
+\[
+ \sum_Q D(Q)=\ell(\ell+1),\qquad
+ \sum_Q D(Q)^2=\frac{\ell(\ell+1)(2\ell+1)}3.
+\]
+Both sums are unchanged by translating \(Q\). If any two multisets
+represent \(D\) by counting unweighted ordered pairs with specified sum,
+their cardinalities \(a,b\), counted with multiplicity, satisfy
+\(ab\ge\ell(\ell+1)\), even if the answer at \(O\) is unrestricted.
+Thus \(a+b\ge 2\ell+1\) by integrality and the arithmetic--geometric
+mean inequality. Formula (15) attains this minimum. Describing the
+intervals takes few bits. Listing their points takes order \(n\) work.
+
+\claim{An aggregate available with two doublings.}
+Write \(A_j(z)=1+z+\cdots+z^{j-1}\) and \(J_n(z)=A_n(z)\) in
+\(\mathbb Z[z]/(z^n-1)\). By (15) the coefficient vector of \(D\) is
+\(K(z)=z^{\ell+1}A_\ell(z)A_{\ell+1}(z)\).
+Four consecutive blocks of length \(\ell\) omit the residue \(-1\).
+Four blocks of length \(\ell+1\) count \(0,1,2\) a second time. Hence
+\[
+ A_{4\ell}=J_n-z^{-1},\qquad A_{4(\ell+1)}=J_n+A_3 .
+\]
+Multiplying \(K\) by \(A_4(z^\ell)A_4(z^{\ell+1})\) gives
+\((n+2)J_n-z^\ell A_3\). On coefficients this reads
+\[
+ \sum_{a,b=0}^3 D\bigl(Q-[a\ell+b(\ell+1)]G\bigr)
+  = n+2-{\bf1}_{[4]Q\in\{-G,[3]G,[7]G\}} .                    \tag{16}
+\]
+The membership test uses full point equality. The three exceptional
+scalar classes before multiplication by four are
+\(\ell,\ell+1,\ell+2\). Only two doublings of the input and three
+comparisons are required, and the fixed comparison points take a
+constant number of additions to construct. This evaluates the sum
+with its stated multiplicities. Its two possible values leave the
+individual summands undetermined.
+
+\newpage
+\heading{What the integral relation matrix records}\label{relationmatrix}
+The two manuscripts suggest asking whether small torsion in a natural
+group of relations can distinguish individual inputs. Formula (15)
+gives such a group on the fixed curve. Its structure can be determined
+exactly, including what happens to the label of each point.
+
+Let \(M\) be the \(n\)-by-\(n\) integer matrix with
+\(M_{i,j}=D([i-j]G)\), and let \(\mu=\ell(\ell+1)\).
+A column of \(M\) records all counts after one translation. Then
+\[
+ \det M=\mu,\qquad
+ \mathbb Z^n/M\mathbb Z^n\simeq\mathbb Z/\mu\mathbb Z,\qquad
+ [v]\longmapsto\sum_i v_i\bmod\mu .                              \tag{17}
+\]
+In particular, the Smith normal form has \(n-1\) entries equal to one
+and a single entry equal to \(\mu\).
+
+\claim{Proof.}
+The eigenvalues of this circulant matrix are \(K(z)\) as \(z\) ranges
+over the complex \(n\)-th roots of unity. At \(1\), this value is
+\(\mu\). For \(r=\ell\) and \(r=\ell+1\), raising the nontrivial
+\(n\)-th roots to the power \(r\) permutes them, so
+\[
+ \prod_{\substack{z^n=1\\z\ne1}} A_r(z)
+ =\prod_{\substack{z^n=1\\z\ne1}}\frac{1-z^r}{1-z}=1.
+\]
+The roots themselves have product one since \(n\) is odd. Using the
+factorization of \(K\) on page~\pageref{onecount} gives \(\det M=\mu\).
+Every column has sum \(\mu\), so the image lies in the lattice of
+vectors whose coordinate sum vanishes modulo \(\mu\). The determinant
+and the surjectivity of the coordinate sum give both lattices index
+\(\mu\) in \(\mathbb Z^n\). They coincide, which proves (17).
+
+\claim{The torsion retains exactly one sum.}
+For the published order, \(\ell\equiv6\bmod 9\) and
+\(\ell\equiv9\bmod25\). Both the \(3\)-part and the \(5\)-part of the
+quotient have order exactly their respective primes. Every basis vector
+for an individual point maps to \(1\bmod\mu\). Every difference of two
+such vectors maps to zero. Consequently these torsion classes cannot
+distinguish the label of one public point from another in this quotient.
+
+\claim{A compact polynomial and its evaluation cost.}
+Doubling a length uses \(A_{2r}(z)=(1+z^r)A_r(z)\), and appending one
+term gives \(A_{2r+1}(z)=A_{2r}(z)+z^{2r}\). Repeated squaring and
+these identities describe \(K\) with \(O(\log n)\) formal additions
+and multiplications. Its coefficients are indexed by scalar residues.
+An input point identifies the group element but supplies no residue
+index. The formal expression therefore still needs an algorithm to
+extract its coefficient at that point, with the work of each operation
+and any stored data accounted for.
+
+\newpage
+\heading{The cost of rounding a separated approximation}\label{roundrank}
+Consider a proposed evaluator on a pair of distinct public points
+\(P,R\) that approximates \(D(P-R)\) by a sum of \(r\) real products
+\[
+ \widetilde M(P,R)=\sum_{u=1}^{r} a_u(P)b_u(R).
+\]
+The functions may be chosen arbitrarily and may use preprocessing. A
+constant term counts as one product. Even an approximation with
+uniform absolute error at most \(1/2\) on distinct nonzero points of
+secp256k1 requires
+\[
+                         r>2^{167}.                              \tag{18}
+\]
+This includes approximations accurate enough for exact nearest-integer
+rounding. The restriction here is the separation of the two inputs in
+each product.
+
+\claim{A submatrix independent of the value at the identity.}
+Take \(P_i=[\ell+2+i]G,\ R_j=[1+j]G\) for \(0\le i,j<\ell\).
+Both lists contain distinct nonzero points and the lists are disjoint.
+Their difference has scalar \(\ell+1+i-j\) in \([2,2\ell]\). Thus
+\[
+ D(P_i-R_j)=(1+i-j)_+,\qquad x_+=\max(x,0).
+\]
+This triangular matrix already has exact rank \(\ell\). On the full
+group, including the diagonal with the stated convention at \(O\),
+(17) gives exact real rank \(n\).
+
+\claim{Stability under error.}
+For an integer spacing \(s>0\), take
+\(t=\lfloor(\ell-1)/s\rfloor-1\ge1\). Retain rows \(i=bs-1\)
+for \(1\le b\le t\). For \(1\le a\le t\), replace column \(j=as\)
+by the combination of columns \(j-s,j,j+s\) with weights \(1,-2,1\).
+All indices used are in the displayed submatrix. The true answer is
+\(sI_t\), since the second difference of the ramp vanishes away from
+its corner. On the approximation the resulting matrix \(W\) has rank
+at most \(r\). Each entry has error at most \(2\), whence
+\(\lVert W-sI_t\rVert_F^2\le4t^2\). On each unit vector in
+\(\ker W\) the error has length \(s\). Summing over an orthonormal
+basis of the kernel gives
+\[
+                  r\ \ge\ t-\frac{4t^2}{s^2}.
+\]
+With \(s=2^{86}\), substitution of the published integer \(n\) gives
+\(t(s^2-4t)>2^{167}s^2\). This exact integer comparison proves (18).
+
+Joint nonlinear operations, including first forming \(P-R\), fall
+outside this representation. The bound measures the number of products
+in the displayed model. It gives no general lower bound on algorithms
+taking the single point \(Q\) as input.
+
+\newpage
+\heading{A cubic residue resolves the ordinate ambiguity}\label{cubictag}
+Page~\pageref{ordinate} quantifies the loss from retaining only \(y\).
+On this particular field, one additional value in a three-element set
+recovers the missing coordinate at small cost. Let
+\[
+ m_3=(p-1)/3,\qquad t_3=(p+2)/9,\qquad c(P)=x(P)^{m_3}\in\mu_3(\Fp),
+\]
+where \(\mu_3(\Fp)\) denotes the three cube roots of unity.
+The parameters are integers since \(p\equiv7\bmod9\).
+For every finite rational point one has
+\[
+                    x=(y^2-7)^{t_3}c(P)^{-1}.                    \tag{19}
+\]
+Indeed a rational point with \(x=0\) would be fixed by
+\(\phi(x,y)=(\beta x,y)\) for a primitive cube root \(\beta\).
+The only rational fixed point is \(O\), as shown on
+page~\pageref{ordinate}. For \(x\ne0\), use \(y^2-7=x^3\)
+and \(3t_3=m_3+1\) in (19). Both encoding the cubic residue and
+recovering \(x\) take \(O(\log p)\) field operations by repeated
+squaring and constant storage of field elements.
+
+The three points over a given ordinate have abscissae
+\(x,\beta x,\beta^2x\). Since \(m_3\equiv2\bmod3\), applying
+\(\phi\) multiplies the residue \(c\) by \(\beta^2\). Thus the
+three labels occur once each. The same residue also distinguishes
+the three possible abscissae above \(x^3\). Any joint evaluator
+using \(y\) and \(c\) can be transferred to the original coordinates,
+and conversely, at the explicit conversion cost of (19).
+
+\claim{Where the individual value enters.}
+For an attained finite ordinate \(y\), define three functions in \(\Fp\)
+by the finite Fourier transform on its three-point fibre,
+\[
+ F_j(y)=\tfrac13\sum_{R:\,y(R)=y}c(R)^{-j}D(R),
+ \qquad j=0,1,2.
+\]
+Orthogonality of the cube roots gives
+\[
+                 D(P)\bmod p=F_0(y)+c(P)F_1(y)+c(P)^2F_2(y).
+\]
+The representative in \([0,p-1]\) is the exact integer since
+\(0\le D(P)\le\ell<p\). Three exact deficit values on the orbit give
+the three coefficients, and the coefficients give every deficit on
+that orbit. This is an invertible change of data. Formula (19)
+computes the label, while the production cost of these three
+coefficient functions at a specified ordinate is still open.
+
+\claim{The fifth-power test.}
+Since \(p\equiv3\bmod5\), exponentiation by five is a bijection on
+\(\Fp^\times\). Every nonzero base-field value is a fifth power,
+and remains one on inclusion in any extension. A test asking only
+whether such a value is a fifth power therefore gives the same answer
+at every ordinary input. The next page considers a genuinely
+nonconstant cubic observation.
+
+\newpage
+\heading{What one cubic character can predict}\label{cubicbound}
+Let \(B(P)=1\) when the deficit is zero and \(B(P)=-1\) otherwise.
+Exactly half of the nonidentity inputs have each sign. Choose a fixed,
+nonzero rational function \(f\) on \(E_0\) over \(\Fp\) with geometric
+pole degree \(d\) and \(2d<n\). At each ordinary rational point observe
+only \(H(P)=\chi(f(P))\), where \(\chi\) is a cubic character of order
+three with values in \(\mu_3(\mathbb C)\). Assign any of the three
+values at each rational zero and pole. For \(d\le64\), every Boolean
+decoder of this one observation has, on uniform nonzero target points,
+\[
+           \Pr\{\text{correct sign}\}<\tfrac12+2^{-60}.           \tag{20}
+\]
+The statistic may use a function of both coordinates. The observation
+in (20) consists of one cube root. In (19) the full ordinate is also
+part of the input.
+
+\claim{Autocorrelation from three covers.}
+Mark the geometric points where the order of \(f\) is nonzero modulo
+three. If there are none, its divisor is \(3Z\) and the rational
+divisor class of \(Z\) is killed by three. Since
+\(\operatorname{Pic}^0(E_0)(\Fp)[3]=E_0(\Fp)[3]=0\), the divisor
+\(Z\) is principal over \(\Fp\). Thus \(f=cg^3\) for a constant
+\(c\in\Fp^\times\). At most \(2d\) assigned values can differ from
+the constant character. The success probability is then at most
+\(1/2+2d/(n-1)\).
+
+Otherwise the marked set has size between \(1\) and \(2d<n\).
+Translation by any rational \(T\ne O\) has every geometric orbit
+of size \(n\), so the marked set changes. The ratio
+\(g_T(P)=f(P+T)/f(P)\) therefore has a nonempty set of \(b\le4d\)
+geometric places with order prime to three. For representatives
+\(u\in\Fp^\times/(\Fp^\times)^3\), the smooth projective models of
+\(w^3=u g_T\) are geometrically connected. The places just counted
+are exactly the branch points, each with ramification index three.
+Tame Riemann--Hurwitz gives genus \(1+b\).
+Hasse--Weil bounds the absolute difference between each cover's point
+count and \(n=\#E_0(\Fp)\) by \((4+8d)\sqrt p\).
+
+Set \(Z_T(P)=H(P+T)\overline{H(P)}\). At an ordinary point the
+fibre size for the twist \(u\) is
+\(1+\chi(u)Z_T(P)+\overline{\chi(u)Z_T(P)}\).
+At most \(4d\) rational points are exceptional, and the discrepancy
+in this expression at each is at most three. Multiply the three
+twisted counts, less \(n\), by their respective
+\(\overline{\chi(u)}\) and average them. Orthogonality then isolates
+the required sum, giving
+\[
+ \left|\sum_P Z_T(P)\right|
+ \le M_d^{(3)}=(4+8d)\ceil{\sqrt p}+12d.                         \tag{21}
+\]
+
+\newpage
+\heading{Prediction bound and verification record}\label{relationchecks}
+For \(1\le L<n\), set \(W(P)=\sum_{j=0}^{L-1}H(P+[j]G)\).
+The interval-shift argument of (13) also applies to complex numbers
+of absolute value one. Expanding \(\sum_P|W(P)|^2\) and using
+(21) bounds this sum by \(nL+L(L-1)M_d^{(3)}\).
+Cauchy--Schwarz and deletion of the identity yield
+\[
+ \left|\sum_{P\ne O}B(P)H(P)\right|\le U,\qquad
+ U=2(L-1)+1+\sqrt{n\{n+(L-1)M_d^{(3)}\}/L}.
+\]
+This estimate is for the branched case of page~\pageref{cubicbound}.
+Any nonconstant decoder \(h:\mu_3(\mathbb C)\to\{1,-1\}\) takes
+one sign on a single input and the other sign on the remaining two.
+Its two nonconstant Fourier coefficients both have magnitude \(2/3\).
+The constant coefficient contributes zero to its correlation with
+the balanced sign \(B\). Using the displayed bound and its complex
+conjugate, the success probability is at most
+\[
+                    \frac12+\frac{2U}{3(n-1)} .
+\]
+A constant decoder succeeds with probability \(1/2\).
+For \(L=2^{128}\) and \(d=64\), set
+\(v=3(n-1)-2^{61}(2(L-1)+1)\). Exact integer substitution gives
+\(v>0\) and \(2^{122}n\{n+(L-1)M_{64}^{(3)}\}<Lv^2\).
+This proves (20) in the branched case. The bound for \(cg^3\) on
+the preceding page is smaller as well. A valuation prediction made
+from the same observation induces a sign prediction by comparison with
+\(A\), so its probability of being exactly correct also satisfies (20).
+
+\claim{Independent checks on two small curves.}
+On \(y^2=x^3+7\) over \(\mathbb F_{349}\) and \(\mathbb F_{1051}\),
+take generators \((2,109)\) and \((3,385)\) of the groups of orders
+\(313\) and \(1093\), respectively. Enumerating all rational points
+and starting from the defining valuation sum on nonzero inputs gave
+the following checks.
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}\toprule
+Quantity checked across both curves & Count\\ \midrule
+Ordered point pairs in the relation count (15) & \(80{,}964\)\\
+Points in the sixteen-term identity (16), including \(O\) & \(1{,}406\)\\
+Finite points reconstructed from the ordinate and residue (19) & \(1{,}404\)\\
+Translated correlations for the functions \(x,y,x+y+1\) & \(4{,}212\)\\
+Grid entries used in the proof of (18) & \(30{,}390\)\\ \bottomrule
+\end{tabular}\end{center}
+Exact determinants and Smith forms also agreed with (17) for cyclic
+orders \(5,13,17,29,37,41\).
+
+\claim{Checks on secp256k1 itself.}
+Using the published generator, affine group arithmetic checked (16)
+at sixteen specified scalar classes. These were \(0,1,2,3,7,-1\),
+\(\ell-1,\ldots,\ell+3\), \(2\ell,2\ell+1,3\ell,3\ell+1\), and
+\(2^{211}+2^{77}+11\). This includes all three exceptional inputs.
+For the left side, each of the 256 shifted terms was checked with the
+known-scalar formula (6) at nonidentity inputs and the stated convention
+at \(O\). For the right side only the input point and the three fixed
+comparison points were used. All fifteen finite points also satisfied
+(19) in the target field. The rank and probability thresholds use
+exact integer comparisons. Efficient evaluation of the individual
+valuation from an arbitrary public point remains open.
+
+\newpage
+\heading{Reading the individual deficit as a residue}\label{individualresidue}
+Fix \(\ell=(n-1)/4\), \(A=(n^2-1)/8\), and \(Q\ne O\). The integer
+we seek is \(V_\ell=A-D(Q)\). By (4), the positive deficits are
+\(1,\ldots,\ell\), each on a single public abscissa. Write
+\(u_j=x([\ell+j]G)\) for \(1\le j\le\ell\). These abscissae are
+distinct because their scalar representatives lie in
+\([\ell+1,2\ell]\). Define a differential on the abscissa line by
+\[
+ B(X)=\prod_{j=1}^{\ell}(X-u_j),\qquad
+ \omega=\sum_{j=1}^{\ell}\frac{j\,dX}{X-u_j}
+       =\frac{U(X)}{B(X)}\,dX .
+\]
+At \(u=x(Q)\), its residue, the coefficient of
+\((X-u)^{-1}dX\), gives the \emph{individual} deficit.
+Explicitly, with \([\,\cdot\,]_p\) denoting the representative in
+\(\{0,\ldots,p-1\}\),
+\[
+ \boxed{\quad D(Q)=
+ \begin{cases}
+ 0,&B(u)\ne0,\\[1pt]
+ [\,U(u)/B'(u)\,]_p,&B(u)=0 .
+ \end{cases}\quad}                                                \tag{22}
+\]
+Indeed \(U=\sum_j j B/(X-u_j)\), so \(U(u_j)=jB'(u_j)\ne0\).
+Every other finite abscissa is regular. The integer lift is unique
+since \(\ell<p\), and the final subtraction from \(A\) is in \(\mathbb Z\).
+
+\claim{Exactly how many poles are needed.}
+Every differential on \(\mathbb P^1\) realizing these residues needs
+the \(\ell\) distinct finite poles \(u_j\). Their residues sum to
+\(S=\ell(\ell+1)/2\ne0\) in \(\Fp\). The residues of a rational
+differential on the projective line sum to zero, as one also sees by
+partial fractions over the algebraic closure. At least one additional
+geometric pole is necessary. The displayed \(\omega\) attains this
+minimum with one simple pole at infinity of residue \(-S\).
+Its reduced denominator has degree \(\ell\) and its numerator has
+degree exactly \(\ell-1\), with leading coefficient \(S\bmod p\).
+At a finite public point \(y\ne0\), so \(x-x(Q)\) is a local
+parameter on \(E_0\) as well. The pullback of \(\omega\) therefore
+retains each prescribed residue. It has \(2\ell\) finite poles and
+a single pole at \(O\) of residue \(-2S\), since \(x\) has pole order
+two there. These \(2\ell+1\) poles are minimal even for arbitrary
+differentials on \(E_0\), by the residue theorem and \(2S\ne0\bmod p\).
+
+\claim{The cost of (22).}
+An explicit list of the poles requires \(\ell\) entries. They can be
+generated and compared with \(u\) as a stream, using
+\(O(\ell+\log n)\) group operations and a constant number of stored
+group elements. A dense coefficient array for \(B\) has \(\ell+1\)
+entries. If division-free arithmetic circuits of total size \(s\) for
+\(B,U\) are supplied, (22) costs \(O(s+1)\) field operations per
+input. Propagating the pair (value, derivative) through the circuit
+for \(B\) computes \(B'\) with constant overhead per gate. Producing
+such circuits with \(s\) polynomial in \(\log n\), within the same
+resource bound, is the unresolved step in this construction.
+
+\newpage
+\heading{How small a logarithmic primitive can be}\label{primitive}
+One candidate for compressing all the weights in (22) is a single
+rational function \(F\in\Fp(X)^\times\). At \(X=u\), the residue
+of \(dF/F\) is \(\operatorname{ord}_u(F)\bmod p\). The polynomial
+\(\prod_j(X-u_j)^j\) gives the exact positive integer orders and
+has degree \(S=\ell(\ell+1)/2\). Every rational function with these
+integer orders has degree at least \(S\), by counting its zeros.
+Allowing only the residues to be prescribed permits smaller degrees.
+There is an exact minimum under this weaker requirement.
+
+Write \(\deg F=\max(\deg\operatorname{num}F,\deg\operatorname{den}F)\)
+in lowest terms. Put \(J_t=t(2\ell-t+1)/2\), the sum of the \(t\)
+largest weights. Then
+\[
+ \boxed{\quad
+ d_{\min}=
+ \min_{t\in\{\lfloor S/p\rfloor,\,\lceil S/p\rceil\}}
+       \bigl(\max(S,tp)-J_t\bigr).\quad}                         \tag{23}
+\]
+This is the minimum over rational functions whose logarithmic
+differentials realize \(D\) at \emph{every} public abscissa.
+
+\claim{Proof.}
+At \(u_j\), an order congruent to \(j\) has positive part at least
+\(j\) if it is positive, or negative part of magnitude at least
+\(p-j\) if it is negative. Fix the subset \(I\) of negative orders,
+of size \(t\). Counting finite zeros and finite poles separately gives
+\[
+ \deg F\ \ge\
+ \max\!\left(S-\sum_{j\in I}j,\;tp-\sum_{j\in I}j\right).
+\]
+Equality is attained by choosing orders \(j-p\) on \(I\), orders
+\(j\) elsewhere on the support, and no other finite zeros or poles.
+The quotient of the corresponding products of linear factors has
+those orders. All remaining public abscissae have residue zero.
+For fixed \(t\), choosing the \(t\) largest \(j\)'s gives the minimum.
+The resulting expression decreases up to \(\lfloor S/p\rfloor\) and
+increases from \(\lceil S/p\rceil\) onward. This proves (23).
+
+\claim{Value on secp256k1.}
+With \(S=qp+r,\ 0<r<p\), the difference between the two candidates
+at \(q+1\) and \(q\) is \(p-r-(\ell-q)>0\) for the published
+parameters. Direct integer substitution in (23) gives
+\[
+                  2^{506}<d_{\min}=S-J_q<2^{507}.
+\]
+This optimizes over changes of the orders by arbitrary multiples of
+\(p\), including those obtainable from \(p\)-th powers. Degree measures
+the rational function represented. For example, \(X^p-X\) has degree
+\(p\) and a repeated-squaring circuit of size \(O(\log p)\). A time
+lower bound for all circuits would require a different argument.
+
+\newpage
+\heading{The optimal degree on the elliptic curve}\label{curveprimitive}
+Allow a primitive \(f\in\Fp(E_0)^\times\) to use both coordinates,
+and prescribe only the residues of \(df/f\) at the finite public
+points. Its degree is the total order of its poles over the algebraic
+closure. On secp256k1 there is an exact minimum,
+\[
+ \boxed{\quad d_E=2d_{\min}-(\ell-q),\qquad q=\lfloor S/p\rfloor,
+        \qquad 2^{507}<d_E<2^{508}.\quad}                        \tag{23a}
+\]
+Here \(d_{\min}\) is the abscissa-line minimum in (23). Allowing
+both coordinates saves precisely \(\ell-q\) from twice that minimum.
+Values off the finite public group are unrestricted.
+
+\claim{Necessary degree.}
+Each weight \(1,\ldots,\ell\) now occurs twice, on opposite points.
+If \(t\) of their orders are represented by negative integers, the
+same count as in (23) gives the lower bound
+\(\max(2S,tp)-W_t\), where \(W_t\) is the sum of the \(t\) largest
+weights in this doubled list. The minimum occurs at
+\(\lfloor 2S/p\rfloor\) or \(\lceil 2S/p\rceil\).
+Write \(S=qp+r\). On the target, \(R=2r-p\ge2\) and
+\(p-r>\ell-q\). The first candidate has \(t=2q+1\). The second
+increases the bound by \(p-R-(\ell-q)>0\).
+Since \(W_{2q+1}=2J_q+\ell-q\), this proves the required lower bound.
+
+\claim{Why the lower bound is attained over the base field.}
+Choose negative representatives at both points for the \(q\) largest
+weights and at one of the two points of weight \(\ell-q\). Put the
+least positive representatives on the rest. The resulting signed
+divisor \(D_0\) has positive part of degree \(d_E\), negative part of
+degree \(d_E-R\), and total degree \(R\).
+Let \(C\) be the sum of its points with their signed multiplicities
+in the elliptic group. Since \(n\) is odd, there is a rational \(H\)
+with \([2]H=C\).
+
+On secp256k1, \(7\) is a nonsquare in \(\Fp\). With \(\eta^2=7\),
+\(U_0=(0,\eta)\) satisfies \(\operatorname{Frob}_p(U_0)=-U_0\).
+Thus \(H+U_0,H-U_0\) are distinct nonrational conjugates with
+sum \(C\). The divisor
+\[
+    D_0-(R-2)[O]-[H+U_0]-[H-U_0]
+\]
+has degree zero and point sum \(O\), so it is principal. Normalize a
+defining function to have leading coefficient one at \(O\) in a
+rational local parameter. Its Frobenius conjugate has the same
+divisor and leading coefficient, so the function is defined over
+\(\Fp\). The added poles affect no finite public
+residue and the total pole degree is exactly \(d_E\).
+The divisor criterion used here is the identification
+\(E_0\simeq\operatorname{Pic}^0(E_0)\).
+{\small \url{https://crypto.stanford.edu/pbc/notes/elliptic/divisor.html}}
+
+\newpage
+\heading{An equation in the point and the answer}\label{implicit}
+Could a low-degree equation in \(x(Q),y(Q)\) and an unknown \(Z\)
+contain the correct \(Z=D(Q)\)? Allow any nonzero equation on
+\(E_0\times\mathbb P^1\), even one with multiple roots and an arbitrary
+rule for selecting a root. Write \((a,b)\) for its bidegree. Here
+\(a\) counts intersections with a generic \(Z=\text{constant}\) and
+\(b\) counts intersections over a generic point of \(E_0\), with
+multiplicities. For example, an equation of degree \(b\) in \(Z\)
+whose coefficients have a common pole divisor of degree at most \(a\)
+fits these bounds after clearing poles. An equation that vanishes
+identically on the surface is excluded.
+
+On the increasing part of the deficit graph put
+\(\Gamma_j=([\ell+j]G,j)\), \(1\le j\le\ell\). Each step is the
+translation \(T(P,Z)=(P+G,Z+1)\). If \(s\) of these points lie on
+the proposed equation, then
+\[
+            \boxed{\quad s\le a+b+2\sqrt{ab(\ell-1)}.\quad}      \tag{24}
+\]
+The bound also applies to the opposite orientation
+\(\Gamma_j^-=(-[\ell+j]G,j)\), using \(-G\).
+
+\claim{Why translates of one component separate.}
+Work over the algebraic closure. A vertical or horizontal component
+contains at most one \(\Gamma_j\) because both coordinates along the
+displayed sequence are distinct. A component \(C\) projecting onto
+both factors has positive bidegrees \(a_C,b_C\). Assume \(b<p\),
+since \(b\ge p>\ell\) already makes (24) immediate. If \(T^d C=C\)
+for \(1\le d<\ell\), then \(T^{dn}\) fixes the elliptic coordinate
+and adds \(dn\ne0\) in \(\Fp\) to \(Z\). In a generic fibre over \(E_0\)
+the orbit of a finite \(Z\) would contain \(p\) distinct values.
+This contradicts \(b_C\le b<p\).
+
+\claim{Counting pairs on a component.}
+Distinct curves of bidegrees \((a_1,b_1),(a_2,b_2)\) without a
+common component meet in at most \(a_1b_2+a_2b_1\) geometric points.
+Indeed, on \(E_0\times\mathbb P^1\) a divisor is numerically the sum
+of its two fibre classes with these coefficients. This follows by
+restricting to the generic projective line and subtracting a multiple
+of the section at infinity, leaving a vertical divisor up to linear
+equivalence. The fibre classes have square zero and cross-intersection
+one. Each isolated intersection has positive multiplicity.
+{\small \url{https://stacks.math.columbia.edu/tag/02TX}}
+
+If \(C\) contains \(s_C\) of the points, a pair with index difference
+\(d>0\) gives a point of \(C\cap T^{-d}C\). Hence
+\(\binom{s_C}{2}\le 2a_C b_C(\ell-1)\) and
+\(s_C\le1+2\sqrt{a_Cb_C(\ell-1)}\). Sum over the distinct components.
+There are at most \(a+b\) of them, including the vertical and horizontal
+ones. Cauchy--Schwarz gives
+\(\sum_C\sqrt{a_Cb_C}\le\sqrt{ab}\). This proves (24) for reducible
+equations and for equations with repeated factors as well.
+
+\newpage
+\heading{Degrees required for exact coverage}\label{individualcoverage}
+A stronger bound holds when an equation of positive bidegrees \(a,b\)
+contains the \emph{entire} increasing sequence. Even allowing every
+root as a possible answer, one necessarily has
+\[
+                   \ell\le 3ab+1.                               \tag{25}
+\]
+On secp256k1, \(\ell-1>3\cdot2^{252}\). Consequently \(ab>2^{252}\)
+and at least one degree exceeds \(2^{126}\). For \(a=0\) or \(b=0\)
+the other degree must be at least \(\ell\), by distinctness along
+the sequence.
+
+\claim{A common component cannot defeat the bound.}
+The case \(b\ge p\) is immediate. Discard multiplicities and let
+\(v,w\) be the numbers of vertical and horizontal components.
+They account for at most \(v+w\) indices. Let the union of the
+remaining mixed components have bidegrees \(a_m,b_m\) and \(r\)
+components. If \(r=0\), then \(\ell\le v+w\le a+b\le ab+1\).
+Otherwise \(r\le\min(a_m,b_m)\).
+
+If \(r^2+1\ge\ell\), the claim follows from \(r^2\le ab\).
+Among the shifts \(1,\ldots,r^2+1<\ell\) there is one, \(j\), for
+which the mixed union and its translate share no component. Indeed,
+for each ordered pair of mixed components there is at most one shift
+in this range taking the first to the second. Two shifts would fix a
+mixed component by their positive difference, excluded on
+page~\pageref{implicit}. There are only \(r^2\) ordered pairs.
+
+At least \(\ell-j-2(v+w)\) pairs of indices \(i,i+j\) have both
+points on the mixed union. Each pair gives a distinct intersection of
+this union with its translate back by \(j\), so
+\[
+ \ell\le 2a_mb_m+r^2+1+2(v+w).
+\]
+Since \(a\ge a_m+v,\ b\ge b_m+w\) and \(a_m,b_m\ge1\),
+\(ab\ge a_mb_m+v+w\). This gives (25).
+
+\claim{How often a small equation can contain the answer.}
+Conditional on \(D(Q)>0\), the \(2\ell\) nonzero points are uniform on
+the two orientations of the increasing sequence when \(Q\) is uniform
+on the nonidentity group. For \(a,b\le64\), (24) gives
+\[
+ \Pr\{(Q,D(Q))\text{ lies on the equation}\mid D(Q)>0\}
+ \le\frac{128+128\sqrt{\ell-1}}{\ell}<2^{-119}.                 \tag{26}
+\]
+The last comparison uses \(c=128\cdot2^{119}\), \(\ell>c\) and
+\((\ell-c)^2>c^2(\ell-1)\). Even granting every zero-deficit input
+as a success, a decoder constrained to this equation therefore succeeds
+on less than \(1/2+2^{-120}\) of all nonidentity inputs. A choice
+among \(m\) fixed equations multiplies the conditional upper bound
+in (26) by at most \(m\), by the union bound.
+
+\newpage
+\heading{Both coordinates and the cost of interpolation}\label{individualsymmetry}
+For equations whose coefficient functions have poles only at \(O\),
+one can say exactly what the second coordinate adds. Suppose
+\[
+ F(P,Z)=\sum_{t=0}^{b} f_t(P)Z^t,\qquad
+ f_t\in L(aO),
+\]
+where \(L(aO)\) consists of functions with no finite poles and pole
+order at most \(a\) at \(O\). There exists a nonzero equation of this
+form containing the correct answer at every finite public point if
+and only if there is a nonzero polynomial in \(x,Z\) alone with
+\[
+                       \deg_x\le\lfloor a/2\rfloor,\qquad
+                       \deg_Z\le b.                              \tag{27}
+\]
+The two equations in this equivalence may have additional roots.
+
+\claim{Descent to the abscissa.}
+On the affine curve each \(f_t\) is uniquely \(A_t(x)+y C_t(x)\)
+by \(y^2=x^3+7\). The pole orders of \(x\) and \(y\) at \(O\)
+are \(2\) and \(3\), respectively. The two summands have different
+pole-order parity, so there is no cancellation between their highest
+orders. This gives
+\(\deg A_t\le\lfloor a/2\rfloor\) and
+\(\deg C_t\le\lfloor(a-3)/2\rfloor\) whenever the polynomial is
+nonzero. At \(Q=(x,y)\) and \(-Q=(x,-y)\) the true answer is the
+same. Adding and subtracting the two equations makes both
+\(\sum A_t(x)Z^t\) and \(\sum C_t(x)Z^t\) vanish at that answer.
+Here \(y\ne0\) because the group has odd order. At least one of the
+two polynomials is nonzero and satisfies (27). Conversely a polynomial
+as in (27) already has coefficients in \(L(aO)\).
+
+\claim{The zero-deficit half forces a factor.}
+If \(F(x,Z)\) has \(x\)-degree \(d<\ell\), then \(F(x,0)\) vanishes
+on the \(\ell\) distinct zero-deficit abscissae whenever \(F\) covers
+the whole graph. Hence \(Z\) divides \(F\). Writing \(F=ZH\) leaves
+precisely the \(\ell\) conditions \(H(u_j,j)=0\) on the positive
+branch. This explains why permitting zero as a root on every input
+does little to distinguish the individual positive answers.
+
+\claim{An upper bound that also accounts for the data.}
+Take \(t=\lceil\sqrt{\ell}\rceil\). Polynomials \(H\) of bidegree
+at most \((t,t-1)\) have \(t(t+1)>\ell\) coefficients. Linear
+algebra on the \(\ell\) labelled pairs \((u_j,j)\) therefore supplies
+a nonzero \(H\). Then \(ZH\) contains the entire public graph and
+has geometric bidegrees at most \((2t,t)\). This places the product
+of degrees in (25) on the correct order of magnitude for a balanced
+equation. This interpolation consumes the labelled pairs and leaves
+open how to select the correct root at a specified \(Q\). A compact
+coordinate circuit may have high geometric degree, so (25) alone
+cannot settle the cost of such a circuit.
+
+\newpage
+\heading{Verification of the individual formulas}\label{individualchecks}
+On \(y^2=x^3+7\) use the two complete small groups of orders \(313\)
+and \(1093\) specified on page~\pageref{relationchecks}. For each,
+the abscissae \(u_j\) were generated by the group law, and \(B,U,B'\)
+were constructed by polynomial arithmetic. The control value on each
+finite point was computed independently from the original nodal sum
+\(\sum_{b=1}^{(n-1)/2}\min(m(kb),\ell b)\).
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+Quantity & \(\mathbb F_{349}\) & \(\mathbb F_{1051}\)\\ \midrule
+Finite points checked against (22) & 312 & 1,092\\
+Field abscissae checked, with zero off the support & 349 & 1,051\\
+Positive weights \(\ell\) & 78 & 273\\
+Minimum degree of a primitive on the elliptic curve & 4,900 & 56,644\\
+Most positive hits for \(Z=ux+v\), over all \(u,v\) & 4 & 6\\
+Most positive hits for \(Z=uy+v\), over all \(u,v\) & 4 & 5\\
+Least \(d\) for full coverage in \(x,Z\) of bidegree \((d,d)\) & 9 & 17\\
+\bottomrule\end{tabular}
+\end{center}
+The two small-curve primitive degrees use the doubled-weight minimum
+\(\min_t(\max(2S,tp)-W_t)\) with each field's own minimizing \(t\).
+The two families of lines comprised \(2{,}452{,}804\) parameter choices
+over the two fields. For both coordinates, all shifts
+\(1,\ldots,\ell-1\) were also checked on the finite points where both
+translated coordinates were defined. The largest numbers of solutions
+of \(u(f(P+[d]G)-f(P))=d\) were four for \(f=x\) and six for \(f=y\)
+on each curve. These attain the respective intersection bounds \(2a_Cb_C\).
+
+For the least-degree checks, the matrix with entries \(u_j^i j^v\)
+used \(0\le i\le d,\ 0\le v<d\), after removing the factor \(Z\).
+At \(d=8,16\), respectively, elimination over the base field gave full
+column ranks \(72,272\). At the next degree there were more columns than
+rows. This proves the two minima in the table for these groups.
+Exhaustive integer choices of positive or negative orders checked
+(23) on 113 pairs of small parameters. On 63 of these pairs the search
+also allowed four integer lifts \(j-2p,j-p,j,j+p\) at each pole.
+
+\claim{What was computed on the target.}
+The inequalities in (23), (23a), (25), and (26) used the actual \(p,n\).
+In all three fields, quadratic-extension arithmetic verified that the two
+extra points in the proof of (23a) are conjugates with the required sum.
+As a separate field-arithmetic check, a twelve-pole restriction of
+(22) was built on secp256k1 with weights
+\(1,2,3,7,17,31,64,\lfloor\ell/3\rfloor,\lfloor\ell/2\rfloor,
+\ell-2,\ell-1,\ell\). Its residues agreed with (6) at all twelve
+specified positive abscissae and at the zero-deficit controls
+\(x(G),x([\ell]G)\). At the deliberately omitted \(u_4\), it gave
+zero while (6) gave four. This target check used known scalar labels
+as controls. The full residue formula was evaluated exhaustively on the
+two small curves. Producing its two circuits, or a different efficient
+evaluator of the individual integer from an arbitrary target \(Q\),
+remains open.
+
+\end{document}
