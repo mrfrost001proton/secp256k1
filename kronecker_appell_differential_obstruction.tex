@@ -1,0 +1,285 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\del}{\partial_w}
+\title{Uniform Differential Obstructions for\\ Reversed Kronecker--Appell Polynomials}
+\author{\texttt{mrfrost001@protonmail.com} \and ChatGPT}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $A_m$ be the Appell polynomials of the equianharmonic elliptic
+Kronecker function. For a fixed integer $a\ge2$ we study the reversal of
+$A_{p-a}$ in characteristic $p$. Given bounds on the order of a linear
+differential operator and on the degrees of its polynomial coefficients,
+every smooth marked fibre excludes every such nonzero annihilator for
+all sufficiently large primes. Both the fibre and the operator may vary
+with the prime. The proof passes from the lattice poles of a Borel
+transform to a finite family of polynomial minors. For $a=2$, order at
+most one, and coefficient degree at most two, two explicit minors
+determine the entire exceptional locus in every characteristic $p>7$.
+It is the cuspidal locus $V^2=U^3$, where an annihilator is given explicitly.
+\end{abstract}
+
+\section{The question}
+Over $\Q[U,V]$ put $C=V^2-U^3$. For $C\ne0$, $(U,V)$
+marks a finite point of the smooth cubic $y^2=x^3+C$.
+The normalized Kronecker function defines a sequence of monic
+Appell polynomials $A_m(L)$ recalled below. For an integer $a\ge2$ and
+a prime $p>\max(7,a)$ define
+\[
+ S_{p,a}(w)=w^{p-a}A_{p-a}(w^{-1})\pmod p.
+\]
+We ask whether $S_{p,a}$ satisfies an equation
+\begin{equation}\label{op}
+ \sum_{i=0}^r q_i(w)\del^i S_{p,a}=0,\qquad
+ q_i\in k[w],\qquad \deg q_i\le d,
+\end{equation}
+over a field $k$ of characteristic $p$, with at least one $q_i\ne0$.
+The derivative is the ordinary derivative and the equality is a
+polynomial identity. Both bounds concern the operator after any common
+denominator in $w$ has been cleared.
+
+The classical connection function is studied in
+\cite[\S1]{bkt}. The associated Baker--Akhiezer function satisfies the
+Lam\'e equation \cite[slide 22]{buchstaber}. The public account
+\cite{appell} gives the normalized algebraic recurrences and an obstruction
+for a fixed polynomial-section model. For $a=2$ the compendium
+\cite{master} gives the non-D-finite coefficient limit, excludes a
+single characteristic-zero operator with annihilating reductions at
+infinitely many primes, and gives a certificate over the function field
+at one specific prime. Our question allows new coefficients $q_i$ and
+a new geometric point at every prime. Theorem~\ref{main} gives a uniform
+answer for every fixed shift $a$. Theorem~\ref{explicit} gives the exact
+first-order, degree-two locus for $a=2$.
+
+\section{Normalization and reduction}
+Write the equianharmonic Weierstrass expansion in characteristic zero as
+\[
+ x(z)=z^{-2}+\sum_{j\ge1}e_jz^{6j-2},\qquad
+ e_1=-C/7,\qquad
+ e_j=\frac{\sum_{i=1}^{j-1}e_i e_{j-i}}{(j-1)(6j+1)}\quad(j\ge2).
+\]
+These formulas follow by comparing coefficients of $x''=6x^2$ and
+$(x')^2=4(x^3+C)$. Define $H(z)=\sum_{k\ge0} h_kz^k$ by
+\begin{align}
+ h_0=1,\quad h_1=0,\quad h_2=-U/2,\quad h_3=-V/3,\nonumber\\
+ k(k-3)h_k=U h_{k-2}
+       +2\sum_{j=1}^{\lfloor k/6\rfloor}e_j h_{k-6j}\quad(k\ge4).
+ \label{lame}
+\end{align}
+Equivalently $\phi=H/z$ satisfies $\phi''=(2x+U)\phi$ with the
+displayed leading coefficients. In particular $h_3$ specifies the
+orientation of the marked point. Set $B_k=k!h_k$ and define
+\begin{equation}\label{appell}
+ e^{Lz}H(z)=\sum_{m\ge0} A_m(L)\frac{z^m}{m!},
+ \qquad A_m(L)=\sum_{j=0}^m\binom mj B_j L^{m-j}.
+\end{equation}
+All these coefficient polynomials are in $\Q[U,V]$.
+
+\begin{lemma}\label{stab}
+For every prime $p>7$, all $h_k$ with $0\le k\le p-2$ belong to
+$\Z_{(p)}[U,V]$. If $p>a$ and $0\le j\le p-a$, the coefficient
+of $w^j$ in $S_{p,a}$ equals the reduction of
+\[
+ s_j^{(a)}=(-1)^j\binom{j+a-1}{a-1}B_j.
+\]
+\end{lemma}
+\begin{proof}
+To compute $h_k$ one uses $e_j$ only for $6j\le k$.
+Every integer $6j+1$ required in this range is at most $p-1$,
+and every factor $j-1$ used for $j\ge2$ is a unit. The denominators
+in \eqref{lame} are also units for $4\le k\le p-2$. Induction
+proves integrality, independently of the congruence class of $p$
+modulo six. By \eqref{appell}, the coefficient is $\binom{p-a}{j}B_j$.
+Since $j<p$, reduction of the falling product divided by $j!$ gives
+$\binom{-a}{j}=(-1)^j\binom{j+a-1}{a-1}$.
+\end{proof}
+
+\section{From complex poles to all smooth fibres}
+Let $S_a=\sum_{j\ge0}s_j^{(a)}w^j$. A formal series is D-finite if a
+nonzero linear differential operator with polynomial coefficients
+annihilates it. The equivalence with polynomial recurrences for the
+coefficient sequence is due to Stanley \cite[Thm.~1.5]{stanley}.
+
+\begin{lemma}\label{poles}
+At every complex point $(U,V)$ with $C\ne0$, $S_a$ is not D-finite.
+\end{lemma}
+\begin{proof}
+Let $\Lambda$ be a period lattice with invariants $g_2=0$, $g_3=-4C$.
+Choose $t\notin\Lambda$ with $\wp(t)=U$ and $\wp'(t)/2=V$.
+For the associated sigma and zeta functions,
+\[
+ H(z)=z\exp(-\zeta(t)z)
+          \frac{\sigma(t+z)}{\sigma(t)\sigma(z)}.
+\]
+Indeed the logarithmic derivative of $H/z$ is
+$r=(\wp'(z)/2-V)/(\wp(z)-U)$ by the zeta addition law.
+The identity $r'+r^2=2\wp(z)+U$ follows using the cubic equation.
+The expansion $r=-1/z-Uz-Vz^2+O(z^3)$ fixes the initial
+coefficients in \eqref{lame}. Every nonzero $\omega\in\Lambda$ is a
+simple pole of $H$, since $\sigma$ has simple lattice zeros and
+$t+\omega\notin\Lambda$.
+
+Put $\theta=z\,d/dz$. Dividing the coefficients of $S_a$ by $j!$
+gives the meromorphic Borel transform
+\[
+ \mathcal B S_a(z)=
+ \frac{(\theta+1)\cdots(\theta+a-1)}{(a-1)!}H(-z).
+\]
+At $z=-\omega\ne0$ the term with $a-1$ derivatives has a pole of order
+$a$ with nonzero leading coefficient. All lower derivative terms have
+smaller pole order. Hence this germ has infinitely many finite poles.
+If $S_a$ were D-finite, replacing $s_j$ by $j!b_j$ in its polynomial
+recurrence and dividing by $j!$ would give a polynomial recurrence for
+$b_j$. Its Borel transform would also be D-finite. At an ordinary
+point of a linear differential equation with polynomial coefficients,
+each continued solution is holomorphic, and there are only finitely
+many singular points. This contradicts the displayed poles.
+\end{proof}
+
+\begin{theorem}\label{main}
+Fix $a\ge2$ and $r,d\ge0$. There exist integers $D\ge1$ and $N\ge0$
+depending only on $(a,r,d)$ with the following property.
+For every prime $p>\max(7,a+N+r)$ with $p\nmid D$, every field $k$
+of characteristic $p$, and every $(U,V)\in k^2$ with $V^2-U^3\ne0$,
+the coefficient map
+\[
+ (q_0,\ldots,q_r)\longmapsto
+ \sum_{i=0}^r q_i(w)\del^iS_{p,a}(w)\bmod w^{N+1},
+ \quad (q_i)\in(k[w]_{\le d})^{r+1},
+\]
+is injective. In particular \eqref{op} has no nonzero solution, even
+after a field extension.
+\end{theorem}
+\begin{proof}
+There are $c=(r+1)(d+1)$ columns indexed by $(i,j)$, $0\le i\le r$,
+$0\le j\le d$. Form the infinite matrix of the coefficients of
+$w^j\del^iS_a$. In row $\ell$ its entry is zero if $\ell<j$ and
+otherwise is
+\begin{equation}\label{mat}
+ M_{\ell,(i,j)}=\frac{(\ell-j+i)!}{(\ell-j)!}\,
+                     s_{\ell-j+i}^{(a)}.
+\end{equation}
+The factorial quotient is a product of $i$ consecutive integers.
+At each smooth complex point the columns are independent by
+Lemma~\ref{poles}. Some finite set of rows therefore has a nonzero
+$c\times c$ minor at that point. Indeed the kernels of the successive
+finite prefixes are nested subspaces of $\C^c$ with zero intersection.
+
+In $R=\Q[U,V,1/C]$ let $I$ be the ideal generated by all the
+maximal minors. After extension to $\C$ this ideal has empty zero
+locus, so the Nullstellensatz gives $I\otimes\C=R\otimes\C$.
+Faithful field extension gives $I=R$. Thus a finite list of minors
+$m_\nu$ and $b_\nu\in R$ satisfy $\sum_\nu b_\nu m_\nu=1$. Take $N$
+at least as large as their largest row index. Clearing powers of $C$
+and rational integer denominators gives an identity
+\[
+ \sum_\nu f_\nu m_\nu=D_0 C^e,\qquad
+ f_\nu\in\Z[U,V],\quad 0\ne D_0\in\Z,\quad e\ge0 .
+\]
+Include the prime factors of $D_0$ and all denominators in this
+finite matrix in $D$. At a point with $C\ne0$ in any of the stated
+characteristics, at least one of the selected minors is nonzero.
+By Lemma~\ref{stab}, the rows through $N$ agree after reduction with
+those for $S_{p,a}$, since they use only indices at most $N+r\le p-a$.
+The product in \eqref{mat} also reduces to the ordinary derivative
+factor in $k$. This proves the claimed injectivity.
+\end{proof}
+
+The proof gives a terminating procedure for fixed $(a,r,d)$. Enlarge
+the coefficient window and test the ideal of maximal minors together
+with $TC-1$ in $\Q[U,V,T]$ for membership of $1$. A successful
+membership certificate supplies $N$ and the integer denominators.
+The theorem gives no growth rate for the necessary window as
+$(a,r,d)$ vary. Differential equations with increasing degree or order,
+such as $S_{p,a}\del-S'_{p,a}$, can exist in each characteristic.
+
+\section{An exact low-order locus}
+\begin{theorem}\label{explicit}
+For every prime $p>7$ and field $k$ of characteristic $p$, the polynomial
+$S_{p,2}$ at $(U,V)\in k^2$ admits a nonzero operator of order at most
+one with coefficient degrees at most two if and only if $V^2=U^3$.
+On the smooth locus the seven output coefficients of degrees $0$ through
+$6$ give an injective map. This prefix length is optimal uniformly
+over geometric smooth points in each such characteristic.
+\end{theorem}
+\begin{proof}
+Use the six columns $S,wS,w^2S,S',wS',w^2S'$. By \eqref{lame} and
+Lemma~\ref{stab}, the eight input coefficients $s_0,\ldots,s_7$ are
+\[
+ 1,\;0,\;-3U,\;8V,\;-15U^2,\;24UV,\;
+ 45U^3-80V^2,\;48U^2V.
+\]
+In row $\ell$ the first three entries are
+$s_\ell,s_{\ell-1},s_{\ell-2}$. The last three are
+$(\ell+1)s_{\ell+1},\ell s_\ell,(\ell-1)s_{\ell-1}$, with entries
+of negative index interpreted as zero. Substitution and determinant
+expansion give the following maximal minors in the indicated row order.
+\begin{align*}
+ m_{012345}&=-6912\, C(56V^2-65U^3),\\
+ m_{012356}&=\phantom{-}1036800\, U^4 C .
+\end{align*}
+For $C\ne0$ and $U\ne0$, the second minor is nonzero since
+$1036800=2^9 3^4 5^2$. If $U=0$, the first is $-387072 V^4$ and
+$387072=2^{11}3^3 7$. This proves uniform injectivity for $p>7$.
+Over the algebraic closure, choose $U=1$ and $V^2=65/56$.
+Here $C=9/56\ne0$, but $m_{012345}=0$. The six-column map to the
+first six coefficients thus has a nonzero kernel on this smooth fibre.
+
+On $C=0$ write $(U,V)=(u^2,-u^3)$. Take $u=-V/U$ if $U\ne0$,
+and $u=0$ at the origin. Here $e_j=0$ for all $j$ and
+$H(z)=(1+uz)e^{-uz}$ by \eqref{lame} and its initial coefficients.
+Consequently
+\begin{equation}\label{cusp}
+ A_m(L)=(L+(m-1)u)(L-u)^{m-1}\qquad(m\ge1),
+\end{equation}
+and $S_{p,2}=(1-3uw)(1-uw)^{p-3}$. Direct differentiation shows
+that it is annihilated by
+\[
+ (1-3uw)(1-uw)\del+6u^2w.
+\]
+At the origin the displayed operator is $\del$. This also proves
+necessity of removing the singular cubic in Theorem~\ref{main} when
+$(a,r,d)=(2,1,2)$.
+\end{proof}
+
+For general fixed $a$, \eqref{cusp} gives
+$S_{p,a}=(1-(a+1)uw)(1-uw)^{p-a-1}$ for $p>\max(7,a)$.
+The operator
+$(1-(a+1)uw)(1-uw)\del+a(a+1)u^2w$ annihilates it.
+Thus the cusp admits an equation of the same small bidegree for every
+shift.
+
+\begin{thebibliography}{9}
+\bibitem{bkt} K.~Bannai, S.~Kobayashi, and T.~Tsuji, On the de Rham
+and $p$-adic realizations of the elliptic polylogarithm for CM elliptic
+curves, \emph{Ann. Sci. \'{E}c. Norm. Sup\'er.} 43 (2010), 185--234.
+\href{https://doi.org/10.24033/asens.2119}{doi:10.24033/asens.2119}.
+\bibitem{buchstaber} V.~M.~Buchstaber, \emph{Krichever formal group
+law and deformed Baker--Akhiezer function}, Columbia University, 2011.
+\href{https://www.math.columbia.edu/department/krichever/Igor60/talks/vi-buchstaber-1.pdf}{Author's slides}.
+\bibitem{stanley} R.~P.~Stanley, Differentiably finite power series,
+\emph{European J. Combin.} 1 (1980), 175--188.
+\href{https://math.mit.edu/~rstan/pubs/pubfiles/45.pdf}{Author's copy}.
+\bibitem{appell} \texttt{mrfrost001@protonmail.com} and ChatGPT,
+\emph{Integral Kronecker--Appell Coefficients and a Cartier--Miller Row},
+\S\S2--3, 7.
+\href{https://github.com/mrfrost001proton/secp256k1/blob/8409bd88d48c681e990db868c77b812ef38f37bb/03_kronecker_appell.tex}{Public source, fixed revision}.
+\bibitem{master} \texttt{mrfrost001@protonmail.com} and ChatGPT,
+\emph{Master Equations: Mathematical Research Compendium}, version 44,
+subsection \emph{The Kronecker limit and a uniform differential obstruction}.
+\href{https://github.com/mrfrost001proton/secp256k1/blob/8409bd88d48c681e990db868c77b812ef38f37bb/MASTER_EQUATIONS_V44_EN.tex#L119453-L119569}{Public source, fixed revision}.
+\end{thebibliography}
+\end{document}

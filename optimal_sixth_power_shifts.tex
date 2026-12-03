@@ -1,0 +1,270 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F_\ell}
+\newcommand{\U}{\mu_6}
+\title{Optimal fixed and adaptive shifts for sixth powers\\over prime fields}
+\author{\texttt{mrfrost001@protonmail.com}\\ChatGPT}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $\ell\equiv1\pmod6$ be prime. A query at $t$ returns $(j+t)^6$ for an
+unknown $j\in\F$. We determine the minimum number of deterministic queries
+needed to identify every $j$, both when the shifts are fixed in advance and
+when they may depend on previous answers. For every $\ell\ge19$, three
+fixed shifts suffice and two never suffice. We classify all separating
+triples and count them exactly. For every $\ell\ge61$, two adaptive queries
+suffice, with an explicit rule for the second shift. The smaller primes
+have exact exceptional values. The proof identifies the collision positions
+of every pair with an affine image of the five integers $-3,-1,0,1,3$.
+The same distinctions between observations apply to the sextic quotient of
+a $j$-invariant-zero elliptic curve on a stable prime-order subgroup.
+\end{abstract}
+
+\section{Query models and the exceptional primes}
+For $T\subseteq\F$ write $\Psi_T(j)=((j+t)^6)_{t\in T}$, with coordinates
+indexed by $T$. A set of shifts \emph{separates} if $\Psi_T$ is injective.
+Let $m_{\rm fix}$ be the least size of such a set. Let $m_{\rm ad}$ be the
+least worst-case number of queries of a deterministic decision tree
+identifying $j$. These are counts of oracle calls with unrestricted
+computation between calls. We use $U=\{u\in\F:u^6=1\}$.
+
+\begin{theorem}\label{main}
+The minima are given by
+\[
+\begin{array}{c|rrrr}
+\ell & 7 &13&19,31,37,43& \ell\ge61,\ \ell\equiv1\bmod6\\ \hline
+m_{\rm fix}&6&4&3&3\\
+m_{\rm ad}&6&3&3&2
+\end{array}
+\]
+For $\ell\ge31$ the fixed triple $\{0,1,5\}$ works. For $\ell=19$ one
+can take $\{0,1,8\}$. In the two-query regime, after the first query
+at zero returns $a^6\ne0$, one may take $3a$ as the second shift for
+\emph{any} choice of the sixth root $a$.
+\end{theorem}
+
+Bourgain, Garaev, Konyagin and Shparlinski studied this oracle for arbitrary
+exponents dividing the field order minus one. Theorem~38 of their preprint gives a
+constant-call algorithm under a bound on the candidate set, which a
+first sixth-power observation supplies here~\cite{bgks}. Our question is
+the exact deterministic optimum at exponent six. In the fixed model,
+separation can also be expressed using the orbits of the affine group
+$\F\rtimes U$ on ordered pairs, as in the definition of separation index
+in Bailey and Cameron~\cite[Def.~3.26 and Prop.~3.27]{bc}. The orbit of $(x,y)$ is
+determined by $(x-y)^6$. At $\ell=13$, this gives the metric dimension of
+the Paley graph, whose value four is already tabulated by
+Bailey~\cite[Table~6]{bailey}. Indeed the sixth power records zero, a
+nonzero square, or a nonsquare, corresponding to graph distances zero,
+one and two from the vertex $-t$. At $\ell=7$ it records equality with
+that vertex. A previous note~\cite{consecutive} proves an optimum of five
+when the shifts must be \emph{consecutive} and $\ell>7$. We allow
+arbitrary placements and classify the ones that work.
+
+\section{The complete family of collision sets}
+\begin{lemma}\label{shape}
+Put $C=\{-3,-1,0,1,3\}\subseteq\F$. The sets
+$\{t:(j+t)^6=(k+t)^6\}$, as $j\ne k$ vary, are exactly the sets
+$b+sC$ with $b\in\F$ and $s\ne0$. Thus $T$ separates precisely when
+no affine copy of $C$ contains it.
+\end{lemma}
+\begin{proof}
+Choose $\lambda$ of order three and put $r=(2\lambda+1)/3$.
+Then $r^2=-1/3$. With $b=-(j+k)/2$, $d=(j-k)/2$ and $w=t-b$,
+the difference of the answers factors as
+\[
+(w+d)^6-(w-d)^6=4wd(3w^2+d^2)(w^2+3d^2).
+\]
+Its roots are $0,\pm rd,\pm3rd$ in the $w$ coordinate. They are distinct
+for every prime in our range. Conversely, given $b,s$, take $d=s/r$
+and $j=-b+d,\ k=-b-d$. This realizes the desired collision set.
+\end{proof}
+
+Define the following set of fractions in $\mathbb Q$ and reduce their
+denominators as units in $\F$:
+\[
+\mathcal R=\left\{-3,-2,-1,-\tfrac12,-\tfrac13,
+ \tfrac14,\tfrac13,\tfrac12,\tfrac23,\tfrac34,
+ \tfrac43,\tfrac32,2,3,4\right\}.
+\]
+\begin{theorem}\label{triples}
+For three distinct shifts $a,b,c$, the triple fails to separate if and only
+if $(c-a)/(b-a)$ lies in the reduction of $\mathcal R$.
+For $\ell\ge19$ there are $\ell(\ell-1)(\ell-17)/6$ separating
+unordered triples.
+\end{theorem}
+\begin{proof}
+An affine change of positions makes the triple $\{0,1,t\}$. By
+Lemma~\ref{shape} a collision occurs exactly when
+$t=(z-x)/(y-x)$ for distinct $x,y,z\in C$. Compute the ratios over
+the integers first. For the ten triples $x<y<z$ of
+$(-3,-1,0,1,3)$ in lexicographic order the ratios are
+\[
+3/2,\ 2,\ 3,\ 4/3,\ 2,\ 3/2,\ 2,\ 4,\ 2,\ 3 .
+\]
+For each ratio $v$, reordering the three entries gives $v,1-v,1/v$,
+$1/(1-v),(v-1)/v,v/(v-1)$. Their union is $\mathcal R$.
+All the differences being divided by are units for $\ell\ge7$.
+For two distinct listed reduced fractions $a/b,c/d$ with positive
+denominators the absolute determinants $|ad-bc|$ belong to
+$\{1,2,3,4,5,6,7,8,9,10,11,13,15\}$. The fifteen ratios thus stay
+distinct for $\ell\ge19$, and none equals zero or one. Of the $\ell-2$
+possible third coordinates after normalization, $\ell-17$ work.
+There are $\ell(\ell-1)$ choices for the ordered first pair, and every
+unordered triple has six orders.
+\end{proof}
+
+\begin{proof}[Fixed-query part of Theorem~\ref{main}]
+Any two positions belong to an affine copy of $C$. For $\ell\ge31$,
+the integer $5$ differs from every $a/b$ in $\mathcal R$ modulo $\ell$:
+each $5b-a$ is nonzero and has absolute value at most $19$.
+For $\ell=19$, the only two allowed normalized third coordinates are
+$8$ and $12$. At $\ell=13$, $\mathcal R$ reduces to all of
+$\F\setminus\{0,1\}$. Four positions suffice, for example
+$\{0,1,2,6\}$. To check this by Lemma~\ref{shape}, the distinct copies
+of $C$ containing $0,1,2$ have remaining pairs
+$\{4,11\},\{5,10\},\{7,12\},\{3,8\}$. These follow by sending a distinct
+ordered pair $x,y\in C$ to $0,1$ by $z\mapsto(z-x)/(y-x)$ and retaining
+the images containing $2$. At $\ell=7$, every nonzero sixth power equals
+one. Each negative answer to the equality $j=-t$ removes one possibility.
+Six queries are necessary in the worst case, even adaptively, and six
+distinct fixed shifts suffice.
+\end{proof}
+
+\section{Choosing the second shift after the first answer}
+Translation makes zero a permissible first shift without loss of generality.
+A zero answer identifies $j=0$ immediately. For a nonzero answer, pick a root $a$ of it. The entire candidate
+set is then $aU$. Writing a subsequent shift as $av$ reduces its answers
+to $a^6(u+v)^6$, $u\in U$. Define $N_\ell(v)=|\{(u+v)^6:u\in U\}|$.
+Two queries suffice exactly when some $N_\ell(v)=6$. Multiplying $v$
+by an element of $U$ preserves $N_\ell(v)$.
+
+\begin{lemma}\label{discriminant}
+For prime $\ell\equiv1\pmod6$ with $\ell\ge61$, $N_\ell(3)=6$.
+\end{lemma}
+\begin{proof}
+Over the integers the monic polynomial whose roots are the six values
+$(u+3)^6$, as $u$ ranges through complex sixth roots of unity, is
+\begin{align*}
+F(Y)&=(Y-4096)(Y-64)\\
+ &\quad\cdot(Y^2-506Y+4826809)(Y^2+286Y+117649).
+\end{align*}
+For verification, substitute $u=\pm1$ for the linear terms. If
+$u^2-u+1=0$ then $(u+3)(\bar u+3)=13$, and if $u^2+u+1=0$ the product
+is $7$. Taking sixth powers gives the two constants $13^6$ and $7^6$.
+The traces are $506$ and $-286$, respectively, by the recurrence
+$S_0=2,\ S_1=h,\ S_i=hS_{i-1}-gS_{i-2}$ for conjugates of trace $h$
+and product $g$, with $(h,g)=(7,13),(5,7)$.
+The identity $\operatorname{disc}(AB)=\operatorname{disc}(A)
+\operatorname{disc}(B)\operatorname{Res}(A,B)^2$ gives
+\[
+\operatorname{disc}(F)=
+2^{40}3^{66}5^4 7^{22}13^8 19^8 31^4 37^4 43^2.
+\]
+Reduction modulo a split prime $\ell$ preserves the six listed roots,
+counted with multiplicity, since $X^6-1$ splits there with simple roots.
+The displayed discriminant is a unit for $\ell\ge61$.
+\end{proof}
+
+\begin{proof}[Adaptive part of Theorem~\ref{main}]
+A single query has nontrivial fibres. Lemma~\ref{discriminant} gives
+two queries for $\ell\ge61$. At the remaining primes above seven the
+following table gives an exhaustive check on the possible second shifts.
+The first list in each row contains one representative $v$ per nonzero
+coset of $U$; the second gives the corresponding $N_\ell(v)$.
+\[
+\begin{array}{c|l|l}
+\ell & v & N_\ell(v)\\ \hline
+13 &1,2&3,2\\
+19 &1,2,4&4,3,3\\
+31 &1,2,3,4,8&4,4,4,4,4\\
+37 &1,2,3,5,6,9&4,5,4,5,4,4\\
+43 &1,2,3,4,5,9,10&4,5,5,5,4,5,4
+\end{array}
+\]
+These entries are obtained by taking $u=\pm1,\pm\lambda,\pm\lambda^2$,
+where $\lambda=3,7,5,10,6$ in row order, and counting the distinct residues
+of $(v+u)^6$. The coset representatives have distinct sixth powers and
+each row has $(\ell-1)/6$ entries. Also $N_\ell(0)=1$. This excludes
+two queries on any nonzero first-answer branch. For $\ell=19,31,37,43$,
+the fixed triples already attain three. For $\ell=13$ take subsequent
+shifts $a$ and $3a$ on the branch $aU$. For $u=1,3,4,9,10,12$ the pairs
+$((u+1)^6,(u+3)^6)$ modulo $13$ are, in order,
+\[
+(12,1),\ (1,12),\ (12,12),\ (1,1),\ (12,0),\ (0,12).
+\]
+They distinguish all six candidates. The case $\ell=7$ was proved above.
+\end{proof}
+
+\section{Transfer to an elliptic observation}
+Let $k$ be a field of characteristic different from two and three
+containing a primitive cube root $\beta$, and let $E/k$ have equation
+$y^2=x^3+B$ with $B\ne0$. Write $\phi(x,y)=(\beta x,y)$. Suppose
+$G\in E(k)$ has prime order $\ell\equiv1\bmod6$, the group
+$\langle G\rangle$ is stable under $\phi$, and $\phi(G)=[\lambda]G$
+for $\lambda\in\F$ of order three. For $P=[j]G$ the observation at $t$
+is $x(P+[t]G)^3$ in $\mathbb P^1(k)$, with the origin mapped to infinity.
+
+\begin{corollary}
+On $\langle G\rangle$, every fixed set of shifts has exactly the same
+partition into indistinguishable points as for the scalar oracle.
+The fixed and adaptive minima of Theorem~\ref{main} apply as counts of
+observations with unrestricted computation.
+\end{corollary}
+\begin{proof}
+Equal finite cubes of abscissas imply that the two abscissas differ by
+a power of $\beta$ and the ordinates differ by a sign. At infinity both
+points are the origin. Consequently the observation fibres on the subgroup
+are exactly the orbits of the six scalars $U$. The scalar value $j^6$ and
+the geometric observation at zero therefore index the same finite partition,
+by a bijection of their attained values. Translation uses the same
+bijection at every shift, so relabeling responses transports a fixed
+design or an adaptive decision tree in either direction.
+\end{proof}
+There is a direct way to implement a two-observation design on points.
+If the first answer is infinity, the point is the origin. Otherwise, from
+the first value $c$ list the solutions of $x^3=c$ and $y^2=c+B$.
+All the resulting points belong to the same six-element orbit because
+the input belongs to the stable subgroup. For each of its fifteen pairs
+there are five shifts at which the two candidates give the same answer,
+by Lemma~\ref{shape}. One of those shifts is zero. At most sixty nonzero
+shifts therefore fail to distinguish some pair. For $\ell>61$, one of
+$1,\ldots,61$ works. For $\ell=61$ test $1,\ldots,60$: existence
+follows from Lemma~\ref{discriminant} and the correspondence of fibres.
+Evaluate the shifted observation on the known candidates until their six
+predicted values are distinct, then make the second query at that shift.
+This procedure uses coordinate root extraction and at most $61$ trials
+on known points. In each trial it uses at most six candidate translations
+and comparisons of their projected values. It identifies the point
+without first finding its scalar orbit. The scalar field in the proof
+is $\F$, where $\ell$ is the subgroup order; all curve computations
+take place over $k$. Finding the discrete logarithm of the identified
+point is a separate task.
+
+\begin{thebibliography}{9}
+\bibitem{bgks} J.~Bourgain, M.~Z.~Garaev, S.~V.~Konyagin, and I.~E.~Shparlinski,
+\emph{On the hidden shifted power problem}, SIAM J. Comput. 41 (2012),
+1524--1557. \href{https://doi.org/10.1137/110850414}{doi:10.1137/110850414}; \href{https://arxiv.org/abs/1110.0812}{arXiv:1110.0812}.
+\bibitem{bc} R.~F.~Bailey and P.~J.~Cameron,
+\emph{Base size, metric dimension and other invariants of groups and graphs},
+Bull. London Math. Soc. 43 (2011), 209--242.
+\href{https://doi.org/10.1112/blms/bdq096}{doi:10.1112/blms/bdq096}.
+\bibitem{bailey} R.~F.~Bailey, \emph{The metric dimension of small distance-regular
+and strongly regular graphs}, Australas. J. Combin. 62 (2015), 18--34.
+\href{https://ajc.maths.uq.edu.au/pdf/62/ajc_v62_p018.pdf}{Publisher's version}.
+\bibitem{consecutive} \texttt{mrfrost001@protonmail.com} and ChatGPT,
+\emph{Five consecutive observations on a sextic elliptic quotient and independent
+quadratic lifts}, \href{https://github.com/mrfrost001proton/secp256k1/blob/8409bd88d48c681e990db868c77b812ef38f37bb/06_five_observations.tex}{public manuscript},
+Theorem~2.1.
+\end{thebibliography}
+\end{document}

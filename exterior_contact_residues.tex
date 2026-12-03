@@ -1,0 +1,176 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\hypersetup{pdftitle={},pdfauthor={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\ord}{\operatorname{ord}}
+\title{Exterior residues of an elliptic contact differential in ordinary characteristic}
+\author{\texttt{mrfrost001@protonmail.com} \and ChatGPT}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We count the exterior poles with nonzero residue of a contact differential on the degree-$p$ zeta cover of an ordinary equianharmonic elliptic curve. The exterior zero degree of its denominator factor $H$ is exactly $3p-9$, and at least $3p-2961$ simple zeros of $H$ carry nonzero residue. The result holds for every $p>61$ congruent to $1$ modulo $3$ and every nonzero curve parameter over $\overline{\mathbf F}_p$. A two-fiber integer resultant certificate works in every characteristic above three. The Hasse bound excludes all potential collisions at the marked branches. This extends an earlier single-prime estimate of $3p-5913$.
+\end{abstract}
+
+\section{The curve and the count}
+
+Let $k=\overline{\mathbf F}_p$, $p>61$, $p\equiv1\pmod3$, and $C\in k^\times$.
+Write $E_C$ for the smooth projective curve $V^2=U^3+C$ with origin $O$ and invariant differential $\omega=dU/(2V)$. Put $e=(p-1)/6$, $d=3e$, and divide
+\[
+ (U^3+C)^d=B(U)+A U^{p-1}+U^p S(U),\qquad
+ A=\binom{3e}{2e}C^e\ne0,\quad \deg B\le p-4.
+\]
+The characteristic-$p$ elliptic zeta function provides coordinates on a cover of $E_C$ \cite{voloch}. We use the smooth projective model $Y$ of
+\begin{equation}\label{cover}
+ L^p-AL=-V S(U).
+\end{equation}
+Over $E_C\setminus\{O\}$ this equation is finite and \'etale. The $p$ branches above $O$ will be indexed by their marks $c$ with $c^p=Ac$. An \emph{exterior} point lies outside these branches. We use $D=d/\omega$ on both curves, with pullback understood.
+
+For weights $\mathrm{wt}(L,U,V)=(1,2,3)$, write $C=V^2-U^3$ inside the following polynomials. Set
+\begin{align*}
+ a={}&L^8-28L^6U-210L^4U^2-112L^5V+180L^2U^3-224L^3UV\\
+     &-135U^4-48LU^2V-320L^2V^2+128UV^2,\\
+ b={}&-L^6+15L^4U+45L^2U^2+40L^3V-27U^3+24LUV+32V^2,\\
+ z={}&3(L^4-6UL^2-8VL-3U^2),\\
+ H={}&a^3+4096C b^3+32768 C^2 z^3-1536C abz.
+\end{align*}
+The contact numerator $N$ of weight $47$ is given in Appendix~\ref{coeff}; its integral representative is $M=4N$. Our differential is
+\[
+ \theta=\frac{N(L,U,V)}{H(L,U,V)^2}\,\omega .
+\]
+These polynomials occur in the completed contact elimination of \cite{master}, where $H$ is $2^{24}$ times the doubling norm of $(L^2-U)^3-C$. The original pair of traces multiplies $\theta$ by the nonzero constant $(1-\beta)^{-2}$, $\beta^2+\beta+1=0$. This constant preserves the residue support.
+
+\begin{theorem}\label{main}
+For every $p$ and $C$ as above, the exterior zero divisor of $H$ on $Y$ has degree $3p-9$. At least $3p-2961$ of its geometric points are simple zeros of $H$ at which $\Res(\theta)\ne0$.
+\end{theorem}
+
+For $p=2^{256}-2^{32}-977$ the public calculation in \cite{master} gives $3p-5913$ using coprimality at one fiber and excluding collisions by a check that $A^{12}\ne1$. Theorem~\ref{main} gives $3p-2961$ there and includes primes at which this exclusion fails. For example $p=1657$, $C=1$ gives $A=1587$ and $A^{12}=1$. Here the exterior degree is $4962$, with at least $2010$ simple zeros carrying a nonzero residue. For smaller primes the lower bound may be vacuous. The differential can have a double pole at a simple zero of $H$.
+
+\subsection*{Geometric residues and rational evaluation}
+
+There is an arithmetic reason to count exterior poles geometrically. Suppose $C\in\mathbf F_p^\times$ is a noncube. Every finite $\mathbf F_p$-rational triple on the surface then has $H\ne0$, even though Theorem~\ref{main} gives an exterior zero divisor of degree $3p-9$ on the geometric cover. We recall the rational-unit argument of \cite{master}. In the cubic field with $\tau^3=C$,
+\[
+ H=\operatorname{Norm}(a+16b\tau+32z\tau^2).
+\]
+A zero would force $a=b=z=0$. If $L=0$, the equations $z=b=0$ imply $U=V=0$, contrary to $C\ne0$. For $L\ne0$, put $s=U/L^2$, $r=V/L^3$. Substituting $z=0$ gives $r=(1-6s-3s^2)/8$ and $b/L^6=9(s-1)^4/2$. Thus $s=1$, $r=-1$, again giving $V^2-U^3=0$. In particular, evaluating the formula at rational inputs can miss every exterior zero.
+
+\section{Local calculation over infinity}
+
+Choose the parameter $t$ with $U=t^{-2}$ and $V=-t^{-3}\sqrt{1+Ct^6}$, so $\omega=(1+Ct^6)^{-1/2}dt$. Differentiating the division defining $S$ gives $2(U^3+C)S'+3U^2S=-AU$. Indeed $2(U^3+C)((U^3+C)^d)' +3U^2(U^3+C)^d=0$ in characteristic $p$; taking the quotient by $U^p$ leaves the displayed equation. Thus $d(-VS)=AU\omega$ and $dL=-U\omega$. At $O$, $-VS$ is odd in $t$, has leading term $t^{-p}$, and its only other negative term is $-At^{-1}$ by its derivative. After subtracting $t^{-1}$ from $L$ in \eqref{cover}, the reduced equation has the $p$ distinct roots $c^p=Ac$. Each lifts uniquely. The cover is connected: after scaling $L$, its translation group is the prime-order group $\mathbf F_p$, so reducibility would give a rational root in $k(E_C)$. Such a root would have a single simple pole at $O$, impossible on a genus-one curve.
+
+Put $h=Ct^6$. Integration of $dL=-U\omega$ gives, to the precision needed,
+\begin{equation}\label{local}
+ tL=ct+\ell(h)+O(t^{31}),\qquad
+ \ell(h)=\sum_{i=0}^5\frac{-\binom{-1/2}{i}}{6i-1}\,h^i.
+\end{equation}
+The first undetermined positive integration term in $L$ has exponent at least $p$. All denominators in \eqref{local} are units.
+
+\begin{lemma}
+At the branch with $c=0$, $H$ has a zero of order six. At every nonzero mark it has a pole of order three.
+\end{lemma}
+\begin{proof}
+Substituting \eqref{local} in the formula for $H$ gives zero coefficients below $t^{-3}$, followed by
+\[
+ [t^{-3}]H=512c^9(c^{12}+110592C^2).
+\]
+At $c=0$ the first nonzero term is $56623104 C^5 t^6$. For an explicit coefficient check, compute
+\[
+ H\big(\ell(h)+s,1,-\textstyle\sum_{i=0}^5\binom{1/2}{i}h^i\big)
+ \pmod{(h^i s^j:6i+j>30)},
+\]
+using $C=V^2-U^3=h$ in the truncated ring. Its first part, of weight $21$, is $512s^9(s^{12}+110592h^2)$. Setting $s=0$ gives $56623104h^5$ through weight $30$. Replacing $(h,s)$ by $(Ct^6,ct)$ and dividing by $t^{24}$ gives the stated coefficients.
+
+It remains to exclude $c^{12}=-110592C^2$ at a nonzero mark. Choose $\lambda^6=C$ and set $x=c/\lambda$. Writing $a_p=\binom{3e}{2e}\bmod p$ gives $x^{p-1}=a_p$ since $6e=p-1$. A collision would imply $(x/2)^{12}=-27$, hence $(x/2)^4=-3\zeta$ for a cube root of unity $\zeta$. All cube roots of unity are squares in $\mathbf F_p$ since $p\equiv1\pmod3$ and squaring permutes that group. Also $-3$ is a square in $\mathbf F_p$, being the discriminant of the split quadratic $X^2+X+1$. Thus $(x/2)^2\in\mathbf F_p$ and $a_p=x^{p-1}\in\{1,-1\}$.
+
+For $E_1:V^2=U^3+1$, let $t_p=p+1-\#E_1(\mathbf F_p)$. Euler's criterion and the sum of powers over the field give $t_p\equiv a_p\pmod p$: in the sum of $(u^3+1)^d$ only its monomial of degree $p-1$ contributes, with sum $-a_p$. The curve has rational two-torsion at $(-1,0)$, so $t_p$ is even. By Hasse's bound \cite{hasse}, $|t_p|\le2\sqrt p<p-1$, making $t_p\equiv\pm1\pmod p$ impossible. Thus no collision occurs.
+\end{proof}
+
+All other branches are affine, where $H$ has no poles. The degree of its full zero divisor is the pole degree $3(p-1)$. Removing the order-six zero gives the stated exterior degree.
+
+\section{A uniform affine intersection bound}
+
+Let $X^\circ=\mathbb A^1_L\times(E_C\setminus\{O\})$. Define
+\[
+ D=-U\partial_L+2V\partial_U+3U^2\partial_V,\qquad
+ T=(DM)(DH)-M D^2H .
+\]
+The derivation respects $C$ and raises weight by one. The pair $(DH,T)$ has weights $(25,73)$. We use the monic polynomial $H$ of $L$-degree $24$.
+
+\begin{lemma}\label{integer}
+For every $p>3$ and every $C\in k^\times$, $H$ is coprime to each of $M,DH,T$ in $k(E_C)[L]$.
+\end{lemma}
+\begin{proof}
+For $G=M,DH,T$, compute the integer $r_{u,v}(G)=\Res_L(H(L,u,v),G(L,u,v))$ at $(u,v)=(1,2),(2,1)$. The corresponding $C_i=v^2-u^3$ are $3,-7$. The table gives the exact gcd of $|C_i r_{u,v}(G)|$ over the two rows.
+\[
+\renewcommand{\arraystretch}{1.35}\begin{array}{c|ccc}
+ G&M&DH&T\\\hline
+ \gcd_i |C_i r_i(G)|&2^{1176}3^{294}&2^{624}3^{133}&2^{1788}3^{420}
+\end{array}
+\]
+Here is a short reproducible determinant recipe using the coefficients in Appendix~\ref{coeff}. Take derivatives before specialization. In the basis $1,L,\ldots,L^{23}$ let $K$ be multiplication by $L$ modulo the specialized monic $H$. For each $G=\sum_jg_jL^j$ use $r=\det(\sum_jg_j K^j)$, an integer determinant of order $24$. The Euclidean algorithm on $3r_{1,2}$ and $7r_{2,1}$ gives the displayed entries. A supplemental script verifies the integers.
+
+Consequently for any $p>3$ each $G$ has a witness with $C_i r_i(G)\ne0\bmod p$. Given $C\ne0$, choose $\lambda\in k^\times$ with $\lambda^6 C_i=C$. Homogeneity transports this witness to $(\lambda^2u,\lambda^3v)$ on $E_C$: the change $L\mapsto\lambda L$ and nonzero scalar multiples preserve coprimality. Thus the polynomial resultant is nonzero at some point of $E_C$, and hence is nonzero in its function field.
+\end{proof}
+
+\begin{lemma}\label{weighted}
+Let $G$ have weight $w$ in $(L,U,V)$ and be coprime to $H$ in $k(E_C)[L]$. The length of the common zero scheme of $H,G$ in $X^\circ$ is at most $24w$.
+\end{lemma}
+\begin{proof}
+The elliptic affine coordinate ring adjoined $L$ modulo $H$ is free of rank $24$ over the base, by monicity. The determinant of multiplication by $G$ equals $r(U,V)=\Res_L(H,G)$. It is a polynomial in $U,V$. Before restriction to $E_C$, it has weight $24w$: under scaling of $U,V$ the $24$ roots scale by $\lambda$, and their product of $G$ values scales by $\lambda^{24w}$. Thus its sole possible pole on $E_C$ is at $O$, of order at most $24w$. Its affine zero degree is at most $24w$. Over each affine local discrete valuation ring, the cokernel of this multiplication has length equal to the valuation of its nonzero determinant, by Smith normal form. Its length is the sum of the local intersection lengths above that point.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+The inverse image of the affine base in $Y$ embeds in $X^\circ$ by its monic equation \eqref{cover}. At a zero of $H|_Y$ of order $m\ge2$, its derivative has order at least $m-1$ since $\omega$ never vanishes. The local quotient by $(H,DH)$ on the surface surjects onto the corresponding quotient on $Y$, of length at least $m-1$. Lemmas~\ref{integer} and \ref{weighted} give $\sum_{m\ge2}(m-1)\le24\cdot25$. Therefore the total multiplicity of nonsimple exterior zeros is at most $2\cdot24\cdot25=1200$.
+
+At a simple zero take $s=H$ as uniformizer; then $\omega=ds/(DH)$. Differentiating $N/(DH)$ in $s$ gives
+\[
+ \Res\theta=\frac{T}{4(DH)^3}.
+\]
+At most $24\cdot73=1752$ further simple zeros have $T=0$, by Lemma~\ref{weighted}. Subtracting these two bounds from $3p-9$ proves the assertion.
+\end{proof}
+
+Cartier carries a residue to its $p$-th root \cite{cartier}. The surviving points therefore retain nonzero residue after any number of Cartier iterates. This conclusion refers to the indicated differential and its iterates.
+
+\appendix
+\section{Integer coefficients of the numerator}\label{coeff}
+
+For reproducibility write $M=\sum_{k=0}^{15}\sum_{j=0}^{\lfloor(47-3k)/2\rfloor}m_{k,j}L^{47-3k-2j}U^jV^k$. Each row below lists the $m_{k,j}$ in increasing $j$, with wrapped lines continuing the same row. This is the numerator of \cite{master} multiplied by four. Together with the formula for $H$ it specifies the differential over $\mathbf Z[1/2]$.
+\ExplSyntaxOn
+\NewDocumentCommand{\rowcoef}{m m}{
+  \par\vspace{3pt}\noindent\begin{minipage}{\linewidth}\hangindent=3em
+  \makebox[3em][l]{\normalfont\small $k=#1$}
+  {\ttfamily\footnotesize\raggedright\clist_use:nn{#2}{,\space}\par}\end{minipage}\par}
+\ExplSyntaxOff
+
+\rowcoef{0}{-9,1521,-95985,2410209,3102057,-1134887841,9719661177,163219164615,-802779161850,-16018059346614,-111987062807274,-242110129004406,-1934536877491374,-14774829900169986,-88793916097421358,-179697422880899730,78202725847322067,-290135757019522059,-1189320755359218453,2489844501059563269,-1791026751609054603,262811818361840499,316125832592610981,-312043746281987493}
+\rowcoef{1}{6030,-837684,40008546,-550455480,-11025021942,278634683484,1316606944806,-28561200527520,-287714403910548,-1457415391904424,-5175499408583436,-41769701179662672,-234682517461794444,-754083414228152232,-1079787852124193556,-690643242036789408,-2357197836577822746,-978049649916474660,4300223265693720522,-4213635825862907064,1704663562949770914,-938801754745058484,-164786841746920242}
+\rowcoef{2}{-1630224,176658048,-5607984672,260319744,2146865439600,-4619497775616,-281757965311872,-1926919240141824,-9817965296960544,-46854390095458560,-279832885315505856,-933638681091244032,-2153211093497780640,-4558019902016131584,-3023290793675832192,2376958060870769664,-14491698303066852816,12112494293002260096,-3759668292970817568,-2636462216095382016,1337331141466294320}
+\rowcoef{3}{228551040,-17530057728,246558577536,6479744484096,-74963107127808,-1290606870472704,-7391947786596864,-41073691704855552,-164243109822315264,-555893727078776832,-1129509752251942656,-3155207568913829376,-7438933834805537280,2009050971432486912,226642808340444672,-26366493762074594304,24131149771281816960,-12642088603041524736,4683567720938073984,984304663292388096}
+\rowcoef{4}{-17248748544,725727836160,7580272951296,-296704001728512,-3512780252909568,-17413708191989760,-78773446923042816,-76585280055238656,118582018207893504,740274749165187072,3100840378522435584,-554086849736613888,-7932660782326566912,28432888540845391872,-38146194916274847744,13835445828339621888,7164799943648910336,-1684209379827935232}
+\rowcoef{5}{588622307328,3004471738368,-636917067399168,-6019613953228800,-13527900935405568,9475879166115840,510277143757602816,1642120225183825920,5626558464252346368,15315429495231184896,-2594795398102204416,-1886069909997748224,59853830439466156032,-61473104881513758720,36448996196348116992,-9309430289068130304,-2468699220189782016}
+\rowcoef{6}{1969529683968,-873804687998976,-4308910977318912,34048661633630208,164991402984996864,888728117033041920,2540323102992629760,4632539068196978688,12310625767914602496,14416994075398373376,-26620163826371002368,64871911445049114624,-24637749634906324992,-7786461800050458624,-734696322285699072}
+\rowcoef{7}{-580095235325952,2801663849005056,70129141234532352,81513960462876672,443374460611854336,-478827265036124160,-7582904883257278464,10946804979603603456,10841349603569172480,-66793995405342277632,87745503845730484224,-53586300279069868032,9038302094756413440,3345198952256372736}
+\rowcoef{8}{3476519745748992,47685288364867584,-164923667543752704,-869208059107344384,-3427736355109601280,-10878770390771957760,-7376076089736560640,15142069009152737280,-60271784490354868224,25777285133110345728,1135878125591199744,3955351087761850368}
+\rowcoef{9}{20578216993357824,-365611337675440128,-1011552518318063616,294953271146053632,-11258435096505483264,-12267216945782194176,39667891378663194624,-72591553214162141184,42911277794042314752,-3876528503553785856,-2612378684828418048}
+\rowcoef{10}{-212526260658634752,108647902196269056,2414843106781298688,-2001372743240515584,-6728496573635887104,28686485037722370048,-17006347767892672512,4570695984425730048,-4122836157585162240}
+\rowcoef{11}{63079589823381504,3244658212271554560,4061772207724953600,-12370716980372570112,32462591587541581824,-17877265306141851648,-44687468267569152,1148888049279565824}
+\rowcoef{12}{1701280028194504704,1775039855210790912,-5461921042878431232,6772415757885112320,-3621297758612226048,1899770550209740800}
+\rowcoef{13}{1709113172369080320,-6060958892068700160,3040716449044758528,583108399604957184,-250259841598095360}
+\rowcoef{14}{-1244194163851788288,856721868177014784,-338667173541052416}
+\rowcoef{15}{-135530201286180864,17732923532771328}
+
+\begin{thebibliography}{9}
+\bibitem{master} \texttt{mrfrost001@protonmail.com} and ChatGPT, \emph{Master Equations V44}, section ``A combined contact trace and its residual conductor'', in particular the theorem ``Surviving conductor residues''. Public source, revision \texttt{8409bd88}. \href{https://github.com/mrfrost001proton/secp256k1/blob/8409bd88d48c681e990db868c77b812ef38f37bb/MASTER_EQUATIONS_V44_EN.tex}{Repository manuscript}.
+\bibitem{voloch} J. F. Voloch, \emph{An analogue of the Weierstrass $\zeta$-function in characteristic $p$}, Acta Arith. \textbf{79} (1997), 1--6. \href{https://www.math.canterbury.ac.nz/~f.voloch/Pdfs/zeta3.pdf}{Author manuscript}.
+\bibitem{hasse} H. Hasse, \emph{Zur Theorie der abstrakten elliptischen Funktionenk\"orper III. Die Struktur des Meromorphismenrings. Die Riemannsche Vermutung}, J. Reine Angew. Math. \textbf{175} (1936), 193--208. \href{https://doi.org/10.1515/crll.1936.175.193}{Original paper}.
+\bibitem{cartier} P. Cartier, \emph{Une nouvelle op\'eration sur les formes diff\'erentielles}, C. R. Acad. Sci. Paris \textbf{244} (1957), 426--428, Th. 4. \href{https://www.ihes.fr/wp-content/uploads/2024/09/CartierCRAS57.pdf}{Original paper}.
+\end{thebibliography}
+\end{document}
