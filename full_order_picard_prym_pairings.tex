@@ -1,0 +1,334 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=28mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Jac}{\operatorname{Jac}}
+\title{Full-order distortion pairings on a bielliptic Picard Prym}
+\author{\texttt{mrfrost001@protonmail.com}\and ChatGPT}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $q\equiv7\pmod{12}$ be a prime power and let $b$ be a noncube in
+$\F_q^\times$. The Prym of $Y^3=X^4+b$ over its elliptic quotient has
+a cyclic group of rational points of order $M=q^2+q+1$.
+We exhibit a perfect self-pairing on this entire group, including its
+subgroup of order three. Both inputs can be represented by four-point
+divisors when supplied by a divisor section. We determine the radical
+of each pairing obtained from an integral linear combination of the
+three conjugate quaternion automorphisms. A rational generator at
+three and its pairing value are given by flex divisors. The proof uses a symplectic
+plane on which the cube of Frobenius acts trivially. This plane remains
+nondegenerate at three, where individual Frobenius eigenlines coalesce.
+A quaternion-invariant alternating form also gives a direct proof of
+the Frobenius square identity.
+\end{abstract}
+
+\section{The full-order pairing}
+Write $C$ for the smooth projective curve with equation $Y^3=X^4+b$.
+The map
+\[
+ \pi:C\longrightarrow E,\qquad (X,Y)\longmapsto(Y,X^2),
+ \qquad E:v^2=u^3-b
+\]
+has involution $\tau(X,Y)=(-X,Y)$. Let $A=(\ker\pi_*)^0$,
+let $\lambda$ be the restriction of the Jacobian polarization,
+and write $e_m$ for its Weil pairing at level $m$.
+Let $F$ be $q$-power Frobenius. Set
+\[
+ \zeta=b^{(q-1)/3},\quad \eta=\zeta-\zeta^2,\quad
+ \beta^3=b,\qquad \beta_i=\zeta^i\beta\quad(i\in\Z/3\Z).
+\]
+Thus $\beta_i^q=\beta_{i+1}$. On the plane quartic define
+\begin{equation}\label{eq:sigma}
+ \sigma_i(X:Y:W)=
+ (\eta\beta_iX:\beta_iY+2\beta_i^2W:Y-\beta_iW).
+\end{equation}
+We use the induced covariant actions $s_i=\sigma_{i,*}|_A$ and set
+$D_i=s_i-1$.
+
+\begin{theorem}\label{th:main}
+If $q\equiv7\pmod{12}$ and $b\in\F_q^\times$ is a noncube, then
+$G=A(\F_q)$ is cyclic of order $M=q^2+q+1$. The pairing
+\[
+ B(P,Q)=e_M(P,s_0Q)\quad(P,Q\in G)
+\]
+is perfect with values in $\mu_M\subset\F_{q^3}^\times$. For all $P,Q\in G$,
+\begin{equation}\label{eq:both}
+ e_M(D_0P,F D_0Q)=B(P,Q)^{-2q}.
+\end{equation}
+Consequently this second pairing is also perfect. More generally, for
+$h=d\,1+u_0s_0+u_1s_1+u_2s_2$ with integral coefficients, the left
+and right radicals of $e_M(P,hQ)$ both equal $G[g]$, where
+\[
+ g=\gcd(M,u_0+q u_1+q^2u_2).
+\]
+\end{theorem}
+
+The base-field calculation in \cite{prior} gave a pairing of level
+$M/3$ after multiplying both inputs by three. Its kernel has order
+three. Equation~\eqref{eq:both} uses the full Weil pairing and the
+unmultiplied inputs. The congruence $q=1\pmod3$ precludes the
+four-eigenline argument at this prime. The plane argument below
+treats all prime divisors of $M$ uniformly. The theorem applies, in
+particular, to every extension $\F_{p^r}$ of a field $\F_p$ with
+$p\equiv7\pmod{12}$ and $\gcd(r,6)=1$, with $b$ a noncube in $\F_p$.
+Indeed $1+p+\cdots+p^{r-1}\equiv r\pmod3$, so $b$ stays a noncube.
+
+The Picard Prym and its quaternionic multiplication belong to the
+framework of Laga and Shnidman \cite{LS}. Existence of distortion maps
+for specified pairs of prime-order points on supersingular abelian
+varieties was proved in \cite[Theorem 2.1]{GPRS}. Group structures in
+supersingular isogeny classes were studied in \cite{Zhu}.
+Here the full-order statement specifies a single map for every pair
+on the rational cyclic subgroup, its effect at the ramified prime
+three, and the radical of every integral quaternion combination above.
+
+\section{The quaternion actions and the Frobenius square}
+The plane equation is $Y^3W=X^4+bW^4$, with a unique point at
+infinity. Its partial derivatives have no common zero on the curve.
+Thus $C$ has genus three. The cover $\pi$ is ramified over $E[2]$,
+as the rational function $v$ on $E$ has odd valuation at these four
+points. Pullback on $\Jac(E)$ is injective. Indeed its kernel is
+killed by two, and a nontrivial line bundle of order two in the kernel
+would yield an unramified double cover of $E$ through which $\pi$
+factors, contradicting ramification. Duality then gives connected
+norm kernel. The norm identities $\pi_*\pi^*=2$ and
+$\pi^*\pi_*=1+\tau_*$ show that $\tau_*|_A=-1$ and
+$A\cap\pi^*E=\pi^*E[2]$. Since $\pi^*E$ is the orthogonal complement
+of $A$ for the principal polarization, $\ker\lambda=\pi^*E[2]$.
+The polarization therefore gives a perfect alternating pairing on
+$A[m]$ for all odd $m$ prime to the characteristic.
+
+Let $\rho(X,Y)=(X,\zeta Y)$ and choose $\iota$ with $\iota^2=-1$.
+Write $\alpha(X,Y)=(\iota X,Y)$, and use the same letters for
+the restrictions of the induced actions to $A$.
+\begin{lemma}\label{lem:actions}
+The $s_i$ preserve $\lambda$ and satisfy
+\[
+ s_i^2=-1,\qquad s_i s_{i+1}=-s_{i+2},\qquad
+ s_{i+1}s_i=s_{i+2},\qquad
+ Fs_i=s_{i+1}F,\qquad \rho s_i\rho^{-1}=s_{i+1}.
+\]
+The action of $\alpha$ commutes with the $s_i$ and with $\rho$,
+and $F\alpha=-\alpha F$ on $A$.
+\end{lemma}
+\begin{proof}
+For the left-hand side $H=Y^3W-X^4-bW^4$, substitution in
+\eqref{eq:sigma} gives $H\circ\sigma_i=9\beta_i^4H$ in homogeneous
+coordinates. The defining matrix $S_i$ has determinant
+$-3\eta\beta_i^3$ and square $3\beta_i^2\operatorname{diag}(-1,1,1)$.
+For $(i,j,k)=(i,i+1,i+2)$, matrix multiplication gives
+\[
+ S_iS_j=(\beta_j-\beta_i)\operatorname{diag}(-1,1,1)S_k,\qquad
+ S_jS_i=(\beta_i-\beta_j)S_k .
+\]
+The maps commute with $\tau$ and preserve the Jacobian polarization.
+Since $\beta_i^q=\zeta\beta_i$, Frobenius and conjugation by $\rho$
+both shift the index by one. The map $\alpha$ scales only $X$ and
+commutes with these geometric automorphisms. Finally
+$\iota^q=-\iota$, so $F\alpha=\tau_*\alpha F=-\alpha F$ on $A$.
+\end{proof}
+
+\begin{lemma}\label{lem:square}
+On $A$, $F^2=[q]\rho^2$ and $F^6=[q^3]$. The characteristic
+polynomials of $F$ and $F^3$ are respectively
+\[
+ T^4+qT^2+q^2,\qquad (T^2-q^3)^2 .
+\]
+\end{lemma}
+\begin{proof}
+Work on the rational Tate module at an odd prime different from the
+characteristic, extending scalars to an algebraic closure of the
+coefficient field. Write $\langle\, ,\,\rangle$ for the alternating
+form of $\lambda$ after choosing a basis for its Tate twist.
+Set $L=\rho^{-1}F$. It centralizes the quaternion generators,
+scales the form by $q$, and interchanges the two eigenspaces $V_+,V_-$
+of $\alpha$ for the eigenvalues $\pm\sqrt{-1}$. Indeed $\alpha^2=-1$
+on $A$ and $L\alpha=-\alpha L$. The two eigenspaces have dimension
+two. Each is isotropic, and the form pairs them perfectly.
+
+On either plane $s_0,s_1$ have no common invariant line: their
+restrictions to such a line would be nonzero scalars which anticommute.
+Each has determinant one there, since it is conjugate to its negative
+by the other and has square $-1$. Thus a nonzero area form on $V_+$
+is invariant under both. Irreducibility and Schur's lemma give that
+every invariant bilinear form on $V_+$ is a scalar multiple of this
+area form. In particular
+\[
+ H_+(x,y)=\langle x,Ly\rangle
+\]
+is alternating and nondegenerate. On $V_+$, $L^2$ is a scalar $c$ by
+the same irreducibility. It acts by $c$ on $V_-$ as well since $L$
+interchanges the planes. Now
+\[
+ qH_+(x,y)=\langle Lx,L^2y\rangle
+ =-cH_+(y,x)=cH_+(x,y).
+\]
+Therefore $L^2=[q]$. As $F$ commutes with $\rho$, faithfulness of the
+Tate module gives $F^2=[q]\rho^2$ on the variety.
+
+The quotient of $C$ by $\rho$ is the $X$-line, so
+$1+\rho+\rho^2=0$ on $\Jac(C)$ by pullback of norm. On $A$, the
+two primitive cube-root eigenspaces have equal dimension because
+$\rho$ preserves the perfect form. On each, $F$ commutes with $\rho$
+and anticommutes with the invertible $\alpha$, which also preserves
+that eigenspace. Hence the two square roots of the scalar $F^2$
+occur once each on that plane. This gives
+$(T^2-q\zeta_3)(T^2-q\zeta_3^2)$ with $\zeta_3$ a primitive
+cube root in the coefficient field. Cubing the eigenvalues gives
+the last polynomial, and cubing the square identity gives $F^6=[q^3]$.
+\end{proof}
+
+\section{A symplectic plane at every prime divisor}
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Evaluating the characteristic polynomial at one gives $\#G=M$.
+This integer is odd and coprime to $q$. Put $R=\Z/M\Z$.
+On the free rank-four module $A[M]$, the operator $F^3$ is an
+involution since $M\mid q^3-1$. The idempotents $(1\pm F^3)/2$
+give a direct sum $W_+\oplus W_-$. The summands are orthogonal,
+since $F^3$ preserves $e_M$ and two is a unit. Thus $e_M$ is perfect
+on each. Modulo each prime $\ell\mid M$, the characteristic polynomial
+of $F^3$ reduces to $(T-1)^2(T+1)^2$ by Lemma~\ref{lem:square}.
+Both summands therefore have rank two over each local factor of $R$
+and are free of rank two over $R$. Each $s_i$ preserves $W_+$.
+
+For precision, identify $A[M]/\ell A[M]$ with $A[\ell]$ by
+multiplication by $M/\ell$. For $x,y\in A[M]$, Weil-pairing
+compatibility reads
+\[
+ e_\ell([M/\ell]x,[M/\ell]y)=e_M(x,y)^{M/\ell}.
+\]
+Thus reduction of the perfect alternating plane $W_+$ gives the
+perfect alternating plane $W_{+,\ell}=\ker(F^3-1)\subset A[\ell]$.
+
+There is a nonzero vector fixed by $F$ in $A[\ell]$ by Cauchy's
+theorem. It belongs to $W_{+,\ell}$. If $F$ fixed this whole plane,
+the relation $Fs_0=s_1F$ would imply $s_0=s_1$ there,
+contradicting anticommutation and invertibility in odd characteristic.
+The fixed space therefore has dimension one. This holds for every
+$\ell\mid M$ and proves that $G$ is cyclic.
+
+Choose a generator $P$ of $G$. Then $x=[M/\ell]P$ is nonzero.
+If $e_\ell(x,s_0x)=1$, Frobenius covariance gives
+$e_\ell(x,s_ix)=1$ for every $i$. In the symplectic plane
+$W_{+,\ell}$ the annihilator of $x$ is exactly its span.
+All the $s_i$ would then preserve the line through $x$, which is
+impossible for two anticommuting invertible operators in odd
+characteristic. Hence $e_M(P,s_0P)^{M/\ell}\ne1$ for every
+$\ell\mid M$. Its order is $M$, proving perfection of $B$.
+In particular this test includes $\ell=3$ even though $q\equiv1\bmod3$.
+
+For rational $P,Q$, Frobenius covariance gives
+$e_M(P,s_iQ)=B(P,Q)^{q^i}$. Also $e_M(P,Q)=1$ by cyclicity.
+Bilinearity gives $e_M(P,hQ)=B(P,Q)^{u_0+qu_1+q^2u_2}$ and
+the stated formula for both radicals. Since $s_0$ preserves the
+polarization, its adjoint is $s_0^{-1}=-s_0$. Since $FD_0Q=D_1Q$,
+\[
+ D_0^\dagger D_1=(-s_0-1)(s_1-1)=1+s_0-s_1+s_2 .
+\]
+The exponent is $1-q+q^2\equiv-2q\pmod M$, a unit. This proves
+\eqref{eq:both}.
+\end{proof}
+
+\section{The exceptional rational line in flex coordinates}
+Laga and Shnidman identify the flex differences below as generators
+of $A[1-\rho]$ and describe their Galois action
+\cite[Lemma 7.8 and Proposition 7.9]{LS}. Here we evaluate their
+Weil pairing after applying the specified cubic distortion.
+For $r^4=-b$ in $\overline{\F}_q$, put
+\[
+ R_r=(r,0),\qquad T_r=[R_r-R_{-r}]\in A,\qquad
+ f_r=\frac{X-r}{X+r}.
+\]
+The two points in the divisor project to the same point on $E$.
+The map $X:C\to\mathbb P^1$ is totally ramified over $r$ and $-r$,
+so $\operatorname{div}(f_r)=3(R_r-R_{-r})$.
+Use the convention $e_m(D,E)=f_D(E)/f_E(D)$ on disjoint
+degree-zero divisors with $\operatorname{div}(f_D)=mD$ and
+$\operatorname{div}(f_E)=mE$.
+
+\begin{corollary}\label{cor:flex}
+One has $e_3(T_r,s_0T_r)=\zeta$ for every $r^4=-b$.
+If $-b$ is a square in $\F_q$, choose $r\in\F_q$. Then $T_r$
+generates $G[3]$. If $-b$ is a nonsquare, then
+$V=T_r+T_{r^q}$ generates $G[3]$ and $e_3(V,s_0V)=\zeta^2$.
+\end{corollary}
+\begin{proof}
+In the Jacobian pairing, the functions for $T_r$ and $s_0T_r$
+can be chosen as $f_r$ and $f_r\circ\sigma_0^{-1}$.
+Their supports are disjoint: the images of $R_{\pm r}$ have
+$Y=-2\beta$ and respective $X$-coordinates $\mp\eta r$.
+Let $z=(\eta+1)/(\eta-1)=-\zeta$. Then
+$f_r(\sigma_0 R_r)/f_r(\sigma_0 R_{-r})=z^2$.
+Because $\sigma_0^{-1}=\tau\sigma_0$, the denominator in the
+divisor formula equals $z^{-2}$. The quotient is $z^4=\zeta$.
+The pairing on $A$ is the restriction of the Jacobian pairing.
+
+Since $q\equiv3\bmod4$, every square in $\F_q^\times$ is a fourth
+power there, and every element of $\F_q^\times$ is a fourth power
+in $\F_{q^2}^\times$. All four roots lie there since
+$\mu_4\subset\F_{q^2}$. In particular $r^{q^2}=r$.
+If $-b$ is nonsquare, $r^q$ cannot equal
+$\pm r$ because that would give $r^2\in\F_q$. Thus
+$T_{r^q}=\pm\alpha T_r$ and $V$ is fixed by Frobenius.
+The two cross factors in the pairing of $V$ with $s_0V$ multiply
+to one: $\alpha^\dagger=\alpha^{-1}=-\alpha$ on $A$, and $\alpha$
+commutes with $s_0$. The two diagonal factors both equal $\zeta$.
+In each case the displayed primitive value proves that the rational
+point is nonzero. Finally $v_3(q^2+q+1)=1$ since $q\equiv1\bmod3$,
+so the point generates $G[3]$.
+\end{proof}
+
+\section{Divisor representatives and field of values}
+On $E$, $\sigma_i$ induces translation by $(\beta_i,0)$:
+the elliptic addition law gives the coordinates
+\[
+ (u,v)\longmapsto
+ \left(\frac{\beta_i(u+2\beta_i)}{u-\beta_i},
+       \frac{-3\beta_i^2v}{(u-\beta_i)^2}\right).
+\]
+Translation acts trivially on $\operatorname{Pic}^0(E)$. Hence
+$(\sigma_{i,*}-1)\pi^*=0$. Put $B_i=(0,\beta_i)\in C$ so that
+$\sigma_i(\infty)=B_i$. Whenever an input $P\in G$ is supplied
+in the form $\varepsilon[R-\infty]-\pi^*V$ for $V\in E$
+and $\varepsilon\in\{1,-1\}$, its distorted class has representative
+\[
+ D_iP=\varepsilon\bigl([\sigma_iR]-[R]-[B_i]+[\infty]\bigr).
+\]
+Thus \eqref{eq:both} uses four-point representatives for both inputs
+of this form. These data describe the divisor supports only. The
+evaluation of a Weil pairing is a separate operation.
+
+Since $q^3\equiv1\bmod M$ and $1<q<M$, the multiplicative order
+of $q$ modulo $M$ is exactly three. Consequently $\F_{q^3}$ is the
+smallest extension of $\F_q$ containing all the values of a perfect
+pairing into $\mu_M$. For example, $q=7$ and $b=2$ give $M=57$.
+The exponent in \eqref{eq:both} is $43\bmod57$, which is a unit both
+modulo $19$ and modulo $3$.
+
+\begin{thebibliography}{9}
+\bibitem{prior} \texttt{mrfrost001@protonmail.com} and ChatGPT,
+\emph{Explicit cubic distortion and a perfect quotient pairing on a
+bielliptic Picard Prym}, repository manuscript, sections 2--6.
+\href{https://github.com/mrfrost001proton/secp256k1/blob/305047da4bf865f8a1d5cf941c835dd8cc12054a/picard_cubic_distortion.tex}{Versioned source}.
+\bibitem{LS} J. Laga and A. Shnidman,
+\emph{The geometry and arithmetic of bielliptic Picard curves},
+Journal of the London Mathematical Society \textbf{112} (2025), e70347.
+\href{https://doi.org/10.1112/jlms.70347}{doi:10.1112/jlms.70347}.
+\bibitem{GPRS} S. D. Galbraith, J. Pujol\`as, C. Ritzenthaler and
+B. Smith, \emph{Distortion maps for supersingular genus two curves},
+Journal of Mathematical Cryptology \textbf{3} (2009), 1--18.
+\href{https://doi.org/10.1515/JMC.2009.001}{doi:10.1515/JMC.2009.001}.
+\bibitem{Zhu} H. J. Zhu, \emph{Group structures of elementary
+supersingular abelian varieties over finite fields}, Journal of Number
+Theory \textbf{81} (2000), 292--309.
+\href{https://arxiv.org/abs/math/9808144}{arXiv:math/9808144}.
+\end{thebibliography}
+\end{document}
