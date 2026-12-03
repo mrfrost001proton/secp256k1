@@ -1,0 +1,238 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\PSL}{PSL}
+\DeclareMathOperator{\Res}{Res}
+\newcommand{\Fp}{\mathbb F}
+\title{Explicit Initial Forms of Division Polynomials\\ at a Simple Node}
+\author{\texttt{mrfrost001@protonmail.com} \and ChatGPT}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a short Weierstrass family with a simple nodal special fibre, we give the initial coefficients at every vertex of the Newton polygon of the odd division polynomial centred at the node. In particular, its value on the constant nodal abscissa has an explicit leading coefficient as well as an exact vanishing order. We also study a signed logarithmic-derivative observable on the torsion cover. For a particular degree-three $j$-pencil, the signed and unsigned observables generate the full oriented and unoriented torsion fields, respectively, under a stated characteristic hypothesis. The formulas use short arithmetic circuits, but the field-degree result distinguishes such circuits from the selection of a continued branch. No bound for efficient marked continuation is asserted.
+\end{abstract}
+
+\section{Setting and contribution}
+Let $K$ be algebraically closed of characteristic different from $2$ and $3$, and let $w$ be a uniformizer. Consider
+\begin{equation}\label{eq:family}
+ E_w:\quad Y^2=X^3+A(w)X+B(w),\qquad A,B\in K[[w]],
+\end{equation}
+with smooth generic fibre and $A(0)=-3c^2$, $B(0)=2c^3$, where $c\ne0$. Thus the special fibre is $Y^2=(X-c)^2(X+2c)$. Assume that the discriminant
+\[
+ \Delta=-16(4A^3+27B^2)=\delta w+O(w^2),\qquad \delta\ne0.
+\]
+Set $a^2=3c$, choose either sign for $a$, and put $C=4a^2=12c$, $h=X-c$. Write $c_4=-48A$, and define $\gamma=\delta/c_4(0)^3$. In particular $c_4(0)=C^2$. The results on initial forms apply to every odd integer $n\ge3$ invertible in $K$, not just to prime levels. We use $r=(n-1)/2$ and $D=(n^2-1)/2$.
+
+The division polynomials and their short evaluation recurrences are classical (see, for example, \cite[Ch.~III]{silv}). Multiplicative reduction and valuations of division polynomials also have substantial antecedents, including Stange's explicit valuation results \cite{stange2016} and the general isogeny formulas in \cite{stange2026}. Our focus is the simultaneous initial forms of the polynomial in its variable $X$, the leading coefficient on the nodal section, and the degree of a particular signed residue observable. The geometric inputs are standard Tate uniformization and the connectedness of the prime-to-characteristic full-level modular curve. A complete priority claim for the explicit formulas is not made here.
+
+\section{Specialization and short evaluation}
+\begin{proposition}[Nodal power formula]\label{prop:power}
+In the normalization of the special fibre, put $t^2=X+2c$ and $Y=th$. For all $m\ge1$,
+\begin{equation}\label{eq:nodalpower}
+ \psi_m(X,Y;A(0),B(0))
+ =h^{m(m-1)/2}\frac{(t+a)^m-(t-a)^m}{2a}.
+\end{equation}
+For odd $m$ the right-hand side is a polynomial in $X$. It admits an $O(\log m)$-operation evaluation in the rank-two algebra $K[t]/(t^2-X-2c)$, including when that algebra is not reduced.
+\end{proposition}
+\begin{proof}
+Put $u=t+a$, $v=t-a$, so that $uv=h$, and write $L_j=(u^j-v^j)/(u-v)$. Expanding products gives
+\[
+ L_j^2-L_{j+1}L_{j-1}=h^{j-1},\qquad
+ L_{i+j}L_{i-j}=L_i^2-h^{i-j}L_j^2\quad(i\ge j\ge1).
+\]
+More explicitly, expansion of the same powers gives the identities
+\begin{align*}
+ L_{j+2}L_j^3-L_{j-1}L_{j+1}^3&=h^{j-1}L_{2j+1},\\
+ L_j(L_{j+2}L_{j-1}^2-L_{j-2}L_{j+1}^2)&=h^{j-2}L_2L_{2j}\quad(j\ge3).
+\end{align*}
+Multiplying by the powers $h^{m(m-1)/2}$ gives the standard odd and even division recurrences, the latter in the polynomial form with $\psi_2\psi_{2j}$ on the left. The first four terms are $1$, $2Y$, $3h^3(X+3c)$, and $4Yh^5(X+5c)$, agreeing with the standard initial values. Induction therefore proves the identity in the normalization; since the normalization map is dominant, it holds on the cubic. Parity in $t$ gives the assertion for odd indices. The evaluation uses three binary powers with exponents of $O(\log m)$ bits and division only by the fixed nonzero constant $2a$.
+\end{proof}
+
+For odd $n$, put
+\[
+ H_n(X)=\frac{(t+a)^n-(t-a)^n}{2a}.
+\]
+It has degree $r$, leading coefficient $n$, and $H_n(c)=(2a)^{n-1}$. In particular, the specialization of $\psi_n$ has exactly $nr$ roots at the node, counted with multiplicity, and the remaining degree is $r$.
+
+For completeness, one can retain a short circuit also before specialization. Remove the factor $2Y$ from every even-index division polynomial, writing $F_m=\psi_m$ for odd $m$ and $F_m=\psi_m/(2Y)$ for even $m$. Put $H=4(X^3+AX+B)$. With $F_0=0$ and $F_1=F_2=1$, the seeds are
+\begin{align*}
+ F_3&=3X^4+6AX^2+12BX-A^2,\\
+ F_4&=2(X^6+5AX^4+20BX^3-5A^2X^2-4ABX-A^3-8B^2).
+\end{align*}
+For the subsequent indices use
+\begin{align*}
+ F_{2j}&=F_j(F_{j+2}F_{j-1}^2-F_{j-2}F_{j+1}^2),\\
+ F_{2j+1}&=\begin{cases}
+ H^2F_{j+2}F_j^3-F_{j-1}F_{j+1}^3,&j\text{ even},\\
+ F_{j+2}F_j^3-H^2F_{j-1}F_{j+1}^3,&j\text{ odd}.
+ \end{cases}
+\end{align*}
+The normalization follows by substitution in the usual division recurrences; it makes no division at the evaluation point. A window of eight consecutive indices around a binary prefix suffices to obtain the next window, giving $O(\log n)$ ring operations. First derivatives may be propagated in the same graph by the product rule. A replay in a truncated power-series ring charges the full arithmetic of that ring, rather than one scalar operation per series gate.
+
+\section{The complete lower polygon at the node}
+\begin{theorem}[Initial coefficients at all nodal vertices]\label{thm:polygon}
+Expand
+\[
+ \psi_n(c+h;A(w),B(w))=\sum_{i=0}^{D} f_i(w)h^i.
+\]
+For $0\le j\le r$ define $i_j=nr-nj$ and $v_j=j(j+1)/2$. The lower Newton polygon, in coordinates $(i,\ord_w f_i)$, has the nodal vertices $(i_j,v_j)$, followed on the right by a horizontal edge from $(nr,0)$ to $(D,0)$. At these vertices the full leading coefficient is
+\begin{equation}\label{eq:vertex}
+ \boxed{\ [w^{v_j}] f_{i_j}(w)
+   =(-1)^j(2a)^{n-1}C^{nj}\gamma^{v_j}.\ }
+\end{equation}
+In particular,
+\begin{equation}\label{eq:constant}
+ \psi_n(c;A(w),B(w))
+ =(-1)^r\left(\frac{\delta}{c_4(0)}\right)^{(n^2-1)/8}
+    w^{(n^2-1)/8}+O\bigl(w^{(n^2-1)/8+1}\bigr).
+\end{equation}
+The exponent is integral and the displayed coefficient is nonzero.
+\end{theorem}
+\begin{proof}
+The family has split multiplicative reduction over $K((w))$. Tate uniformization \cite[Ch.~V]{silvadvanced} gives a parameter $q=\gamma w+O(w^2)$, from $j(q)=q^{-1}+744+O(q)$ and $j(E)=c_4^3/\Delta$. The short-Weierstrass coordinates of the Tate model can be written
+\[
+ X=\lambda(w)^2(x_{\mathrm{Tate}}+1/12),\qquad
+ Y=\lambda(w)^3(y_{\mathrm{Tate}}+x_{\mathrm{Tate}}/2),
+\]
+where the scale is a unit with $\lambda(0)=2a$ after the choice of orientation. In particular $\lambda(0)^2/12=c$. This change follows by completing the square and removing the quadratic term of the Tate equation. The unit scale follows from minimality at a multiplicative fibre.
+
+The $n$-torsion parameters are $u=\zeta_n^d q^{b/n}$ for $0\le b,d<n$. Here $\zeta_n$ is a primitive $n$-th root and a compatible root of $q$ is fixed in $K((w^{1/n}))$. The Tate $x$-series is
+\[
+ x_{\mathrm{Tate}}(u,q)=
+ \frac{u}{(1-u)^2}+\sum_{s\ge1}
+ \left(\frac{q^su}{(1-q^su)^2}
+ +\frac{q^s/u}{(1-q^s/u)^2}-\frac{2q^s}{(1-q^s)^2}\right).
+\]
+For $1\le m\le r$ and $b=m$, the term $u$ is the unique leading term since $m/n<1/2$. Consequently the $n$ corresponding nodal abscissae have leading terms
+\begin{equation}\label{eq:roots}
+ h_P=C\zeta_n^d\gamma^{m/n}w^{m/n}+\text{terms of greater valuation}.
+\end{equation}
+The coordinate shift $\lambda(w)^2/12-c$ has order at least one, so it does not change this leading term. Inversion of the point replaces $(b,d)$ by $(-b,-d)$ modulo $n$ and leaves its abscissa unchanged. Thus the packets $m=1,\ldots,r$ give exactly $n$ abscissae each. The remaining $r$ abscissae have $b=0$ and $u$ a nontrivial root of unity up to inversion. Their $h$-values are units, because the reduction of $x_{\mathrm{Tate}}$ is $u/(1-u)^2\ne0$.
+
+The leading coefficient of $\psi_n$ is the unit $n$. At exponent $i_j$, the coefficient is an elementary symmetric sum of $D-i_j=r+nj$ roots, with the appropriate sign. The unique subset having least valuation comprises all the unit roots and all the roots from packets $m=1,\ldots,j$: the next packet has strictly larger valuation. Hence no cancellation is possible at this coefficient's least order. The unit-root part, including the leading factor $n$, has reduction $H_n(c)=(2a)^{n-1}$ by Proposition~\ref{prop:power}. In packet $m$, the product of the negatives of the leading terms in \eqref{eq:roots} is $-C^n\gamma^m w^m$, since $n$ is odd and $\prod_{d=0}^{n-1}\zeta_n^d=1$. Multiplication proves \eqref{eq:vertex}. The standard root-valuation characterization of the lower polygon now gives precisely the listed vertices and the horizontal edge. This argument also shows that the initial form of each nonhorizontal edge has only its two endpoint terms: the intermediate elementary symmetric coefficients of the binomial packet vanish at the leading weighted degree.
+
+At $j=r$, $v_r=(n^2-1)/8$ and $i_r=0$. Since $C=(2a)^2$, the coefficient is $(-1)^r(2a)^{n^2-1}\gamma^{v_r}$. Substituting $\gamma=\delta/(2a)^{12}$ yields \eqref{eq:constant}.
+\end{proof}
+
+\begin{corollary}[The degree-three pencil]\label{cor:pencil}
+For $E_T:Y^2=X^3-27TX+7+47T$, take $w=T-1$. In characteristic different from $2,3,17$ and prime to $n$,
+\begin{equation}\label{eq:1224}
+ \psi_n(3; -27T,7+47T)
+ =(-1)^r 1224^{(n^2-1)/8}(T-1)^{(n^2-1)/8}
+ +O\bigl((T-1)^{(n^2-1)/8+1}\bigr).
+\end{equation}
+\end{corollary}
+\begin{proof}
+Here $c=a=3$, and
+\[
+ \Delta=-432(1-T)(2916T^2+707T+49),\qquad
+ \delta=432\cdot3672,\quad c_4(1)=1296.
+\]
+Their quotient is $1224$. In characteristic $17$ the simple-node smoothing hypothesis fails at $T=1$; the specialization formula is still valid, but this vanishing-order assertion is not made there.
+\end{proof}
+
+The exponent and leading unit in \eqref{eq:1224} require only arithmetic on integers of $O(\log n)$ bits and a binary power. They do not require a coefficient array of length comparable to the vanishing order. This is a contraction of unmarked initial data, not a selection of a particular torsion root.
+
+\section{Residues on the normalized torsion cover}
+Let $f(w,X)=\psi_n(X;A(w),B(w))$, with subscripts denoting partial derivatives. On a nonzero torsion branch, consider the two rational functions
+\begin{equation}\label{eq:obs}
+ U=-\frac{nw f_w}{(X-c)f_X},\qquad
+ V=\frac{Y}{a(X-c)}U.
+\end{equation}
+They are meaningful in the generic function field whenever the denominators are nonzero. They are not defined by direct substitution at a multiple root of the special fibre. On the torsion branch $f(w,X_P(w))=0$, so that
+\[
+ U=nw\frac{X_P'}{X_P-c}.
+\]
+The derivative is the one along the branch, not the vertical derivative of its zero division value.
+
+\begin{proposition}[Residue and local ramification]\label{prop:res}
+Write the Tate component as $b\in\{0,\ldots,n-1\}$, let $m=\min(b,n-b)$, and let $s(b)$ be the balanced representative of $b$ in $[-r,r]$. On the normalization of the corresponding branch, $U$ and $V$ are regular at $w=0$, with respective residual values $m$ and $s(b)$ (integers mapped to $K$). If $n$ is prime, each of the $r$ nonhorizontal packets of abscissae is a single irreducible factor of degree $n$ over $K((w))$; its leading weighted polynomial is
+\begin{equation}\label{eq:packet}
+ h^n-C^n\gamma^m w^m\quad (1\le m\le r).
+\end{equation}
+The other $r$ factors are linear over $K((w))$.
+\end{proposition}
+\begin{proof}
+At a nonzero component, \eqref{eq:roots} gives $\ord_w(X_P-c)=m/n$. Since $n$ is invertible, logarithmic differentiation of its Puiseux expansion gives the first residue, including when the integer $m$ maps to zero. The $y$-series on the Tate model gives $Y/(X-c)\to a$ for the representative with $0<b<n/2$; inversion changes the sign, giving $-a$ for $n/2<b<n$. For example, on the first half, $y_{\rm Tate}=o(x_{\rm Tate})$, and the $x_{\rm Tate}/2$ term of the short ordinate gives the slope $\lambda(0)/2=a$. At $b=0$, the abscissa is a unit away from the node and the branch is unramified; both residues are zero. This also proves regularity after restricting to the normalized branches.
+
+For prime $n$, each nonzero root valuation $m/n$ has denominator $n$ in lowest terms. Its ramification index over the local base must be divisible by $n$. All these roots lie in $K((w^{1/n}))$, since the unit part of $q$ has an $n$-th root in $K[[w]]$. Each packet of $n$ roots is therefore a single orbit under the local cyclic Galois group. Its leading polynomial follows by multiplying \eqref{eq:roots} over $d$. The roots with $b=0$ lie in the unramified base and are distinct up to sign. This proves the claimed factor degrees.
+\end{proof}
+
+The distinction between an initial polynomial in \eqref{eq:packet} and the full local factor matters: the binomial only describes the leading weighted form. Neither it nor the complete lower polygon determines which smooth-fibre root continues to a specified local packet.
+
+\section{Exact global degrees for the pencil}
+We now specialize to $E_T$ of Corollary~\ref{cor:pencil} and take $K$ algebraically closed, of characteristic zero or $p>n$, with $p\notin\{2,3,7,17\}$. Let $n\ge5$ be prime. These hypotheses ensure both prime-to-characteristic level and injectivity of the balanced residue labels. We use the usual prime-to-characteristic connectedness theorem for the modular curve with symplectic full level $n$ and fixed Weil pairing (see the modular-curve setup in \cite[\S\S1.2,3]{poonen}).
+
+\begin{theorem}[Global torsion and observable degrees]\label{thm:degree}
+Over $F=K(T)$, the nonzero $n$-torsion abscissa polynomial is irreducible of degree $D=(n^2-1)/2$. For a nonzero generic torsion point $P$,
+\begin{align*}
+ [F(X(P),Y(P)):F]&=n^2-1,\\
+ F(U(P))&=F(X(P)),\\
+ F(V(P))&=F(X(P),Y(P)),
+\end{align*}
+where the observables are those in \eqref{eq:obs} at the node $T=1$ (so $c=a=3$ and $w=T-1$).
+\end{theorem}
+\begin{proof}
+The $j$-map of the pencil is
+\[
+ j(T)=1728\frac{-2916T^3}{(7+47T)^2-2916T^3}.
+\]
+Its numerator and denominator are coprime under the characteristic hypotheses; it has degree three and is separable. Over the generic $j$-line the full symplectic level cover, with the simultaneous sign identified, is connected with group $\PSL_2(\Fp_n)$. Equivalently, the projective action of generic geometric Galois on the $n$-torsion is this group. A twist of the generic elliptic curve does not change that projective action. After the degree-three base extension to $F$, the index of its image is at most three. The nonabelian simple group $\PSL_2(\Fp_n)$, $n\ge5$, has no proper subgroup of such index: its coset action would give a nontrivial homomorphism to a symmetric group of degree at most three. Hence the projective image remains full.
+
+The oriented image lies in $\SL_2(\Fp_n)$ by the Weil pairing and surjects onto $\PSL_2(\Fp_n)$. It is either all of $\SL_2(\Fp_n)$ or an index-two subgroup. The latter is impossible: $\SL_2(\Fp_n)$ is perfect for $n\ge5$. One direct verification is to conjugate the upper and lower unipotent matrices by a diagonal matrix with diagonal $(d,d^{-1})$ and $d^2\ne1$; the resulting commutators produce all upper and lower unipotents, which generate $\SL_2$. Transitivity on nonzero vectors and on their sign classes gives the first degree statements, using the fact that abscissae identify exactly $P$ and $-P$.
+
+Fix an embedding of the torsion splitting field into an algebraic closure of the local field at $T=1$. The Tate component is then a nonzero linear functional $b:E[n]\to\Fp_n$. In the residual field the observable $V$ equals the balanced representative of $b$ by Proposition~\ref{prop:res}. Suppose that two distinct oriented points $P,R$ had $V(P)=V(R)$ as functions in the splitting field. Apply a Galois automorphism sending $P-R$ to a vector with nonzero component; this is possible by transitivity. The two residues at the fixed local place would now differ, because the balanced representatives are distinct in $K$. This is a contradiction. Thus $V$ has one distinct conjugate per oriented point. Its field has degree $n^2-1$ and, being contained in the coordinate field, equals that field.
+
+For $U$, the residue is the unsigned balanced magnitude. If two points are linearly independent in $E[n]$, a nonzero linear functional can vanish on the first but not the second. All nonzero functionals occur by acting on $b$ with $\SL_2(\Fp_n)$. If $R=dP$ with $d\notin\{1,-1\}$, choose a functional sending $P$ to $1$; its values on $P$ and $R$ have different balanced magnitudes. In both cases equality of the generic $U$-values would contradict equality of residues at the fixed place after a Galois automorphism. Conversely $U$ is invariant under negation. Its conjugate count is therefore exactly $D$, proving the last abscissa-field assertion.
+\end{proof}
+
+\begin{corollary}[Degree under base change]\label{cor:base}
+After any finite extension $F'/F$ of degree $e$, the minimal polynomial of a chosen torsion abscissa over $F'$ has degree at least $D/e$. The analogous lower bound for the signed observable is $(n^2-1)/e$.
+\end{corollary}
+\begin{proof}
+For either element $z$, use $[F'(z):F']e=[F'(z):F]\ge[F(z):F]$ and Theorem~\ref{thm:degree}.
+\end{proof}
+
+\begin{corollary}[Places above one fixed node]\label{cor:places}
+Let $L=F(X(P),Y(P))$ for any nonzero generic torsion point in Theorem~\ref{thm:degree}. Above $T=1$ the normalization of $L$ has exactly $n-1$ unramified places and $n-1$ places of ramification index $n$, all with residue field $K$. At the latter places the nonzero component labels occur once each. Among the $n^2-1$ embeddings of $L$ into an algebraic closure of the local field, precisely $n(n-1)$ give a nonzero component. Thus the proportion of nonzero components, when embeddings rather than places are counted, is $n/(n+1)$.
+\end{corollary}
+\begin{proof}
+By the global transitivity theorem the embeddings are indexed by all nonzero oriented torsion points. Locally they are indexed by $(b,d)\in\Fp_n^2\setminus\{(0,0)\}$ in the Tate parametrization. The local splitting field is $K((w^{1/n}))$ and its cyclic group acts by $(b,d)\mapsto(b,d+b)$ after choosing a generator. For $b=0$ there are $n-1$ singleton orbits. For each of the $n-1$ nonzero values of $b$ there is exactly one orbit of length $n$, since $n$ is prime. These are precisely the completions of $L$ at the places over the node; the residue fields are $K$. The counts and the stated proportion follow.
+\end{proof}
+
+In particular, one fixed simple node suffices for the existence of a place at which a specified nonzero generic torsion point has nonzero component. If two marked nonzero sections are scalar multiples of one another, they lie in the same oriented torsion field: for the abstract field inclusion use multiplication by the fixed scalar, and for the reverse inclusion use its inverse modulo $n$. This is an existence statement, not an effective construction of that map when the scalar is unspecified. The proportion in Corollary~\ref{cor:places} does not give a procedure for sampling a common embedding with the initial marks intact. Choosing the two terminal branches independently can discard their joint relation.
+
+These are degree statements, not arithmetic-circuit lower bounds. They preclude replacing the global marked algebraic element by a generic low-degree factor after a bounded-degree base change. They do not preclude high-degree elements with short symbolic representations, or an algorithm computing only a suitable local residue without constructing the full field.
+
+\section{Marked smooth-fibre data and scope}
+At $T=0$ with characteristic also different from $7$, the pencil has good reduction. A nonzero $n$-torsion point specified in the smooth fibre selects a unique prime-to-characteristic torsion section over the formal disc. For its abscissa, $f_X(0,X(P))\ne0$ and Newton--Hensel lifting computes the formal series without expanding $\psi_n$. The public ordinate selects its sign. Fixed-order jets of the division recurrence are short; a series precision parameter must nevertheless be charged. The global degree in Theorem~\ref{thm:degree} shows that the linear formal factor in the completed initial disc is not a degree-one factor over the rational function field.
+
+At a nodal disc, the local binomial packets and the residues of Proposition~\ref{prop:res} are completely characterized. To compare two marked sections at a different fibre one must retain a common place of their joint algebraic continuation. Abstract existence of a common field, formal lifting at the initial point, and the unmarked factorization at the terminal point do not specify an efficient procedure for this comparison. In particular, reducing the polynomial at the node merges all of its nonzero-component packets. The preceding theorems identify the local and global algebraic objects involved, but do not supply a low-cost marked continuation algorithm. No unknown scalar on a cryptographic curve has been evaluated in this work.
+
+\paragraph{Computational consistency checks.}
+The initial-coefficient and specialization formulas were checked directly using the fraction-free recurrence in $K[w,h]$ for the pencil, with $K=\Fp_p$, $p\in\{101,103,211\}$, and $n\in\{3,5,7,9,11\}$. Across the 15 cases we checked all 60 predicted nodal vertex coefficients, 3,102 inequalities for nonzero polynomial coefficients relative to the predicted polygon, and 15 exact nodal specialization identities after substituting $h=t^2-9$. These bounded checks are not a proof of the general statements and use the defining recurrence; the proofs above, rather than an empirical fit, justify the formulas. They do not test global marked continuation or measure its cost.
+
+\begin{thebibliography}{9}
+\bibitem{silvadvanced} J. H. Silverman, \emph{Advanced Topics in the Arithmetic of Elliptic Curves}, Graduate Texts in Mathematics 151, Springer, 1994, Chapter V (Tate uniformization).
+\bibitem{silv} J. H. Silverman, \emph{The Arithmetic of Elliptic Curves}, 2nd ed., Graduate Texts in Mathematics 106, Springer, 2009, Chapter III and Appendix C, \S14.
+\bibitem{stange2016} K. E. Stange, Integral points on elliptic curves and explicit valuations of division polynomials, \emph{Canadian Journal of Mathematics} 68 (2016), 1120--1158. \href{https://doi.org/10.4153/CJM-2015-005-0}{doi:10.4153/CJM-2015-005-0}.
+\bibitem{stange2026} K. E. Stange, Division polynomials for arbitrary isogenies, \emph{Research in Number Theory} 12 (2026), article 53. \href{https://doi.org/10.1007/s40993-026-00741-2}{doi:10.1007/s40993-026-00741-2}.
+\bibitem{poonen} B. Poonen, Gonality of modular curves in characteristic $p$, \emph{Mathematical Research Letters} 14 (2007), 691--701. \href{https://arxiv.org/abs/math/0601141}{arXiv:math/0601141}.
+\end{thebibliography}
+\end{document}
